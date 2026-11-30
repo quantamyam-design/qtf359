@@ -34,7 +34,13 @@ Pass 2 (30 Nov 2026): thin dark status strip, Class 4 to 10 journey timeline, tr
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
   --sans:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
   --ease:cubic-bezier(.22,1,.36,1);
+  /* Glass — demo (30 Nov 2026): classroom-paper frosted glass, never generic white */
+  --glass-bg:rgba(255,253,245,.72); --glass-topbar-bg:rgba(255,253,245,.85);
+  --glass-border:rgba(31,26,20,.14); --glass-blur:12px;
+  --glass-shadow:0 8px 24px rgba(31,26,20,.10);
+  --wash-ochre:rgba(154,98,6,.16); --wash-green:rgba(47,93,58,.12);
 }
+@media(max-width:760px){:root{--glass-blur:10px}}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--sans);background:var(--ground);color:var(--ink);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4,p{margin:0}
@@ -69,7 +75,9 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;
 .btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
 
 /* ============ Header ============ */
-.topbar{position:sticky;top:0;z-index:60;background:var(--ground);border-bottom:1px solid var(--line)}
+.topbar{position:sticky;top:0;z-index:60;background:var(--glass-topbar-bg);backdrop-filter:blur(var(--glass-blur)) saturate(140%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(140%);border-bottom:1px solid var(--line)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.topbar{background:var(--ground)}}
+@media (prefers-reduced-transparency:reduce){.topbar{background:var(--ground);backdrop-filter:none;-webkit-backdrop-filter:none}}
 .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;position:relative}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:23px;color:var(--ink);text-decoration:none;border-radius:6px;min-height:44px;min-width:0;flex-shrink:0}
 .logo img{width:40px;height:40px;object-fit:cover;border-radius:50%;border:2px solid var(--accent);flex-shrink:0}
@@ -97,7 +105,12 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;
 .trust-in svg{width:15px;height:15px;color:var(--board-kicker);flex-shrink:0}
 
 /* ============ Hero ============ */
-.hero{padding:52px 0 40px}
+.hero{padding:52px 0 40px;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;z-index:0;pointer-events:none;border-radius:50%}
+.hero::before{width:520px;height:520px;top:-160px;right:-60px;background:radial-gradient(closest-side,var(--wash-ochre),transparent)}
+.hero::after{width:480px;height:480px;bottom:-200px;left:-120px;background:radial-gradient(closest-side,var(--wash-green),transparent)}
+.hero>*{position:relative;z-index:1}
+@media(max-width:760px){.hero::before{width:340px;height:340px;top:-120px;right:-40px}.hero::after{width:320px;height:320px;bottom:-150px;left:-80px}}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:start}
 .hero h1{font-size:clamp(34px,5vw,50px);font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1.24;margin:0 0 16px}
 .hero p.lead{font-size:18px;line-height:1.65;color:var(--muted);max-width:56ch;margin:0 0 24px}
@@ -110,15 +123,17 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;
 .clear-btn{display:none;border:0;background:var(--soft);color:var(--muted);width:36px;height:36px;border-radius:50%;cursor:pointer;align-self:center;place-items:center;flex-shrink:0}
 .clear-btn.show{display:grid}
 .clear-btn svg{width:16px;height:16px}
-.hero-stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.hero-stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px;padding:20px 20px 16px;background:var(--glass-bg);backdrop-filter:blur(var(--glass-blur)) saturate(140%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(140%);border:1px solid var(--glass-border);border-radius:14px;box-shadow:var(--glass-shadow)}
 .hero-stats div b{display:block;font-family:var(--serif);font-weight:700;font-size:24px;color:var(--ink);line-height:1.2}
 .hero-stats div span{font-size:13px;color:var(--muted);font-weight:700}
-.mascot-card{text-align:center}
+.mascot-card{text-align:center;background:var(--glass-bg);backdrop-filter:blur(var(--glass-blur)) saturate(140%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(140%);border:1px solid var(--glass-border);border-radius:16px;box-shadow:var(--glass-shadow);padding:16px 16px 20px}
 .mascot-fig{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:24px 8px 20px}
 .mascot-card img{width:min(280px,72vw);height:auto}
 .speech{max-width:360px;margin:16px auto 0;text-align:left}
 .speech b{color:var(--accent-deep);font-family:var(--serif);font-size:17px}
 .speech p{margin:4px 0 0;font-size:14.5px;color:var(--muted)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.hero-stats,.mascot-card{background:var(--surface)}}
+@media (prefers-reduced-transparency:reduce){.hero-stats,.mascot-card{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--surface)}}
 
 /* ============ Sections ============ */
 section{padding:52px 0}
