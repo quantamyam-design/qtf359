@@ -1,0 +1,17 @@
+name: Rename qtf359 to index
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename qtf359.html to index.html
+        run: |
+          git config user.name "quantamyam-design"
+          git config user.email "quantamyam-design@users.noreply.github.com"
+          git mv -f qtf359.html index.html
+          git commit -m "Rename qtf359.html to index.html"
+          git push
