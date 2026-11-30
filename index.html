@@ -225,6 +225,18 @@ section{padding:52px 0}
 .vq-fb.good{color:var(--green)}
 .vq-fb.low{color:var(--accent-deep)}
 
+/* ============ Flashcards ============ */
+.flash-deck-note{color:var(--muted);font-size:14px;margin:0 0 14px}
+.flashcard{display:block;width:100%;min-height:230px;background:var(--surface);border:1.5px solid var(--line-strong);border-radius:16px;padding:30px 22px;cursor:pointer;text-align:center;transition:border-color .12s var(--ease),background-color .12s var(--ease)}
+.flashcard:hover{border-color:var(--accent-deep);background:var(--soft)}
+.flash-kicker{display:block;font-size:13px;font-weight:700;color:var(--accent-deep);margin-bottom:10px}
+.flash-word{display:block;font-family:var(--serif);font-size:34px;font-weight:700;color:var(--ink);line-height:1.2}
+.flash-word.flash-hi{font-size:38px}
+.flash-pos{display:block;color:var(--muted);font-size:14px;margin-top:8px}
+.flash-hint{display:block;color:var(--muted);font-size:15px;margin-top:12px}
+.flash-en{display:block;color:var(--muted);font-size:14px;margin-top:8px}
+.flash-count{text-align:center;color:var(--muted);font-size:14px;font-weight:700;margin:12px 0 14px}
+
 /* ============ Dashboard ============ */
 .session-note{display:flex;gap:12px;align-items:flex-start;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-bottom:22px;font-size:15px}
 .session-note svg{width:22px;height:22px;flex-shrink:0;margin-top:1px;color:var(--accent-deep)}
@@ -675,6 +687,22 @@ body.locked .login-gate{display:flex;min-height:100vh;min-height:100dvh;align-it
       <button type="button" class="btn btn-outline" id="vocabQuizNew" style="display:none">Try 5 new words</button>
     </div>
     <div class="score" id="vocabQuizScore" role="status" aria-live="polite"></div>
+  </div>
+  <div class="quizbox" id="flashBox">
+    <h4>Revise with flashcards</h4>
+    <p class="quiz-intro">Tap a card to flip it and see the Hindi meaning. The deck is built from the words you have marked learned — or from today&rsquo;s newest words until you mark any.</p>
+    <p class="flash-deck-note" id="flashDeckNote" role="status" aria-live="polite"></p>
+    <button type="button" class="flashcard" id="flashCard" aria-label="Flashcard — tap to flip"></button>
+    <p class="flash-count num" id="flashCount" role="status" aria-live="polite"></p>
+    <div class="quiz-actions">
+      <button type="button" class="btn btn-outline" id="flashPrev">&larr; Previous</button>
+      <button type="button" class="btn btn-amber" id="flashFlip">Flip card</button>
+      <button type="button" class="btn btn-outline" id="flashNext">Next &rarr;</button>
+    </div>
+    <div class="quiz-actions">
+      <button type="button" class="btn btn-outline" id="flashShuffle">Shuffle deck</button>
+      <button type="button" class="btn btn-green" id="flashKnownBtn" aria-pressed="false">Mark this word learned</button>
+    </div>
   </div>
 </div></section>
 
@@ -3491,7 +3519,57 @@ $("vocabQuizStart").addEventListener("click",startVocabQuiz);
 $("vocabQuizCheck").addEventListener("click",checkVocabQuiz);
 $("vocabQuizNew").addEventListener("click",startVocabQuiz);
 
-renderDash();renderTracks();renderTrackDetail();renderVocab();
+/* ---- Flashcards: revise words you marked learned ---- */
+var flashDeck=[];var flashIdx=0;var flashFlipped=false;var flashFromLearned=false;
+function updateFlashNote(){
+  var n=learnedCount();
+  $("flashDeckNote").textContent=flashFromLearned
+    ?("Revising your "+n+" learned word"+(n===1?"":"s")+" — shuffled, up to 20 cards. Mark more words learned in the list above and shuffle to add them.")
+    :"You haven't marked any words learned yet, so this deck uses today's newest words. Mark words learned in the list above, then shuffle to revise them.";
+}
+function buildFlashDeck(){
+  var info=vocabDayInfo();
+  var avail=VOCAB_BANK.slice(0,info.count).filter(function(w){return w[5]});
+  var learned=avail.filter(function(w){return vocabLearned[w[0]]});
+  flashFromLearned=learned.length>0;
+  var pool=flashFromLearned?learned:avail.slice(-Math.min(22,avail.length));
+  flashDeck=shuffledCopy(pool).slice(0,20);
+  flashIdx=0;flashFlipped=false;
+  updateFlashNote();renderFlashCard();
+}
+function renderFlashCard(){
+  var card=$("flashCard");
+  if(!flashDeck.length){
+    card.innerHTML='<b class="flash-word">No words yet</b><span class="flash-hint">Come back after new words are added.</span>';
+    $("flashCount").textContent="Card 0 of 0";$("flashKnownBtn").disabled=true;return;
+  }
+  var w=flashDeck[flashIdx];
+  var learned=!!vocabLearned[w[0]];
+  $("flashKnownBtn").disabled=false;
+  $("flashKnownBtn").textContent=learned?"\u2713 Learned \u2014 tap to unmark":"Mark this word learned";
+  $("flashKnownBtn").setAttribute("aria-pressed",learned?"true":"false");
+  $("flashCount").textContent="Card "+(flashIdx+1)+" of "+flashDeck.length;
+  $("flashPrev").disabled=flashIdx===0;
+  $("flashNext").disabled=flashIdx===flashDeck.length-1;
+  if(!flashFlipped){
+    card.innerHTML='<span class="flash-kicker">English word \u00b7 tap to flip</span><b class="flash-word">'+esc(w[0])+'</b><span class="flash-pos">'+esc(w[1])+'</span><span class="flash-hint">What is its Hindi meaning?</span>';
+  }else{
+    card.innerHTML='<span class="flash-kicker">Hindi meaning \u00b7 tap to flip back</span><b class="flash-word flash-hi">'+esc(w[5]||"")+'</b><span class="flash-hint">&ldquo;'+esc(w[6]||"")+'&rdquo;</span><span class="flash-en">English: '+esc(w[2])+' \u00b7 Synonym: '+esc(w[4])+'</span>';
+  }
+}
+$("flashCard").addEventListener("click",function(){flashFlipped=!flashFlipped;renderFlashCard()});
+$("flashFlip").addEventListener("click",function(){flashFlipped=!flashFlipped;renderFlashCard()});
+$("flashPrev").addEventListener("click",function(){if(flashIdx>0){flashIdx--;flashFlipped=false;renderFlashCard()}});
+$("flashNext").addEventListener("click",function(){if(flashIdx<flashDeck.length-1){flashIdx++;flashFlipped=false;renderFlashCard()}});
+$("flashShuffle").addEventListener("click",function(){buildFlashDeck();toast("Deck shuffled")});
+$("flashKnownBtn").addEventListener("click",function(){
+  if(!flashDeck.length)return;
+  var word=flashDeck[flashIdx][0];
+  if(vocabLearned[word]){delete vocabLearned[word]}else{vocabLearned[word]=true;toast("Word learned: "+word)}
+  saveLearned();renderVocab();updateFlashNote();renderFlashCard();
+});
+
+renderDash();renderTracks();renderTrackDetail();renderVocab();buildFlashDeck();
 </script>
 </body>
 </html>
