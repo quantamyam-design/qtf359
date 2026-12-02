@@ -1,0 +1,253 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Materials Around Us — Class 6 Science notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Materials Around Us — Class 6 Science — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-6/index.html">Class 6</a><span aria-hidden="true">/</span>
+    <span>Science</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 6 &middot; Science &middot; Curiosity</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 6: Materials Around Us</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">5 key points · 15 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Objects are made from a large variety of materials. An object can be made of a single material or a combination of different materials, and different materials can be used to make objects with similar functions (chairs are made of wood, iron, plastic, bamboo, cement and stone). Classification. The method of arranging objects into groups is called classification. Materials are grouped based on similarities or differences in their properties. The properties of a material decide its use. Properties of materials. - Appearance — lustre: materials with a shiny surface are lustrous (metals like gold, silver, aluminium foil); others are non-lustrous (wood, paper, eraser).</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Classification = grouping objects/materials by similarities and differences in properties.</li>
+        <li>Lustrous (shiny) vs non-lustrous; hard vs soft; transparent vs translucent vs opaque; soluble vs insoluble.</li>
+        <li>Transparent: see clearly through (glass, water, air). Translucent: some light, cannot see clearly (frosted glass). Opaque: no light through (wood, metal).</li>
+        <li>Soluble in water: sugar, salt, glucose, vinegar, honey. Insoluble: sand, sawdust, mustard oil, wheat flour (forms a suspension, does not dissolve).</li>
+        <li>Matter: anything with mass and volume. Mass = amount of matter; volume = space occupied.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (15)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Visit your kitchen and observe how your parents have organised various edibles. Can you suggest a better sorting method?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter — do this yourself.) Example: sort by type (grains, pulses, spices, oils), by use (daily use vs occasional), or by storage need (airtight containers for things that spoil). A good method groups similar things together and keeps labels visible.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Unscramble and match: (i) TREMAT (ii) ULSBELO (iii) TNERPAS NART (iv) ERUSTL — with (a) objects can be seen clearly through it (b) occupies space and has mass (c) shiny surface (d) mixes completely in water.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) (i) TREMAT = MATTER → (b) occupies space and has mass. (ii) ULSBELO = SOLUBLE → (d) mixes completely in water. (iii) TNERPAS NART = TRANSPARENT → (a) objects can be seen clearly through it. (iv) ERUSTL = LUSTRE → (c) shiny surface.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Containers used to store materials in shops and at home are usually transparent. Give reasons.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) Because we can see what is inside without opening them — we can check the item and how much is left.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>True or False (correct the false ones): (i) Wood is translucent while glass is opaque. (ii) Aluminium foil has lustre while an eraser does not. (iii) Sugar dissolves in water whereas sawdust does not. (iv) An apple is a matter because it occupies no space and has mass.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) (i) False — wood is opaque and glass is transparent. (ii) True. (iii) True. (iv) False — an apple is matter because it occupies space and has mass.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Chairs are made of wood, iron, plastic, bamboo, cement and stones. Which materials fulfil these properties the most? (i) Hardness (does not bend or shake on sitting even after long use) (ii) Lightweight (iii) Does not feel very cold when sitting in winter (iv) Can be cleaned regularly and made to look new.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) (i) Hardness: iron, wood, cement/stone. (ii) Lightweight: plastic, bamboo, wood. (iii) Not very cold in winter: wood, plastic, bamboo (metals and stone feel cold). (iv) Easy to clean and look new: plastic, iron (painted), wood (polished). No single material is best for everything — the choice is a trade-off between properties.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>You need containers for (i) food waste (ii) broken glass (iii) wastepaper. Which materials will you choose? What properties do you need to think of?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) (i) Food waste: a container that does not leak and is easy to clean — e.g. plastic or metal with a lid (waterproof, washable). (ii) Broken glass: a strong, thick container that will not tear or cut — e.g. a thick cardboard box or a metal bin (hard, puncture-proof). (iii) Wastepaper: a light, dry container — e.g. a cardboard box or a cloth/paper bag (lightweight, keeps paper dry). Think of strength, waterproofing, weight and safety.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Air is all around us but does not hinder us from seeing each other, whereas a wooden door does. Air is ____ and the wooden door is ____. Choose: (i) transparent, opaque (ii) translucent, transparent (iii) opaque, translucent (iv) transparent, translucent.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) (i) transparent, opaque — air is transparent (we see clearly through it) and the wooden door is opaque.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Two mysterious materials X and Y: X feels rigid and does not change shape easily; Y changes shape easily on pressing. When mixed in water, only X dissolves completely while Y remains unchanged. What can X and Y be? Is X hard or soft? What about Y?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) X is hard (rigid, does not change shape) and soluble — e.g. sugar or salt (hard crystals that dissolve in water). Y is soft (changes shape easily) and insoluble — e.g. a sponge, rubber or cotton (soft, does not dissolve). So X is hard, Y is soft.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>(i) Who am I? (a) I have lustre. (b) I can be easily compressed. (c) I am hard and soluble in water. (d) You cannot see clearly through me. (e) I have mass and volume but you cannot see me. (ii) Make your own 'Who am I?'</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) (a) A metal (e.g. gold, silver, aluminium) — lustrous. (b) A sponge or cotton — easily compressed. (c) Sugar or salt — hard and soluble in water. (d) Frosted glass or butter paper — translucent (cannot see clearly through). (e) Air — has mass and volume but cannot be seen. (ii) Make your own — e.g. &quot;I am transparent and soluble: who am I?&quot; (Answer: clean water with dissolved salt? Or: &quot;I am opaque and hard&quot; — a stone.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>You are given vinegar, honey, mustard oil, water, glucose and wheat flour. Make two pairs where one material is soluble in the other, and two pairs where one is insoluble in the other.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) Soluble pairs: glucose in water; honey in water (vinegar also mixes with water). Insoluble pairs: mustard oil in water; wheat flour in water (it does not dissolve — it forms a suspension).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>What is matter? Give two examples.</summary>
+<p class="nw-a"><b>Ans:</b> Anything that occupies space and has mass. Examples: a book, water, air, a stone.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Classify: glass window, wooden door, frosted glass — as transparent, translucent or opaque.</summary>
+<p class="nw-a"><b>Ans:</b> Glass window — transparent; wooden door — opaque; frosted glass — translucent.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Why is aluminium foil lustrous but paper is not?</summary>
+<p class="nw-a"><b>Ans:</b> Aluminium foil has a shiny surface that reflects light; paper has a dull, non-shiny surface.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Name two soluble and two insoluble substances in water.</summary>
+<p class="nw-a"><b>Ans:</b> Soluble: sugar, salt. Insoluble: sand, sawdust.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>What is the difference between mass and volume?</summary>
+<p class="nw-a"><b>Ans:</b> Mass is the amount of matter in an object; volume is the space occupied by that matter. End of Chapter 6 notes — Curiosity, Class 6.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="6|Science|Curiosity|6" data-title="Materials Around Us">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Visit your kitchen and observe how your parents have organised various edibles. Can you suggest a better sorting method?","a":"(Worked from the chapter — do this yourself.) Example: sort by type (grains, pulses, spices, oils), by use (daily use vs occasional), or by storage need (airtight containers for things that spoil). A good method groups similar things together and keeps labels visible."},{"q":"Unscramble and match: (i) TREMAT (ii) ULSBELO (iii) TNERPAS NART (iv) ERUSTL — with (a) objects can be seen clearly through it (b) occupies space and has mass (c) shiny surface (d) mixes completely in water.","a":"(Worked from the chapter.) (i) TREMAT = MATTER → (b) occupies space and has mass. (ii) ULSBELO = SOLUBLE → (d) mixes completely in water. (iii) TNERPAS NART = TRANSPARENT → (a) objects can be seen clearly through it. (iv) ERUSTL = LUSTRE → (c) shiny surface."},{"q":"Containers used to store materials in shops and at home are usually transparent. Give reasons.","a":"(Worked from the chapter.) Because we can see what is inside without opening them — we can check the item and how much is left."},{"q":"True or False (correct the false ones): (i) Wood is translucent while glass is opaque. (ii) Aluminium foil has lustre while an eraser does not. (iii) Sugar dissolves in water whereas sawdust does not. (iv) An apple is a matter because it occupies no space and has mass.","a":"(Worked from the chapter.) (i) False — wood is opaque and glass is transparent. (ii) True. (iii) True. (iv) False — an apple is matter because it occupies space and has mass."},{"q":"Chairs are made of wood, iron, plastic, bamboo, cement and stones. Which materials fulfil these properties the most? (i) Hardness (does not bend or shake on sitting even after long use) (ii) Lightweight (iii) Does not feel very cold when sitting in winter (iv) Can be cleaned regularly and made to look new.","a":"(Worked from the chapter.) (i) Hardness: iron, wood, cement/stone. (ii) Lightweight: plastic, bamboo, wood. (iii) Not very cold in winter: wood, plastic, bamboo (metals and stone feel cold). (iv) Easy to clean and look new: plastic, iron (painted), wood (polished). No single material is best for everything — the choice is a trade-off between properties."},{"q":"You need containers for (i) food waste (ii) broken glass (iii) wastepaper. Which materials will you choose? What properties do you need to think of?","a":"(Worked from the chapter.) (i) Food waste: a container that does not leak and is easy to clean — e.g. plastic or metal with a lid (waterproof, washable). (ii) Broken glass: a strong, thick container that will not tear or cut — e.g. a thick cardboard box or a metal bin (hard, puncture-proof). (iii) Wastepaper: a light, dry container — e.g. a cardboard box or a cloth/paper bag (lightweight, keeps paper dry). Think of strength, waterproofing, weight and safety."},{"q":"Air is all around us but does not hinder us from seeing each other, whereas a wooden door does. Air is ____ and the wooden door is ____. Choose: (i) transparent, opaque (ii) translucent, transparent (iii) opaque, translucent (iv) transparent, translucent.","a":"(Worked from the chapter.) (i) transparent, opaque — air is transparent (we see clearly through it) and the wooden door is opaque."},{"q":"Two mysterious materials X and Y: X feels rigid and does not change shape easily; Y changes shape easily on pressing. When mixed in water, only X dissolves completely while Y remains unchanged. What can X and Y be? Is X hard or soft? What about Y?","a":"(Worked from the chapter.) X is hard (rigid, does not change shape) and soluble — e.g. sugar or salt (hard crystals that dissolve in water). Y is soft (changes shape easily) and insoluble — e.g. a sponge, rubber or cotton (soft, does not dissolve). So X is hard, Y is soft."},{"q":"(i) Who am I? (a) I have lustre. (b) I can be easily compressed. (c) I am hard and soluble in water. (d) You cannot see clearly through me. (e) I have mass and volume but you cannot see me. (ii) Make your own 'Who am I?'","a":"(Worked from the chapter.) (a) A metal (e.g. gold, silver, aluminium) — lustrous. (b) A sponge or cotton — easily compressed. (c) Sugar or salt — hard and soluble in water. (d) Frosted glass or butter paper — translucent (cannot see clearly through). (e) Air — has mass and volume but cannot be seen. (ii) Make your own — e.g. \"I am transparent and soluble: who am I?\" (Answer: clean water with dissolved salt? Or: \"I am opaque and hard\" — a stone.)"},{"q":"You are given vinegar, honey, mustard oil, water, glucose and wheat flour. Make two pairs where one material is soluble in the other, and two pairs where one is insoluble in the other.","a":"(Worked from the chapter.) Soluble pairs: glucose in water; honey in water (vinegar also mixes with water). Insoluble pairs: mustard oil in water; wheat flour in water (it does not dissolve — it forms a suspension)."},{"q":"What is matter? Give two examples.","a":"Anything that occupies space and has mass. Examples: a book, water, air, a stone."},{"q":"Classify: glass window, wooden door, frosted glass — as transparent, translucent or opaque.","a":"Glass window — transparent; wooden door — opaque; frosted glass — translucent."},{"q":"Why is aluminium foil lustrous but paper is not?","a":"Aluminium foil has a shiny surface that reflects light; paper has a dull, non-shiny surface."},{"q":"Name two soluble and two insoluble substances in water.","a":"Soluble: sugar, salt. Insoluble: sand, sawdust."},{"q":"What is the difference between mass and volume?","a":"Mass is the amount of matter in an object; volume is the space occupied by that matter. End of Chapter 6 notes — Curiosity, Class 6."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">6 of 12 chapters &middot; Science</span><span class="chapter-pos-bar" role="img" aria-label="6 of 12 chapters in Science"><i style="width:50%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="measurement-of-length-and-motion.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 5</span><span class="pager-title">Measurement of Length and Motion</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="temperature-and-its-measurement.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 7</span><span class="pager-title">Temperature and its Measurement</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-6/index.html">Back to Class 6 &middot; Science</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

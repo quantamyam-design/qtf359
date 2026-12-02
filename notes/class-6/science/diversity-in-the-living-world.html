@@ -1,0 +1,254 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Diversity in the Living World — Class 6 Science notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Diversity in the Living World — Class 6 Science — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-6/index.html">Class 6</a><span aria-hidden="true">/</span>
+    <span>Science</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 6 &middot; Science &middot; Curiosity</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 2: Diversity in the Living World</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 15 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">We are surrounded by a large variety of plants and animals. This variety is a part of biodiversity. Plants and animals can be grouped on the basis of similarities and differences among them. The method of arranging things into groups based on their common features is called grouping. Grouping plants — herbs, shrubs and trees. Plants can be grouped into herbs, shrubs and trees based on their heights, types of stem and branching patterns. A tree is tall, with a thick, hard, brown stem (trunk) — e.g. a mango tree. A shrub is of medium height, with a hard, brown but thin stem that branches near the ground — e.g. a rose plant. A herb is short, with a green, tender, thin stem — e.g.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Biodiversity = the variety of plants and animals around us.</li>
+        <li>Grouping = arranging things into groups based on common features.</li>
+        <li>Herbs: short, green, tender stem (tomato). Shrubs: medium height, hard thin stem, branches near ground (rose). Trees: tall, thick hard trunk (mango).</li>
+        <li>Dicots: 2 cotyledons, reticulate venation, taproot (kidney bean, gram).</li>
+        <li>Venation: the pattern of veins in a leaf — reticulate (net-like) or parallel.</li>
+        <li>Animals are grouped by movement (walk, fly, swim, crawl, hop) and by habitat (aquatic, terrestrial, arboreal, amphibious).</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (15)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Here are two types of seeds — (a) wheat and (b) kidney beans. What differences do you find among the roots and leaf venation of their plants?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) Wheat is a monocot (one cotyledon): its plants have fibrous roots and parallel venation. Kidney bean (rajma) is a dicot (two cotyledons): its plants have a taproot and reticulate venation.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Group these animals by habitat: Horse, Dolphin, Frog, Sheep, Crocodile, Squirrel, Whale, Earthworm, Pigeon, Tortoise. Aquatic in 'A', terrestrial in 'B', both habitats in 'C'.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) A (aquatic): Dolphin, Whale. B (terrestrial): Horse, Sheep, Squirrel, Earthworm, Pigeon. C (both water and land): Frog, Crocodile, Tortoise.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Manu's mother was digging out radish. Radish is a kind of root. What type of root is it? What type of venation would you observe in the leaves of the radish plant?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) Radish is a taproot (one main root). The radish plant is a dicot, so its leaves show reticulate venation.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Look at the image of a mountain goat and a goat found in the plains. Point out the similarities and differences between them. What are the reasons for these differences?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) Similarities: both are goats — same basic body plan, both eat plants. Differences: the mountain goat has features suited to cold, rocky mountains (thicker coat, sure-footed hooves), while the plains goat is suited to warm, flat land. Reason: adaptations to their different habitats and environmental conditions.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Group these animals into two groups based on any feature other than those discussed in the chapter: cow, cockroach, pigeon, bat, tortoise, whale, fish, grasshopper, lizard.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter — one possible grouping.) By number of legs: four-legged (cow, tortoise, lizard) vs others; or by flying vs non-flying: can fly (pigeon, bat) vs cannot fly (cow, cockroach, tortoise, whale, fish, grasshopper, lizard); or by backbone: vertebrates (cow, pigeon, bat, tortoise, whale, fish, lizard) vs invertebrates (cockroach, grasshopper). Any sensible feature with a clear grouping is acceptable.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>As the population grows, forests are being cut down to meet various needs. How can this affect our surroundings? How can we address this challenge?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) Cutting forests destroys the habitats of plants and animals, reduces biodiversity, and affects food, shelter, air and rainfall. We can address it by planting more trees, protecting forests and wildlife (e.g. Project Tiger), and using resources wisely.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Analyse the flowchart: Plant → Does it have leaves? → Does it have reticulate venation? What can be examples of 'A' and 'B'?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) 'A' (has leaves and reticulate venation) is a dicot plant — e.g. hibiscus (gudhal) or kidney bean. 'B' (has leaves but not reticulate venation, i.e. parallel venation) is a monocot plant — e.g. banana or grass/wheat.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Raj argues with his friend Sanjay that &quot;Gudhal (hibiscus) plant is a shrub.&quot; What questions can Sanjay ask for clarification?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) Sanjay can ask: How tall is the plant? Is its stem hard and woody or green and tender? Does it branch near the ground? A shrub is medium in height with a hard, thin stem branching near the ground, while a herb is short with a green tender stem and a tree is tall with a thick trunk. (Hibiscus is a shrub — its stem is woody and it branches, but it is not as tall as a tree.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Based on the table, find examples of plants for each group. Group A: dicot seed, taproot. Group B: monocot seed, fibrous roots. (a) What other similarities do plants of group A have? (b) What other similarities do plants of group B have?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) Group A examples: kidney bean (rajma), gram, mango, hibiscus. (a) Group A plants also have reticulate venation in their leaves. Group B examples: wheat, maize, rice, banana, grasses. (b) Group B plants also have parallel venation in their leaves.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Observe the labelled part of a duck in the picture. What differences do you observe in the feet of the duck compared to the other birds? Which activity would the duck be able to perform using this part?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) The duck has webbed feet — skin between its toes — while a pigeon has separate toes with claws. Webbed feet help the duck swim (they work like paddles in water).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Give two examples each of herbs, shrubs and trees.</summary>
+<p class="nw-a"><b>Ans:</b> Herbs: tomato, wheat (grass). Shrubs: rose, hibiscus. Trees: mango, banyan.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>How can you tell a monocot leaf from a dicot leaf?</summary>
+<p class="nw-a"><b>Ans:</b> By venation: monocot leaves have parallel venation; dicot leaves have reticulate (net-like) venation.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Why do plants in different regions look different?</summary>
+<p class="nw-a"><b>Ans:</b> Because different regions have different environmental conditions, and plants develop adaptations — special features — that help them survive in their own region.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>What is the difference between a taproot and fibrous roots?</summary>
+<p class="nw-a"><b>Ans:</b> A taproot is one main root growing downwards with smaller side roots (e.g. radish). Fibrous roots are a cluster of many thin roots of similar size (e.g. wheat, grasses).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Name the scientist or project mentioned in the chapter for protecting biodiversity.</summary>
+<p class="nw-a"><b>Ans:</b> Project Tiger — a project to protect tigers and their habitat in India. (The chapter also asks you to read about Indian wildlife biologists such as Divya Mudappa, Usha Lachungpa, Ghazala Shahabuddin, Nandini Velho, Vidya Athreya, Uma Ramakrishnan and Divya Karnad.) End of Chapter 2 notes — Curiosity, Class 6.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="6|Science|Curiosity|2" data-title="Diversity in the Living World">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Here are two types of seeds — (a) wheat and (b) kidney beans. What differences do you find among the roots and leaf venation of their plants?","a":"(Worked from the chapter.) Wheat is a monocot (one cotyledon): its plants have fibrous roots and parallel venation. Kidney bean (rajma) is a dicot (two cotyledons): its plants have a taproot and reticulate venation."},{"q":"Group these animals by habitat: Horse, Dolphin, Frog, Sheep, Crocodile, Squirrel, Whale, Earthworm, Pigeon, Tortoise. Aquatic in 'A', terrestrial in 'B', both habitats in 'C'.","a":"(Worked from the chapter.) A (aquatic): Dolphin, Whale. B (terrestrial): Horse, Sheep, Squirrel, Earthworm, Pigeon. C (both water and land): Frog, Crocodile, Tortoise."},{"q":"Manu's mother was digging out radish. Radish is a kind of root. What type of root is it? What type of venation would you observe in the leaves of the radish plant?","a":"(Worked from the chapter.) Radish is a taproot (one main root). The radish plant is a dicot, so its leaves show reticulate venation."},{"q":"Look at the image of a mountain goat and a goat found in the plains. Point out the similarities and differences between them. What are the reasons for these differences?","a":"(Worked from the chapter.) Similarities: both are goats — same basic body plan, both eat plants. Differences: the mountain goat has features suited to cold, rocky mountains (thicker coat, sure-footed hooves), while the plains goat is suited to warm, flat land. Reason: adaptations to their different habitats and environmental conditions."},{"q":"Group these animals into two groups based on any feature other than those discussed in the chapter: cow, cockroach, pigeon, bat, tortoise, whale, fish, grasshopper, lizard.","a":"(Worked from the chapter — one possible grouping.) By number of legs: four-legged (cow, tortoise, lizard) vs others; or by flying vs non-flying: can fly (pigeon, bat) vs cannot fly (cow, cockroach, tortoise, whale, fish, grasshopper, lizard); or by backbone: vertebrates (cow, pigeon, bat, tortoise, whale, fish, lizard) vs invertebrates (cockroach, grasshopper). Any sensible feature with a clear grouping is acceptable."},{"q":"As the population grows, forests are being cut down to meet various needs. How can this affect our surroundings? How can we address this challenge?","a":"(Worked from the chapter.) Cutting forests destroys the habitats of plants and animals, reduces biodiversity, and affects food, shelter, air and rainfall. We can address it by planting more trees, protecting forests and wildlife (e.g. Project Tiger), and using resources wisely."},{"q":"Analyse the flowchart: Plant → Does it have leaves? → Does it have reticulate venation? What can be examples of 'A' and 'B'?","a":"(Worked from the chapter.) 'A' (has leaves and reticulate venation) is a dicot plant — e.g. hibiscus (gudhal) or kidney bean. 'B' (has leaves but not reticulate venation, i.e. parallel venation) is a monocot plant — e.g. banana or grass/wheat."},{"q":"Raj argues with his friend Sanjay that \"Gudhal (hibiscus) plant is a shrub.\" What questions can Sanjay ask for clarification?","a":"(Worked from the chapter.) Sanjay can ask: How tall is the plant? Is its stem hard and woody or green and tender? Does it branch near the ground? A shrub is medium in height with a hard, thin stem branching near the ground, while a herb is short with a green tender stem and a tree is tall with a thick trunk. (Hibiscus is a shrub — its stem is woody and it branches, but it is not as tall as a tree.)"},{"q":"Based on the table, find examples of plants for each group. Group A: dicot seed, taproot. Group B: monocot seed, fibrous roots. (a) What other similarities do plants of group A have? (b) What other similarities do plants of group B have?","a":"(Worked from the chapter.) Group A examples: kidney bean (rajma), gram, mango, hibiscus. (a) Group A plants also have reticulate venation in their leaves. Group B examples: wheat, maize, rice, banana, grasses. (b) Group B plants also have parallel venation in their leaves."},{"q":"Observe the labelled part of a duck in the picture. What differences do you observe in the feet of the duck compared to the other birds? Which activity would the duck be able to perform using this part?","a":"(Worked from the chapter.) The duck has webbed feet — skin between its toes — while a pigeon has separate toes with claws. Webbed feet help the duck swim (they work like paddles in water)."},{"q":"Give two examples each of herbs, shrubs and trees.","a":"Herbs: tomato, wheat (grass). Shrubs: rose, hibiscus. Trees: mango, banyan."},{"q":"How can you tell a monocot leaf from a dicot leaf?","a":"By venation: monocot leaves have parallel venation; dicot leaves have reticulate (net-like) venation."},{"q":"Why do plants in different regions look different?","a":"Because different regions have different environmental conditions, and plants develop adaptations — special features — that help them survive in their own region."},{"q":"What is the difference between a taproot and fibrous roots?","a":"A taproot is one main root growing downwards with smaller side roots (e.g. radish). Fibrous roots are a cluster of many thin roots of similar size (e.g. wheat, grasses)."},{"q":"Name the scientist or project mentioned in the chapter for protecting biodiversity.","a":"Project Tiger — a project to protect tigers and their habitat in India. (The chapter also asks you to read about Indian wildlife biologists such as Divya Mudappa, Usha Lachungpa, Ghazala Shahabuddin, Nandini Velho, Vidya Athreya, Uma Ramakrishnan and Divya Karnad.) End of Chapter 2 notes — Curiosity, Class 6."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">2 of 12 chapters &middot; Science</span><span class="chapter-pos-bar" role="img" aria-label="2 of 12 chapters in Science"><i style="width:17%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="the-wonderful-world-of-science.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 1</span><span class="pager-title">The Wonderful World of Science</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="mindful-eating-a-path-to-a-healthy-body.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 3</span><span class="pager-title">Mindful Eating: A Path to a Healthy Body</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-6/index.html">Back to Class 6 &middot; Science</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

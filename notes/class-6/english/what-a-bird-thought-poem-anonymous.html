@@ -1,0 +1,271 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="What a Bird Thought (Poem, Anonymous) — Class 6 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>What a Bird Thought (Poem, Anonymous) — Class 6 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-6/index.html">Class 6</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 6 &middot; English &middot; Poorvi</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 8: What a Bird Thought (Poem, Anonymous)</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">5 key points · 21 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">The poem follows a baby bird's growing understanding of the world. First, the bird lived in a little house — an egg — and lived there very well. It thought the world was small and round, and made of pale, blue shell. Next, it lived in a little nest and needed no other home. It thought the world was made of straw, and nestled by its mother. One day, it fluttered from its nest to see what it could find. It said the world is made of leaves — &quot;I have been very blind.&quot; At length, it flew beyond the tree, quite fit for grown-up labours. Now it does not know how the world is made — and neither do its neighbours.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Stanza 1: The bird's first home is the egg (a little house); it thinks the world is small, round and made of pale blue shell.</li>
+        <li>Stanza 2: The bird's second home is a little nest of straw; it nestles by its mother and thinks the world is made of straw.</li>
+        <li>Stanza 3: The bird flutters from the nest and sees leaves; it says the world is made of leaves and that it has been very blind.</li>
+        <li>Stanza 4: The bird flies beyond the tree, fit for grown-up labours (adult work); it now does not know how the world is made — and neither do its neighbours.</li>
+        <li>The poem is Anonymous (the poet's name is not known).</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (21)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Look at the picture and discuss what you see. Think of a time when you worked hard. What did you do then? How did it help you? How did it make you feel?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — picture discussion and personal reflection activity.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Where do you see birds? What do you see the birds doing?</summary>
+<p class="nw-a"><b>Ans:</b> (Discussion.) We see birds on trees, in the sky, on wires and in gardens; we see them flying, singing, building nests and feeding their babies.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Do you want to fly like a bird? Why?</summary>
+<p class="nw-a"><b>Ans:</b> (Personal answer.) Yes — I would like to fly like a bird to see the world from above and travel freely.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>What does a baby bird think about its world?</summary>
+<p class="nw-a"><b>Ans:</b> At first the baby bird thinks its world is the egg — small, round and made of pale blue shell. Then it thinks the world is its straw nest.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Replace the underlined words with their correct meanings: 1. The colour of the feather was not dark but pale. 2. The butterfly moved lightly and quickly on to the flower. 3. Finally, I finished my bird painting after trying many times. 4. The pretty flowers were the prize for the gardener's hard work.</summary>
+<p class="nw-a"><b>Ans:</b> 1. pale — light (in colour). 2. moved lightly and quickly — fluttered. 3. Finally — at length / at last. 4. prize for hard work — labour. (The meanings given in the book are: light, fluttered, at last, labour.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Identify the main idea of each stanza (two extra sentences are given): 1. The bird steps out into the world. 2. The bird lived happily in a small world. 3. The bird becomes blind due to leaves. 4. The bird flies away as an adult. 5. The bird is unhappy with the straw nest. 6. The bird lived in a cosy nest with its mother.</summary>
+<p class="nw-a"><b>Ans:</b> Stanza 1 — 2. The bird lived happily in a small world (the egg). Stanza 2 — 6. The bird lived in a cosy nest with its mother. Stanza 3 — 1. The bird steps out into the world. Stanza 4 — 4. The bird flies away as an adult. (Extra sentences not used: 3. The bird becomes blind due to leaves — it says it has &quot;been very blind&quot;, meaning it did not know; 5. The bird is unhappy with the straw nest — it was happy in the nest.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Look at the pictures 1–4 and write the matching line from the poem for each.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — picture-matching activity. (Picture 1: the egg — &quot;I thought the world was small and round, / And made of pale, blue shell.&quot; Picture 2: the nest — &quot;I thought the world was made of straw, / And nestled by my mother.&quot; Picture 3: fluttering out — &quot;One day, I fluttered from my nest, / To see what I could find.&quot; Picture 4: flying beyond the tree — &quot;At length I flew beyond the tree, / Quite fit for grown-up labours.&quot;)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>1. What was the shape of the bird's first house? _ O _ _ _ 2. What was the bird's second nest made of? _ _ R _ _ 3. What did the bird see when it came out of its nest? L _ _ _ E _ 4. What did the bird do at the end? _ _ _ W.</summary>
+<p class="nw-a"><b>Ans:</b> 1. round 2. straw 3. leaves 4. flew.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>1. The bird changed its house two times. 2. The neighbours tell the bird about the world.</summary>
+<p class="nw-a"><b>Ans:</b> 1. True — first the egg (little house), then the nest, then it flew beyond the tree. 2. False — the bird says &quot;I don't know how the world is made, / And neither do my neighbours.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>(i) Who lived in the nest along with the baby bird? (ii) Complete by choosing the correct option. The bird thought the world was made of straw because ______. A. it lived in a straw hut B. its nest was made of straw C. its mother fed straw to it D. there was straw all around. (iii) Which word tells us that the baby bird was warm and comfortable?</summary>
+<p class="nw-a"><b>Ans:</b> (i) Its mother lived in the nest with the baby bird. (ii) B. its nest was made of straw. (iii) &quot;nestled&quot; — the bird &quot;nestled by my mother&quot;.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>(i) Why did the bird think the world was made of leaves? (ii) What does the set of words 'I said' mean? A. flew B. shouted C. spoke D. cried. (iii) Fill in the blanks: The bird felt that it had been very blind because it could not ______ the leaves from ______ the nest.</summary>
+<p class="nw-a"><b>Ans:</b> (i) Because when it fluttered from its nest, all it could see around it were leaves. (ii) C. spoke. (iii) see; inside — &quot;it could not see the leaves from inside the nest.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Why did the baby bird think that its first world was small, round and blue?</summary>
+<p class="nw-a"><b>Ans:</b> Because its first home was the egg — a little house made of pale, blue shell — and that was all the world it knew.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Where did the bird go when it fluttered from its straw nest?</summary>
+<p class="nw-a"><b>Ans:</b> It fluttered out to see what it could find — among the leaves, and then beyond the tree.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>What quality did the bird say it had, when it flew away?</summary>
+<p class="nw-a"><b>Ans:</b> It was &quot;quite fit for grown-up labours&quot; — fit and ready for adult work.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Who do you think were the bird's neighbours? Why do you think so? Discuss.</summary>
+<p class="nw-a"><b>Ans:</b> (Discussion — suggested answer.) The bird's neighbours were probably the other birds living in nearby nests and trees, because they too do not know how the world is made — the bird says &quot;neither do my neighbours&quot;.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Write the rhyming words from the poem and complete a new stanza with rhyming words: &quot;I fly high and I fly low, / But one thing I surely k _ _ _ _, / Whenever I wish to rest, / My little nest is the _ _ _ t.&quot;</summary>
+<p class="nw-a"><b>Ans:</b> Stanza 1: well–shell. Stanza 2: other–mother. Stanza 3: find–blind. Stanza 4: labours–neighbours. New rhyming word: fell (rhymes with well/shell). New stanza: &quot;…But one thing I surely know, / Whenever I wish to rest, / My little nest is the best.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Use the describing words (pointed, green, thin, brown, small, wooden, hanging, round) to create six sentences based on the given picture.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — the sentences depend on the picture. (Example sentences using the words: &quot;The small bird sits in a round nest.&quot; / &quot;The nest hangs from a thin brown branch.&quot; / &quot;The wooden house has a pointed roof.&quot; / &quot;The green leaves cover the hanging nest.&quot;)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Fill in the missing words: &quot;I'm a parrot, my name is Paro, / My feathers are __ __ __ g __ __ and they glow. / In the morning, I spread my wings, / ___ ___ ___ around and see wonderful things. / Come with me through the skies so ___ l ___ ___, / To places old and places new. / Among the ___ ___ e ___ ___, where the breeze is light, / Many new s t __ __ __ ___ s, oh, what a sight!&quot;</summary>
+<p class="nw-a"><b>Ans:</b> &quot;My feathers are bright and they glow. / In the morning, I spread my wings, / Fly around and see wonderful things. / Come with me through the skies so blue, / … / Among the trees, where the breeze is light, / Many new stories, oh, what a sight!&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Speak about which bird you would like to be (which bird, what you look like, where you live, what you do during the day, your message for humans).</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook/classroom — a speaking activity. (Example: &quot;I am a peacock. I am blue and green in colour… I want to tell humans to protect birds and trees.&quot;)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>I. Read how the bird perceived its world. II. Discuss how the world would look to a baby and to a fish. III. Write five sentences each for both.</summary>
+<p class="nw-a"><b>Ans:</b> The bird's view (given in the book): &quot;My world was small, round and light blue at first. After that my world was warm and comfortable. It was made of straw. In this world I could only see leaves whenever I stepped out. In the end, my world became big. It had the sky and the earth as a part of it.&quot; Do in your textbook for the baby and the fish — write five sentences each in your notebook, taking help from this example.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>I. Look at your home, list the materials it is made of, and discuss why homes are not made of straw; what would your dream home look like; how is a home different from a house; what do the workers who build houses do (painter, electrician, plumber, carpenter, architect)? II. Look at the different kinds of nests and homes birds make.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — observation and discussion activities. (Example given in the book: a mason lays bricks and stones. A home is different from a house: a house is the building; a home is made of the people and love inside it — as in the poem &quot;A House, A Home&quot; from the old book.)</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="6|English|Poorvi|8" data-title="What a Bird Thought (Poem, Anonymous)">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Look at the picture and discuss what you see. Think of a time when you worked hard. What did you do then? How did it help you? How did it make you feel?","a":"Do in your textbook — picture discussion and personal reflection activity."},{"q":"Where do you see birds? What do you see the birds doing?","a":"(Discussion.) We see birds on trees, in the sky, on wires and in gardens; we see them flying, singing, building nests and feeding their babies."},{"q":"Do you want to fly like a bird? Why?","a":"(Personal answer.) Yes — I would like to fly like a bird to see the world from above and travel freely."},{"q":"What does a baby bird think about its world?","a":"At first the baby bird thinks its world is the egg — small, round and made of pale blue shell. Then it thinks the world is its straw nest."},{"q":"Replace the underlined words with their correct meanings: 1. The colour of the feather was not dark but pale. 2. The butterfly moved lightly and quickly on to the flower. 3. Finally, I finished my bird painting after trying many times. 4. The pretty flowers were the prize for the gardener's hard work.","a":"1. pale — light (in colour). 2. moved lightly and quickly — fluttered. 3. Finally — at length / at last. 4. prize for hard work — labour. (The meanings given in the book are: light, fluttered, at last, labour.)"},{"q":"Identify the main idea of each stanza (two extra sentences are given): 1. The bird steps out into the world. 2. The bird lived happily in a small world. 3. The bird becomes blind due to leaves. 4. The bird flies away as an adult. 5. The bird is unhappy with the straw nest. 6. The bird lived in a cosy nest with its mother.","a":"Stanza 1 — 2. The bird lived happily in a small world (the egg). Stanza 2 — 6. The bird lived in a cosy nest with its mother. Stanza 3 — 1. The bird steps out into the world. Stanza 4 — 4. The bird flies away as an adult. (Extra sentences not used: 3. The bird becomes blind due to leaves — it says it has \"been very blind\", meaning it did not know; 5. The bird is unhappy with the straw nest — it was happy in the nest.)"},{"q":"Look at the pictures 1–4 and write the matching line from the poem for each.","a":"Do in your textbook — picture-matching activity. (Picture 1: the egg — \"I thought the world was small and round, / And made of pale, blue shell.\" Picture 2: the nest — \"I thought the world was made of straw, / And nestled by my mother.\" Picture 3: fluttering out — \"One day, I fluttered from my nest, / To see what I could find.\" Picture 4: flying beyond the tree — \"At length I flew beyond the tree, / Quite fit for grown-up labours.\")"},{"q":"1. What was the shape of the bird's first house? _ O _ _ _ 2. What was the bird's second nest made of? _ _ R _ _ 3. What did the bird see when it came out of its nest? L _ _ _ E _ 4. What did the bird do at the end? _ _ _ W.","a":"1. round 2. straw 3. leaves 4. flew."},{"q":"1. The bird changed its house two times. 2. The neighbours tell the bird about the world.","a":"1. True — first the egg (little house), then the nest, then it flew beyond the tree. 2. False — the bird says \"I don't know how the world is made, / And neither do my neighbours.\""},{"q":"(i) Who lived in the nest along with the baby bird? (ii) Complete by choosing the correct option. The bird thought the world was made of straw because ______. A. it lived in a straw hut B. its nest was made of straw C. its mother fed straw to it D. there was straw all around. (iii) Which word tells us that the baby bird was warm and comfortable?","a":"(i) Its mother lived in the nest with the baby bird. (ii) B. its nest was made of straw. (iii) \"nestled\" — the bird \"nestled by my mother\"."},{"q":"(i) Why did the bird think the world was made of leaves? (ii) What does the set of words 'I said' mean? A. flew B. shouted C. spoke D. cried. (iii) Fill in the blanks: The bird felt that it had been very blind because it could not ______ the leaves from ______ the nest.","a":"(i) Because when it fluttered from its nest, all it could see around it were leaves. (ii) C. spoke. (iii) see; inside — \"it could not see the leaves from inside the nest.\""},{"q":"Why did the baby bird think that its first world was small, round and blue?","a":"Because its first home was the egg — a little house made of pale, blue shell — and that was all the world it knew."},{"q":"Where did the bird go when it fluttered from its straw nest?","a":"It fluttered out to see what it could find — among the leaves, and then beyond the tree."},{"q":"What quality did the bird say it had, when it flew away?","a":"It was \"quite fit for grown-up labours\" — fit and ready for adult work."},{"q":"Who do you think were the bird's neighbours? Why do you think so? Discuss.","a":"(Discussion — suggested answer.) The bird's neighbours were probably the other birds living in nearby nests and trees, because they too do not know how the world is made — the bird says \"neither do my neighbours\"."},{"q":"Write the rhyming words from the poem and complete a new stanza with rhyming words: \"I fly high and I fly low, / But one thing I surely k _ _ _ _, / Whenever I wish to rest, / My little nest is the _ _ _ t.\"","a":"Stanza 1: well–shell. Stanza 2: other–mother. Stanza 3: find–blind. Stanza 4: labours–neighbours. New rhyming word: fell (rhymes with well/shell). New stanza: \"…But one thing I surely know, / Whenever I wish to rest, / My little nest is the best.\""},{"q":"Use the describing words (pointed, green, thin, brown, small, wooden, hanging, round) to create six sentences based on the given picture.","a":"Do in your textbook — the sentences depend on the picture. (Example sentences using the words: \"The small bird sits in a round nest.\" / \"The nest hangs from a thin brown branch.\" / \"The wooden house has a pointed roof.\" / \"The green leaves cover the hanging nest.\")"},{"q":"Fill in the missing words: \"I'm a parrot, my name is Paro, / My feathers are __ __ __ g __ __ and they glow. / In the morning, I spread my wings, / ___ ___ ___ around and see wonderful things. / Come with me through the skies so ___ l ___ ___, / To places old and places new. / Among the ___ ___ e ___ ___, where the breeze is light, / Many new s t __ __ __ ___ s, oh, what a sight!\"","a":"\"My feathers are bright and they glow. / In the morning, I spread my wings, / Fly around and see wonderful things. / Come with me through the skies so blue, / … / Among the trees, where the breeze is light, / Many new stories, oh, what a sight!\""},{"q":"Speak about which bird you would like to be (which bird, what you look like, where you live, what you do during the day, your message for humans).","a":"Do in your textbook/classroom — a speaking activity. (Example: \"I am a peacock. I am blue and green in colour… I want to tell humans to protect birds and trees.\")"},{"q":"I. Read how the bird perceived its world. II. Discuss how the world would look to a baby and to a fish. III. Write five sentences each for both.","a":"The bird's view (given in the book): \"My world was small, round and light blue at first. After that my world was warm and comfortable. It was made of straw. In this world I could only see leaves whenever I stepped out. In the end, my world became big. It had the sky and the earth as a part of it.\" Do in your textbook for the baby and the fish — write five sentences each in your notebook, taking help from this example."},{"q":"I. Look at your home, list the materials it is made of, and discuss why homes are not made of straw; what would your dream home look like; how is a home different from a house; what do the workers who build houses do (painter, electrician, plumber, carpenter, architect)? II. Look at the different kinds of nests and homes birds make.","a":"Do in your textbook — observation and discussion activities. (Example given in the book: a mason lays bricks and stones. A home is different from a house: a house is the building; a home is made of the people and love inside it — as in the poem \"A House, A Home\" from the old book.)"}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">24 of 36 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="24 of 36 chapters in English"><i style="width:67%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="a-game-of-chance-prose-vocation-poem.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 8</span><span class="pager-title">A Game of Chance (Prose) • Vocation (Poem)</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="what-happened-to-the-reptiles.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 9</span><span class="pager-title">What Happened to the Reptiles</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-6/index.html">Back to Class 6 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

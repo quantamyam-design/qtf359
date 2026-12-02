@@ -1,0 +1,266 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Hamara Bharat — Incredible India! (Kalakritiyon ka Bharat) — Class 6 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Hamara Bharat — Incredible India! (Kalakritiyon ka Bharat) — Class 6 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-6/index.html">Class 6</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 6 &middot; English &middot; Poorvi</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 13: Hamara Bharat — Incredible India! (Kalakritiyon ka Bharat)</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 19 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Opening passage: Bharat has been known worldwide as a land of wise and heroic individuals. Its rich and diverse culture has attracted numerous travellers since ancient times. The people here live in unison, presenting to the world unity in diversity. Bharat is a land rich with rivers, lakes and high mountains; its green forests are home to many plants, insects, birds and animals. All these ensure that Bharat prospers and is respected globally. As its inhabitants, we need to continue working hard and make sure that it prospers. Ek Bharat, Shreshtha Bharat programme: In a big hall, the teacher asks the students for which programme they are here. &quot;Ek Bharat, Shreshtha Bharat,&quot; they answer.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Bharat is known worldwide as a land of wise and heroic individuals; its rich, diverse culture has attracted travellers since ancient times.</li>
+        <li>People live in unison — unity in diversity. Bharat has rivers, lakes, high mountains and green forests.</li>
+        <li>Ek Bharat, Shreshtha Bharat: to know we all belong to one nation — that is the bond we share.</li>
+        <li>Aipan (Uttarakhand): white rice flour paste on brick-red walls coloured with geru; made by women of the family on floors/walls of puja rooms and outside the mai</li>
+        <li>Dhokra (Odisha): 4000-year-old metal craft — clay figure → wax layer → carve details → cover with clay → fire (wax melts out of small openings) → pour melted br</li>
+        <li>Coconut shell craft (Kerala): clean shell → smooth with sandpaper/machine → shape it → fix a base to make it stable → polish with wood polish; makes bowls and j</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (19)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>What has Bharat always been known for?</summary>
+<p class="nw-a"><b>Ans:</b> Bharat has been known worldwide as a land of wise and heroic individuals.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>What is attractive about Bharat?</summary>
+<p class="nw-a"><b>Ans:</b> Its rich and diverse culture, which has attracted numerous travellers since ancient times.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>What is special about the fact that the people live here in unison?</summary>
+<p class="nw-a"><b>Ans:</b> The people live in unison, presenting to the world unity in diversity — many different cultures living together as one nation.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>What geographical features does the passage mention?</summary>
+<p class="nw-a"><b>Ans:</b> Rivers, lakes, high mountains and green forests.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>What is the advice given to everyone?</summary>
+<p class="nw-a"><b>Ans:</b> As its inhabitants, we need to continue working hard and make sure that Bharat prospers (and is respected globally).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Complete the words with the correct vowels (A, E, I, O, U): 1. f __ l k __ r t 2. c __ l t __ r e 3. f __ s t __ v __ l s 4. c __ l t __ r e, h __ s t __ r y, l __ g __ n d s 5. l __ n g __ a g __ s.</summary>
+<p class="nw-a"><b>Ans:</b> 1. folk art 2. culture 3. festivals 4. culture, history, legends 5. languages.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>What is the Ek Bharat, Shreshtha Bharat programme all about?</summary>
+<p class="nw-a"><b>Ans:</b> It is to know that we all belong to one nation and that is the bond we share; our unity in diversity makes us the most wonderful country in the world.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Why is this programme being conducted?</summary>
+<p class="nw-a"><b>Ans:</b> To enhance interaction and promote mutual understanding between people of different states/UTs through state/UT pairing, to celebrate unity in diversity, strengthen emotional bonds, develop a sense of common identity, and contribute to nation building.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Complete the table: Name of the child, State, Art form, Things needed. Akanksha — Aipan; Priyaranjan — clay, brass scrap, wax, fire; Chitra; Balamurali — Andhra Pradesh, Kondapalli.</summary>
+<p class="nw-a"><b>Ans:</b> Akanksha — Uttarakhand — Aipan — white rice flour paste, geru (red clay), brick-red walls/floors. Priyaranjan — Odisha — Dhokra — clay, wax, fire, brass scrap. Chitra — Kerala — coconut shell craft — coconut shell, sandpaper or machine, wood polish, a base. Balamurali — Andhra Pradesh — Kondapalli toys — soft wood, makku (tamarind seed powder and sawdust), oil and water-colours / vegetable dyes / enamel paints.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>1. The designs for Aipan are taken from ______ and ______. 2. Dhokra metal craft is very old because it is ______ old. 3. A base is needed for coconut shell craft to make it ______. 4. Soft wood, ______ and colours are used to make Kondapalli toys.</summary>
+<p class="nw-a"><b>Ans:</b> 1. cultural traditions and observations of nature. 2. 4000 years old. 3. stable. 4. makku (a paste of tamarind seed powder and sawdust).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Why does Akanksha's family make Aipan?</summary>
+<p class="nw-a"><b>Ans:</b> Aipan is drawn on family functions and festivals — it is made on floors and walls of puja rooms and outside the main door of the home. (It is a folk art of Uttarakhand, made by the women of the family.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>In Dhokra, why does wax come out of the small openings?</summary>
+<p class="nw-a"><b>Ans:</b> Because the clay-covered figure is put in the fire — the wax melts in the heat and comes out of the small openings, leaving an empty space into which melted brass is poured.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>What is common in the toys made in Balamurali's village and coconut shell craft in Kerala?</summary>
+<p class="nw-a"><b>Ans:</b> Both are traditional handicrafts made from natural materials (soft wood; coconut shells), both are made into household things/toys by hand, and both are based on local life and nature. (Also: both are biodegradable/natural crafts — coconut shell craft is explicitly called biodegradable; Kondapalli toys use natural wood and vegetable dyes.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Use the sequence words (to begin, first, then, after that, next, finally, at last — use one word only once) to complete &quot;How I Get Ready for School&quot;: 1. ______ I get up and go to take a shower. 2. ______, I wear my school dress. 3. ______, I eat my food. 4. ______, I wear my shoes. 5. ______, I pick up my bag and go out of my home.</summary>
+<p class="nw-a"><b>Ans:</b> 1. First 2. Then 3. Next 4. After that 5. Finally. (Any sensible order using each word once is correct.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Make five sentences with the help of the table (pronouns I/You/He/She/It/We/They; verbs ask/know/tell/draw/make/practise/speak). Two examples are given: &quot;I know how to dance.&quot; / &quot;He speaks very loudly.&quot;</summary>
+<p class="nw-a"><b>Ans:</b> (Write your own five sentences, adding -s/-es with he/she/it.) Examples: &quot;She draws beautiful flowers.&quot; / &quot;It makes paintings in free periods.&quot; / &quot;We practise spellings on Friday.&quot; / &quot;They tell a story every day.&quot; / &quot;You ask questions to understand.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>I. Complete the notes: 1. Name of the speaker 2. Town of the speaker 3. State he belongs to 4. Name of the food item 5. Vegetables roasted for bharta. II. Complete the flowchart on how to make gakkad bharta.</summary>
+<p class="nw-a"><b>Ans:</b> I. 1. Sushil 2. Jabalpur 3. Madhya Pradesh 4. gakkad bharta 5. brinjal and tomatoes. II. 1. To make gakkad, make balls of wheat dough and roast them on high heat. 2. To make bharta, roast brinjal and tomatoes and garnish with chopped onions, coriander, green chillies and salt. 3. To serve, crumble the gakkad, put some bharta on it and add one spoon of ghee. (From the transcript: &quot;I am Sushil from Jabalpur in Madhya Pradesh… It is called gakkad bharta. First, we make gakkad from wheat dough.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Speak about a local art form of your region (name, things needed, how they make/present it).</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook/classroom — a speaking activity about an art form from your region.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Discuss in pairs which art form you liked the most. Write a paragraph with five sentences giving your reasons for liking it.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — write your own paragraph. (Example: &quot;I liked the Dhokra metal craft of Odisha the most because it is 4000 years old…&quot;)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>1. Madhubani painting — colour the painting with natural colours. 2. Ek Bharat, Shreshtha Bharat Programme — read the description.</summary>
+<p class="nw-a"><b>Ans:</b> 1. Do in your textbook — colouring activity. Natural colours: yellow from haldi; green from leaves; red from red flowers/geru/sindoor; orange from flowers; blue from neel/indigo powder. 2. The programme aims to enhance interaction and promote mutual understanding between people of different states/UTs through state/UT pairing, to celebrate unity in diversity and strengthen emotional bonds — see the summary above.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="6|English|Poorvi|13" data-title="Hamara Bharat — Incredible India! (Kalakritiyon ka Bharat)">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"What has Bharat always been known for?","a":"Bharat has been known worldwide as a land of wise and heroic individuals."},{"q":"What is attractive about Bharat?","a":"Its rich and diverse culture, which has attracted numerous travellers since ancient times."},{"q":"What is special about the fact that the people live here in unison?","a":"The people live in unison, presenting to the world unity in diversity — many different cultures living together as one nation."},{"q":"What geographical features does the passage mention?","a":"Rivers, lakes, high mountains and green forests."},{"q":"What is the advice given to everyone?","a":"As its inhabitants, we need to continue working hard and make sure that Bharat prospers (and is respected globally)."},{"q":"Complete the words with the correct vowels (A, E, I, O, U): 1. f __ l k __ r t 2. c __ l t __ r e 3. f __ s t __ v __ l s 4. c __ l t __ r e, h __ s t __ r y, l __ g __ n d s 5. l __ n g __ a g __ s.","a":"1. folk art 2. culture 3. festivals 4. culture, history, legends 5. languages."},{"q":"What is the Ek Bharat, Shreshtha Bharat programme all about?","a":"It is to know that we all belong to one nation and that is the bond we share; our unity in diversity makes us the most wonderful country in the world."},{"q":"Why is this programme being conducted?","a":"To enhance interaction and promote mutual understanding between people of different states/UTs through state/UT pairing, to celebrate unity in diversity, strengthen emotional bonds, develop a sense of common identity, and contribute to nation building."},{"q":"Complete the table: Name of the child, State, Art form, Things needed. Akanksha — Aipan; Priyaranjan — clay, brass scrap, wax, fire; Chitra; Balamurali — Andhra Pradesh, Kondapalli.","a":"Akanksha — Uttarakhand — Aipan — white rice flour paste, geru (red clay), brick-red walls/floors. Priyaranjan — Odisha — Dhokra — clay, wax, fire, brass scrap. Chitra — Kerala — coconut shell craft — coconut shell, sandpaper or machine, wood polish, a base. Balamurali — Andhra Pradesh — Kondapalli toys — soft wood, makku (tamarind seed powder and sawdust), oil and water-colours / vegetable dyes / enamel paints."},{"q":"1. The designs for Aipan are taken from ______ and ______. 2. Dhokra metal craft is very old because it is ______ old. 3. A base is needed for coconut shell craft to make it ______. 4. Soft wood, ______ and colours are used to make Kondapalli toys.","a":"1. cultural traditions and observations of nature. 2. 4000 years old. 3. stable. 4. makku (a paste of tamarind seed powder and sawdust)."},{"q":"Why does Akanksha's family make Aipan?","a":"Aipan is drawn on family functions and festivals — it is made on floors and walls of puja rooms and outside the main door of the home. (It is a folk art of Uttarakhand, made by the women of the family.)"},{"q":"In Dhokra, why does wax come out of the small openings?","a":"Because the clay-covered figure is put in the fire — the wax melts in the heat and comes out of the small openings, leaving an empty space into which melted brass is poured."},{"q":"What is common in the toys made in Balamurali's village and coconut shell craft in Kerala?","a":"Both are traditional handicrafts made from natural materials (soft wood; coconut shells), both are made into household things/toys by hand, and both are based on local life and nature. (Also: both are biodegradable/natural crafts — coconut shell craft is explicitly called biodegradable; Kondapalli toys use natural wood and vegetable dyes.)"},{"q":"Use the sequence words (to begin, first, then, after that, next, finally, at last — use one word only once) to complete \"How I Get Ready for School\": 1. ______ I get up and go to take a shower. 2. ______, I wear my school dress. 3. ______, I eat my food. 4. ______, I wear my shoes. 5. ______, I pick up my bag and go out of my home.","a":"1. First 2. Then 3. Next 4. After that 5. Finally. (Any sensible order using each word once is correct.)"},{"q":"Make five sentences with the help of the table (pronouns I/You/He/She/It/We/They; verbs ask/know/tell/draw/make/practise/speak). Two examples are given: \"I know how to dance.\" / \"He speaks very loudly.\"","a":"(Write your own five sentences, adding -s/-es with he/she/it.) Examples: \"She draws beautiful flowers.\" / \"It makes paintings in free periods.\" / \"We practise spellings on Friday.\" / \"They tell a story every day.\" / \"You ask questions to understand.\""},{"q":"I. Complete the notes: 1. Name of the speaker 2. Town of the speaker 3. State he belongs to 4. Name of the food item 5. Vegetables roasted for bharta. II. Complete the flowchart on how to make gakkad bharta.","a":"I. 1. Sushil 2. Jabalpur 3. Madhya Pradesh 4. gakkad bharta 5. brinjal and tomatoes. II. 1. To make gakkad, make balls of wheat dough and roast them on high heat. 2. To make bharta, roast brinjal and tomatoes and garnish with chopped onions, coriander, green chillies and salt. 3. To serve, crumble the gakkad, put some bharta on it and add one spoon of ghee. (From the transcript: \"I am Sushil from Jabalpur in Madhya Pradesh… It is called gakkad bharta. First, we make gakkad from wheat dough."},{"q":"Speak about a local art form of your region (name, things needed, how they make/present it).","a":"Do in your textbook/classroom — a speaking activity about an art form from your region."},{"q":"Discuss in pairs which art form you liked the most. Write a paragraph with five sentences giving your reasons for liking it.","a":"Do in your textbook — write your own paragraph. (Example: \"I liked the Dhokra metal craft of Odisha the most because it is 4000 years old…\")"},{"q":"1. Madhubani painting — colour the painting with natural colours. 2. Ek Bharat, Shreshtha Bharat Programme — read the description.","a":"1. Do in your textbook — colouring activity. Natural colours: yellow from haldi; green from leaves; red from red flowers/geru/sindoor; orange from flowers; blue from neel/indigo powder. 2. The programme aims to enhance interaction and promote mutual understanding between people of different states/UTs through state/UT pairing, to celebrate unity in diversity and strengthen emotional bonds — see the summary above."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">33 of 36 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="33 of 36 chapters in English"><i style="width:92%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="yoga-a-way-of-life.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 12</span><span class="pager-title">Yoga — A Way of Life</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="the-kites-poem-by-daphne-lister.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 14</span><span class="pager-title">The Kites (Poem by Daphne Lister)</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-6/index.html">Back to Class 6 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

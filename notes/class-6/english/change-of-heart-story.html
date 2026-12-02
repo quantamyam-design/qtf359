@@ -1,0 +1,293 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Change of Heart (Story) — Class 6 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Change of Heart (Story) — Class 6 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-6/index.html">Class 6</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 6 &middot; English &middot; Poorvi</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 10: Change of Heart (Story)</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 28 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Prabhat always wanted to win. His parents, teachers and friends said he did not know how to accept defeat. He could not bear losing, not even at marbles. Winning felt so good that he never wanted to give up that feeling; losing made him feel terrible — he thought losing was the worst thing that could happen to anyone. If he sensed he would lose a game, he would not play it; he took part only when he was sure of winning, even if the game lasted only a minute. He loved games he was really good at, like badminton. A new student, Surya, joined the school. Surya was an excellent badminton player.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Prabhat hated losing — he played only games he was sure of winning, like badminton.</li>
+        <li>Surya, a new student, was an excellent badminton player.</li>
+        <li>Surya won point after point while laughing and joking; Prabhat changed the scoreboard when Surya was looking elsewhere and won by cheating.</li>
+        <li>Surya did not mind losing — &quot;It's been fun. We should play again some other time.&quot;</li>
+        <li>Prabhat could not sleep that night; his win did not make him happy as usual.</li>
+        <li>Surya was hopeless at basketball (no basket in ten minutes) yet enjoyed it with a happy smile.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (28)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Which games or sports do you play? Which do you play for fun, and which for competition? How do you feel when you win or lose?</summary>
+<p class="nw-a"><b>Ans:</b> (Personal answers — discuss with your classmates and teacher.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Tick the correct meaning: 1. friendly matches — (i) matches played to win a trophy (ii) matches played without competition. 2. opponent — (i) someone who you compete with (ii) someone you want to be a partner with. 3. tally of marks — (i) final marks on a report card (ii) record of points in a game/match. 4.</summary>
+<p class="nw-a"><b>Ans:</b> 1. (ii) matches played without competition. 2. (i) someone who you compete with. 3. (ii) record of points in a game/match. 4. (ii) being fair and respecting each player in a game.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>State whether True or False: Prabhat would accept losing to anyone easily.</summary>
+<p class="nw-a"><b>Ans:</b> False — he could not bear losing, not even at marbles.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>What was special about the last Friday of each month?</summary>
+<p class="nw-a"><b>Ans:</b> The coach conducted friendly matches in the games period on the last Friday of each month.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Who was responsible for maintaining the score for the match?</summary>
+<p class="nw-a"><b>Ans:</b> Prabhat was given the responsibility of keeping score for his match against Surya.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Do you think Prabhat wished to play another match with Surya? Why do you think so?</summary>
+<p class="nw-a"><b>Ans:</b> (Discussion.) Surya said, &quot;We should play again some other time&quot; — Prabhat had won by cheating and made a big thing of his win, so he probably wanted to play again to win &quot;fairly&quot; — but the story shows he soon stopped caring about winning at all.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>How did Surya feel about playing?</summary>
+<p class="nw-a"><b>Ans:</b> He enjoyed playing for its own sake — whether he won or lost, whether he was good at the game or hopeless at it, his happy smile never left his face.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>What was it about Surya that Prabhat observed?</summary>
+<p class="nw-a"><b>Ans:</b> Surya was great at some things and terrible at others, but he enjoyed everything equally — he did not worry about winning or losing.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>(i) Complete the sentence: Prabhat would play a game only if ______.</summary>
+<p class="nw-a"><b>Ans:</b> Prabhat would play a game only if he was sure of winning.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>(ii) Which game was Prabhat good at playing?</summary>
+<p class="nw-a"><b>Ans:</b> Badminton.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>(iii) This behaviour of Prabhat tells us that he was ______. a. good at the game b. sure to win c. afraid of losing.</summary>
+<p class="nw-a"><b>Ans:</b> c. afraid of losing.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>(i) Select the one option that tells us about the way Prabhat was feeling that night. a. hurt b. unhappy c. afraid d. focused.</summary>
+<p class="nw-a"><b>Ans:</b> b. unhappy — he had won but did not feel as happy as he usually did, and he could not sleep well.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>(ii) Why does Prabhat find Surya's behaviour 'surprising'?</summary>
+<p class="nw-a"><b>Ans:</b> Because Surya did not feel bad about losing — and the next day he happily played basketball even though he was hopeless at it and could not score a basket for ten minutes. Prabhat, who thought losing was the worst thing, could not understand this.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>(iii) We can say that Surya's reaction to not winning was ______ (similar to / as serious as / different from) Prabhat's.</summary>
+<p class="nw-a"><b>Ans:</b> different from Prabhat's.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>How did Prabhat's attitude towards winning and losing affect his enjoyment of games in the beginning?</summary>
+<p class="nw-a"><b>Ans:</b> He could not enjoy games at all — he played only when he was sure of winning, avoided games he might lose, and felt terrible when he lost. Winning was the only thing that made him feel good.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Why do you think Prabhat cheated in the beginning to win the badminton match against Surya?</summary>
+<p class="nw-a"><b>Ans:</b> Because Surya was winning point after point and Prabhat was afraid of losing; he was given the job of keeping score, so he changed the scoreboard when Surya was looking elsewhere.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>How did Surya's attitude differ from Prabhat's?</summary>
+<p class="nw-a"><b>Ans:</b> Surya played for fun and enjoyed the game whether he won or lost; Prabhat played only to win and could not bear losing. Surya was relaxed and joked during the match; Prabhat prepared with great seriousness.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Do you think Prabhat's approach to games was healthy? Why or why not?</summary>
+<p class="nw-a"><b>Ans:</b> No — it was not healthy. He avoided games he might lose, cheated to win, and could not sleep after a dishonest win. Playing only to win takes away the joy of the game.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Why do you think sporting spirit is important?</summary>
+<p class="nw-a"><b>Ans:</b> Because it means playing fair, respecting every player, accepting both winning and losing gracefully, and enjoying the game — that is what makes games fun for everyone.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Explain how the title of the story, 'Change of Heart', is suitable.</summary>
+<p class="nw-a"><b>Ans:</b> Prabhat's heart — his attitude — completely changed. From a boy who could not bear losing and cheated to win, he became a boy who enjoyed games for their own sake, played hide and seek, joked while playing badminton, and was praised for his great sporting spirit.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Make as many words as possible using consecutive letters, without changing the order, from: 1. BADMINTON 2. PHENOMENON 3. BASKETBALL.</summary>
+<p class="nw-a"><b>Ans:</b> 1. BADMINTON — BAD, admin, Mint, IN, TON, ON (given in the book). 2. PHENOMENON and 3. BASKETBALL — do in your textbook (e.g. PHENOMENON: PHEN, HE, HEN, NO, ON; BASKETBALL: BASKET, ASK, BALL, ALL — write your own and share with the class).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Circle the verbs: 1. Everyone was discussing their game and how Prabhat had played so well. 2. He had won the game but he did not feel as happy as he usually did. 3. What was more surprising that Surya had not felt bad about losing.</summary>
+<p class="nw-a"><b>Ans:</b> 1. was discussing, had played. 2. had won, did not feel. 3. was, had not felt.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Arrange the circled verbs as the first action (old action, past perfect) or second action (new action). (Given: 1. had played — first; was discussing — second.)</summary>
+<p class="nw-a"><b>Ans:</b> 2. had won — first action (old); did not feel — second action (new). 3. had not felt — first action (old); was — second action (new). The verbs in the first column (old action) are in the past perfect tense.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>1. Prabhat ______ already ______ his homework before going to the badminton match. (finish) 2. Surya ______ basketball for years before joining the school's badminton team. (play) 3. By the time Prabhat arrived, Surya ______ already ______ several matches. (win) 4. The new student, Surya, ______ Prabhat before coming to the school. (never meet) 5.</summary>
+<p class="nw-a"><b>Ans:</b> 1. had already finished 2. had played 3. had already won 4. had never met 5. had practised.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>I. Circle the pair that was chosen to play chess: Rima–Dhiraj / Gita–Hitesh / Sarita–Nupur. II. Fill in the notes: 1. How many Friday matches will be played? 2. What was put up on the sports' notice board? 3. Who will sponsor the kho-kho team's refreshments? 4. Who will be the scorekeeper for chess? 5. Who will be the referee for kho-kho? 6. Which Friday periods are meant for kho-kho?</summary>
+<p class="nw-a"><b>Ans:</b> I. Sarita–Nupur. II. 1. Three matches — chess, kho-kho and badminton. 2. The kho-kho teams' name list. 3. Xydium Sports Club (spelt X-Y-D-I-U-M). 4. Vani. 5. The announcer himself (the teacher/coach — &quot;where I myself will be the referee&quot;). 6. The 2nd and 3rd periods. (Chess is in the 1st floor activity room; kho-kho in the sports ground; badminton in the multipurpose hall on the ground floor. Two matches are played during the regular games period on Friday.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>Use 'please', 'thank you' and 'sorry' for the situations: Vani (join a team), Somiwon (help cleaning), Sumit (spilled water), Hitesh (forgot Art file), Kriti (spoke rudely), Mohan (thank Hitesh), Meher (thank Simran), Rima (thank Gita).</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook/classroom — a speaking activity. (Prompts given in the book: Request — &quot;Could you please…&quot;; &quot;Please can you help me with…&quot;; For rude behaviour — &quot;I'm very sorry for the way I behaved.&quot; / &quot;I apologise. I was out of line.&quot;; For a mistake — &quot;I'm sorry, that was my fault.&quot;; For being grateful — &quot;Thank you. It means so much to me that you…&quot;; &quot;I truly appreciate your help with…&quot;; &quot;I wish to thank you from the bottom of my heart because you…&quot;)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>Complete Prabhat's diary page with the phrases in the box (I won the match; I do not feel happy about it; I will lose the match; I managed to change the scoreboard; I felt very happy; Everyone congratulated me after my win; Surya did not feel bad; He had fun playing with me).</summary>
+<p class="nw-a"><b>Ans:</b> Saturday, 17 August, 8:00 p.m. — &quot;Today, I defeated Surya in a badminton match but 1. I do not feel happy about it. He was playing very well and was getting the points easily. I was sure that 2. I will lose the match. So, when everyone was laughing at a joke he cracked, 3. I managed to change the scoreboard. No one noticed the change and 4. I won the match. What surprised me the most was that he said 5. He had fun playing with me and we should play again.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>Read the bio-sketches of Deepika Kumari and Neeraj Chopra. Find out more about other Indian sportspersons (Arjuna Awardees).</summary>
+<p class="nw-a"><b>Ans:</b> Deepika Kumari — archer from Jharkhand; father an auto-rickshaw driver, mother a nurse; practised archery aiming for mangoes with stones and with homemade bamboo bows and arrows; joined Tata Archery Academy; won a gold medal in the 2010 Commonwealth Games. Neeraj Chopra — athlete from Khandra village in Haryana; family largely involved in agriculture; first Asian athlete to win an Olympic gold medal in javelin throw; second Indian to win an individual gold medal in the Olympics at the age of 23;</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="6|English|Poorvi|10" data-title="Change of Heart (Story)">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Which games or sports do you play? Which do you play for fun, and which for competition? How do you feel when you win or lose?","a":"(Personal answers — discuss with your classmates and teacher.)"},{"q":"Tick the correct meaning: 1. friendly matches — (i) matches played to win a trophy (ii) matches played without competition. 2. opponent — (i) someone who you compete with (ii) someone you want to be a partner with. 3. tally of marks — (i) final marks on a report card (ii) record of points in a game/match. 4.","a":"1. (ii) matches played without competition. 2. (i) someone who you compete with. 3. (ii) record of points in a game/match. 4. (ii) being fair and respecting each player in a game."},{"q":"State whether True or False: Prabhat would accept losing to anyone easily.","a":"False — he could not bear losing, not even at marbles."},{"q":"What was special about the last Friday of each month?","a":"The coach conducted friendly matches in the games period on the last Friday of each month."},{"q":"Who was responsible for maintaining the score for the match?","a":"Prabhat was given the responsibility of keeping score for his match against Surya."},{"q":"Do you think Prabhat wished to play another match with Surya? Why do you think so?","a":"(Discussion.) Surya said, \"We should play again some other time\" — Prabhat had won by cheating and made a big thing of his win, so he probably wanted to play again to win \"fairly\" — but the story shows he soon stopped caring about winning at all."},{"q":"How did Surya feel about playing?","a":"He enjoyed playing for its own sake — whether he won or lost, whether he was good at the game or hopeless at it, his happy smile never left his face."},{"q":"What was it about Surya that Prabhat observed?","a":"Surya was great at some things and terrible at others, but he enjoyed everything equally — he did not worry about winning or losing."},{"q":"(i) Complete the sentence: Prabhat would play a game only if ______.","a":"Prabhat would play a game only if he was sure of winning."},{"q":"(ii) Which game was Prabhat good at playing?","a":"Badminton."},{"q":"(iii) This behaviour of Prabhat tells us that he was ______. a. good at the game b. sure to win c. afraid of losing.","a":"c. afraid of losing."},{"q":"(i) Select the one option that tells us about the way Prabhat was feeling that night. a. hurt b. unhappy c. afraid d. focused.","a":"b. unhappy — he had won but did not feel as happy as he usually did, and he could not sleep well."},{"q":"(ii) Why does Prabhat find Surya's behaviour 'surprising'?","a":"Because Surya did not feel bad about losing — and the next day he happily played basketball even though he was hopeless at it and could not score a basket for ten minutes. Prabhat, who thought losing was the worst thing, could not understand this."},{"q":"(iii) We can say that Surya's reaction to not winning was ______ (similar to / as serious as / different from) Prabhat's.","a":"different from Prabhat's."},{"q":"How did Prabhat's attitude towards winning and losing affect his enjoyment of games in the beginning?","a":"He could not enjoy games at all — he played only when he was sure of winning, avoided games he might lose, and felt terrible when he lost. Winning was the only thing that made him feel good."},{"q":"Why do you think Prabhat cheated in the beginning to win the badminton match against Surya?","a":"Because Surya was winning point after point and Prabhat was afraid of losing; he was given the job of keeping score, so he changed the scoreboard when Surya was looking elsewhere."},{"q":"How did Surya's attitude differ from Prabhat's?","a":"Surya played for fun and enjoyed the game whether he won or lost; Prabhat played only to win and could not bear losing. Surya was relaxed and joked during the match; Prabhat prepared with great seriousness."},{"q":"Do you think Prabhat's approach to games was healthy? Why or why not?","a":"No — it was not healthy. He avoided games he might lose, cheated to win, and could not sleep after a dishonest win. Playing only to win takes away the joy of the game."},{"q":"Why do you think sporting spirit is important?","a":"Because it means playing fair, respecting every player, accepting both winning and losing gracefully, and enjoying the game — that is what makes games fun for everyone."},{"q":"Explain how the title of the story, 'Change of Heart', is suitable.","a":"Prabhat's heart — his attitude — completely changed. From a boy who could not bear losing and cheated to win, he became a boy who enjoyed games for their own sake, played hide and seek, joked while playing badminton, and was praised for his great sporting spirit."},{"q":"Make as many words as possible using consecutive letters, without changing the order, from: 1. BADMINTON 2. PHENOMENON 3. BASKETBALL.","a":"1. BADMINTON — BAD, admin, Mint, IN, TON, ON (given in the book). 2. PHENOMENON and 3. BASKETBALL — do in your textbook (e.g. PHENOMENON: PHEN, HE, HEN, NO, ON; BASKETBALL: BASKET, ASK, BALL, ALL — write your own and share with the class)."},{"q":"Circle the verbs: 1. Everyone was discussing their game and how Prabhat had played so well. 2. He had won the game but he did not feel as happy as he usually did. 3. What was more surprising that Surya had not felt bad about losing.","a":"1. was discussing, had played. 2. had won, did not feel. 3. was, had not felt."},{"q":"Arrange the circled verbs as the first action (old action, past perfect) or second action (new action). (Given: 1. had played — first; was discussing — second.)","a":"2. had won — first action (old); did not feel — second action (new). 3. had not felt — first action (old); was — second action (new). The verbs in the first column (old action) are in the past perfect tense."},{"q":"1. Prabhat ______ already ______ his homework before going to the badminton match. (finish) 2. Surya ______ basketball for years before joining the school's badminton team. (play) 3. By the time Prabhat arrived, Surya ______ already ______ several matches. (win) 4. The new student, Surya, ______ Prabhat before coming to the school. (never meet) 5.","a":"1. had already finished 2. had played 3. had already won 4. had never met 5. had practised."},{"q":"I. Circle the pair that was chosen to play chess: Rima–Dhiraj / Gita–Hitesh / Sarita–Nupur. II. Fill in the notes: 1. How many Friday matches will be played? 2. What was put up on the sports' notice board? 3. Who will sponsor the kho-kho team's refreshments? 4. Who will be the scorekeeper for chess? 5. Who will be the referee for kho-kho? 6. Which Friday periods are meant for kho-kho?","a":"I. Sarita–Nupur. II. 1. Three matches — chess, kho-kho and badminton. 2. The kho-kho teams' name list. 3. Xydium Sports Club (spelt X-Y-D-I-U-M). 4. Vani. 5. The announcer himself (the teacher/coach — \"where I myself will be the referee\"). 6. The 2nd and 3rd periods. (Chess is in the 1st floor activity room; kho-kho in the sports ground; badminton in the multipurpose hall on the ground floor. Two matches are played during the regular games period on Friday.)"},{"q":"Use 'please', 'thank you' and 'sorry' for the situations: Vani (join a team), Somiwon (help cleaning), Sumit (spilled water), Hitesh (forgot Art file), Kriti (spoke rudely), Mohan (thank Hitesh), Meher (thank Simran), Rima (thank Gita).","a":"Do in your textbook/classroom — a speaking activity. (Prompts given in the book: Request — \"Could you please…\"; \"Please can you help me with…\"; For rude behaviour — \"I'm very sorry for the way I behaved.\" / \"I apologise. I was out of line.\"; For a mistake — \"I'm sorry, that was my fault.\"; For being grateful — \"Thank you. It means so much to me that you…\"; \"I truly appreciate your help with…\"; \"I wish to thank you from the bottom of my heart because you…\")"},{"q":"Complete Prabhat's diary page with the phrases in the box (I won the match; I do not feel happy about it; I will lose the match; I managed to change the scoreboard; I felt very happy; Everyone congratulated me after my win; Surya did not feel bad; He had fun playing with me).","a":"Saturday, 17 August, 8:00 p.m. — \"Today, I defeated Surya in a badminton match but 1. I do not feel happy about it. He was playing very well and was getting the points easily. I was sure that 2. I will lose the match. So, when everyone was laughing at a joke he cracked, 3. I managed to change the scoreboard. No one noticed the change and 4. I won the match. What surprised me the most was that he said 5. He had fun playing with me and we should play again."},{"q":"Read the bio-sketches of Deepika Kumari and Neeraj Chopra. Find out more about other Indian sportspersons (Arjuna Awardees).","a":"Deepika Kumari — archer from Jharkhand; father an auto-rickshaw driver, mother a nurse; practised archery aiming for mangoes with stones and with homemade bamboo bows and arrows; joined Tata Archery Academy; won a gold medal in the 2010 Commonwealth Games. Neeraj Chopra — athlete from Khandra village in Haryana; family largely involved in agriculture; first Asian athlete to win an Olympic gold medal in javelin throw; second Indian to win an individual gold medal in the Olympics at the age of 23;"}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">30 of 36 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="30 of 36 chapters in English"><i style="width:83%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="the-banyan-tree-prose.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 10</span><span class="pager-title">The Banyan Tree (Prose)</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="the-winner-poem-by-georgia-heard.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 11</span><span class="pager-title">The Winner (Poem by Georgia Heard)</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-6/index.html">Back to Class 6 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

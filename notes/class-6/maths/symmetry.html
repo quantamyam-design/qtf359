@@ -1,0 +1,305 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Symmetry — Class 6 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Symmetry — Class 6 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-6/index.html">Class 6</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 6 &middot; Maths &middot; Ganita Prakash</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 9: Symmetry</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 32 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">9.1 Line of symmetry. A line of symmetry is a line along which a figure can be folded so that the two halves overlap exactly. The flower at the start of the chapter has 6 lines of symmetry, the rangoli has 4, and the butterfly has 1. The pinwheel and the cloud have no line of symmetry. A square has 4 lines of symmetry (two through the midpoints of opposite sides and two along the diagonals). The diagonal of a square is a line of symmetry, but the diagonal of a rectangle that is not a square is not a line of symmetry. Reflecting a square along the diagonal from A to C sends D to the position of B, while A and C stay in place; reflecting along the horizontal line of symmetry sends D and C to t</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Line of symmetry: fold line where two halves overlap exactly.</li>
+        <li>Square: 4 lines of symmetry. Rectangle (not square): 2. Equilateral triangle: 3. Regular hexagon: 6. Circle: infinitely many.</li>
+        <li>Diagonal of a square is a line of symmetry; diagonal of a non-square rectangle is not.</li>
+        <li>Rotational symmetry: the figure matches itself after rotation about its centre.</li>
+        <li>Angles of symmetry are multiples of the smallest angle; 360° is always an angle of symmetry.</li>
+        <li>Smallest angle of symmetry must divide 360° (if it is a whole number of degrees).</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (32)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Do you see any line of symmetry in the figures at the start of the chapter? What about in the picture of the cloud?</summary>
+<p class="nw-a"><b>Ans:</b> Yes — there are 6, 4 and 1 lines of symmetry in the flower, rangoli and butterfly respectively. There is no line of symmetry in the pinwheel and the cloud.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>For each of the following figures, identify the line(s) of symmetry if any.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook (drawing question). Q. Is there any other way to fold the square so that the two halves overlap? How many lines of symmetry does the square have? A. No, there is no other way to fold the square (beyond its 4 lines). The square has 4 lines of symmetry. Q. The diagonal of a square is also a line of symmetry. Take a rectangle that is not a square. Is its diagonal a line of symmetry? A. No — a rectangle's diagonal is not a line of symmetry. Q.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>In each figure, a hole was punched in a folded square sheet and the paper was unfolded. Identify the line along which the paper was folded. Figure (d) was created by punching a single hole. How was the paper folded?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook (paper-folding question). For figure (d), the paper was folded vertically and then horizontally (or vice versa).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Given the line(s) of symmetry, find the other hole(s).</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook (drawing question).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>After each cut, predict the shape of the hole when the paper is opened. Make the cut-outs and verify.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook (paper-folding question).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>How would you get each shape with some folds and a single straight cut? (a) The hole in the centre is a square. (b) The hole in the centre is a square (diamond orientation).</summary>
+<p class="nw-a"><b>Ans:</b> (a) First fold the paper horizontally, then vertically. Now cut a small square at the centre (all sides at the closed corner). (b) First fold the paper horizontally, then vertically. Now, at the closed corner, cut along a slanting line.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>How many lines of symmetry do these shapes have? (a) (figure) (b) A triangle with equal sides and equal angles. (c) A hexagon with equal sides and equal angles.</summary>
+<p class="nw-a"><b>Ans:</b> (b) An equilateral triangle has 3 lines of symmetry. (c) A regular hexagon has 6 lines of symmetry. (a) Do in your textbook.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Trace each figure and draw the lines of symmetry, if any.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook (drawing question).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Find the lines of symmetry for the kolam below.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook (drawing question).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Draw: (a) a triangle with exactly one line of symmetry (b) a triangle with exactly three lines of symmetry (c) a triangle with no line of symmetry. Is it possible to draw a triangle with exactly two lines of symmetry?</summary>
+<p class="nw-a"><b>Ans:</b> (a) An isosceles triangle. (b) An equilateral triangle. (c) A scalene triangle. No, it is not possible to draw a triangle with exactly two lines of symmetry.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Draw figures with at least one curved boundary: (a) exactly one line of symmetry (b) exactly two lines of symmetry (c) exactly four lines of symmetry.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook (drawing question).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Copy the figures on squared paper. Complete them so that the blue line is a line of symmetry.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook (drawing question).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Complete each drawing so that the resulting figure has the two blue lines as lines of symmetry.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook (drawing question).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>On a dot grid, draw two more lines for each figure to make a shape that has a line of symmetry.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook (drawing question).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Find the angles of symmetry for the given figures about the point marked.</summary>
+<p class="nw-a"><b>Ans:</b> (a) Angles of symmetry = 90°, 180°, 270°, 360°. (b) Angle of symmetry = 360°. (c) Angles of symmetry = 180°, 360°.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Which of the following figures have more than one angle of symmetry?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook (the figures with more than one angle of symmetry are identified in the book).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Give the order of rotational symmetry for each figure.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook (count the angles of symmetry for each figure). Q. In each case the angles are multiples of the smallest angle. Will this always happen? A. Yes, the angles of symmetry are always multiples of the smallest angle. For example, the second angle is twice the amount of rotation of the first. True or False: (a) Every figure will have 360 degrees as an angle of symmetry. (b) If the smallest angle of symmetry of a figure is a natural number in degrees, then it is a factor of 360. A.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Colour the sectors of the circle so that the figure has (i) 3 angles of symmetry (ii) 4 angles of symmetry (iii) What are the possible numbers of angles of symmetry you can obtain by colouring the sectors in different ways?</summary>
+<p class="nw-a"><b>Ans:</b> (i) and (ii) Do in your textbook (colouring question). (iii) 12 angles of symmetry are possible to obtain.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Draw two figures other than a circle and a square that have both reflection symmetry and rotational symmetry.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook. Each figure has 4 lines of symmetry and order of rotational symmetry 4.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Draw, wherever possible: (a) A triangle with at least two lines of symmetry and at least two angles of symmetry. (b) A triangle with only one line of symmetry but no rotational symmetry. (c) A quadrilateral with rotational symmetry but no reflection symmetry. (d) A quadrilateral with reflection symmetry but no rotational symmetry.</summary>
+<p class="nw-a"><b>Ans:</b> (a) Equilateral triangle — 3 lines of symmetry, 3 angles of symmetry. (b) Isosceles triangle — 1 line of symmetry, no rotational symmetry. (c) Parallelogram — no line of symmetry, 2 angles (180°, 360°). (d) Kite — reflection symmetry but no rotational symmetry. Do the drawings in your textbook.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>In a figure, 60° is the smallest angle of symmetry. What are the other angles of symmetry?</summary>
+<p class="nw-a"><b>Ans:</b> 120°, 180°, 240°, 300°, 360°.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>In a figure, 60° is an angle of symmetry. The figure has two angles of symmetry less than 60°. What is its smallest angle of symmetry?</summary>
+<p class="nw-a"><b>Ans:</b> 20°.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Can we have a figure with rotational symmetry whose smallest angle of symmetry is (a) 45°? (b) 17°?</summary>
+<p class="nw-a"><b>Ans:</b> (a) Yes, as 360° is a multiple of 45°. (b) No, as 360° is not a multiple of 17°.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>This is a picture of the new Parliament Building in Delhi. (a) Does the outer boundary have reflection symmetry? How many lines? (b) Does it have rotational symmetry around its centre? Find the angles.</summary>
+<p class="nw-a"><b>Ans:</b> (a) Yes — 3 lines of symmetry. (b) Yes — angles of rotational symmetry are 120°, 240°, 360°.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>How many lines of symmetry do the Regular Polygons in Chapter 1, Table 3 have? What number sequence do you get?</summary>
+<p class="nw-a"><b>Ans:</b> Triangle 3, quadrilateral 4, pentagon 5, hexagon 6, heptagon 7, octagon 8, nonagon 9, decagon 10. It is a counting number sequence.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>How many lines of symmetry and angles of symmetry do the Koch Snowflake shapes (Chapter 1, Table 3) have?</summary>
+<p class="nw-a"><b>Ans:</b> Number of lines of symmetry: 3, 6, 6, 6, 6. Number of angles of symmetry: 3, 6, 6, 6, 6.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>How many lines of symmetry and angles of symmetry does the Ashoka Chakra have?</summary>
+<p class="nw-a"><b>Ans:</b> Number of lines of symmetry = 24. Number of angles of symmetry = 24.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>How many lines of symmetry does a rectangle (not a square) have? An isosceles triangle? A circle?</summary>
+<p class="nw-a"><b>Ans:</b> Rectangle: 2. Isosceles triangle: 1. Circle: infinitely many.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>A figure has rotational symmetry of order 5. What is its smallest angle of symmetry?</summary>
+<p class="nw-a"><b>Ans:</b> 360° ÷ 5 = 72°.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>Which has rotational symmetry: a kite or a parallelogram?</summary>
+<p class="nw-a"><b>Ans:</b> A parallelogram has rotational symmetry (180°, 360°). A kite does not (it has only reflection symmetry).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>Can a figure have a smallest angle of symmetry of 40°? Why or why not?</summary>
+<p class="nw-a"><b>Ans:</b> Yes — 360 ÷ 40 = 9, a whole number, so 40° divides 360° and the figure can have angles 40°, 80°, 120°, …, 360°.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>The letter 'H' — how many lines of symmetry and what is its order of rotational symmetry?</summary>
+<p class="nw-a"><b>Ans:</b> The letter H has 2 lines of symmetry (vertical and horizontal) and rotational symmetry of order 2 (angles 180°, 360°). End of Chapter 9 notes — Ganita Prakash, Class 6.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="6|Maths|Ganita Prakash|9" data-title="Symmetry">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Do you see any line of symmetry in the figures at the start of the chapter? What about in the picture of the cloud?","a":"Yes — there are 6, 4 and 1 lines of symmetry in the flower, rangoli and butterfly respectively. There is no line of symmetry in the pinwheel and the cloud."},{"q":"For each of the following figures, identify the line(s) of symmetry if any.","a":"Do in your textbook (drawing question). Q. Is there any other way to fold the square so that the two halves overlap? How many lines of symmetry does the square have? A. No, there is no other way to fold the square (beyond its 4 lines). The square has 4 lines of symmetry. Q. The diagonal of a square is also a line of symmetry. Take a rectangle that is not a square. Is its diagonal a line of symmetry? A. No — a rectangle's diagonal is not a line of symmetry. Q."},{"q":"In each figure, a hole was punched in a folded square sheet and the paper was unfolded. Identify the line along which the paper was folded. Figure (d) was created by punching a single hole. How was the paper folded?","a":"Do in your textbook (paper-folding question). For figure (d), the paper was folded vertically and then horizontally (or vice versa)."},{"q":"Given the line(s) of symmetry, find the other hole(s).","a":"Do in your textbook (drawing question)."},{"q":"After each cut, predict the shape of the hole when the paper is opened. Make the cut-outs and verify.","a":"Do in your textbook (paper-folding question)."},{"q":"How would you get each shape with some folds and a single straight cut? (a) The hole in the centre is a square. (b) The hole in the centre is a square (diamond orientation).","a":"(a) First fold the paper horizontally, then vertically. Now cut a small square at the centre (all sides at the closed corner). (b) First fold the paper horizontally, then vertically. Now, at the closed corner, cut along a slanting line."},{"q":"How many lines of symmetry do these shapes have? (a) (figure) (b) A triangle with equal sides and equal angles. (c) A hexagon with equal sides and equal angles.","a":"(b) An equilateral triangle has 3 lines of symmetry. (c) A regular hexagon has 6 lines of symmetry. (a) Do in your textbook."},{"q":"Trace each figure and draw the lines of symmetry, if any.","a":"Do in your textbook (drawing question)."},{"q":"Find the lines of symmetry for the kolam below.","a":"Do in your textbook (drawing question)."},{"q":"Draw: (a) a triangle with exactly one line of symmetry (b) a triangle with exactly three lines of symmetry (c) a triangle with no line of symmetry. Is it possible to draw a triangle with exactly two lines of symmetry?","a":"(a) An isosceles triangle. (b) An equilateral triangle. (c) A scalene triangle. No, it is not possible to draw a triangle with exactly two lines of symmetry."},{"q":"Draw figures with at least one curved boundary: (a) exactly one line of symmetry (b) exactly two lines of symmetry (c) exactly four lines of symmetry.","a":"Do in your textbook (drawing question)."},{"q":"Copy the figures on squared paper. Complete them so that the blue line is a line of symmetry.","a":"Do in your textbook (drawing question)."},{"q":"Complete each drawing so that the resulting figure has the two blue lines as lines of symmetry.","a":"Do in your textbook (drawing question)."},{"q":"On a dot grid, draw two more lines for each figure to make a shape that has a line of symmetry.","a":"Do in your textbook (drawing question)."},{"q":"Find the angles of symmetry for the given figures about the point marked.","a":"(a) Angles of symmetry = 90°, 180°, 270°, 360°. (b) Angle of symmetry = 360°. (c) Angles of symmetry = 180°, 360°."},{"q":"Which of the following figures have more than one angle of symmetry?","a":"Do in your textbook (the figures with more than one angle of symmetry are identified in the book)."},{"q":"Give the order of rotational symmetry for each figure.","a":"Do in your textbook (count the angles of symmetry for each figure). Q. In each case the angles are multiples of the smallest angle. Will this always happen? A. Yes, the angles of symmetry are always multiples of the smallest angle. For example, the second angle is twice the amount of rotation of the first. True or False: (a) Every figure will have 360 degrees as an angle of symmetry. (b) If the smallest angle of symmetry of a figure is a natural number in degrees, then it is a factor of 360. A."},{"q":"Colour the sectors of the circle so that the figure has (i) 3 angles of symmetry (ii) 4 angles of symmetry (iii) What are the possible numbers of angles of symmetry you can obtain by colouring the sectors in different ways?","a":"(i) and (ii) Do in your textbook (colouring question). (iii) 12 angles of symmetry are possible to obtain."},{"q":"Draw two figures other than a circle and a square that have both reflection symmetry and rotational symmetry.","a":"Do in your textbook. Each figure has 4 lines of symmetry and order of rotational symmetry 4."},{"q":"Draw, wherever possible: (a) A triangle with at least two lines of symmetry and at least two angles of symmetry. (b) A triangle with only one line of symmetry but no rotational symmetry. (c) A quadrilateral with rotational symmetry but no reflection symmetry. (d) A quadrilateral with reflection symmetry but no rotational symmetry.","a":"(a) Equilateral triangle — 3 lines of symmetry, 3 angles of symmetry. (b) Isosceles triangle — 1 line of symmetry, no rotational symmetry. (c) Parallelogram — no line of symmetry, 2 angles (180°, 360°). (d) Kite — reflection symmetry but no rotational symmetry. Do the drawings in your textbook."},{"q":"In a figure, 60° is the smallest angle of symmetry. What are the other angles of symmetry?","a":"120°, 180°, 240°, 300°, 360°."},{"q":"In a figure, 60° is an angle of symmetry. The figure has two angles of symmetry less than 60°. What is its smallest angle of symmetry?","a":"20°."},{"q":"Can we have a figure with rotational symmetry whose smallest angle of symmetry is (a) 45°? (b) 17°?","a":"(a) Yes, as 360° is a multiple of 45°. (b) No, as 360° is not a multiple of 17°."},{"q":"This is a picture of the new Parliament Building in Delhi. (a) Does the outer boundary have reflection symmetry? How many lines? (b) Does it have rotational symmetry around its centre? Find the angles.","a":"(a) Yes — 3 lines of symmetry. (b) Yes — angles of rotational symmetry are 120°, 240°, 360°."},{"q":"How many lines of symmetry do the Regular Polygons in Chapter 1, Table 3 have? What number sequence do you get?","a":"Triangle 3, quadrilateral 4, pentagon 5, hexagon 6, heptagon 7, octagon 8, nonagon 9, decagon 10. It is a counting number sequence."},{"q":"How many lines of symmetry and angles of symmetry do the Koch Snowflake shapes (Chapter 1, Table 3) have?","a":"Number of lines of symmetry: 3, 6, 6, 6, 6. Number of angles of symmetry: 3, 6, 6, 6, 6."},{"q":"How many lines of symmetry and angles of symmetry does the Ashoka Chakra have?","a":"Number of lines of symmetry = 24. Number of angles of symmetry = 24."},{"q":"How many lines of symmetry does a rectangle (not a square) have? An isosceles triangle? A circle?","a":"Rectangle: 2. Isosceles triangle: 1. Circle: infinitely many."},{"q":"A figure has rotational symmetry of order 5. What is its smallest angle of symmetry?","a":"360° ÷ 5 = 72°."},{"q":"Which has rotational symmetry: a kite or a parallelogram?","a":"A parallelogram has rotational symmetry (180°, 360°). A kite does not (it has only reflection symmetry)."},{"q":"Can a figure have a smallest angle of symmetry of 40°? Why or why not?","a":"Yes — 360 ÷ 40 = 9, a whole number, so 40° divides 360° and the figure can have angles 40°, 80°, 120°, …, 360°."},{"q":"The letter 'H' — how many lines of symmetry and what is its order of rotational symmetry?","a":"The letter H has 2 lines of symmetry (vertical and horizontal) and rotational symmetry of order 2 (angles 180°, 360°). End of Chapter 9 notes — Ganita Prakash, Class 6."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">9 of 10 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="9 of 10 chapters in Maths"><i style="width:90%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="playing-with-constructions.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 8</span><span class="pager-title">Playing with Constructions</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="the-other-side-of-zero.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 10</span><span class="pager-title">The Other Side of Zero</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-6/index.html">Back to Class 6 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

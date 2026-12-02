@@ -1,0 +1,272 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="A Friend's Prayer (Poem by Jill Wolf) — Class 6 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>A Friend's Prayer (Poem by Jill Wolf) — Class 6 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-6/index.html">Class 6</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 6 &middot; English &middot; Poorvi</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 5: A Friend's Prayer (Poem by Jill Wolf)</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 21 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">The poet, Jill Wolf, prays that her friendships may always be the most important thing to her. With special friends she feels blessed, so she wants to give her very best. She wants to do much more than share the hopes and plans of friends who care. She will try all that a friend can do to make their wishes come true. She prays: &quot;Let me use my heart to see, to realise what friends can be, and make no judgements from afar, but love my friends the way they are.&quot; Message: A true friend gives her best, tries to make her friends' wishes come true, understands friends with her heart, does not judge them, and loves them just as they are.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>The poem is a prayer for friendship — the poet asks that friendship always be the most important thing to her.</li>
+        <li>With special friends she feels blessed, so she wants to give her very best.</li>
+        <li>She wants to do more than share hopes and plans — she wants to make her friends' wishes come true.</li>
+        <li>She wants to use her heart (feelings) to understand what friends can be.</li>
+        <li>She prays not to judge her friends from afar, but to love them the way they are.</li>
+        <li>The poem is by Jill Wolf.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (21)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Read the sentences: 1. I wish my friend brings idli in her tiffin tomorrow. 2. I hope my friend and I win the race tomorrow. 3. May my friend get well soon. Which of the three sentences is closest to a prayer? Explain.</summary>
+<p class="nw-a"><b>Ans:</b> Sentence 3 — &quot;May my friend get well soon&quot; — is closest to a prayer, because it is a sincere wish for someone else's well-being, spoken like a prayer (&quot;May…&quot;).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>What would you pray for your friend? First speak about it and then write it down.</summary>
+<p class="nw-a"><b>Ans:</b> (Personal answer — speak and write your own.) Example: I would pray that my friend stays healthy, happy and succeeds in everything she does.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Read the poem silently. Underline the parts you agree with. Share the details in groups and explain why you liked those lines. Which line was underlined by most people in your group?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook/classroom — a group discussion activity. (Many pupils underline &quot;love my friends the way they are&quot; and &quot;To make their wishes come true&quot;.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Complete the summary of the poem by circling the correct highlighted words.</summary>
+<p class="nw-a"><b>Ans:</b> The poet says a prayer for friendship and friends. She wants that friendship should always be an important part of her complete life. She says that her friendship makes her feel special. She wishes to do the best she can, for her friends. She wants to listen to the wishes of her friends. As a good friend, she prays that she is able to make her friends' wishes come true. She wants her heart to understand what a true friend is. She prays that she loves her friends as they are.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>1. How does the poet feel about special friends? 2. What does the poet use to realise what friends can be?</summary>
+<p class="nw-a"><b>Ans:</b> 1. blessed 2. heart.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>(i) Complete the sentence with the most suitable option. These lines (&quot;I want to do much more than share / The hopes and plans of friends who care; / I'll try all that a friend can do / To make their wishes come true.&quot;) tell us that the speaker is ______. A. clever B. caring C. curious D. calm.</summary>
+<p class="nw-a"><b>Ans:</b> B. caring.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>(ii) How will the speaker make her friends' wishes come true? (by trying hard / by working a lot)</summary>
+<p class="nw-a"><b>Ans:</b> By trying hard (&quot;I'll try all that a friend can do&quot;).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>(iii) Fill in the blank with a suitable word. My friends will feel ______ if their wishes come true.</summary>
+<p class="nw-a"><b>Ans:</b> happy. (Suggested word — any suitable word such as happy/delighted.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>(i) The speaker says that feelings are important to understand friendship. Which line tells us this?</summary>
+<p class="nw-a"><b>Ans:</b> &quot;Let me use my heart to see, / To realise what friends can be.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>(ii) Complete the sentence with the most suitable option. These lines tell us that the speaker is ______. A. helpful B. thoughtful C. cheerful D. hopeful.</summary>
+<p class="nw-a"><b>Ans:</b> B. thoughtful.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>(iii) Fill in the blank with one word. The speaker does not wish to make any ______. She cares for them just as they are.</summary>
+<p class="nw-a"><b>Ans:</b> judgements.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Give one reason why we can say that this poem is a prayer.</summary>
+<p class="nw-a"><b>Ans:</b> Because the poet speaks her wishes as a prayer — she says &quot;May my friendships always be…&quot; and &quot;Let me use my heart to see…&quot; — asking (praying) for the ability to be a good friend.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Why does the speaker 'want to do more' for her friend?</summary>
+<p class="nw-a"><b>Ans:</b> Because she feels blessed to have special friends, and she wants to give her very best — more than just sharing their hopes and plans, she wants to make their wishes come true.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Do you think that the speaker knows about the wishes of her friend? How can we say so?</summary>
+<p class="nw-a"><b>Ans:</b> Yes — she says she wants to &quot;share the hopes and plans of friends who care&quot;, which shows she knows their hopes and plans and wishes.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Do you also pray for your friend? What do you wish for? Discuss.</summary>
+<p class="nw-a"><b>Ans:</b> (Discussion — suggested answer.) Yes, I pray for my friend — I wish that my friend stays healthy and happy, does well in studies, and that our friendship always stays strong.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Select the words that are similar to the meaning of being blessed, from: excited, grateful, understood, thankful, relaxed.</summary>
+<p class="nw-a"><b>Ans:</b> grateful, thankful.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>List the qualities: loyal, h e _ _ _ f _ l, k _ _ d, c _ _ i n g, h o _ _ _ t. Now fill in the blanks: 1. My friend is always ______ to me even when I make a mistake. 2. My friend shares things with me. She is very ______. 3. My friend is ______ because he always supports me. 4. My friend never lies. She is an ______ person. 5. My friend and I believe in ______ for each other.</summary>
+<p class="nw-a"><b>Ans:</b> Qualities: loyal, helpful, kind, caring, honest. 1. kind 2. caring (sharing) — &quot;She is very caring.&quot; 3. loyal (supports me) 4. honest 5. loyalty — the sentence &quot;believe in loyalty for each other&quot; uses the noun form of loyal. (Note: blank 2 could also be &quot;helpful&quot;; the five qualities given are loyal, helpful, kind, caring, honest.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Think of any three of your friends. Write three sentences on why you like each one of them.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — write your own sentences about your friends.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>I. What do the two friends purchase and use on the park bench? II. Circle the pictures that show these activities.</summary>
+<p class="nw-a"><b>Ans:</b> I. They purchase a comic book and read it together sitting on a park bench. (From the transcript: Ajay and Dhiraj play at the swings, enjoy slides, take walks in the park, listen to birds, look at trees, go cycling on Saturdays, and eat ice-cream together; &quot;Sometimes they also purchase a comic book, sit on a park bench and read together.&quot;) II. Do in your textbook — picture-circling activity.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>In pairs, act the role of friends speaking about a walk in the park / sharing tiffins at school. Describe how your friendship with your friend started (When? Where? How?) in a short paragraph of about 80 words with a title.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook/classroom — speaking and writing activities about your own friendship.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Quotations about friendship: &quot;A friend in need is a friend indeed.&quot; / &quot;My best friend is the one who brings out the best in me.&quot; What do they mean? Think of an experience that suits a quotation. Find other famous quotations on friendship.</summary>
+<p class="nw-a"><b>Ans:</b> (Discussion.) &quot;A friend in need is a friend indeed&quot; means a true friend is the one who helps you when you are in trouble. &quot;My best friend is the one who brings out the best in me&quot; means a good friend helps you become a better person. Do in your textbook for the experience and the quotation display.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="6|English|Poorvi|5" data-title="A Friend's Prayer (Poem by Jill Wolf)">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Read the sentences: 1. I wish my friend brings idli in her tiffin tomorrow. 2. I hope my friend and I win the race tomorrow. 3. May my friend get well soon. Which of the three sentences is closest to a prayer? Explain.","a":"Sentence 3 — \"May my friend get well soon\" — is closest to a prayer, because it is a sincere wish for someone else's well-being, spoken like a prayer (\"May…\")."},{"q":"What would you pray for your friend? First speak about it and then write it down.","a":"(Personal answer — speak and write your own.) Example: I would pray that my friend stays healthy, happy and succeeds in everything she does."},{"q":"Read the poem silently. Underline the parts you agree with. Share the details in groups and explain why you liked those lines. Which line was underlined by most people in your group?","a":"Do in your textbook/classroom — a group discussion activity. (Many pupils underline \"love my friends the way they are\" and \"To make their wishes come true\".)"},{"q":"Complete the summary of the poem by circling the correct highlighted words.","a":"The poet says a prayer for friendship and friends. She wants that friendship should always be an important part of her complete life. She says that her friendship makes her feel special. She wishes to do the best she can, for her friends. She wants to listen to the wishes of her friends. As a good friend, she prays that she is able to make her friends' wishes come true. She wants her heart to understand what a true friend is. She prays that she loves her friends as they are."},{"q":"1. How does the poet feel about special friends? 2. What does the poet use to realise what friends can be?","a":"1. blessed 2. heart."},{"q":"(i) Complete the sentence with the most suitable option. These lines (\"I want to do much more than share / The hopes and plans of friends who care; / I'll try all that a friend can do / To make their wishes come true.\") tell us that the speaker is ______. A. clever B. caring C. curious D. calm.","a":"B. caring."},{"q":"(ii) How will the speaker make her friends' wishes come true? (by trying hard / by working a lot)","a":"By trying hard (\"I'll try all that a friend can do\")."},{"q":"(iii) Fill in the blank with a suitable word. My friends will feel ______ if their wishes come true.","a":"happy. (Suggested word — any suitable word such as happy/delighted.)"},{"q":"(i) The speaker says that feelings are important to understand friendship. Which line tells us this?","a":"\"Let me use my heart to see, / To realise what friends can be.\""},{"q":"(ii) Complete the sentence with the most suitable option. These lines tell us that the speaker is ______. A. helpful B. thoughtful C. cheerful D. hopeful.","a":"B. thoughtful."},{"q":"(iii) Fill in the blank with one word. The speaker does not wish to make any ______. She cares for them just as they are.","a":"judgements."},{"q":"Give one reason why we can say that this poem is a prayer.","a":"Because the poet speaks her wishes as a prayer — she says \"May my friendships always be…\" and \"Let me use my heart to see…\" — asking (praying) for the ability to be a good friend."},{"q":"Why does the speaker 'want to do more' for her friend?","a":"Because she feels blessed to have special friends, and she wants to give her very best — more than just sharing their hopes and plans, she wants to make their wishes come true."},{"q":"Do you think that the speaker knows about the wishes of her friend? How can we say so?","a":"Yes — she says she wants to \"share the hopes and plans of friends who care\", which shows she knows their hopes and plans and wishes."},{"q":"Do you also pray for your friend? What do you wish for? Discuss.","a":"(Discussion — suggested answer.) Yes, I pray for my friend — I wish that my friend stays healthy and happy, does well in studies, and that our friendship always stays strong."},{"q":"Select the words that are similar to the meaning of being blessed, from: excited, grateful, understood, thankful, relaxed.","a":"grateful, thankful."},{"q":"List the qualities: loyal, h e _ _ _ f _ l, k _ _ d, c _ _ i n g, h o _ _ _ t. Now fill in the blanks: 1. My friend is always ______ to me even when I make a mistake. 2. My friend shares things with me. She is very ______. 3. My friend is ______ because he always supports me. 4. My friend never lies. She is an ______ person. 5. My friend and I believe in ______ for each other.","a":"Qualities: loyal, helpful, kind, caring, honest. 1. kind 2. caring (sharing) — \"She is very caring.\" 3. loyal (supports me) 4. honest 5. loyalty — the sentence \"believe in loyalty for each other\" uses the noun form of loyal. (Note: blank 2 could also be \"helpful\"; the five qualities given are loyal, helpful, kind, caring, honest.)"},{"q":"Think of any three of your friends. Write three sentences on why you like each one of them.","a":"Do in your textbook — write your own sentences about your friends."},{"q":"I. What do the two friends purchase and use on the park bench? II. Circle the pictures that show these activities.","a":"I. They purchase a comic book and read it together sitting on a park bench. (From the transcript: Ajay and Dhiraj play at the swings, enjoy slides, take walks in the park, listen to birds, look at trees, go cycling on Saturdays, and eat ice-cream together; \"Sometimes they also purchase a comic book, sit on a park bench and read together.\") II. Do in your textbook — picture-circling activity."},{"q":"In pairs, act the role of friends speaking about a walk in the park / sharing tiffins at school. Describe how your friendship with your friend started (When? Where? How?) in a short paragraph of about 80 words with a title.","a":"Do in your textbook/classroom — speaking and writing activities about your own friendship."},{"q":"Quotations about friendship: \"A friend in need is a friend indeed.\" / \"My best friend is the one who brings out the best in me.\" What do they mean? Think of an experience that suits a quotation. Find other famous quotations on friendship.","a":"(Discussion.) \"A friend in need is a friend indeed\" means a true friend is the one who helps you when you are in trouble. \"My best friend is the one who brings out the best in me\" means a good friend helps you become a better person. Do in your textbook for the experience and the quotation display."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">15 of 36 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="15 of 36 chapters in English"><i style="width:42%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="a-different-kind-of-school-prose-where-do-all-the-teachers-go-poem.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 5</span><span class="pager-title">A Different Kind of School (Prose) • Where Do All the Teachers Go? (Poem)</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="the-monkey-and-the-crocodile.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 6</span><span class="pager-title">The Monkey and the Crocodile</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-6/index.html">Back to Class 6 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Rama to the Rescue (from Amar Chitra Katha) — Class 6 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Rama to the Rescue (from Amar Chitra Katha) — Class 6 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-6/index.html">Class 6</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 6 &middot; English &middot; Poorvi</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 3: Rama to the Rescue (from Amar Chitra Katha)</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 36 book questions</p>
+    </div>
+    <div class="chapter-body">
+      <div class="nw-flag hf-stage"><b>Note:</b> This lesson is a picture story (comic) from Amar Chitra Katha: most of the story is told in pictures and speech bubbles that do not come out as text. Where an answer depends on a picture, the file says &quot;Do in your textbook&quot; instead of guessing. The &quot;Let us think and reflect&quot; answers use the dialogue lines printed in the book.</div>
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">A man and his wife were about to go to sleep at night when they heard a noise — somebody was trying to get in. &quot;Ssssh! Listen!&quot; said the wife. The man asked what was the matter; the wife thought the person had got in, because the noise had stopped. A thief had dug his way into the house. The man had a clever plan: when the thief was in the house, his wife would call out softly, then loudly, then very loudly, &quot;Rama!&quot; Rama was the village kotwal (policeman; also called thaanedar). Rama heard his name being called and ran to the house from which he heard it. &quot;Oh, Oh! Some thief has dug his way into this house,&quot; he said. The villagers caught the thief and took him to the kotwal.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>The story is set in a house at night: a man and his wife are about to sleep.</li>
+        <li>They hear someone trying to get in; the wife listens carefully — &quot;Ssssh! Listen!&quot;</li>
+        <li>A thief has dug his way into the house (he wants their money/jewels).</li>
+        <li>The wife calls out &quot;Rama&quot; — softly, then loudly, then very loudly.</li>
+        <li>Rama, the village kotwal, hears his name, runs to the house, and the thief is caught.</li>
+        <li>The kotwal is the policeman of the village; some people call him thaanedar.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (36)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Identify the people in the pictures. How do they help us when we are in trouble?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — picture-based activity (the pictures show helpers such as the police, doctor, firefighter). They help us by rescuing us and keeping us safe.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Choose the correct option to complete the sentence. The word 'rescue' means to ______. 1. make fun of someone 2. save someone 3. ask someone for help.</summary>
+<p class="nw-a"><b>Ans:</b> 2. save someone.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Put a tick mark at the end of the phrases describing those who need to be rescued: 1. A man stuck in a building on fire. 2. A woman buying vegetables in the market. 3. A dog who has hurt its leg. 4. A tree being cut down in a forest.</summary>
+<p class="nw-a"><b>Ans:</b> 1. ✓ (needs rescue) 2. ✗ (does not need rescue) 3. ✓ (needs rescue) 4. ✓ (needs rescue — the tree is in danger).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>The policeman in the story is called the kotwal. Some people call him thaanedar. What do you call a policeman in your language?</summary>
+<p class="nw-a"><b>Ans:</b> (Personal answer — share with your classmates and teacher.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Imagine you are alone at home and you face a problem. Will you solve the problem yourself or wait for someone to help you? How will you deal with the problem? (i) Be worried and give up. (ii) Feel angry that only you have the problem. (iii) Think quickly about ways to solve the problem.</summary>
+<p class="nw-a"><b>Ans:</b> (Discussion — suggested answer.) I would try to solve it myself first, but I would also call an adult for help if needed. The best way is (iii) — think quickly about ways to solve the problem, like the man and his wife did in the story.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Circle the odd one. 1. The characters are: husband, wife, children. 2. Who entered the house? guest, robber, Kotwal.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — the story is told in comic panels; check the pictures. The characters in the story are the husband and the wife (and the thief and the kotwal); the robber is the one who entered the house.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Write whether True or False. 1. The man tells his plan to his wife. 2. The thief wants to know where they kept their jewels.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — these statements refer to the comic panels; read the panels and then mark True or False.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Along with your classmates, call out the name 'Rama' — softly, loudly and very loudly. What do you think will happen next in the story?</summary>
+<p class="nw-a"><b>Ans:</b> Rama, the village kotwal, hears his name being called and runs to the house — that is what happens next in the story.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Match: 1. wonder 2. yard 3. chatter 4. instead 5. closely 6. perhaps.</summary>
+<p class="nw-a"><b>Ans:</b> 1. wonder — (vi) a feeling of surprise. 2. yard — (iii) an area outside a building. 3. chatter — (iv) talk for a long time about unimportant things. 4. instead — (i) in place of someone or something. 5. closely — (ii) carefully. 6. perhaps — (v) maybe.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Fill in the boxes: Main Characters, Other Characters, Setting, Problem, Solution.</summary>
+<p class="nw-a"><b>Ans:</b> Main Characters: the man (husband) and his wife. Other Characters: the thief and Rama, the village kotwal. Setting: the man's house at night. Problem: a thief dug his way into the house while the couple were about to sleep. Solution: the wife called out &quot;Rama&quot; loudly, the kotwal heard his name, ran to the house, and the thief was caught.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>(i) What makes the man say the first line? Man: &quot;What's the matter? What are you looking at?&quot;</summary>
+<p class="nw-a"><b>Ans:</b> His wife is looking and listening intently — she says &quot;Ssssh! Listen!&quot; — so he asks what is the matter.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>(ii) Choose the correct option. The wife says 'Ssssh! Listen!'. What does the word 'Ssssh' mean here? a. sleep B. help C. rest D. be silent.</summary>
+<p class="nw-a"><b>Ans:</b> D. be silent.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>(iii) How can you tell that the wife was listening carefully?</summary>
+<p class="nw-a"><b>Ans:</b> She says &quot;Ssssh! Listen!&quot; and then, &quot;I … I think he has got in … the noise has stopped&quot; — she noticed that the noise had stopped, which shows she was listening carefully.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>(i) Fill in the blank with the correct word from the given lines. The villagers caught the thief and took him to the ______.</summary>
+<p class="nw-a"><b>Ans:</b> kotwal.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>(ii) Choose the correct option. What do the words &quot;Oh, Oh!&quot; show here? A. surprise B. anger C. pain D. happiness.</summary>
+<p class="nw-a"><b>Ans:</b> A. surprise.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>(iii) How can you tell that the kotwal was good at his job?</summary>
+<p class="nw-a"><b>Ans:</b> As soon as he heard his name being called, Rama ran to the house, understood at once that a thief had dug his way in, and the thief was caught.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Give one reason why the man and his wife were not able to fall asleep.</summary>
+<p class="nw-a"><b>Ans:</b> They heard somebody trying to get into the house — a thief had dug his way in.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>What did the thief wish would happen? Did it happen?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — the thief's wish is shown in the comic panels; read them in your textbook and answer.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>How did the man and his wife get help from the kotwal?</summary>
+<p class="nw-a"><b>Ans:</b> The wife called out the kotwal's name, &quot;Rama&quot; — first softly, then loudly, then very loudly. Rama heard his name being called and ran to the house, and the thief was caught.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Do you think cleverness can help us solve our problems? Why do you say so?</summary>
+<p class="nw-a"><b>Ans:</b> (Discussion — suggested answer.) Yes — the man and his wife were not strong enough to fight a thief, but their clever plan (calling the kotwal by name) brought help at once. Quick thinking can solve a problem safely.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>The highlighted words (I'm, It's, They're) have one letter missing in each. What are they? Write the full words with the missing letter.</summary>
+<p class="nw-a"><b>Ans:</b> I'm — I am (missing letter 'a'); It's — It is (missing letter 'i'); They're — They are (missing letter 'a'). The missing letters are marked by an apostrophe (').</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Expand: what's, I'll, I'd, we'll, that's, we're, don't, you'll, must've. Use the contracted form in sentences of your own.</summary>
+<p class="nw-a"><b>Ans:</b> what's — what is; I'll — I will; I'd — I would (also: I had); we'll — we will; that's — that is; we're — we are; don't — do not; you'll — you will; must've — must have. (Example sentences — write your own: &quot;I'll call the kotwal.&quot; / &quot;Don't open the door at night.&quot;)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>The sentences 1–5 refer to actions that ______. (are going on at the time of speaking / happened in the past / will take place in the future)</summary>
+<p class="nw-a"><b>Ans:</b> are going on at the time of speaking. Verbs in the present progressive tense describe what someone is doing at the moment of speaking (am/is/are + verb + -ing).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>1. I ______ in Grade 6. [am + study + ing] 2. My friend ______ a story book. [is + read + ing] 3. We ______ a board game. [are + play + ing] 4. I ______ a new language. [am + learn + ing] 5. The teachers ______ in the staff room. [are + sit + ing] 6. My mother ______ food in the kitchen. [is + cook + ing]</summary>
+<p class="nw-a"><b>Ans:</b> 1. am studying 2. is reading 3. are playing 4. am learning 5. are sitting 6. is cooking.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>Study the picture and fill in the blanks with the present progressive form of verbs. 1. Govind and Anu ______ football. 2. Pema ______ flowers. 3. Anil ______ the score card. 4. The mother ______ a book. 5. The dog ______ to catch the ball. 6. The birds ______ in the sky.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — this exercise is based on a picture; match each verb to what the person/animal is doing in the picture.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>Complete the table: (i) I'd better listen closely. — How does he listen? — closely. (ii) When he's in the house, I'll call out softly to him. — How does she call out? (iii) Then I'll call out very loudly… — How does she call out?</summary>
+<p class="nw-a"><b>Ans:</b> (ii) softly (iii) very loudly. Words that give more information about the verb, such as how, when, where, etc. are called adverbs.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>Fill in the blanks with suitable adverbs (warmly, gracefully, smoothly, beautifully, funnily, quickly, hurriedly — two extra words). 1. He solved the mathematics problem ______. 2. The car moved ______ along the highway. 3. The musician played the guitar ______. 4. Shobha danced ______. 5. Rohit left the house ______.</summary>
+<p class="nw-a"><b>Ans:</b> (Suggested answers — more than one adverb can fit.) 1. quickly (or smoothly) 2. smoothly 3. beautifully 4. gracefully 5. hurriedly.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>Fill in the blanks (honestly, brightly, peacefully, sweetly, angrily, slowly, tirelessly — two extra words). Once upon a time in a small forest, animals lived 1. ______. The wise old tortoise moved 2. ______ but always won the race against the proud rabbit. The ants worked 3. ______, gathering food for the winter. The kind-hearted lion ruled the jungle 4.</summary>
+<p class="nw-a"><b>Ans:</b> 1. peacefully 2. slowly 3. tirelessly 4. honestly 5. sweetly.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>(i) Sentence 1. &quot;Oh, hum! What a hard day it has been!&quot; expresses a feeling of ______. (tiredness/joy) (ii) Sentence 2. &quot;Ah, at last, they've stopped their chatter!&quot; expresses a feeling of ______. (wonder/relief) (iii) Sentences 3. and 4. ask ______. (answers/questions)</summary>
+<p class="nw-a"><b>Ans:</b> (i) tiredness (ii) relief (iii) questions.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>Punctuate the following sentences and write whether they are exclamatory or interrogative sentences. 1. Wow, what an intelligent man he is 2. Oh how big the hole is 3. Do you like to read comic books 4. What is your favourite story</summary>
+<p class="nw-a"><b>Ans:</b> 1. &quot;Wow, what an intelligent man he is!&quot; — exclamatory. 2. &quot;Oh, how big the hole is!&quot; — exclamatory. 3. &quot;Do you like to read comic books?&quot; — interrogative. 4. &quot;What is your favourite story?&quot; — interrogative. Sentences that express a strong feeling are called exclamatory sentences (!). Sentences that ask questions are called interrogative sentences (?).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>Fill in the blanks with only one word that you hear. The security guard announced that 1. ______ has been happening in that area. He advised everyone to stay safe and the kids to tell the 2. ______ as soon as they find anything different. They should not forget that 3. ______ is the main thing. He asked them to call 4. ______ when they need immediate help.</summary>
+<p class="nw-a"><b>Ans:</b> 1. robbery 2. adults 3. safety 4. 100. (From the transcript: &quot;There are reports of robbery in our locality… Children, you must inform any suspicious activity to adults immediately… Always remember that safety is important. Dial 100 in case of emergency.&quot;)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>Listen to your teacher pronounce the contractions and repeat: I'll, it's, don't, I'm, I'd, he's, that's, we'll, they're, you're, we're, what's; can't, won't, I've, wouldn't, shouldn't, didn't.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook/classroom — a pronunciation activity. Remember: we use the contracted form of the verbs while speaking and the expanded form while writing.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>Why is it important for people to keep their house and themselves safe? Tick the suitable reasons. (i) To be safe from injury (ii) To keep family members and pets safe (iii) To stop accidents from happening (iv) To make sure they visit the doctor regularly (v) To stop robbery (vi) To pay the electricity bill (vii) To save money.</summary>
+<p class="nw-a"><b>Ans:</b> Suitable reasons: (i), (ii), (iii), (v). Not suitable: (iv) visiting the doctor, (vi) paying the electricity bill, (vii) saving money — these are not about safety from danger/robbery.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q34</span>The next day, the neighbour asked the man about what had happened. As the man, tell the neighbour what had happened in your own words (when, where, what, how, why).</summary>
+<p class="nw-a"><b>Ans:</b> (Model paragraph — write your own.) &quot;My wife and I were about to go to sleep last night when we heard someone trying to get into our house. A thief had dug his way in. We did not want to fight him, so my wife called out 'Rama' — softly, then loudly, then very loudly. Rama, our village kotwal, heard his name and ran to our house at once. He caught the thief and the villagers took him away. We called the kotwal because he is the policeman who keeps our village safe.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q35</span>Who will you call if you see fire / see someone getting hurt / see a wounded animal / see someone suspicious / find a lost child / you get lost?</summary>
+<p class="nw-a"><b>Ans:</b> (Discuss with your teacher or parents; general safety guidance.) Fire — fire brigade (101); someone hurt — ambulance (108/112); wounded animal — a veterinary doctor or animal helpline; someone suspicious — police (100/112); lost child — police (100/112, child helpline 1098); if you get lost — your parents, or the police (100/112). In India, 112 is the single emergency number.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q36</span>Find the right path for the kotwal to catch the thief.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — this is a maze (picture) activity.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="6|English|Poorvi|3" data-title="Rama to the Rescue (from Amar Chitra Katha)">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Identify the people in the pictures. How do they help us when we are in trouble?","a":"Do in your textbook — picture-based activity (the pictures show helpers such as the police, doctor, firefighter). They help us by rescuing us and keeping us safe."},{"q":"Choose the correct option to complete the sentence. The word 'rescue' means to ______. 1. make fun of someone 2. save someone 3. ask someone for help.","a":"2. save someone."},{"q":"Put a tick mark at the end of the phrases describing those who need to be rescued: 1. A man stuck in a building on fire. 2. A woman buying vegetables in the market. 3. A dog who has hurt its leg. 4. A tree being cut down in a forest.","a":"1. ✓ (needs rescue) 2. ✗ (does not need rescue) 3. ✓ (needs rescue) 4. ✓ (needs rescue — the tree is in danger)."},{"q":"The policeman in the story is called the kotwal. Some people call him thaanedar. What do you call a policeman in your language?","a":"(Personal answer — share with your classmates and teacher.)"},{"q":"Imagine you are alone at home and you face a problem. Will you solve the problem yourself or wait for someone to help you? How will you deal with the problem? (i) Be worried and give up. (ii) Feel angry that only you have the problem. (iii) Think quickly about ways to solve the problem.","a":"(Discussion — suggested answer.) I would try to solve it myself first, but I would also call an adult for help if needed. The best way is (iii) — think quickly about ways to solve the problem, like the man and his wife did in the story."},{"q":"Circle the odd one. 1. The characters are: husband, wife, children. 2. Who entered the house? guest, robber, Kotwal.","a":"Do in your textbook — the story is told in comic panels; check the pictures. The characters in the story are the husband and the wife (and the thief and the kotwal); the robber is the one who entered the house."},{"q":"Write whether True or False. 1. The man tells his plan to his wife. 2. The thief wants to know where they kept their jewels.","a":"Do in your textbook — these statements refer to the comic panels; read the panels and then mark True or False."},{"q":"Along with your classmates, call out the name 'Rama' — softly, loudly and very loudly. What do you think will happen next in the story?","a":"Rama, the village kotwal, hears his name being called and runs to the house — that is what happens next in the story."},{"q":"Match: 1. wonder 2. yard 3. chatter 4. instead 5. closely 6. perhaps.","a":"1. wonder — (vi) a feeling of surprise. 2. yard — (iii) an area outside a building. 3. chatter — (iv) talk for a long time about unimportant things. 4. instead — (i) in place of someone or something. 5. closely — (ii) carefully. 6. perhaps — (v) maybe."},{"q":"Fill in the boxes: Main Characters, Other Characters, Setting, Problem, Solution.","a":"Main Characters: the man (husband) and his wife. Other Characters: the thief and Rama, the village kotwal. Setting: the man's house at night. Problem: a thief dug his way into the house while the couple were about to sleep. Solution: the wife called out \"Rama\" loudly, the kotwal heard his name, ran to the house, and the thief was caught."},{"q":"(i) What makes the man say the first line? Man: \"What's the matter? What are you looking at?\"","a":"His wife is looking and listening intently — she says \"Ssssh! Listen!\" — so he asks what is the matter."},{"q":"(ii) Choose the correct option. The wife says 'Ssssh! Listen!'. What does the word 'Ssssh' mean here? a. sleep B. help C. rest D. be silent.","a":"D. be silent."},{"q":"(iii) How can you tell that the wife was listening carefully?","a":"She says \"Ssssh! Listen!\" and then, \"I … I think he has got in … the noise has stopped\" — she noticed that the noise had stopped, which shows she was listening carefully."},{"q":"(i) Fill in the blank with the correct word from the given lines. The villagers caught the thief and took him to the ______.","a":"kotwal."},{"q":"(ii) Choose the correct option. What do the words \"Oh, Oh!\" show here? A. surprise B. anger C. pain D. happiness.","a":"A. surprise."},{"q":"(iii) How can you tell that the kotwal was good at his job?","a":"As soon as he heard his name being called, Rama ran to the house, understood at once that a thief had dug his way in, and the thief was caught."},{"q":"Give one reason why the man and his wife were not able to fall asleep.","a":"They heard somebody trying to get into the house — a thief had dug his way in."},{"q":"What did the thief wish would happen? Did it happen?","a":"Do in your textbook — the thief's wish is shown in the comic panels; read them in your textbook and answer."},{"q":"How did the man and his wife get help from the kotwal?","a":"The wife called out the kotwal's name, \"Rama\" — first softly, then loudly, then very loudly. Rama heard his name being called and ran to the house, and the thief was caught."},{"q":"Do you think cleverness can help us solve our problems? Why do you say so?","a":"(Discussion — suggested answer.) Yes — the man and his wife were not strong enough to fight a thief, but their clever plan (calling the kotwal by name) brought help at once. Quick thinking can solve a problem safely."},{"q":"The highlighted words (I'm, It's, They're) have one letter missing in each. What are they? Write the full words with the missing letter.","a":"I'm — I am (missing letter 'a'); It's — It is (missing letter 'i'); They're — They are (missing letter 'a'). The missing letters are marked by an apostrophe (')."},{"q":"Expand: what's, I'll, I'd, we'll, that's, we're, don't, you'll, must've. Use the contracted form in sentences of your own.","a":"what's — what is; I'll — I will; I'd — I would (also: I had); we'll — we will; that's — that is; we're — we are; don't — do not; you'll — you will; must've — must have. (Example sentences — write your own: \"I'll call the kotwal.\" / \"Don't open the door at night.\")"},{"q":"The sentences 1–5 refer to actions that ______. (are going on at the time of speaking / happened in the past / will take place in the future)","a":"are going on at the time of speaking. Verbs in the present progressive tense describe what someone is doing at the moment of speaking (am/is/are + verb + -ing)."},{"q":"1. I ______ in Grade 6. [am + study + ing] 2. My friend ______ a story book. [is + read + ing] 3. We ______ a board game. [are + play + ing] 4. I ______ a new language. [am + learn + ing] 5. The teachers ______ in the staff room. [are + sit + ing] 6. My mother ______ food in the kitchen. [is + cook + ing]","a":"1. am studying 2. is reading 3. are playing 4. am learning 5. are sitting 6. is cooking."},{"q":"Study the picture and fill in the blanks with the present progressive form of verbs. 1. Govind and Anu ______ football. 2. Pema ______ flowers. 3. Anil ______ the score card. 4. The mother ______ a book. 5. The dog ______ to catch the ball. 6. The birds ______ in the sky.","a":"Do in your textbook — this exercise is based on a picture; match each verb to what the person/animal is doing in the picture."},{"q":"Complete the table: (i) I'd better listen closely. — How does he listen? — closely. (ii) When he's in the house, I'll call out softly to him. — How does she call out? (iii) Then I'll call out very loudly… — How does she call out?","a":"(ii) softly (iii) very loudly. Words that give more information about the verb, such as how, when, where, etc. are called adverbs."},{"q":"Fill in the blanks with suitable adverbs (warmly, gracefully, smoothly, beautifully, funnily, quickly, hurriedly — two extra words). 1. He solved the mathematics problem ______. 2. The car moved ______ along the highway. 3. The musician played the guitar ______. 4. Shobha danced ______. 5. Rohit left the house ______.","a":"(Suggested answers — more than one adverb can fit.) 1. quickly (or smoothly) 2. smoothly 3. beautifully 4. gracefully 5. hurriedly."},{"q":"Fill in the blanks (honestly, brightly, peacefully, sweetly, angrily, slowly, tirelessly — two extra words). Once upon a time in a small forest, animals lived 1. ______. The wise old tortoise moved 2. ______ but always won the race against the proud rabbit. The ants worked 3. ______, gathering food for the winter. The kind-hearted lion ruled the jungle 4.","a":"1. peacefully 2. slowly 3. tirelessly 4. honestly 5. sweetly."},{"q":"(i) Sentence 1. \"Oh, hum! What a hard day it has been!\" expresses a feeling of ______. (tiredness/joy) (ii) Sentence 2. \"Ah, at last, they've stopped their chatter!\" expresses a feeling of ______. (wonder/relief) (iii) Sentences 3. and 4. ask ______. (answers/questions)","a":"(i) tiredness (ii) relief (iii) questions."},{"q":"Punctuate the following sentences and write whether they are exclamatory or interrogative sentences. 1. Wow, what an intelligent man he is 2. Oh how big the hole is 3. Do you like to read comic books 4. What is your favourite story","a":"1. \"Wow, what an intelligent man he is!\" — exclamatory. 2. \"Oh, how big the hole is!\" — exclamatory. 3. \"Do you like to read comic books?\" — interrogative. 4. \"What is your favourite story?\" — interrogative. Sentences that express a strong feeling are called exclamatory sentences (!). Sentences that ask questions are called interrogative sentences (?)."},{"q":"Fill in the blanks with only one word that you hear. The security guard announced that 1. ______ has been happening in that area. He advised everyone to stay safe and the kids to tell the 2. ______ as soon as they find anything different. They should not forget that 3. ______ is the main thing. He asked them to call 4. ______ when they need immediate help.","a":"1. robbery 2. adults 3. safety 4. 100. (From the transcript: \"There are reports of robbery in our locality… Children, you must inform any suspicious activity to adults immediately… Always remember that safety is important. Dial 100 in case of emergency.\")"},{"q":"Listen to your teacher pronounce the contractions and repeat: I'll, it's, don't, I'm, I'd, he's, that's, we'll, they're, you're, we're, what's; can't, won't, I've, wouldn't, shouldn't, didn't.","a":"Do in your textbook/classroom — a pronunciation activity. Remember: we use the contracted form of the verbs while speaking and the expanded form while writing."},{"q":"Why is it important for people to keep their house and themselves safe? Tick the suitable reasons. (i) To be safe from injury (ii) To keep family members and pets safe (iii) To stop accidents from happening (iv) To make sure they visit the doctor regularly (v) To stop robbery (vi) To pay the electricity bill (vii) To save money.","a":"Suitable reasons: (i), (ii), (iii), (v). Not suitable: (iv) visiting the doctor, (vi) paying the electricity bill, (vii) saving money — these are not about safety from danger/robbery."},{"q":"The next day, the neighbour asked the man about what had happened. As the man, tell the neighbour what had happened in your own words (when, where, what, how, why).","a":"(Model paragraph — write your own.) \"My wife and I were about to go to sleep last night when we heard someone trying to get into our house. A thief had dug his way in. We did not want to fight him, so my wife called out 'Rama' — softly, then loudly, then very loudly. Rama, our village kotwal, heard his name and ran to our house at once. He caught the thief and the villagers took him away. We called the kotwal because he is the policeman who keeps our village safe.\""},{"q":"Who will you call if you see fire / see someone getting hurt / see a wounded animal / see someone suspicious / find a lost child / you get lost?","a":"(Discuss with your teacher or parents; general safety guidance.) Fire — fire brigade (101); someone hurt — ambulance (108/112); wounded animal — a veterinary doctor or animal helpline; someone suspicious — police (100/112); lost child — police (100/112, child helpline 1098); if you get lost — your parents, or the police (100/112). In India, 112 is the single emergency number."},{"q":"Find the right path for the kotwal to catch the thief.","a":"Do in your textbook — this is a maze (picture) activity."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">9 of 36 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="9 of 36 chapters in English"><i style="width:25%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="taro-s-reward-prose-the-quarrel-poem.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 3</span><span class="pager-title">Taro's Reward (Prose) • The Quarrel (Poem)</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="the-old-clock-shop.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 4</span><span class="pager-title">The Old-Clock Shop</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-6/index.html">Back to Class 6 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

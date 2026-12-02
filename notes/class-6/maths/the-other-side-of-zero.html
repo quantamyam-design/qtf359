@@ -1,0 +1,332 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="The Other Side of Zero — Class 6 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>The Other Side of Zero — Class 6 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-6/index.html">Class 6</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 6 &middot; Maths &middot; Ganita Prakash</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 10: The Other Side of Zero</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 41 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">10.1 Bela's Building of Fun. A building has floors above and below the ground floor. Entry is at the ground floor, called the Welcome Hall — Floor 0. Floors above are +1 (Food Court), +2 (Art Centre), +3 (Book Store); floors below are −1 (Toy Store), −2 (Video Game). A number with a '+' sign is called a positive number; with a '−' sign, a negative number. Together with 0 they are called integers. Moving in the lift is addition: starting at Floor +2 and pressing −3 gives (+2) + (−3) = −1 (Toy Store). The inverse (opposite) of a number undoes it: the inverse of +4 is −4, of −3 is +3, of 0 is 0. Comparing integers: a number further down (more negative) is smaller.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Integers = …, −3, −2, −1, 0, +1, +2, +3, … Positive numbers have a '+' sign, negative numbers a '−' sign, and 0 is neither.</li>
+        <li>On the number line, the number on the right is greater. Any positive number &gt; 0 &gt; any negative number.</li>
+        <li>The further left (more negative) a number is, the smaller it is: −7 &lt; −3 &lt; −1.</li>
+        <li>Addition: same signs → add and keep the sign; different signs → subtract the smaller magnitude from the larger and keep the sign of the larger.</li>
+        <li>Subtraction: a − b = a + (inverse of b). Subtracting a negative = adding the positive: 7 − (−7) = 14.</li>
+        <li>Zero pair: (+1) + (−1) = 0. Inverse of a number: the number with the opposite sign; inverse of 0 is 0.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (41)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>You start from Floor +2 and press −3 in the lift. Where will you reach? Write an expression for this movement.</summary>
+<p class="nw-a"><b>Ans:</b> (+2) + (−3) = −1 — the Toy Store.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Evaluate: (a) (+1) + (+4) (b) (+4) + (+1) (c) (+4) + (−3) (d) (−1) + (+2) (e) (−1) + (+1) (f) 0 + (+2) (g) 0 + (−2).</summary>
+<p class="nw-a"><b>Ans:</b> (a) +5 (b) +5 (c) +1 (d) +1 (e) 0 (f) +2 (g) −2.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Starting from different floors, find the movements required to reach Floor −5. E.g. (+2) + (−7) = −5. Find more.</summary>
+<p class="nw-a"><b>Ans:</b> (+1) + (−6) = −5; (−2) + (−3) = −5; 0 + (−5) = −5. Try more. Q. Evaluate by combining button presses: (a) (+1) + (+4) (b) (+4) + (+1) (c) (+4) + (−3) + (−2) (d) (−1) + (+2) + (−3). A. (a) +5 (b) +5 (c) −1 (d) −2. Q. Write the inverses of: +4, −4, −3, 0, +2, −1. A. Inverse of +4 = −4; of −4 = +4; of −3 = +3; of 0 = 0; of +2 = −2; of −1 = +1. Q. Connect the inverses: (+5), (−7), (−8), (+9) with (−9), (+8), (−5), (+7). A. +5 ↔ −5; −7 ↔ +7; −8 ↔ +8; +9 ↔ −9. Q. Who is on the lowest floor?</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Compare using &lt; or &gt;: (a) (−2) ___ +5 (b) (−5) ___ +4 (c) (−5) ___ −3 (d) +6 ___ −6 (e) 0 ___ −4 (f) 0 ___ +4.</summary>
+<p class="nw-a"><b>Ans:</b> (a) (−2) &lt; +5 (b) (−5) &lt; +4 (c) (−5) &lt; −3 (d) +6 &gt; −6 (e) 0 &gt; −4 (f) 0 &lt; +4.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Compare: (a) (−10) ___ (−12) (b) +17 ___ (−10) (c) 0 ___ (−20) (d) +9 ___ (−9) (e) (−25) ___ (−7) (f) +15 ___ (−17).</summary>
+<p class="nw-a"><b>Ans:</b> (a) (−10) &gt; (−12) (b) +17 &gt; (−10) (c) 0 &gt; (−20) (d) +9 &gt; (−9) (e) (−25) &lt; (−7) (f) +15 &gt; (−17).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>If Floor A = −12, Floor D = −1 and Floor E = +1 on the building line, find Floors B, C, F, G and H.</summary>
+<p class="nw-a"><b>Ans:</b> B = −9, C = −6, F = +2, G = +6, H = +11.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Mark these floors on the building line: (a) −7 (b) −4 (c) +3 (d) −10.</summary>
+<p class="nw-a"><b>Ans:</b> (a) P = −7 (b) Q = −4 (c) R = +3 (d) S = −10. Q. Evaluate 15 − 5, 100 − 10 and 74 − 34 as &quot;5 + ? = 15&quot;. A. 15 − 5 = 10 (5 + 10 = 15); 100 − 10 = 90 (10 + 90 = 100); 74 − 34 = 40 (34 + 40 = 74). Q. Complete: (a) (+1) − (+4) (b) 0 − (+2) (c) (+4) − (+1) (d) 0 − (−2) (e) (+4) − (−3) (f) (−4) − (−3) (g) (−1) − (+2) (h) (−2) − (−2) (i) (−1) − (+1) (j) (+3) − (−3). A. (a) −3 (b) −2 (c) +3 (d) +2 (e) +7 (f) −1 (g) −3 (h) 0 (i) −2 (j) +6. Q.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Mark 3 positive and 3 negative numbers on the number line from −10 to 10.</summary>
+<p class="nw-a"><b>Ans:</b> E.g. A = 2, B = 5, C = 8 (positive) and P = −1, Q = −3, R = −7 (negative). Try others.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Write the 3 marked negative numbers in increasing order.</summary>
+<p class="nw-a"><b>Ans:</b> −7 &lt; −3 &lt; −1.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Is 2 &gt; −3? Why? Is −2 &lt; 3? Why?</summary>
+<p class="nw-a"><b>Ans:</b> Yes, 2 &gt; −3 — on the number line 2 is on the right of −3. Yes, −2 &lt; 3, as 3 is on the right of −2.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>What are (i) −5 + 0 (ii) 7 + (−7) (iii) −10 + 20 (iv) 10 − 20 (v) 7 − (−7) (vi) −8 − (−10)?</summary>
+<p class="nw-a"><b>Ans:</b> (i) −5 (ii) 0 (iii) 10 (iv) −10 (v) 14 (vi) 2. Q. Evaluate with unmarked number lines: (a) −125 + (−30) (b) +105 − (−55) (c) +80 − (−150) (d) −99 − (−200). A. (a) −155 (b) 160 (c) 230 (d) 101.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Complete the additions using tokens: (a) (+6) + (+4) (b) (−3) + (−2) (c) (+5) + (−7) (d) (−2) + (+6).</summary>
+<p class="nw-a"><b>Ans:</b> (a) +10 (b) −5 (c) −2 (d) +4.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Cancel the zero pairs in the two sets of tokens. On what floor is the lift attendant in each case? What is the addition statement?</summary>
+<p class="nw-a"><b>Ans:</b> (a) (+3) + (−5) = −2 — attendant is at Floor −2. (b) (+6) + (−3) = +3 — attendant is at Floor +3.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Evaluate the differences using tokens: (a) (+10) − (+7) (b) (−8) − (−4) (c) (−9) − (−4) (d) (+9) − (+12) (e) (−5) − (−7) (f) (−2) − (−6).</summary>
+<p class="nw-a"><b>Ans:</b> (a) +3 (b) (−8) − (−4) = (−8) + (+4) = −4 (c) (−9) − (−4) = (−9) + (+4) = −5 (d) −3 (e) +2 (f) +4.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Complete the subtractions: (a) (−5) − (−7) (b) (+10) − (+13) (c) (−7) − (−9) (d) (+3) − (+8) (e) (−2) − (−7) (f) (+3) − (+15).</summary>
+<p class="nw-a"><b>Ans:</b> (a) +2 (b) −3 (c) +2 (d) −5 (e) +5 (f) −12.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Try to subtract −3 − (+5). How many zero pairs will you have to put in? What is the result?</summary>
+<p class="nw-a"><b>Ans:</b> Result −8. Five zero pairs must be put in.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Evaluate using tokens: (a) (−3) − (+10) (b) (+8) − (−7) (c) (−5) − (+9) (d) (−9) − (+10) (e) (+6) − (−4) (f) (−2) − (+7).</summary>
+<p class="nw-a"><b>Ans:</b> (a) −13 (b) +15 (c) −14 (d) −19 (e) +10 (f) −9.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Start with ₹0. Credits of ₹30, ₹40 and ₹50; debits of ₹40, ₹50 and ₹60. What is your balance?</summary>
+<p class="nw-a"><b>Ans:</b> (+30) + (+40) + (+50) − (40) − (50) − (60) = −₹30.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Start with ₹0. Debits of ₹1, 2, 4, 8, 16, 32, 64 and 128, then a single credit of ₹256. What is your balance?</summary>
+<p class="nw-a"><b>Ans:</b> −(1) − (2) − (4) − (8) − (16) − (32) − (64) − (128) + (256) = ₹1.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>From the geographical cross-section, fill in the heights: A, B, C, D, E, F, G.</summary>
+<p class="nw-a"><b>Ans:</b> Approximate heights: A +1500 m, B −500 m, C +300 m, D −1200 m, E +1200 m, F −200 m, G +100 m.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Which is the highest point? Which is the lowest?</summary>
+<p class="nw-a"><b>Ans:</b> Highest: A. Lowest: D.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Write the points in decreasing and increasing order of height.</summary>
+<p class="nw-a"><b>Ans:</b> Decreasing: A, E, C, G, F, B, D. Increasing: D, B, F, G, C, E, A.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>What is the highest point above sea level on Earth? Its height?</summary>
+<p class="nw-a"><b>Ans:</b> Mount Everest — 8848 m above sea level.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>What is the lowest point with respect to sea level on land or on the ocean floor? Its height?</summary>
+<p class="nw-a"><b>Ans:</b> The Challenger Deep, in the Mariana Trench in the Pacific Ocean — approximately −10994 m.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>Leh in Ladakh in November: match the temperatures with the times of day. (Temperatures: 14°C, 8°C, −2°C, −4°C.)</summary>
+<p class="nw-a"><b>Ans:</b> 14°C at 2:00 p.m.; 8°C at 11:00 a.m.; −2°C at 11:00 p.m.; −4°C at 2:00 a.m.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>Do the calculations for the second grid and find the border sum.</summary>
+<p class="nw-a"><b>Ans:</b> −3, −3, −3, −3 (all four border sums are −3).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>Complete the grids to make the required border sums.</summary>
+<p class="nw-a"><b>Ans:</b> One way (border sum +4): rows −10, 10, 4 / 5, __, −5 / 9, −10, 5. (Border sum −2): 6, 8, −16 / 11, __, −5 / −19, −2, 19. (Border sum −4): 7, −2, −9 / −3, __, −5 / −8, −6, 10. Think of other ways.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>Write all the integers between the given pairs, in increasing order: (a) 0 and −7 (b) −4 and 4 (c) −8 and −15 (d) −30 and −23.</summary>
+<p class="nw-a"><b>Ans:</b> (a) −6, −5, −4, −3, −2, −1 (b) −3, −2, −1, 0, 1, 2, 3 (c) −14, −13, −12, −11, −10, −9 (d) −29, −28, −27, −26, −25, −24.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>Give three numbers such that their sum is −8.</summary>
+<p class="nw-a"><b>Ans:</b> One combination: −5, 7, −10. Think of others.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>Two dice have faces −1, 2, −3, 4, −5, 6. The smallest possible sum is −10 and the largest is 12. Which numbers between −10 and +12 are not possible as sums?</summary>
+<p class="nw-a"><b>Ans:</b> −9, −7, −5, 0, 2, 7, 9, 11.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>Solve these (integer additions in the book's figure).</summary>
+<p class="nw-a"><b>Ans:</b> (As printed in the answer key:) −5, −21, −5, −21 and −5, 5, 5, 21. Do in your textbook with the figure.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>Find the years: (a) From the present year, which year was it 150 years ago? (b) From the present year, which year was it 2200 years ago? (c) What will be the year 320 years after 680 BCE? (Hint: there was no year 0.)</summary>
+<p class="nw-a"><b>Ans:</b> (c) 360 BCE. (For (a) and (b), work from the current year: counting back from the book's year 2024, 150 years ago is 1874 CE, and 2200 years ago is 177 BCE — remember there is no year 0.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>Complete the sequences: (a) (−40), (−34), (−28), (−22), ___, ___, ___ (b) 3, 4, 2, 5, 1, 6, 0, 7, ___, ___, ___ (c) ___, ___, 12, 6, 1, (−3), (−6), ___, ___, ___.</summary>
+<p class="nw-a"><b>Ans:</b> (a) −16, −10, −4 (b) −1, 8, −2 (c) 27, 19, …, −8, −9, −9.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q34</span>Integer cards: (+1), (+7), (+18), (−5), (−2), (−9). Make an expression with value closer to −30. (Example: (+18) + (+1) − (+7) − (−2) = +14.)</summary>
+<p class="nw-a"><b>Ans:</b> One way: (−2) + (−9) − (+18) − (+1) = −30.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q35</span>The sum of two positive integers is always positive, but (positive) − (positive) can be positive or negative. What about (a) (positive) − (negative) (b) (positive) + (negative) (c) (negative) + (negative) (d) (negative) − (negative) (e) (negative) − (positive) (f) (negative) + (positive)?</summary>
+<p class="nw-a"><b>Ans:</b> (a) positive (b) can be positive or negative (c) negative (d) can be positive or negative (e) negative (f) can be positive or negative.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q36</span>A string has 100 tokens arranged in a pattern. What is the value of the string?</summary>
+<p class="nw-a"><b>Ans:</b> 20.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q37</span>Arrange in increasing order: −5, 3, 0, −8, 7.</summary>
+<p class="nw-a"><b>Ans:</b> −8 &lt; −5 &lt; 0 &lt; 3 &lt; 7.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q38</span>Evaluate: (−6) + (+9) − (−4).</summary>
+<p class="nw-a"><b>Ans:</b> (−6) + (+9) = +3; +3 − (−4) = +3 + 4 = 7.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q39</span>The temperature in Srinagar is −3°C and in Delhi it is 12°C. How much colder is Srinagar?</summary>
+<p class="nw-a"><b>Ans:</b> 12 − (−3) = 15°C colder.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q40</span>A submarine is at −120 m and a fish swims 35 m above it. At what height is the fish?</summary>
+<p class="nw-a"><b>Ans:</b> −120 + 35 = −85 m (85 m below sea level).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q41</span>What is the inverse of −11? What is (−11) + 11?</summary>
+<p class="nw-a"><b>Ans:</b> Inverse of −11 is +11. (−11) + 11 = 0 (a zero pair). End of Chapter 10 notes — Ganita Prakash, Class 6.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="6|Maths|Ganita Prakash|10" data-title="The Other Side of Zero">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"You start from Floor +2 and press −3 in the lift. Where will you reach? Write an expression for this movement.","a":"(+2) + (−3) = −1 — the Toy Store."},{"q":"Evaluate: (a) (+1) + (+4) (b) (+4) + (+1) (c) (+4) + (−3) (d) (−1) + (+2) (e) (−1) + (+1) (f) 0 + (+2) (g) 0 + (−2).","a":"(a) +5 (b) +5 (c) +1 (d) +1 (e) 0 (f) +2 (g) −2."},{"q":"Starting from different floors, find the movements required to reach Floor −5. E.g. (+2) + (−7) = −5. Find more.","a":"(+1) + (−6) = −5; (−2) + (−3) = −5; 0 + (−5) = −5. Try more. Q. Evaluate by combining button presses: (a) (+1) + (+4) (b) (+4) + (+1) (c) (+4) + (−3) + (−2) (d) (−1) + (+2) + (−3). A. (a) +5 (b) +5 (c) −1 (d) −2. Q. Write the inverses of: +4, −4, −3, 0, +2, −1. A. Inverse of +4 = −4; of −4 = +4; of −3 = +3; of 0 = 0; of +2 = −2; of −1 = +1. Q. Connect the inverses: (+5), (−7), (−8), (+9) with (−9), (+8), (−5), (+7). A. +5 ↔ −5; −7 ↔ +7; −8 ↔ +8; +9 ↔ −9. Q. Who is on the lowest floor?"},{"q":"Compare using \u003c or >: (a) (−2) ___ +5 (b) (−5) ___ +4 (c) (−5) ___ −3 (d) +6 ___ −6 (e) 0 ___ −4 (f) 0 ___ +4.","a":"(a) (−2) \u003c +5 (b) (−5) \u003c +4 (c) (−5) \u003c −3 (d) +6 > −6 (e) 0 > −4 (f) 0 \u003c +4."},{"q":"Compare: (a) (−10) ___ (−12) (b) +17 ___ (−10) (c) 0 ___ (−20) (d) +9 ___ (−9) (e) (−25) ___ (−7) (f) +15 ___ (−17).","a":"(a) (−10) > (−12) (b) +17 > (−10) (c) 0 > (−20) (d) +9 > (−9) (e) (−25) \u003c (−7) (f) +15 > (−17)."},{"q":"If Floor A = −12, Floor D = −1 and Floor E = +1 on the building line, find Floors B, C, F, G and H.","a":"B = −9, C = −6, F = +2, G = +6, H = +11."},{"q":"Mark these floors on the building line: (a) −7 (b) −4 (c) +3 (d) −10.","a":"(a) P = −7 (b) Q = −4 (c) R = +3 (d) S = −10. Q. Evaluate 15 − 5, 100 − 10 and 74 − 34 as \"5 + ? = 15\". A. 15 − 5 = 10 (5 + 10 = 15); 100 − 10 = 90 (10 + 90 = 100); 74 − 34 = 40 (34 + 40 = 74). Q. Complete: (a) (+1) − (+4) (b) 0 − (+2) (c) (+4) − (+1) (d) 0 − (−2) (e) (+4) − (−3) (f) (−4) − (−3) (g) (−1) − (+2) (h) (−2) − (−2) (i) (−1) − (+1) (j) (+3) − (−3). A. (a) −3 (b) −2 (c) +3 (d) +2 (e) +7 (f) −1 (g) −3 (h) 0 (i) −2 (j) +6. Q."},{"q":"Mark 3 positive and 3 negative numbers on the number line from −10 to 10.","a":"E.g. A = 2, B = 5, C = 8 (positive) and P = −1, Q = −3, R = −7 (negative). Try others."},{"q":"Write the 3 marked negative numbers in increasing order.","a":"−7 \u003c −3 \u003c −1."},{"q":"Is 2 > −3? Why? Is −2 \u003c 3? Why?","a":"Yes, 2 > −3 — on the number line 2 is on the right of −3. Yes, −2 \u003c 3, as 3 is on the right of −2."},{"q":"What are (i) −5 + 0 (ii) 7 + (−7) (iii) −10 + 20 (iv) 10 − 20 (v) 7 − (−7) (vi) −8 − (−10)?","a":"(i) −5 (ii) 0 (iii) 10 (iv) −10 (v) 14 (vi) 2. Q. Evaluate with unmarked number lines: (a) −125 + (−30) (b) +105 − (−55) (c) +80 − (−150) (d) −99 − (−200). A. (a) −155 (b) 160 (c) 230 (d) 101."},{"q":"Complete the additions using tokens: (a) (+6) + (+4) (b) (−3) + (−2) (c) (+5) + (−7) (d) (−2) + (+6).","a":"(a) +10 (b) −5 (c) −2 (d) +4."},{"q":"Cancel the zero pairs in the two sets of tokens. On what floor is the lift attendant in each case? What is the addition statement?","a":"(a) (+3) + (−5) = −2 — attendant is at Floor −2. (b) (+6) + (−3) = +3 — attendant is at Floor +3."},{"q":"Evaluate the differences using tokens: (a) (+10) − (+7) (b) (−8) − (−4) (c) (−9) − (−4) (d) (+9) − (+12) (e) (−5) − (−7) (f) (−2) − (−6).","a":"(a) +3 (b) (−8) − (−4) = (−8) + (+4) = −4 (c) (−9) − (−4) = (−9) + (+4) = −5 (d) −3 (e) +2 (f) +4."},{"q":"Complete the subtractions: (a) (−5) − (−7) (b) (+10) − (+13) (c) (−7) − (−9) (d) (+3) − (+8) (e) (−2) − (−7) (f) (+3) − (+15).","a":"(a) +2 (b) −3 (c) +2 (d) −5 (e) +5 (f) −12."},{"q":"Try to subtract −3 − (+5). How many zero pairs will you have to put in? What is the result?","a":"Result −8. Five zero pairs must be put in."},{"q":"Evaluate using tokens: (a) (−3) − (+10) (b) (+8) − (−7) (c) (−5) − (+9) (d) (−9) − (+10) (e) (+6) − (−4) (f) (−2) − (+7).","a":"(a) −13 (b) +15 (c) −14 (d) −19 (e) +10 (f) −9."},{"q":"Start with ₹0. Credits of ₹30, ₹40 and ₹50; debits of ₹40, ₹50 and ₹60. What is your balance?","a":"(+30) + (+40) + (+50) − (40) − (50) − (60) = −₹30."},{"q":"Start with ₹0. Debits of ₹1, 2, 4, 8, 16, 32, 64 and 128, then a single credit of ₹256. What is your balance?","a":"−(1) − (2) − (4) − (8) − (16) − (32) − (64) − (128) + (256) = ₹1."},{"q":"From the geographical cross-section, fill in the heights: A, B, C, D, E, F, G.","a":"Approximate heights: A +1500 m, B −500 m, C +300 m, D −1200 m, E +1200 m, F −200 m, G +100 m."},{"q":"Which is the highest point? Which is the lowest?","a":"Highest: A. Lowest: D."},{"q":"Write the points in decreasing and increasing order of height.","a":"Decreasing: A, E, C, G, F, B, D. Increasing: D, B, F, G, C, E, A."},{"q":"What is the highest point above sea level on Earth? Its height?","a":"Mount Everest — 8848 m above sea level."},{"q":"What is the lowest point with respect to sea level on land or on the ocean floor? Its height?","a":"The Challenger Deep, in the Mariana Trench in the Pacific Ocean — approximately −10994 m."},{"q":"Leh in Ladakh in November: match the temperatures with the times of day. (Temperatures: 14°C, 8°C, −2°C, −4°C.)","a":"14°C at 2:00 p.m.; 8°C at 11:00 a.m.; −2°C at 11:00 p.m.; −4°C at 2:00 a.m."},{"q":"Do the calculations for the second grid and find the border sum.","a":"−3, −3, −3, −3 (all four border sums are −3)."},{"q":"Complete the grids to make the required border sums.","a":"One way (border sum +4): rows −10, 10, 4 / 5, __, −5 / 9, −10, 5. (Border sum −2): 6, 8, −16 / 11, __, −5 / −19, −2, 19. (Border sum −4): 7, −2, −9 / −3, __, −5 / −8, −6, 10. Think of other ways."},{"q":"Write all the integers between the given pairs, in increasing order: (a) 0 and −7 (b) −4 and 4 (c) −8 and −15 (d) −30 and −23.","a":"(a) −6, −5, −4, −3, −2, −1 (b) −3, −2, −1, 0, 1, 2, 3 (c) −14, −13, −12, −11, −10, −9 (d) −29, −28, −27, −26, −25, −24."},{"q":"Give three numbers such that their sum is −8.","a":"One combination: −5, 7, −10. Think of others."},{"q":"Two dice have faces −1, 2, −3, 4, −5, 6. The smallest possible sum is −10 and the largest is 12. Which numbers between −10 and +12 are not possible as sums?","a":"−9, −7, −5, 0, 2, 7, 9, 11."},{"q":"Solve these (integer additions in the book's figure).","a":"(As printed in the answer key:) −5, −21, −5, −21 and −5, 5, 5, 21. Do in your textbook with the figure."},{"q":"Find the years: (a) From the present year, which year was it 150 years ago? (b) From the present year, which year was it 2200 years ago? (c) What will be the year 320 years after 680 BCE? (Hint: there was no year 0.)","a":"(c) 360 BCE. (For (a) and (b), work from the current year: counting back from the book's year 2024, 150 years ago is 1874 CE, and 2200 years ago is 177 BCE — remember there is no year 0.)"},{"q":"Complete the sequences: (a) (−40), (−34), (−28), (−22), ___, ___, ___ (b) 3, 4, 2, 5, 1, 6, 0, 7, ___, ___, ___ (c) ___, ___, 12, 6, 1, (−3), (−6), ___, ___, ___.","a":"(a) −16, −10, −4 (b) −1, 8, −2 (c) 27, 19, …, −8, −9, −9."},{"q":"Integer cards: (+1), (+7), (+18), (−5), (−2), (−9). Make an expression with value closer to −30. (Example: (+18) + (+1) − (+7) − (−2) = +14.)","a":"One way: (−2) + (−9) − (+18) − (+1) = −30."},{"q":"The sum of two positive integers is always positive, but (positive) − (positive) can be positive or negative. What about (a) (positive) − (negative) (b) (positive) + (negative) (c) (negative) + (negative) (d) (negative) − (negative) (e) (negative) − (positive) (f) (negative) + (positive)?","a":"(a) positive (b) can be positive or negative (c) negative (d) can be positive or negative (e) negative (f) can be positive or negative."},{"q":"A string has 100 tokens arranged in a pattern. What is the value of the string?","a":"20."},{"q":"Arrange in increasing order: −5, 3, 0, −8, 7.","a":"−8 \u003c −5 \u003c 0 \u003c 3 \u003c 7."},{"q":"Evaluate: (−6) + (+9) − (−4).","a":"(−6) + (+9) = +3; +3 − (−4) = +3 + 4 = 7."},{"q":"The temperature in Srinagar is −3°C and in Delhi it is 12°C. How much colder is Srinagar?","a":"12 − (−3) = 15°C colder."},{"q":"A submarine is at −120 m and a fish swims 35 m above it. At what height is the fish?","a":"−120 + 35 = −85 m (85 m below sea level)."},{"q":"What is the inverse of −11? What is (−11) + 11?","a":"Inverse of −11 is +11. (−11) + 11 = 0 (a zero pair). End of Chapter 10 notes — Ganita Prakash, Class 6."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">10 of 10 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="10 of 10 chapters in Maths"><i style="width:100%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="symmetry.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 9</span><span class="pager-title">Symmetry</span></a>
+          <span class="pager-card pager-card--off" style="--i:1" aria-disabled="true"><span class="pager-dir">Next &rarr;</span><span class="pager-title">End of Maths — this is the last chapter</span></span>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-6/index.html">Back to Class 6 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

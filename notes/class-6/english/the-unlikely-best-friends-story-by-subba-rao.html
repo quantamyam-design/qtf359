@@ -1,0 +1,290 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="The Unlikely Best Friends (Story by Subba Rao) — Class 6 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>The Unlikely Best Friends (Story by Subba Rao) — Class 6 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-6/index.html">Class 6</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 6 &middot; English &middot; Poorvi</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 4: The Unlikely Best Friends (Story by Subba Rao)</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 27 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Gajaraj, the elephant, lived in the best booth of the royal stables. The king was fond of him and had ordered that he be well looked after. In spite of royal comforts, Gajaraj was sad because he had no friends. The mahout (elephant trainer) was the only one he ever interacted with. The mahout was kind — he served Gajaraj food and gave him a bath in the elephant pond daily — but he was a good caretaker, not a friend. One late evening, a dog strayed into the stable. Gajaraj could see the visitor was tired and hungry. He pushed some of the food he was munching towards the dog. The dog wagged his tail, thanked him, ate, and fell asleep.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Gajaraj the elephant lived in the royal stables with every comfort, but he was sad because he had no friends.</li>
+        <li>The mahout was a kind caretaker (food, bath) but not a friend.</li>
+        <li>A stray dog (Buntee) came into the stable; Gajaraj shared his food with him and they became friends — they bathed together, played, and Gajaraj gave Buntee a ri</li>
+        <li>The farmer, Buntee's owner, found his lost dog and took him home on a rope.</li>
+        <li>Both friends stopped eating because they missed each other.</li>
+        <li>The farmer understood, untied Buntee, and let him go back to Gajaraj; Buntee licked the farmer's hand in thanks and ran to the stable.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (27)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Friends are an important part of our lives. Why do you think so? What do you do when you are with your friends and how do you feel?</summary>
+<p class="nw-a"><b>Ans:</b> (Discussion — suggested answer.) Friends play with us, share things, help us and make us happy. With my friend I play and I feel happy.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>What can be the meaning of 'unlikely'? Can you think of some unlikely friends?</summary>
+<p class="nw-a"><b>Ans:</b> 'Unlikely' means not expected — friends who seem very different from each other and would not usually be friends. Example: an elephant and a dog (as in this story); a cat and a mouse; a lion and a mouse.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Talk about the things that Gajaraj and Buntee did together.</summary>
+<p class="nw-a"><b>Ans:</b> Gajaraj shared his food with Buntee; Buntee accompanied Gajaraj to the pond for his bath; Gajaraj splashed water playfully on Buntee with his trunk; Gajaraj picked up Buntee with his trunk and placed him on his back for a ride.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Why did the farmer hug Buntee?</summary>
+<p class="nw-a"><b>Ans:</b> Because he had found his lost dog — he had been looking for Buntee ever since he disappeared from his house, and he was glad he found him now.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Do you think Buntee will leave Gajaraj and go home with the farmer?</summary>
+<p class="nw-a"><b>Ans:</b> (Prediction.) Buntee does go home with the farmer at first, but he misses Gajaraj so much that he stops eating, and the farmer lets him return to the stable.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Why did Gajaraj not eat his food?</summary>
+<p class="nw-a"><b>Ans:</b> Because he was sad and missing his friend Buntee, who had been taken away by the farmer.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Who were friends at the end of the story?</summary>
+<p class="nw-a"><b>Ans:</b> Gajaraj and Buntee were friends — and the mahout and the farmer also became friends (&quot;It's not only Gajaraj who has found a friend,&quot; said the mahout, hugging the farmer, &quot;I've also found one.&quot;)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>(i) Complete with one word: mahout : kind : : Gajaraj : ______.</summary>
+<p class="nw-a"><b>Ans:</b> sad.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>(ii) The mahout was a good caretaker because he gave ______ to Gajaraj and a ______ in the pond.</summary>
+<p class="nw-a"><b>Ans:</b> food; bath.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>(iii) What do you think is the difference between a friend and a caretaker?</summary>
+<p class="nw-a"><b>Ans:</b> A caretaker looks after someone's needs — food, bath, shelter — as a duty. A friend plays with you, shares happiness, and is chosen out of love; a friend misses you when you are away.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>(i) The farmer uses the word ______ to refer to the elephant.</summary>
+<p class="nw-a"><b>Ans:</b> friend (&quot;Are you missing your friend?&quot;).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>(ii) How did the farmer know that Buntee was hungry?</summary>
+<p class="nw-a"><b>Ans:</b> Buntee had not touched his food ever since he was brought home — he had gone hungry because he missed Gajaraj.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>(iii) Why did the farmer remove the rope with which he had tied Buntee?</summary>
+<p class="nw-a"><b>Ans:</b> Because Buntee missed his friend Gajaraj so much that he would not eat, and the farmer said, &quot;I cannot see you go hungry. If you miss your friend so much, go to him.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>(iv) Complete with one word: Gajaraj : Buntee : : ______ : farmer.</summary>
+<p class="nw-a"><b>Ans:</b> mahout.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Give two examples to show that Gajaraj was very happy to have a friend.</summary>
+<p class="nw-a"><b>Ans:</b> 1. He pushed some of his food towards the tired, hungry dog. 2. He splashed water playfully on Buntee with his trunk at the pond. (Also: he picked up the dog with his trunk and placed him on his back for a ride; he gave Buntee a joyous swing when he returned.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>How did the mahout come to know that Gajaraj was sad?</summary>
+<p class="nw-a"><b>Ans:</b> Gajaraj's favourite food remained untouched — he did not touch his food that day, that night, or the next day. The mahout felt his tummy and found nothing wrong, so he wondered, &quot;Is he missing his friend, that dog?&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Why do you think Buntee licked the farmer's hand?</summary>
+<p class="nw-a"><b>Ans:</b> To thank the farmer and show affection — the farmer had untied him and let him go back to his friend Gajaraj.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>What was 'unlikely' about the friendship of Gajaraj and Buntee?</summary>
+<p class="nw-a"><b>Ans:</b> An elephant and a dog are very different — huge and tiny, a royal stable animal and a stray dog — yet they became best friends. Such a friendship was not expected.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Fill up the opposites in the puzzle using words from the story (hints: unkind, yelped, awake, relieved, missing, started, appeared, sad, untouched, hate).</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — this is a crossword puzzle; the grid layout cannot be recovered from the text. The opposite pairs from the story are: unkind–kind, sad–happy, appeared–disappeared, hate–love, missing–found, untouched–touched, awake–asleep, started–finished.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Complete the paragraph with some of the words you have used in the puzzle. &quot;My pencil was ______. I was very ______ as it was a gift from my friend. I woke up my elder brother who was ______ on the bed. I told him that my pencil seemed to have ______. He ______ and told me to look under my pillow. I was ______ when I ______ the pencil there.&quot;</summary>
+<p class="nw-a"><b>Ans:</b> My pencil was missing. I was very sad as it was a gift from my friend. I woke up my elder brother who was asleep on the bed. I told him that my pencil seemed to have disappeared. He laughed and told me to look under my pillow. I was relieved when I found the pencil there.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Put the verbs in their correct column: was looking, looked, gave, had ordered, was missing, hated, had followed, noticed, was munching, went, had remained, served, told, asked, felt, touched, had tied, joined, arrived, threw.</summary>
+<p class="nw-a"><b>Ans:</b> Simple Past: looked, gave, hated, noticed, went, served, told, asked, felt, touched, joined, arrived, threw. Past Progressive: was looking, was missing, was munching. Past Perfect: had ordered, had followed, had remained, had tied.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Select the correct form of the verb to complete the passage. The farmer came back and ______ (noticed/was noticing/had noticed) that Buntee was sad. He ______ (tied/was tying/had tied) Buntee with a rope the day before. He ______ (asked/was asking/had asked) Buntee why he was sad.</summary>
+<p class="nw-a"><b>Ans:</b> The farmer came back and noticed that Buntee was sad. He had tied Buntee with a rope the day before. He asked Buntee why he was sad. The farmer felt that Buntee was missing Gajaraj and set him free.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Practise: 'Neither Shikha nor Anuj likes to tell stories.' 'Either Bhavesh or Abha made this painting.'</summary>
+<p class="nw-a"><b>Ans:</b> (Discussion.) 'Neither…nor' is used when both choices are negative — neither Shikha nor Anuj likes telling stories. 'Either…or' is used to choose between two things — either Bhavesh or Abha made the painting (one of them did).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>Use exact words from the story to fill the paragraph: The leopard is a ______ animal but it became a friend of a cow. When the leopard grew up, it left the village. It came in the ______ to meet the cow. The leopard would sit ______ the cow. They also played together. ______ were surprised at their friendship.</summary>
+<p class="nw-a"><b>Ans:</b> The leopard is a wild animal but it became a friend of a cow. It came in the night to meet the cow. The leopard would sit beside the cow. The villagers were surprised at their friendship. (From the transcript: a cow and a leopard from Vadodara in Gujarat became friends; the cow took care of the leopard cub like a mother; the leopard returned at night, sat beside the cow quietly, and they relaxed and played together.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>Number: The leopard stopped coming regularly. / The cow took care of the leopard cub as a mother. (1) / The leopard came to meet the cow at night. / The leopard left the village after growing up.</summary>
+<p class="nw-a"><b>Ans:</b> 1. The cow took care of the leopard cub as a mother. 2. The leopard left the village after growing up. 3. The leopard came to meet the cow at night. 4. The leopard stopped coming regularly.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>Talk to your friend and find out your common likes and dislikes. Tell your classmates about your friend. Write six sentences about your friend (same and different, using same, different, and, but, both, still, like, unlike, neither, nor, either, or).</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook/classroom — a speaking and writing activity about your own friend. (Example starter: &quot;My friend and I both like to play cricket, but I like reading and my friend likes drawing.&quot;)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>1. The story is found in the Jataka tales — find and read another Jataka story. 2. Discuss elephants in Indian culture and today's ecological challenges. 3. Read the news report about Tarra the elephant and Bella the dog.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — research and discussion activities. The book's news report: Tarra the elephant and Bella the dog became friends at an Elephant Sanctuary in the United States. When Bella was injured and kept inside a building for three weeks, Tarra stood outside for three weeks. Finally they met and were very happy.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="6|English|Poorvi|4" data-title="The Unlikely Best Friends (Story by Subba Rao)">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Friends are an important part of our lives. Why do you think so? What do you do when you are with your friends and how do you feel?","a":"(Discussion — suggested answer.) Friends play with us, share things, help us and make us happy. With my friend I play and I feel happy."},{"q":"What can be the meaning of 'unlikely'? Can you think of some unlikely friends?","a":"'Unlikely' means not expected — friends who seem very different from each other and would not usually be friends. Example: an elephant and a dog (as in this story); a cat and a mouse; a lion and a mouse."},{"q":"Talk about the things that Gajaraj and Buntee did together.","a":"Gajaraj shared his food with Buntee; Buntee accompanied Gajaraj to the pond for his bath; Gajaraj splashed water playfully on Buntee with his trunk; Gajaraj picked up Buntee with his trunk and placed him on his back for a ride."},{"q":"Why did the farmer hug Buntee?","a":"Because he had found his lost dog — he had been looking for Buntee ever since he disappeared from his house, and he was glad he found him now."},{"q":"Do you think Buntee will leave Gajaraj and go home with the farmer?","a":"(Prediction.) Buntee does go home with the farmer at first, but he misses Gajaraj so much that he stops eating, and the farmer lets him return to the stable."},{"q":"Why did Gajaraj not eat his food?","a":"Because he was sad and missing his friend Buntee, who had been taken away by the farmer."},{"q":"Who were friends at the end of the story?","a":"Gajaraj and Buntee were friends — and the mahout and the farmer also became friends (\"It's not only Gajaraj who has found a friend,\" said the mahout, hugging the farmer, \"I've also found one.\")"},{"q":"(i) Complete with one word: mahout : kind : : Gajaraj : ______.","a":"sad."},{"q":"(ii) The mahout was a good caretaker because he gave ______ to Gajaraj and a ______ in the pond.","a":"food; bath."},{"q":"(iii) What do you think is the difference between a friend and a caretaker?","a":"A caretaker looks after someone's needs — food, bath, shelter — as a duty. A friend plays with you, shares happiness, and is chosen out of love; a friend misses you when you are away."},{"q":"(i) The farmer uses the word ______ to refer to the elephant.","a":"friend (\"Are you missing your friend?\")."},{"q":"(ii) How did the farmer know that Buntee was hungry?","a":"Buntee had not touched his food ever since he was brought home — he had gone hungry because he missed Gajaraj."},{"q":"(iii) Why did the farmer remove the rope with which he had tied Buntee?","a":"Because Buntee missed his friend Gajaraj so much that he would not eat, and the farmer said, \"I cannot see you go hungry. If you miss your friend so much, go to him.\""},{"q":"(iv) Complete with one word: Gajaraj : Buntee : : ______ : farmer.","a":"mahout."},{"q":"Give two examples to show that Gajaraj was very happy to have a friend.","a":"1. He pushed some of his food towards the tired, hungry dog. 2. He splashed water playfully on Buntee with his trunk at the pond. (Also: he picked up the dog with his trunk and placed him on his back for a ride; he gave Buntee a joyous swing when he returned.)"},{"q":"How did the mahout come to know that Gajaraj was sad?","a":"Gajaraj's favourite food remained untouched — he did not touch his food that day, that night, or the next day. The mahout felt his tummy and found nothing wrong, so he wondered, \"Is he missing his friend, that dog?\""},{"q":"Why do you think Buntee licked the farmer's hand?","a":"To thank the farmer and show affection — the farmer had untied him and let him go back to his friend Gajaraj."},{"q":"What was 'unlikely' about the friendship of Gajaraj and Buntee?","a":"An elephant and a dog are very different — huge and tiny, a royal stable animal and a stray dog — yet they became best friends. Such a friendship was not expected."},{"q":"Fill up the opposites in the puzzle using words from the story (hints: unkind, yelped, awake, relieved, missing, started, appeared, sad, untouched, hate).","a":"Do in your textbook — this is a crossword puzzle; the grid layout cannot be recovered from the text. The opposite pairs from the story are: unkind–kind, sad–happy, appeared–disappeared, hate–love, missing–found, untouched–touched, awake–asleep, started–finished."},{"q":"Complete the paragraph with some of the words you have used in the puzzle. \"My pencil was ______. I was very ______ as it was a gift from my friend. I woke up my elder brother who was ______ on the bed. I told him that my pencil seemed to have ______. He ______ and told me to look under my pillow. I was ______ when I ______ the pencil there.\"","a":"My pencil was missing. I was very sad as it was a gift from my friend. I woke up my elder brother who was asleep on the bed. I told him that my pencil seemed to have disappeared. He laughed and told me to look under my pillow. I was relieved when I found the pencil there."},{"q":"Put the verbs in their correct column: was looking, looked, gave, had ordered, was missing, hated, had followed, noticed, was munching, went, had remained, served, told, asked, felt, touched, had tied, joined, arrived, threw.","a":"Simple Past: looked, gave, hated, noticed, went, served, told, asked, felt, touched, joined, arrived, threw. Past Progressive: was looking, was missing, was munching. Past Perfect: had ordered, had followed, had remained, had tied."},{"q":"Select the correct form of the verb to complete the passage. The farmer came back and ______ (noticed/was noticing/had noticed) that Buntee was sad. He ______ (tied/was tying/had tied) Buntee with a rope the day before. He ______ (asked/was asking/had asked) Buntee why he was sad.","a":"The farmer came back and noticed that Buntee was sad. He had tied Buntee with a rope the day before. He asked Buntee why he was sad. The farmer felt that Buntee was missing Gajaraj and set him free."},{"q":"Practise: 'Neither Shikha nor Anuj likes to tell stories.' 'Either Bhavesh or Abha made this painting.'","a":"(Discussion.) 'Neither…nor' is used when both choices are negative — neither Shikha nor Anuj likes telling stories. 'Either…or' is used to choose between two things — either Bhavesh or Abha made the painting (one of them did)."},{"q":"Use exact words from the story to fill the paragraph: The leopard is a ______ animal but it became a friend of a cow. When the leopard grew up, it left the village. It came in the ______ to meet the cow. The leopard would sit ______ the cow. They also played together. ______ were surprised at their friendship.","a":"The leopard is a wild animal but it became a friend of a cow. It came in the night to meet the cow. The leopard would sit beside the cow. The villagers were surprised at their friendship. (From the transcript: a cow and a leopard from Vadodara in Gujarat became friends; the cow took care of the leopard cub like a mother; the leopard returned at night, sat beside the cow quietly, and they relaxed and played together.)"},{"q":"Number: The leopard stopped coming regularly. / The cow took care of the leopard cub as a mother. (1) / The leopard came to meet the cow at night. / The leopard left the village after growing up.","a":"1. The cow took care of the leopard cub as a mother. 2. The leopard left the village after growing up. 3. The leopard came to meet the cow at night. 4. The leopard stopped coming regularly."},{"q":"Talk to your friend and find out your common likes and dislikes. Tell your classmates about your friend. Write six sentences about your friend (same and different, using same, different, and, but, both, still, like, unlike, neither, nor, either, or).","a":"Do in your textbook/classroom — a speaking and writing activity about your own friend. (Example starter: \"My friend and I both like to play cricket, but I like reading and my friend likes drawing.\")"},{"q":"1. The story is found in the Jataka tales — find and read another Jataka story. 2. Discuss elephants in Indian culture and today's ecological challenges. 3. Read the news report about Tarra the elephant and Bella the dog.","a":"Do in your textbook — research and discussion activities. The book's news report: Tarra the elephant and Bella the dog became friends at an Elephant Sanctuary in the United States. When Bella was injured and kept inside a building for three weeks, Tarra stood outside for three weeks. Finally they met and were very happy."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">12 of 36 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="12 of 36 chapters in English"><i style="width:33%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="an-indian-american-woman-in-space-kalpana-chawla-prose-beauty-poem.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 4</span><span class="pager-title">An Indian–American Woman in Space: Kalpana Chawla (Prose) • Beauty (Poem)</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="tansen.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 5</span><span class="pager-title">Tansen</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-6/index.html">Back to Class 6 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

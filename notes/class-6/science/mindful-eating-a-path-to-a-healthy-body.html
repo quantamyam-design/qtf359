@@ -1,0 +1,263 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Mindful Eating: A Path to a Healthy Body — Class 6 Science notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Mindful Eating: A Path to a Healthy Body — Class 6 Science — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-6/index.html">Class 6</a><span aria-hidden="true">/</span>
+    <span>Science</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 6 &middot; Science &middot; Curiosity</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 3: Mindful Eating: A Path to a Healthy Body</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 18 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">People across India eat diverse types of food, containing various food components. Food choices vary with the crops grown in a region, taste preferences, culture and traditions. Culinary practices have changed over time — there is a significant difference between traditional and modern methods of cooking. Traditional cooking used earthen pots, slow cooking and fresh, local ingredients; modern cooking often uses pressure cookers, microwaves, packaged and processed foods. Why do we need food? Food provides us energy, supports growth, repairs our bodies and protects us from diseases. Nutrients in food. The major nutrients are carbohydrates, fats, proteins, vitamins and minerals.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Food gives energy, growth, repair and protection from disease.</li>
+        <li>Carbohydrates + fats = energy-giving; proteins = body-building; vitamins + minerals = protective; roughage + water = needed for digestion and body functions.</li>
+        <li>Balanced diet = all nutrients in the right amounts + roughage + water.</li>
+        <li>Iodine test: starch + iodine → blue-black. Protein test: copper sulfate + caustic soda → violet. Fat test: oily translucent spot on paper.</li>
+        <li>Not all delicious foods are healthy (biscuits, noodles, white bread lack fibre and nutrients); not all nutritious foods are enjoyable — but mindful eating means</li>
+        <li>Traditional cooking: fresh, local, slow-cooked. Modern cooking: fast, packaged, processed — often less fibre and more salt/sugar/fat.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (18)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Pick the odd one out and give reasons: (i) Jowar, Bajra, Ragi, Chana (ii) Kidney beans, Green gram, Soya bean, Rice.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) (i) Chana is the odd one out — jowar, bajra and ragi are millets (cereals/carbohydrates), while chana is a pulse (protein-rich). (ii) Rice is the odd one out — kidney beans, green gram and soya bean are pulses/legumes (protein-rich), while rice is a cereal (carbohydrate-rich).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Discuss traditional versus modern culinary practices in India.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) Traditional practices: cooking with fresh, seasonal, local ingredients in earthen or metal pots, slow cooking, grinding spices at home, eating together as a family. Modern practices: pressure cookers, microwaves, ready-to-eat and packaged foods, eating out, fast food. Traditional methods often keep more nutrients and fibre; modern methods save time but may add more salt, sugar, fat and preservatives.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>A teacher says good food may act as medicine. Ravi is curious. List at least two questions he can ask.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter — sample questions.) (1) Which foods help fight diseases, and how? (2) Can eating the right food cure a deficiency disease like scurvy or anaemia? (3) Why does the doctor give Vitamin D with calcium for a broken bone?</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Not all delicious foods are necessarily healthy, while not all nutritious foods are always enjoyable. Share your thoughts with examples.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) Biscuits, noodles, white bread and fried snacks taste delicious but are low in fibre and nutrients and can cause stomach ache and constipation. Green vegetables, millets and fruits are very nutritious but some children do not enjoy their taste. Mindful eating means enjoying tasty food in moderation and including nutritious foods every day.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Medu does not eat vegetables but enjoys biscuits, noodles and white bread. He often has stomach ache and constipation. What changes should he make in his diet?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) Medu's diet lacks dietary fibre (roughage) and nutrients. He should eat vegetables, fruits and whole grains (which give fibre), drink enough water, and eat fewer biscuits, noodles and white bread. Fibre helps digestion and prevents constipation.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Reshma had trouble seeing in dim light. The doctor prescribed a vitamin supplement and advised certain foods. (i) Which deficiency disease? (ii) Which food component may be lacking? (iii) Suggest four foods.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) (i) Night blindness (loss of vision). (ii) Vitamin A is lacking. (iii) Papaya, carrot, mango and milk (also: green leafy vegetables, eggs, fish).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>You are given (i) canned fruit juice (ii) fresh fruit juice (iii) fresh fruit. Which would you prefer and why?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) Fresh fruit — it gives all the nutrients plus dietary fibre, with no added sugar or preservatives. Fresh fruit juice is next best, but it loses fibre. Canned fruit juice is the least preferred because it may have added sugar and preservatives and the least fibre.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Gourav got a fracture. The doctor gave calcium tablets, and on the second visit Vitamin D syrup along with calcium. (i) Why calcium tablets? (ii) Why Vitamin D syrup with calcium on the second visit? (iii) What question arises in your mind?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) (i) Calcium keeps bones and teeth healthy and is needed to heal the fractured bone. (ii) Vitamin D helps the body absorb calcium, so it makes the calcium tablets work better. (iii) Sample question: Why was Vitamin D not given on the first visit? Or: Can sunlight alone give enough Vitamin D?</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Sugar is a carbohydrate. It is tested with iodine solution but does not change to blue-black. What can be a possible reason?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) Iodine turns blue-black only with starch, not with all carbohydrates. Sugar is a carbohydrate but it is not starch, so the colour does not change.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>What do you think of Raman's statement, &quot;All starches are carbohydrates but not all carbohydrates are starches&quot;? Describe an activity to test your answer.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) The statement is correct. Activity: take samples of a starchy food (potato/rice) and a sugary food (sugar/glucose) and add a few drops of iodine solution to each. The starchy food turns blue-black, but the sugar does not — showing that sugar is a carbohydrate but not a starch.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>A few drops of iodine fell on Mishti's socks and on her teacher's saree. The drops on the saree turned blue-black while the colour on the socks did not change. What can be a possible reason?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) The saree was probably starched (starch is applied to cotton sarees to make them crisp), so iodine turned blue-black with the starch. The socks had no starch, so there was no colour change.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Why are millets considered a healthy choice of food? Can eating just millets suffice for the nutritional requirements of the body?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) Millets (jowar, bajra, ragi) are rich in nutrients, fibre and minerals, so they are healthy. But eating only millets cannot meet all needs — the body also needs proteins (pulses, milk, egg), vitamins and minerals from vegetables and fruits, fats, and water. A balanced diet needs foods from all groups.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>You are given a sample of a solution. How would you check the possibility of it being an iodine solution?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) Add a few drops of the solution to a starchy food (e.g. a piece of potato or rice). If it turns blue-black, the solution is likely iodine solution (it is the iodine that gives the blue-black colour with starch).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Which nutrients give us energy? Which build the body?</summary>
+<p class="nw-a"><b>Ans:</b> Carbohydrates and fats give energy. Proteins build the body (growth and repair).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>What is a balanced diet?</summary>
+<p class="nw-a"><b>Ans:</b> A diet that provides all essential nutrients (carbohydrates, fats, proteins, vitamins, minerals) in the right quantities, along with adequate roughage and water.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Name the deficiency diseases of Vitamin C and iron, and one symptom of each.</summary>
+<p class="nw-a"><b>Ans:</b> Vitamin C deficiency → scurvy (bleeding gums). Iron deficiency → anaemia (tiredness, breathlessness).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>How do you test a food for starch?</summary>
+<p class="nw-a"><b>Ans:</b> Add a few drops of iodine solution. If it turns blue-black, starch is present.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Why should we eat green vegetables and fruits every day?</summary>
+<p class="nw-a"><b>Ans:</b> They give vitamins, minerals and dietary fibre, which protect us from diseases and help digestion. End of Chapter 3 notes — Curiosity, Class 6.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="6|Science|Curiosity|3" data-title="Mindful Eating: A Path to a Healthy Body">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Pick the odd one out and give reasons: (i) Jowar, Bajra, Ragi, Chana (ii) Kidney beans, Green gram, Soya bean, Rice.","a":"(Worked from the chapter.) (i) Chana is the odd one out — jowar, bajra and ragi are millets (cereals/carbohydrates), while chana is a pulse (protein-rich). (ii) Rice is the odd one out — kidney beans, green gram and soya bean are pulses/legumes (protein-rich), while rice is a cereal (carbohydrate-rich)."},{"q":"Discuss traditional versus modern culinary practices in India.","a":"(Worked from the chapter.) Traditional practices: cooking with fresh, seasonal, local ingredients in earthen or metal pots, slow cooking, grinding spices at home, eating together as a family. Modern practices: pressure cookers, microwaves, ready-to-eat and packaged foods, eating out, fast food. Traditional methods often keep more nutrients and fibre; modern methods save time but may add more salt, sugar, fat and preservatives."},{"q":"A teacher says good food may act as medicine. Ravi is curious. List at least two questions he can ask.","a":"(Worked from the chapter — sample questions.) (1) Which foods help fight diseases, and how? (2) Can eating the right food cure a deficiency disease like scurvy or anaemia? (3) Why does the doctor give Vitamin D with calcium for a broken bone?"},{"q":"Not all delicious foods are necessarily healthy, while not all nutritious foods are always enjoyable. Share your thoughts with examples.","a":"(Worked from the chapter.) Biscuits, noodles, white bread and fried snacks taste delicious but are low in fibre and nutrients and can cause stomach ache and constipation. Green vegetables, millets and fruits are very nutritious but some children do not enjoy their taste. Mindful eating means enjoying tasty food in moderation and including nutritious foods every day."},{"q":"Medu does not eat vegetables but enjoys biscuits, noodles and white bread. He often has stomach ache and constipation. What changes should he make in his diet?","a":"(Worked from the chapter.) Medu's diet lacks dietary fibre (roughage) and nutrients. He should eat vegetables, fruits and whole grains (which give fibre), drink enough water, and eat fewer biscuits, noodles and white bread. Fibre helps digestion and prevents constipation."},{"q":"Reshma had trouble seeing in dim light. The doctor prescribed a vitamin supplement and advised certain foods. (i) Which deficiency disease? (ii) Which food component may be lacking? (iii) Suggest four foods.","a":"(Worked from the chapter.) (i) Night blindness (loss of vision). (ii) Vitamin A is lacking. (iii) Papaya, carrot, mango and milk (also: green leafy vegetables, eggs, fish)."},{"q":"You are given (i) canned fruit juice (ii) fresh fruit juice (iii) fresh fruit. Which would you prefer and why?","a":"(Worked from the chapter.) Fresh fruit — it gives all the nutrients plus dietary fibre, with no added sugar or preservatives. Fresh fruit juice is next best, but it loses fibre. Canned fruit juice is the least preferred because it may have added sugar and preservatives and the least fibre."},{"q":"Gourav got a fracture. The doctor gave calcium tablets, and on the second visit Vitamin D syrup along with calcium. (i) Why calcium tablets? (ii) Why Vitamin D syrup with calcium on the second visit? (iii) What question arises in your mind?","a":"(Worked from the chapter.) (i) Calcium keeps bones and teeth healthy and is needed to heal the fractured bone. (ii) Vitamin D helps the body absorb calcium, so it makes the calcium tablets work better. (iii) Sample question: Why was Vitamin D not given on the first visit? Or: Can sunlight alone give enough Vitamin D?"},{"q":"Sugar is a carbohydrate. It is tested with iodine solution but does not change to blue-black. What can be a possible reason?","a":"(Worked from the chapter.) Iodine turns blue-black only with starch, not with all carbohydrates. Sugar is a carbohydrate but it is not starch, so the colour does not change."},{"q":"What do you think of Raman's statement, \"All starches are carbohydrates but not all carbohydrates are starches\"? Describe an activity to test your answer.","a":"(Worked from the chapter.) The statement is correct. Activity: take samples of a starchy food (potato/rice) and a sugary food (sugar/glucose) and add a few drops of iodine solution to each. The starchy food turns blue-black, but the sugar does not — showing that sugar is a carbohydrate but not a starch."},{"q":"A few drops of iodine fell on Mishti's socks and on her teacher's saree. The drops on the saree turned blue-black while the colour on the socks did not change. What can be a possible reason?","a":"(Worked from the chapter.) The saree was probably starched (starch is applied to cotton sarees to make them crisp), so iodine turned blue-black with the starch. The socks had no starch, so there was no colour change."},{"q":"Why are millets considered a healthy choice of food? Can eating just millets suffice for the nutritional requirements of the body?","a":"(Worked from the chapter.) Millets (jowar, bajra, ragi) are rich in nutrients, fibre and minerals, so they are healthy. But eating only millets cannot meet all needs — the body also needs proteins (pulses, milk, egg), vitamins and minerals from vegetables and fruits, fats, and water. A balanced diet needs foods from all groups."},{"q":"You are given a sample of a solution. How would you check the possibility of it being an iodine solution?","a":"(Worked from the chapter.) Add a few drops of the solution to a starchy food (e.g. a piece of potato or rice). If it turns blue-black, the solution is likely iodine solution (it is the iodine that gives the blue-black colour with starch)."},{"q":"Which nutrients give us energy? Which build the body?","a":"Carbohydrates and fats give energy. Proteins build the body (growth and repair)."},{"q":"What is a balanced diet?","a":"A diet that provides all essential nutrients (carbohydrates, fats, proteins, vitamins, minerals) in the right quantities, along with adequate roughage and water."},{"q":"Name the deficiency diseases of Vitamin C and iron, and one symptom of each.","a":"Vitamin C deficiency → scurvy (bleeding gums). Iron deficiency → anaemia (tiredness, breathlessness)."},{"q":"How do you test a food for starch?","a":"Add a few drops of iodine solution. If it turns blue-black, starch is present."},{"q":"Why should we eat green vegetables and fruits every day?","a":"They give vitamins, minerals and dietary fibre, which protect us from diseases and help digestion. End of Chapter 3 notes — Curiosity, Class 6."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">3 of 12 chapters &middot; Science</span><span class="chapter-pos-bar" role="img" aria-label="3 of 12 chapters in Science"><i style="width:25%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="diversity-in-the-living-world.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 2</span><span class="pager-title">Diversity in the Living World</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="exploring-magnets.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 4</span><span class="pager-title">Exploring Magnets</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-6/index.html">Back to Class 6 &middot; Science</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

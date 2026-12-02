@@ -1,0 +1,245 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="What Happened to the Reptiles — Class 6 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>What Happened to the Reptiles — Class 6 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-6/index.html">Class 6</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 6 &middot; English &middot; A Pact with the Sun</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 9: What Happened to the Reptiles</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 12 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">The narrator, Prem, says: &quot;You may not believe this story. But I can tell you it is true, because I have been to Pambupatti, a village on the edge of the jungle.&quot; Pambupatti is on a cliff, with the vast forest stretching below like a mossy green carpet. Many kinds of people live there — dark, fair, tall, short; they speak many languages; some eat meat, some don't; some pray in a small temple at the edge of the forest, others in a mosque some miles away. Prem lives many hundred miles away. Last year something terrible happened in his village: far away, a temple or mosque had been burnt down, and the people of his village went mad — they started fighting with one another.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Pambupatti: a peaceful village on a cliff at the edge of the jungle; people of many kinds, languages, foods and religions live together peacefully.</li>
+        <li>Prem's village: people fought over religion after a temple/mosque was burnt far away; houses were burnt; Prem fled.</li>
+        <li>The reptiles' story is a parable for Prem's village: Makara (the powerful crocodile) drives out one group after another — tortoises → snakes → lizards.</li>
+        <li>Each expulsion has a consequence: no tortoises → rotting fruit and animals (smell); no snakes → rats multiply and eat eggs; no lizards → frogs and insects multi</li>
+        <li>The forest recovers only when all the creatures return. Balance is restored in two months.</li>
+        <li>The old man's advice: keep telling the story again and again; some may laugh, but one day they may remember and understand that each of us has a place in this w</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (12)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>In what way is Pambupatti different from any other village?</summary>
+<p class="nw-a"><b>Ans:</b> In Pambupatti many kinds of people live together peacefully — dark, fair, tall, short; they speak many languages; some eat meat, some don't; some pray in a small temple at the edge of the forest, others in a mosque some miles away. Nobody fights over religion or food or language. In Prem's village, by contrast, people fight with those who pray to another god.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Why is Prem determined not to return to his village?</summary>
+<p class="nw-a"><b>Ans:</b> Because what he saw there makes him burn with shame: his own people went mad and fought each other after a temple or mosque was burnt far away; at three in the morning there was a fire and many houses, including his own, were burnt down. He says, &quot;I never, never want to go back there.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Why did Makara dislike tortoises, snakes and lizards? Write a line about each.</summary>
+<p class="nw-a"><b>Ans:</b> Tortoises: he said they were so slow and stupid, and they even carried their houses on their backs. Snakes: he said they were slimy and made funny noises — &quot;Who wants such weird creatures around?&quot; Lizards: he said they had the strangest habits, and some of them even changed colour — &quot;How can we trust someone who is green one minute, red the next?&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>What went wrong when the tortoises, snakes and lizards left the forest?</summary>
+<p class="nw-a"><b>Ans:</b> When the tortoises left, rotting fruit and animals filled the forest with a terrible smell. When the snakes left, the rats took over and ate the eggs of lizards and crocodiles (even Makara's own nest). When the lizards left, rats grew bolder, frogs grew larger and ate baby crocodiles, and millions of insects grew bigger and nastier. The forest went crazy and the crocodiles were miserable.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Why do you think Prem wants to tell the story of the reptiles to the people of his village?</summary>
+<p class="nw-a"><b>Ans:</b> Because the story shows that every group has a place and a purpose: driving out the tortoises, snakes and lizards ruined the forest for everyone, including Makara. In the same way, fighting and driving out people of another religion ruins his village. The story may heal its wounds and make people understand that each of us has a place in this world.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Do you agree that it is difficult not to go along with someone who is very strong and powerful? Express your views frankly and clearly.</summary>
+<p class="nw-a"><b>Ans:</b> Yes — when someone is strong and powerful, most people are afraid to disagree, as the reptiles were afraid of Makara (&quot;No BUTS!&quot;, &quot;No I THINKS!&quot;). But the story shows we must still speak the truth: it was a small crocodile who finally dared to say the forest had gone crazy &quot;since the tort—&quot;, and that broke Makara's power. (Personal views may vary; the key point is that silence before a bully helps the bully, and one brave voice can change things.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>If you were a baby crocodile, would you tell Makara that he was wrong? What would you say to convince him?</summary>
+<p class="nw-a"><b>Ans:</b> Yes. I would say: &quot;Look at the forest, Makara — the smell, the rats eating our eggs, the frogs eating our babies, the insects everywhere. All this began when you sent the tortoises away. Every creature has its work in the forest; if we want our home back, we must call them all back.&quot; (Personal answer; any reasoned argument is acceptable.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>What did Prem grab before running away from his village?</summary>
+<p class="nw-a"><b>Ans:</b> A few clothes, some coins and his little Ganesh statue.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Who looked after Prem in Pambupatti?</summary>
+<p class="nw-a"><b>Ans:</b> An old man with white hair, white beard and shining black eyes — he gave him food, brought sweet, cool water from the stream, rubbed his feet gently, and neighbours and strangers visited him.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>What did the tortoises eat that kept the forest clean?</summary>
+<p class="nw-a"><b>Ans:</b> Rotting fruit on the ground and rotting animals in the river.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Why did the rats multiply after the snakes left?</summary>
+<p class="nw-a"><b>Ans:</b> Because there were no snakes to eat them — the rats took over the forest, ate the eggs of lizards and crocodiles, and became fearless.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>How long did it take for the forest to return to normal after the creatures came back?</summary>
+<p class="nw-a"><b>Ans:</b> In two months the forest was back to normal — the rats disappeared, and the insects, and the smell. End of Chapter 9 notes — A Pact with the Sun, Class 6.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="6|English|A Pact with the Sun|9" data-title="What Happened to the Reptiles">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"In what way is Pambupatti different from any other village?","a":"In Pambupatti many kinds of people live together peacefully — dark, fair, tall, short; they speak many languages; some eat meat, some don't; some pray in a small temple at the edge of the forest, others in a mosque some miles away. Nobody fights over religion or food or language. In Prem's village, by contrast, people fight with those who pray to another god."},{"q":"Why is Prem determined not to return to his village?","a":"Because what he saw there makes him burn with shame: his own people went mad and fought each other after a temple or mosque was burnt far away; at three in the morning there was a fire and many houses, including his own, were burnt down. He says, \"I never, never want to go back there.\""},{"q":"Why did Makara dislike tortoises, snakes and lizards? Write a line about each.","a":"Tortoises: he said they were so slow and stupid, and they even carried their houses on their backs. Snakes: he said they were slimy and made funny noises — \"Who wants such weird creatures around?\" Lizards: he said they had the strangest habits, and some of them even changed colour — \"How can we trust someone who is green one minute, red the next?\""},{"q":"What went wrong when the tortoises, snakes and lizards left the forest?","a":"When the tortoises left, rotting fruit and animals filled the forest with a terrible smell. When the snakes left, the rats took over and ate the eggs of lizards and crocodiles (even Makara's own nest). When the lizards left, rats grew bolder, frogs grew larger and ate baby crocodiles, and millions of insects grew bigger and nastier. The forest went crazy and the crocodiles were miserable."},{"q":"Why do you think Prem wants to tell the story of the reptiles to the people of his village?","a":"Because the story shows that every group has a place and a purpose: driving out the tortoises, snakes and lizards ruined the forest for everyone, including Makara. In the same way, fighting and driving out people of another religion ruins his village. The story may heal its wounds and make people understand that each of us has a place in this world."},{"q":"Do you agree that it is difficult not to go along with someone who is very strong and powerful? Express your views frankly and clearly.","a":"Yes — when someone is strong and powerful, most people are afraid to disagree, as the reptiles were afraid of Makara (\"No BUTS!\", \"No I THINKS!\"). But the story shows we must still speak the truth: it was a small crocodile who finally dared to say the forest had gone crazy \"since the tort—\", and that broke Makara's power. (Personal views may vary; the key point is that silence before a bully helps the bully, and one brave voice can change things.)"},{"q":"If you were a baby crocodile, would you tell Makara that he was wrong? What would you say to convince him?","a":"Yes. I would say: \"Look at the forest, Makara — the smell, the rats eating our eggs, the frogs eating our babies, the insects everywhere. All this began when you sent the tortoises away. Every creature has its work in the forest; if we want our home back, we must call them all back.\" (Personal answer; any reasoned argument is acceptable.)"},{"q":"What did Prem grab before running away from his village?","a":"A few clothes, some coins and his little Ganesh statue."},{"q":"Who looked after Prem in Pambupatti?","a":"An old man with white hair, white beard and shining black eyes — he gave him food, brought sweet, cool water from the stream, rubbed his feet gently, and neighbours and strangers visited him."},{"q":"What did the tortoises eat that kept the forest clean?","a":"Rotting fruit on the ground and rotting animals in the river."},{"q":"Why did the rats multiply after the snakes left?","a":"Because there were no snakes to eat them — the rats took over the forest, ate the eggs of lizards and crocodiles, and became fearless."},{"q":"How long did it take for the forest to return to normal after the creatures came back?","a":"In two months the forest was back to normal — the rats disappeared, and the insects, and the smell. End of Chapter 9 notes — A Pact with the Sun, Class 6."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">25 of 36 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="25 of 36 chapters in English"><i style="width:69%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="what-a-bird-thought-poem-anonymous.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 8</span><span class="pager-title">What a Bird Thought (Poem, Anonymous)</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="desert-animals-prose-whatif-poem.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 9</span><span class="pager-title">Desert Animals (Prose) • Whatif (Poem)</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-6/index.html">Back to Class 6 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

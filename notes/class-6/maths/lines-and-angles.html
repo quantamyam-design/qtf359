@@ -1,0 +1,332 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Lines and Angles — Class 6 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Lines and Angles — Class 6 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-6/index.html">Class 6</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 6 &middot; Maths &middot; Ganita Prakash</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 2: Lines and Angles</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 41 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Point (2.1). A point marks a position. It has no length, breadth or thickness. Through one point, many (uncountably many) lines can be drawn; through two points, exactly one line can be drawn. Line segment (2.2). A line segment is the part of a line between two points, including those points. The points A and B are its endpoints; it is named AB (or BA) and has a fixed length. Line (2.3). A line extends endlessly in both directions. It is named by two points on it (line AB) or by a single letter (line l). Ray (2.4). A ray starts at one point and extends endlessly in one direction. Ray OA starts at O and passes through A.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Through 1 point: unlimited lines. Through 2 points: exactly 1 line.</li>
+        <li>Line segment AB has endpoints A and B and a fixed length; a line has no endpoints; a ray has one starting point.</li>
+        <li>Angle = two rays with a common starting point (vertex); arms = the two rays.</li>
+        <li>Size of an angle = amount of rotation about the vertex.</li>
+        <li>Compare angles by superimposition or by measuring with a protractor — not by looking.</li>
+        <li>1 full turn = 360°; 1/2 turn (straight angle) = 180°; 1/4 turn (right angle) = 90°; 1/8 turn = 45°; 1/12 turn = 30° (clock: each hour mark is 30°).</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (41)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Rihan marked one point on paper. How many lines can he draw through it? Sheetal marked two points. How many different lines can she draw through both points?</summary>
+<p class="nw-a"><b>Ans:</b> Rihan can draw many/uncountably many lines through the given point. Sheetal can draw only one line through the two given points.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Name the line segments in Fig. 2.4. Which of the five marked points are on exactly one of the line segments? Which are on two?</summary>
+<p class="nw-a"><b>Ans:</b> Line segments: LM, MP, PQ, QR. Points L and R are on exactly one line segment. Points M, P and Q are on two line segments.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Name the rays shown in Fig. 2.5. Is T the starting point of each of these rays?</summary>
+<p class="nw-a"><b>Ans:</b> Rays: TA, TB, TN and NB. No — T is the starting point of TB, TN and TA, but not of NB.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Draw a rough figure and write labels to illustrate: (a) OP and OQ meet at O. (b) XY and PQ intersect at M. (c) Line l contains points E and F but not D. (d) Point P lies on AB.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook (drawing question).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>In Fig. 2.6, name: (a) five points (b) a line (c) four rays (d) five line segments.</summary>
+<p class="nw-a"><b>Ans:</b> (a) D, E, O, B and C. (b) DE (or DO, DB, EO, EB, OB). (c) OC, OB, OE, OD (others are possible). (d) DE, DO, DB, EO, EB (OB and OC are also possible).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Ray OA starts at O and passes through A and also through B. (a) Can you also name it OB? Why? (b) Can we write OA as AO? Why or why not?</summary>
+<p class="nw-a"><b>Ans:</b> (a) Yes — O is the starting point and B lies on the ray going endlessly in the direction of A; OA is the extension of OB. (b) No — OA is a ray with starting point O, whereas AO is a ray with starting point A.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Can you find the angles in the given pictures? Draw the rays forming any one of the angles and name the vertex.</summary>
+<p class="nw-a"><b>Ans:</b> Yes — one of the angles is ∠BDC, its vertex is D, and its rays are DC and DB. Try the other pictures yourself.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Draw and label an angle with arms ST and SR.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook (drawing question).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Name the angles marked in the given figure.</summary>
+<p class="nw-a"><b>Ans:</b> ∠RTQ and ∠RTP.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Mark three points A, B, C not on one line. Draw all possible lines through pairs of these points. How many lines? Name them. How many angles can you name using A, B, C?</summary>
+<p class="nw-a"><b>Ans:</b> Three lines: AB, BC, CA. Three angles: ∠ABC (or ∠CBA), ∠BCA (or ∠ACB) and ∠CAB (or ∠BAC).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Mark four points A, B, C, D so that no three are on one line. Draw all possible lines through pairs. How many lines? How many angles can you name using A, B, C, D?</summary>
+<p class="nw-a"><b>Ans:</b> Six lines: AB, BC, CD, DA, AC and BD. Twelve angles: ∠BAC, ∠CAD, ∠BAD, ∠ADB, ∠BDC, ∠ADC, ∠DCA, ∠ACB, ∠DCB, ∠CBD, ∠DBA and ∠CBA.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Fold a rectangular sheet of paper, draw a line along the fold, name and compare the angles formed between the fold and the sides. Make different angles by folding and compare them. Which is the largest and smallest angle you made?</summary>
+<p class="nw-a"><b>Ans:</b> Angles formed: ∠AEF, ∠BEF, ∠DFE, ∠CFE. Here ∠AEF and ∠CFE are larger than ∠BEF and ∠DFE. Try more cases by folding rectangular sheets in different ways.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>In each case, determine which angle is greater and why: (a) ∠AOB or ∠XOY (b) ∠AOB or ∠XOB (c) ∠XOB or ∠XOC.</summary>
+<p class="nw-a"><b>Ans:</b> (a) ∠AOB — ∠XOY is an acute angle and ∠AOB = ∠AOX + ∠XOY + ∠YOB. (b) ∠AOB. (c) Neither — ∠XOB = ∠XOC.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Which angle is greater: ∠XOY or ∠AOB? Give reasons.</summary>
+<p class="nw-a"><b>Ans:</b> By looking at the figure we cannot say. Superimposition or measurement is necessary here.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Get a slanting crease on paper. Now get another crease perpendicular to it. (a) How many right angles do you have now? Justify why they are exact right angles. (b) Describe how you folded the paper.</summary>
+<p class="nw-a"><b>Ans:</b> (a) Four right angles. Each angle is 1/4 of the complete angle. (b) Explore different ways of doing it.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Make a few acute angles and a few obtuse angles. Draw them in different orientations.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook (drawing question).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>&quot;Acute&quot; means sharp and &quot;obtuse&quot; means blunt. Why do you think these words have been chosen?</summary>
+<p class="nw-a"><b>Ans:</b> In acute angles the opening of the edges is less than in obtuse angles, which have larger openings.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Find the number of acute angles in each figure. What will be the next figure and how many acute angles will it have? Do you notice a pattern?</summary>
+<p class="nw-a"><b>Ans:</b> (i) 3, (ii) 12, (iii) 21. The next figure will have 30 acute angles. The pattern is 3 × 0 + 1, 3 × 1 + 1, 3 × 2 + 1, 3 × 3 + 1, … where 0, 1, 2, 3, 4, … are the numbers of inner triangles.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Write the measures of: (a) ∠KAL (b) ∠WAL (c) ∠TAK.</summary>
+<p class="nw-a"><b>Ans:</b> (a) ∠KAL = 30° (b) ∠WAL = 50° (c) ∠TAK = 120°. Q. Name the different angles in the figure and write their measures. A. ∠POQ = 35°, ∠POR = 95°, ∠POS = 125°, ∠POT = 160°, ∠QOR = 60°, ∠QOS = 90°, ∠QOT = 125°, ∠QOU = 145°, ∠ROS = 30°, ∠ROT = 65°, ∠ROU = 85°, ∠SOT = 35°, ∠SOU = 55°, ∠TOU = 20°. Q. In Fig. 2.20, ∠AOB = ∠BOC = ∠COD = ∠DOE = ∠EOF = ∠FOG = ∠GOH = ∠HOI = _____. Why? A. Each angle = 22.5°, because the straight angle of 180° is divided into eight equal parts: 180° ÷ 8 = 22.5°.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Find the degree measures of the following angles using your protractor.</summary>
+<p class="nw-a"><b>Ans:</b> (As per the answer key, for the figures in the book:) 47°, 23° and 108°. Do in your textbook with your protractor.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Find the degree measures for the angles given below. Check if your paper protractor can be used here!</summary>
+<p class="nw-a"><b>Ans:</b> 42° and 116°. No, a paper protractor cannot work here.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>How can you find the degree measure of the angle given below using a protractor?</summary>
+<p class="nw-a"><b>Ans:</b> Measure of the marked (reflex) angle = 360° − measure of the unmarked angle = 360° − 100° = 260°.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Measure and write the degree measures for each of the following angles:</summary>
+<p class="nw-a"><b>Ans:</b> (a) 80° (b) 120° (c) 60° (d) 130° (e) 130° (f) 60°.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>Find the degree measures of ∠BXE, ∠CXE, ∠AXB and ∠BXC.</summary>
+<p class="nw-a"><b>Ans:</b> ∠BXE = 115°, ∠CXE = 85°, ∠AXB = 65°, ∠BXC = 30°.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>Find the degree measures of ∠PQR, ∠PQS and ∠PQT.</summary>
+<p class="nw-a"><b>Ans:</b> ∠PQR = 45°, ∠PQS = 100°, ∠PQT = 150°.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>Angles in a clock: (a) At 1 o'clock the angle between the hands is 30°. Why? (b) What is the angle at 2 o'clock? At 4 o'clock? 6 o'clock? (c) Explore other angles.</summary>
+<p class="nw-a"><b>Ans:</b> (a) The angle at the centre of the clock is 360°, divided into 12 equal parts, so the angle between two successive numbers = 360° ÷ 12 = 30°. (b) At 2 o'clock = 60° (= 2 × 30°); at 4 o'clock = 120° (= 4 × 30°); at 6 o'clock = 180° (= 6 × 30°). (c) At 3 o'clock = 90°; at 9 o'clock = 270°.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>Is it possible to express the amount by which a door is opened using an angle? What will be the vertex and the arms?</summary>
+<p class="nw-a"><b>Ans:</b> Yes. The vertex is the point where the door meets the wall. The arms are the edges of the door and the wall.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>Vidya on a swing notices the greater the angle she starts with, the greater the speed. But where is the angle?</summary>
+<p class="nw-a"><b>Ans:</b> The angle is between the starting position (the arm fixed where she starts swinging) and the position where she reaches the greatest height on one side.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>A toy has slanting slabs; the greater the angles/slopes, the faster the balls roll. Can angles describe the slopes? What are the arms? Which arm is visible?</summary>
+<p class="nw-a"><b>Ans:</b> Yes, angles can describe slopes directly — larger the angle, greater the slope. For each angle, one arm is a side and one arm is the slope; the edges of the slabs are the arms. The top horizontal ray is not visible; the other arms (edges of the slab) are visible.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>In Fig. 2.23, list all the angles possible. Guess their measures, then measure with a protractor and record them.</summary>
+<p class="nw-a"><b>Ans:</b> ∠CAP, ∠ACD, ∠APL, ∠DLP, ∠RPL, ∠SLP, ∠PRS, ∠LSR, ∠BRS, ∠CLP. Try more, and measure them yourself.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>Use a protractor to find the measure of each angle. Then classify each as acute, obtuse, right or reflex.</summary>
+<p class="nw-a"><b>Ans:</b> (a) ∠PTR = 30° (acute) (b) ∠PTQ = 60° (acute) (c) ∠PTW = 102° (obtuse) (d) ∠WTP = 258° (reflex). Q. In this figure, ∠TER = 80°. What is the measure of ∠BET? What is the measure of ∠SET? A. ∠BET = 100°, ∠SET = 10°.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>Make any figure with three acute angles, one right angle and two obtuse angles.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook (drawing question): ∠A, ∠B and ∠C are the three acute angles, ∠D and ∠F are obtuse angles, ∠E is the right angle.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>Draw the letter 'M' such that the angles on the sides are 40° each and the angle in the middle is 60°.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook (drawing question).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q34</span>Draw the letter 'Y' such that the three angles formed are 150°, 60° and 150°.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook (drawing question).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q35</span>The Ashoka Chakra has 24 spokes. What is the degree measure of the angle between two spokes next to each other? What is the largest acute angle formed between two spokes?</summary>
+<p class="nw-a"><b>Ans:</b> The angle between two neighbouring spokes is 360° ÷ 24 = 15°. The largest acute angle formed between two spokes is 75°.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q36</span>Puzzle: I am an acute angle. If you double me, you get an acute angle. Triple me, acute again. Quadruple me, acute yet again! But multiply me by 5 and you get an obtuse angle. What are the possibilities for my measure?</summary>
+<p class="nw-a"><b>Ans:</b> 19°, 20°, 21° or 22°. (Check: 4 × 22° = 88° is acute, but 5 × 22° = 110° is obtuse; 4 × 18° = 72° is acute but 5 × 18° = 90° is a right angle, not obtuse — so 18° does not work.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q37</span>How many lines pass through two given points? How many pass through one point?</summary>
+<p class="nw-a"><b>Ans:</b> Exactly one line passes through two given points; infinitely many (uncountable) lines pass through one point.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q38</span>Name the angle formed by rays AB and AC with vertex A. Can it also be written as ∠CAB?</summary>
+<p class="nw-a"><b>Ans:</b> ∠BAC. Yes — it can also be written as ∠CAB, because the vertex A stays the middle letter in both names.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q39</span>Classify these angles: 45°, 90°, 135°, 180°, 270°, 360°.</summary>
+<p class="nw-a"><b>Ans:</b> 45° — acute; 90° — right; 135° — obtuse; 180° — straight; 270° — reflex; 360° — full turn (complete angle).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q40</span>The hands of a clock show 5 o'clock. What is the (smaller) angle between them?</summary>
+<p class="nw-a"><b>Ans:</b> 5 × 30° = 150° (obtuse angle).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q41</span>A straight angle of 180° is divided into 5 equal parts. What is each part? What type of angle is each part?</summary>
+<p class="nw-a"><b>Ans:</b> 180° ÷ 5 = 36° each. Each part is an acute angle (less than 90°). End of Chapter 2 notes — Ganita Prakash, Class 6.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="6|Maths|Ganita Prakash|2" data-title="Lines and Angles">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Rihan marked one point on paper. How many lines can he draw through it? Sheetal marked two points. How many different lines can she draw through both points?","a":"Rihan can draw many/uncountably many lines through the given point. Sheetal can draw only one line through the two given points."},{"q":"Name the line segments in Fig. 2.4. Which of the five marked points are on exactly one of the line segments? Which are on two?","a":"Line segments: LM, MP, PQ, QR. Points L and R are on exactly one line segment. Points M, P and Q are on two line segments."},{"q":"Name the rays shown in Fig. 2.5. Is T the starting point of each of these rays?","a":"Rays: TA, TB, TN and NB. No — T is the starting point of TB, TN and TA, but not of NB."},{"q":"Draw a rough figure and write labels to illustrate: (a) OP and OQ meet at O. (b) XY and PQ intersect at M. (c) Line l contains points E and F but not D. (d) Point P lies on AB.","a":"Do in your textbook (drawing question)."},{"q":"In Fig. 2.6, name: (a) five points (b) a line (c) four rays (d) five line segments.","a":"(a) D, E, O, B and C. (b) DE (or DO, DB, EO, EB, OB). (c) OC, OB, OE, OD (others are possible). (d) DE, DO, DB, EO, EB (OB and OC are also possible)."},{"q":"Ray OA starts at O and passes through A and also through B. (a) Can you also name it OB? Why? (b) Can we write OA as AO? Why or why not?","a":"(a) Yes — O is the starting point and B lies on the ray going endlessly in the direction of A; OA is the extension of OB. (b) No — OA is a ray with starting point O, whereas AO is a ray with starting point A."},{"q":"Can you find the angles in the given pictures? Draw the rays forming any one of the angles and name the vertex.","a":"Yes — one of the angles is ∠BDC, its vertex is D, and its rays are DC and DB. Try the other pictures yourself."},{"q":"Draw and label an angle with arms ST and SR.","a":"Do in your textbook (drawing question)."},{"q":"Name the angles marked in the given figure.","a":"∠RTQ and ∠RTP."},{"q":"Mark three points A, B, C not on one line. Draw all possible lines through pairs of these points. How many lines? Name them. How many angles can you name using A, B, C?","a":"Three lines: AB, BC, CA. Three angles: ∠ABC (or ∠CBA), ∠BCA (or ∠ACB) and ∠CAB (or ∠BAC)."},{"q":"Mark four points A, B, C, D so that no three are on one line. Draw all possible lines through pairs. How many lines? How many angles can you name using A, B, C, D?","a":"Six lines: AB, BC, CD, DA, AC and BD. Twelve angles: ∠BAC, ∠CAD, ∠BAD, ∠ADB, ∠BDC, ∠ADC, ∠DCA, ∠ACB, ∠DCB, ∠CBD, ∠DBA and ∠CBA."},{"q":"Fold a rectangular sheet of paper, draw a line along the fold, name and compare the angles formed between the fold and the sides. Make different angles by folding and compare them. Which is the largest and smallest angle you made?","a":"Angles formed: ∠AEF, ∠BEF, ∠DFE, ∠CFE. Here ∠AEF and ∠CFE are larger than ∠BEF and ∠DFE. Try more cases by folding rectangular sheets in different ways."},{"q":"In each case, determine which angle is greater and why: (a) ∠AOB or ∠XOY (b) ∠AOB or ∠XOB (c) ∠XOB or ∠XOC.","a":"(a) ∠AOB — ∠XOY is an acute angle and ∠AOB = ∠AOX + ∠XOY + ∠YOB. (b) ∠AOB. (c) Neither — ∠XOB = ∠XOC."},{"q":"Which angle is greater: ∠XOY or ∠AOB? Give reasons.","a":"By looking at the figure we cannot say. Superimposition or measurement is necessary here."},{"q":"Get a slanting crease on paper. Now get another crease perpendicular to it. (a) How many right angles do you have now? Justify why they are exact right angles. (b) Describe how you folded the paper.","a":"(a) Four right angles. Each angle is 1/4 of the complete angle. (b) Explore different ways of doing it."},{"q":"Make a few acute angles and a few obtuse angles. Draw them in different orientations.","a":"Do in your textbook (drawing question)."},{"q":"\"Acute\" means sharp and \"obtuse\" means blunt. Why do you think these words have been chosen?","a":"In acute angles the opening of the edges is less than in obtuse angles, which have larger openings."},{"q":"Find the number of acute angles in each figure. What will be the next figure and how many acute angles will it have? Do you notice a pattern?","a":"(i) 3, (ii) 12, (iii) 21. The next figure will have 30 acute angles. The pattern is 3 × 0 + 1, 3 × 1 + 1, 3 × 2 + 1, 3 × 3 + 1, … where 0, 1, 2, 3, 4, … are the numbers of inner triangles."},{"q":"Write the measures of: (a) ∠KAL (b) ∠WAL (c) ∠TAK.","a":"(a) ∠KAL = 30° (b) ∠WAL = 50° (c) ∠TAK = 120°. Q. Name the different angles in the figure and write their measures. A. ∠POQ = 35°, ∠POR = 95°, ∠POS = 125°, ∠POT = 160°, ∠QOR = 60°, ∠QOS = 90°, ∠QOT = 125°, ∠QOU = 145°, ∠ROS = 30°, ∠ROT = 65°, ∠ROU = 85°, ∠SOT = 35°, ∠SOU = 55°, ∠TOU = 20°. Q. In Fig. 2.20, ∠AOB = ∠BOC = ∠COD = ∠DOE = ∠EOF = ∠FOG = ∠GOH = ∠HOI = _____. Why? A. Each angle = 22.5°, because the straight angle of 180° is divided into eight equal parts: 180° ÷ 8 = 22.5°."},{"q":"Find the degree measures of the following angles using your protractor.","a":"(As per the answer key, for the figures in the book:) 47°, 23° and 108°. Do in your textbook with your protractor."},{"q":"Find the degree measures for the angles given below. Check if your paper protractor can be used here!","a":"42° and 116°. No, a paper protractor cannot work here."},{"q":"How can you find the degree measure of the angle given below using a protractor?","a":"Measure of the marked (reflex) angle = 360° − measure of the unmarked angle = 360° − 100° = 260°."},{"q":"Measure and write the degree measures for each of the following angles:","a":"(a) 80° (b) 120° (c) 60° (d) 130° (e) 130° (f) 60°."},{"q":"Find the degree measures of ∠BXE, ∠CXE, ∠AXB and ∠BXC.","a":"∠BXE = 115°, ∠CXE = 85°, ∠AXB = 65°, ∠BXC = 30°."},{"q":"Find the degree measures of ∠PQR, ∠PQS and ∠PQT.","a":"∠PQR = 45°, ∠PQS = 100°, ∠PQT = 150°."},{"q":"Angles in a clock: (a) At 1 o'clock the angle between the hands is 30°. Why? (b) What is the angle at 2 o'clock? At 4 o'clock? 6 o'clock? (c) Explore other angles.","a":"(a) The angle at the centre of the clock is 360°, divided into 12 equal parts, so the angle between two successive numbers = 360° ÷ 12 = 30°. (b) At 2 o'clock = 60° (= 2 × 30°); at 4 o'clock = 120° (= 4 × 30°); at 6 o'clock = 180° (= 6 × 30°). (c) At 3 o'clock = 90°; at 9 o'clock = 270°."},{"q":"Is it possible to express the amount by which a door is opened using an angle? What will be the vertex and the arms?","a":"Yes. The vertex is the point where the door meets the wall. The arms are the edges of the door and the wall."},{"q":"Vidya on a swing notices the greater the angle she starts with, the greater the speed. But where is the angle?","a":"The angle is between the starting position (the arm fixed where she starts swinging) and the position where she reaches the greatest height on one side."},{"q":"A toy has slanting slabs; the greater the angles/slopes, the faster the balls roll. Can angles describe the slopes? What are the arms? Which arm is visible?","a":"Yes, angles can describe slopes directly — larger the angle, greater the slope. For each angle, one arm is a side and one arm is the slope; the edges of the slabs are the arms. The top horizontal ray is not visible; the other arms (edges of the slab) are visible."},{"q":"In Fig. 2.23, list all the angles possible. Guess their measures, then measure with a protractor and record them.","a":"∠CAP, ∠ACD, ∠APL, ∠DLP, ∠RPL, ∠SLP, ∠PRS, ∠LSR, ∠BRS, ∠CLP. Try more, and measure them yourself."},{"q":"Use a protractor to find the measure of each angle. Then classify each as acute, obtuse, right or reflex.","a":"(a) ∠PTR = 30° (acute) (b) ∠PTQ = 60° (acute) (c) ∠PTW = 102° (obtuse) (d) ∠WTP = 258° (reflex). Q. In this figure, ∠TER = 80°. What is the measure of ∠BET? What is the measure of ∠SET? A. ∠BET = 100°, ∠SET = 10°."},{"q":"Make any figure with three acute angles, one right angle and two obtuse angles.","a":"Do in your textbook (drawing question): ∠A, ∠B and ∠C are the three acute angles, ∠D and ∠F are obtuse angles, ∠E is the right angle."},{"q":"Draw the letter 'M' such that the angles on the sides are 40° each and the angle in the middle is 60°.","a":"Do in your textbook (drawing question)."},{"q":"Draw the letter 'Y' such that the three angles formed are 150°, 60° and 150°.","a":"Do in your textbook (drawing question)."},{"q":"The Ashoka Chakra has 24 spokes. What is the degree measure of the angle between two spokes next to each other? What is the largest acute angle formed between two spokes?","a":"The angle between two neighbouring spokes is 360° ÷ 24 = 15°. The largest acute angle formed between two spokes is 75°."},{"q":"Puzzle: I am an acute angle. If you double me, you get an acute angle. Triple me, acute again. Quadruple me, acute yet again! But multiply me by 5 and you get an obtuse angle. What are the possibilities for my measure?","a":"19°, 20°, 21° or 22°. (Check: 4 × 22° = 88° is acute, but 5 × 22° = 110° is obtuse; 4 × 18° = 72° is acute but 5 × 18° = 90° is a right angle, not obtuse — so 18° does not work.)"},{"q":"How many lines pass through two given points? How many pass through one point?","a":"Exactly one line passes through two given points; infinitely many (uncountable) lines pass through one point."},{"q":"Name the angle formed by rays AB and AC with vertex A. Can it also be written as ∠CAB?","a":"∠BAC. Yes — it can also be written as ∠CAB, because the vertex A stays the middle letter in both names."},{"q":"Classify these angles: 45°, 90°, 135°, 180°, 270°, 360°.","a":"45° — acute; 90° — right; 135° — obtuse; 180° — straight; 270° — reflex; 360° — full turn (complete angle)."},{"q":"The hands of a clock show 5 o'clock. What is the (smaller) angle between them?","a":"5 × 30° = 150° (obtuse angle)."},{"q":"A straight angle of 180° is divided into 5 equal parts. What is each part? What type of angle is each part?","a":"180° ÷ 5 = 36° each. Each part is an acute angle (less than 90°). End of Chapter 2 notes — Ganita Prakash, Class 6."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">2 of 10 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="2 of 10 chapters in Maths"><i style="width:20%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="patterns-in-mathematics.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 1</span><span class="pager-title">Patterns in Mathematics</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="number-play.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 3</span><span class="pager-title">Number Play</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-6/index.html">Back to Class 6 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="The Raven and the Fox (Poem by Jean de La Fontaine) — Class 6 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>The Raven and the Fox (Poem by Jean de La Fontaine) — Class 6 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-6/index.html">Class 6</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 6 &middot; English &middot; Poorvi</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 2: The Raven and the Fox (Poem by Jean de La Fontaine)</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">5 key points · 24 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Mr Raven was perched upon a limb (branch) of a tree, holding a morsel (a small piece of food) in his great big beak. Reynard the Fox looked up at him — the Fox would go far to seek such a morsel. The Fox spoke in admiring tones: &quot;My word! Sir Raven, you are a handsome bird. Such feathers! If you would only sing, the birds of these woods would call you King.&quot; The Raven did not see the joke. He forgot that his voice was just a croak. In his foolish pride he opened his beak to sing — and down fell the morsel the Fox had eyed. &quot;Ha-ha!&quot; laughed the Fox. &quot;And now you know, ignore sweet words that make you glow.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Mr Raven sat on a branch with a piece of food in his beak.</li>
+        <li>Reynard the Fox wanted the food and flattered the Raven, calling him handsome and saying the birds would call him King if he sang.</li>
+        <li>The Raven forgot his voice was only a croak; proud of the praise, he opened his beak to sing and dropped the food.</li>
+        <li>The Fox laughed, took the food, and taught the Raven a lesson: ignore sweet words that make you glow; pride is unwise.</li>
+        <li>The poem is a fable by Jean de La Fontaine.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (24)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>We know that frogs croak. Did you know that ravens also croak?</summary>
+<p class="nw-a"><b>Ans:</b> Yes — a raven's voice is a croak, a harsh sound. In the poem the Raven forgets that his voice is &quot;just a croak&quot;.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Which animal is shown to be cunning in stories? 1. tiger 2. fox 3. bear.</summary>
+<p class="nw-a"><b>Ans:</b> 2. fox — Reynard the Fox is cunning in this poem.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Stanza 1: (i) Mr Raven is a ______. (bird/frog) (ii) The name of the fox is ______. (Raven/Reynard) (iii) Mr Raven had ______ in his beak. (a piece of food/a bunch of leaves)</summary>
+<p class="nw-a"><b>Ans:</b> (i) bird (ii) Reynard (iii) a piece of food.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Stanza 2: (i) The Fox calls the Raven a ______ bird. (foolish/good-looking) (ii) The Fox asks the Raven to ______. (dance/sing) (iii) The Raven and the Fox live in the ______. (trees/woods)</summary>
+<p class="nw-a"><b>Ans:</b> (i) good-looking (handsome) (ii) sing (iii) woods.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Stanza 3: (i) The Raven ______ that he croaked. (remembered/forgot) (ii) The Raven opened its beak to ______. (eat/sing) (iii) The ______ fell down. (food/Raven)</summary>
+<p class="nw-a"><b>Ans:</b> (i) forgot (ii) sing (iii) food (the morsel).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Stanza 4: (i) The Fox ______ at the Raven. (laughed/looked) (ii) It is not ______ to be too proud of oneself. (wise/unwise) (iii) The Raven learnt a ______.</summary>
+<p class="nw-a"><b>Ans:</b> (i) laughed (ii) wise (iii) lesson (teaching).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Match: 1. perched 2. morsel 3. seek 4. pride 5. eyed 6. limb 7. woods.</summary>
+<p class="nw-a"><b>Ans:</b> 1. perched — (iv) sat on a branch. 2. morsel — (i) a small piece of food. 3. seek — (v) to look for something. 4. pride — (iii) feeling that you are better than others. 5. eyed — (ii) looked with interest at something. 6. limb — (vii) branch of a tree. 7. woods — (vi) a smaller area of forest with similar kind of trees.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Look at the pictures and number them in the order that they happen in the poem.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — this is a picture-ordering activity; the pictures cannot be recovered from the text. The order of events is: the Raven sits on a branch with food → the Fox praises him → the Raven opens his beak to sing → the food falls → the Fox laughs with the food.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>(i) 'Such feathers' refer to ______ feathers. A. shiny and beautiful B. black and dull C. grey and long D. short and unattractive.</summary>
+<p class="nw-a"><b>Ans:</b> A. shiny and beautiful (the Fox calls them handsome to flatter the Raven).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>(ii) Why would the birds of the woods call the Raven 'King'?</summary>
+<p class="nw-a"><b>Ans:</b> Because the Fox flattered the Raven, saying that if he sang, the birds would call him King — it was part of the Fox's trick to make the Raven sing and drop the food.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>(iii) Why does the Fox address the Raven as 'Sir'?</summary>
+<p class="nw-a"><b>Ans:</b> To flatter him — calling him &quot;Sir&quot; politely makes the Raven feel important and proud, so that he will listen to the Fox's praise and sing.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>(i) Why did the Raven open his beak?</summary>
+<p class="nw-a"><b>Ans:</b> To sing, because the Fox had praised his feathers and said the birds would call him King if he sang.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>(ii) Complete with one word from the given lines. Fox : clever : : Raven : ______.</summary>
+<p class="nw-a"><b>Ans:</b> foolish.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Why does the Raven forget that his voice is just a croak?</summary>
+<p class="nw-a"><b>Ans:</b> Because the Fox's sweet, flattering words made him proud — he was so pleased by the praise that he forgot his voice was only a croak.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>How does Reynard make the Raven sing?</summary>
+<p class="nw-a"><b>Ans:</b> By flattering him — he calls him a handsome bird, praises his feathers, addresses him as &quot;Sir&quot;, and says the birds of the woods would call him King if he sang.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Why does Reynard say that pride is not wise?</summary>
+<p class="nw-a"><b>Ans:</b> Because pride made the Raven open his beak to sing and lose his food. Pride made him act foolishly and lose what he had.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Give one reason why the teaching is quite a surprise.</summary>
+<p class="nw-a"><b>Ans:</b> The Raven expected praise and honour, but instead he lost his food and was laughed at — the lesson came as an unpleasant surprise. (Also: the &quot;teacher&quot; was the cunning Fox, not a friend.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Imagine someone praises you too much. How would you react?</summary>
+<p class="nw-a"><b>Ans:</b> (Discussion — suggested answer.) I would thank them but think carefully: if the praise is too much or seems false, I would not believe it blindly or do something foolish because of it. I would stay humble and check whether the praise is true.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Write the rhyming words from the poem.</summary>
+<p class="nw-a"><b>Ans:</b> Stanza 1: (i) limb–him (ii) beak–seek. Stanza 2: (i) word–bird (ii) sing–King. Stanza 3: (i) joke–croak (ii) pride–eyed. Stanza 4: (i) know–glow (ii) unwise–surprise.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Pick another example of alliteration from Stanza 2.</summary>
+<p class="nw-a"><b>Ans:</b> &quot;woods would&quot; — the /w/ sound is repeated at the beginning of &quot;woods&quot; and &quot;would&quot; (&quot;The birds of these woods would call you King&quot;). The book also gives &quot;great big beak&quot; (/b/) from Stanza 1 and &quot;The song of sweet birds&quot; (/s/) as examples of alliteration.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Choose the correct opposites from the box (wise, happy, humility, flew, remembered, notice, dim, cried, silly) and complete the table.</summary>
+<p class="nw-a"><b>Ans:</b> 1. perched — flew. 2. forgot — remembered. 3. foolish — wise. 4. pride — humility. 5. laughed — cried. 6. ignore — notice. 7. glow — dim. (Extra words not used: happy, silly.) Use any four of these words in sentences of your own — e.g. &quot;The bird flew away.&quot; / &quot;I remembered my homework.&quot; / &quot;Pride is not good; humility is better.&quot; / &quot;She cried when she lost her toy.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Mark the statements True or False: 1. The crow was unhappy that he lost his food. 2. The crow thought that his lovely feathers made him smart. 3. The crow wanted to tell his friends not to be proud.</summary>
+<p class="nw-a"><b>Ans:</b> 1. True — the crow &quot;felt really sad because the fox cheated him&quot;. 2. False — he said, &quot;Even if I don't have beautiful feathers, I'm smart.&quot; 3. True — he decided to tell all the other animals to be careful with words: &quot;Do not let pride lose what you have.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Narrate the poem in the form of a story. Give a different ending to the story. Then write the story you narrated in the form of a conversation.</summary>
+<p class="nw-a"><b>Ans:</b> (Model — write your own version in your notebook.) This is a story about a clever fox named Reynard and Mr Raven. One day, Mr Raven sat on a branch with a tasty morsel in his beak. Reynard looked up and praised him: &quot;Good morning, Mr Raven! You look so handsome today! If you sing, all the birds will call you King.&quot; (Mr Raven just nods his head.) But this time Mr Raven remembered his voice was only a croak. He kept his beak shut, flew to another tree and ate his food.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>Origami — make stick puppets and enact the poem.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook/classroom — a craft and enactment activity using the pictures given in the book.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="6|English|Poorvi|2" data-title="The Raven and the Fox (Poem by Jean de La Fontaine)">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"We know that frogs croak. Did you know that ravens also croak?","a":"Yes — a raven's voice is a croak, a harsh sound. In the poem the Raven forgets that his voice is \"just a croak\"."},{"q":"Which animal is shown to be cunning in stories? 1. tiger 2. fox 3. bear.","a":"2. fox — Reynard the Fox is cunning in this poem."},{"q":"Stanza 1: (i) Mr Raven is a ______. (bird/frog) (ii) The name of the fox is ______. (Raven/Reynard) (iii) Mr Raven had ______ in his beak. (a piece of food/a bunch of leaves)","a":"(i) bird (ii) Reynard (iii) a piece of food."},{"q":"Stanza 2: (i) The Fox calls the Raven a ______ bird. (foolish/good-looking) (ii) The Fox asks the Raven to ______. (dance/sing) (iii) The Raven and the Fox live in the ______. (trees/woods)","a":"(i) good-looking (handsome) (ii) sing (iii) woods."},{"q":"Stanza 3: (i) The Raven ______ that he croaked. (remembered/forgot) (ii) The Raven opened its beak to ______. (eat/sing) (iii) The ______ fell down. (food/Raven)","a":"(i) forgot (ii) sing (iii) food (the morsel)."},{"q":"Stanza 4: (i) The Fox ______ at the Raven. (laughed/looked) (ii) It is not ______ to be too proud of oneself. (wise/unwise) (iii) The Raven learnt a ______.","a":"(i) laughed (ii) wise (iii) lesson (teaching)."},{"q":"Match: 1. perched 2. morsel 3. seek 4. pride 5. eyed 6. limb 7. woods.","a":"1. perched — (iv) sat on a branch. 2. morsel — (i) a small piece of food. 3. seek — (v) to look for something. 4. pride — (iii) feeling that you are better than others. 5. eyed — (ii) looked with interest at something. 6. limb — (vii) branch of a tree. 7. woods — (vi) a smaller area of forest with similar kind of trees."},{"q":"Look at the pictures and number them in the order that they happen in the poem.","a":"Do in your textbook — this is a picture-ordering activity; the pictures cannot be recovered from the text. The order of events is: the Raven sits on a branch with food → the Fox praises him → the Raven opens his beak to sing → the food falls → the Fox laughs with the food."},{"q":"(i) 'Such feathers' refer to ______ feathers. A. shiny and beautiful B. black and dull C. grey and long D. short and unattractive.","a":"A. shiny and beautiful (the Fox calls them handsome to flatter the Raven)."},{"q":"(ii) Why would the birds of the woods call the Raven 'King'?","a":"Because the Fox flattered the Raven, saying that if he sang, the birds would call him King — it was part of the Fox's trick to make the Raven sing and drop the food."},{"q":"(iii) Why does the Fox address the Raven as 'Sir'?","a":"To flatter him — calling him \"Sir\" politely makes the Raven feel important and proud, so that he will listen to the Fox's praise and sing."},{"q":"(i) Why did the Raven open his beak?","a":"To sing, because the Fox had praised his feathers and said the birds would call him King if he sang."},{"q":"(ii) Complete with one word from the given lines. Fox : clever : : Raven : ______.","a":"foolish."},{"q":"Why does the Raven forget that his voice is just a croak?","a":"Because the Fox's sweet, flattering words made him proud — he was so pleased by the praise that he forgot his voice was only a croak."},{"q":"How does Reynard make the Raven sing?","a":"By flattering him — he calls him a handsome bird, praises his feathers, addresses him as \"Sir\", and says the birds of the woods would call him King if he sang."},{"q":"Why does Reynard say that pride is not wise?","a":"Because pride made the Raven open his beak to sing and lose his food. Pride made him act foolishly and lose what he had."},{"q":"Give one reason why the teaching is quite a surprise.","a":"The Raven expected praise and honour, but instead he lost his food and was laughed at — the lesson came as an unpleasant surprise. (Also: the \"teacher\" was the cunning Fox, not a friend.)"},{"q":"Imagine someone praises you too much. How would you react?","a":"(Discussion — suggested answer.) I would thank them but think carefully: if the praise is too much or seems false, I would not believe it blindly or do something foolish because of it. I would stay humble and check whether the praise is true."},{"q":"Write the rhyming words from the poem.","a":"Stanza 1: (i) limb–him (ii) beak–seek. Stanza 2: (i) word–bird (ii) sing–King. Stanza 3: (i) joke–croak (ii) pride–eyed. Stanza 4: (i) know–glow (ii) unwise–surprise."},{"q":"Pick another example of alliteration from Stanza 2.","a":"\"woods would\" — the /w/ sound is repeated at the beginning of \"woods\" and \"would\" (\"The birds of these woods would call you King\"). The book also gives \"great big beak\" (/b/) from Stanza 1 and \"The song of sweet birds\" (/s/) as examples of alliteration."},{"q":"Choose the correct opposites from the box (wise, happy, humility, flew, remembered, notice, dim, cried, silly) and complete the table.","a":"1. perched — flew. 2. forgot — remembered. 3. foolish — wise. 4. pride — humility. 5. laughed — cried. 6. ignore — notice. 7. glow — dim. (Extra words not used: happy, silly.) Use any four of these words in sentences of your own — e.g. \"The bird flew away.\" / \"I remembered my homework.\" / \"Pride is not good; humility is better.\" / \"She cried when she lost her toy.\""},{"q":"Mark the statements True or False: 1. The crow was unhappy that he lost his food. 2. The crow thought that his lovely feathers made him smart. 3. The crow wanted to tell his friends not to be proud.","a":"1. True — the crow \"felt really sad because the fox cheated him\". 2. False — he said, \"Even if I don't have beautiful feathers, I'm smart.\" 3. True — he decided to tell all the other animals to be careful with words: \"Do not let pride lose what you have.\""},{"q":"Narrate the poem in the form of a story. Give a different ending to the story. Then write the story you narrated in the form of a conversation.","a":"(Model — write your own version in your notebook.) This is a story about a clever fox named Reynard and Mr Raven. One day, Mr Raven sat on a branch with a tasty morsel in his beak. Reynard looked up and praised him: \"Good morning, Mr Raven! You look so handsome today! If you sing, all the birds will call you King.\" (Mr Raven just nods his head.) But this time Mr Raven remembered his voice was only a croak. He kept his beak shut, flew to another tree and ate his food."},{"q":"Origami — make stick puppets and enact the poem.","a":"Do in your textbook/classroom — a craft and enactment activity using the pictures given in the book."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">6 of 36 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="6 of 36 chapters in English"><i style="width:17%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="how-the-dog-found-himself-a-new-master-prose-the-kite-poem.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 2</span><span class="pager-title">How the Dog Found Himself a New Master! (Prose) • The Kite (Poem)</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="the-shepherd-s-treasure.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 3</span><span class="pager-title">The Shepherd's Treasure</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-6/index.html">Back to Class 6 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

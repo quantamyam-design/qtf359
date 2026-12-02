@@ -1,0 +1,239 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="The Friendly Mongoose — Class 6 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>The Friendly Mongoose — Class 6 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-6/index.html">Class 6</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 6 &middot; English &middot; A Pact with the Sun</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 2: The Friendly Mongoose</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 10 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">A farmer and his wife lived in a village with their small son, whom they loved very much. &quot;We must have a pet,&quot; the farmer said one day. &quot;When our son grows up, he will need a companion. This pet will be our son's companion.&quot; One evening the farmer brought home a tiny mongoose. &quot;It's a baby mongoose,&quot; said his wife, &quot;but will soon be fully grown. He will be a friend to our son.&quot; Both the baby and the mongoose grew. In five or six months the mongoose had grown to its full size — a lovely animal with two shining black eyes and a bushy tail. The farmer's son was still a baby in the cradle, sleeping and crying alternately. One day the farmer's wife wanted to go to the market.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>The farmer brought the baby mongoose as a future companion and friend for his son.</li>
+        <li>The mongoose grew into a lovely animal with two shining black eyes and a bushy tail.</li>
+        <li>The mother did not like leaving the baby alone with the mongoose; the father trusted the animal.</li>
+        <li>Both parents left the baby alone — the mother went to the bazar, the father went to his fields and met friends.</li>
+        <li>The blood on the mongoose was the snake's blood, not the baby's — the mongoose had killed a black snake that threatened the child.</li>
+        <li>The mother killed the mongoose with her heavy basket before checking the cradle — a hasty, rash act she repented at once.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (10)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Why did the farmer bring a baby mongoose into the house?</summary>
+<p class="nw-a"><b>Ans:</b> The farmer wanted a pet for his son. He said, &quot;When our son grows up, he will need a companion. This pet will be our son's companion.&quot; The mongoose would be the boy's friend when he grew up.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Why didn't the farmer's wife want to leave the baby alone with the mongoose?</summary>
+<p class="nw-a"><b>Ans:</b> She did not fully trust the animal with her sleeping baby — she said frankly, &quot;I don't like to leave the child alone with the mongoose.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>What was the farmer's comment on his wife's fears?</summary>
+<p class="nw-a"><b>Ans:</b> He said, &quot;You needn't be afraid. The mongoose is a friendly animal. It's as sweet as our baby and they are the best of friends, you know.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Why did the farmer's wife strike the mongoose with her basket?</summary>
+<p class="nw-a"><b>Ans:</b> When she returned from the market she saw the mongoose's face and paws smeared with blood. She jumped to the conclusion that the mongoose had killed her baby, and, blind with rage, she brought down her heavy basket full of groceries on him.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Did she repent her hasty action? How does she show her repentance?</summary>
+<p class="nw-a"><b>Ans:</b> Yes. When she found the baby fast asleep and a black snake torn and bleeding on the floor, she realised the mongoose had saved her child. She ran out crying, &quot;Oh! You saved my child! You killed the snake! What have I done?&quot; She touched the dead mongoose, stared at it long, and sobbed — she was full of grief and regret for acting hastily and rashly. (Discussion question in the book: Do you have a pet — a cat or a dog? If not, would you like one? How would you look after it?</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>How long did it take for the mongoose to grow to full size? What did it look like?</summary>
+<p class="nw-a"><b>Ans:</b> In five or six months it grew to full size — a lovely animal with two shining black eyes and a bushy tail.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Why was the baby left alone in the house?</summary>
+<p class="nw-a"><b>Ans:</b> The mother went to the bazar, and the father, who was supposed to watch the baby, went out to look at his fields, met friends on the way back, and did not return for quite some time.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>What did the mother find when she ran inside to the cradle?</summary>
+<p class="nw-a"><b>Ans:</b> The baby was fast asleep, and on the floor lay a black snake, torn and bleeding — the mongoose had killed it.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>What is the moral of the story?</summary>
+<p class="nw-a"><b>Ans:</b> Never act in haste or anger on a mere suspicion. Check the facts first — a hasty judgement can make you destroy your best friend.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>How is this story connected with the mongoose in Honeysuckle Chapter 9 and 10?</summary>
+<p class="nw-a"><b>Ans:</b> The same animal appears in both books: in &quot;Desert Animals&quot; and &quot;The Banyan Tree&quot; we learn mongooses are famous for killing snakes without getting hurt, because they are fast and dodge the snake's strikes — exactly what this mongoose did to save the baby. End of Chapter 2 notes — A Pact with the Sun, Class 6.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="6|English|A Pact with the Sun|2" data-title="The Friendly Mongoose">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Why did the farmer bring a baby mongoose into the house?","a":"The farmer wanted a pet for his son. He said, \"When our son grows up, he will need a companion. This pet will be our son's companion.\" The mongoose would be the boy's friend when he grew up."},{"q":"Why didn't the farmer's wife want to leave the baby alone with the mongoose?","a":"She did not fully trust the animal with her sleeping baby — she said frankly, \"I don't like to leave the child alone with the mongoose.\""},{"q":"What was the farmer's comment on his wife's fears?","a":"He said, \"You needn't be afraid. The mongoose is a friendly animal. It's as sweet as our baby and they are the best of friends, you know.\""},{"q":"Why did the farmer's wife strike the mongoose with her basket?","a":"When she returned from the market she saw the mongoose's face and paws smeared with blood. She jumped to the conclusion that the mongoose had killed her baby, and, blind with rage, she brought down her heavy basket full of groceries on him."},{"q":"Did she repent her hasty action? How does she show her repentance?","a":"Yes. When she found the baby fast asleep and a black snake torn and bleeding on the floor, she realised the mongoose had saved her child. She ran out crying, \"Oh! You saved my child! You killed the snake! What have I done?\" She touched the dead mongoose, stared at it long, and sobbed — she was full of grief and regret for acting hastily and rashly. (Discussion question in the book: Do you have a pet — a cat or a dog? If not, would you like one? How would you look after it?"},{"q":"How long did it take for the mongoose to grow to full size? What did it look like?","a":"In five or six months it grew to full size — a lovely animal with two shining black eyes and a bushy tail."},{"q":"Why was the baby left alone in the house?","a":"The mother went to the bazar, and the father, who was supposed to watch the baby, went out to look at his fields, met friends on the way back, and did not return for quite some time."},{"q":"What did the mother find when she ran inside to the cradle?","a":"The baby was fast asleep, and on the floor lay a black snake, torn and bleeding — the mongoose had killed it."},{"q":"What is the moral of the story?","a":"Never act in haste or anger on a mere suspicion. Check the facts first — a hasty judgement can make you destroy your best friend."},{"q":"How is this story connected with the mongoose in Honeysuckle Chapter 9 and 10?","a":"The same animal appears in both books: in \"Desert Animals\" and \"The Banyan Tree\" we learn mongooses are famous for killing snakes without getting hurt, because they are fast and dodge the snake's strikes — exactly what this mongoose did to save the baby. End of Chapter 2 notes — A Pact with the Sun, Class 6."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">4 of 36 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="4 of 36 chapters in English"><i style="width:11%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="a-bottle-of-dew-story-by-sudha-murty.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 1</span><span class="pager-title">A Bottle of Dew (Story by Sudha Murty)</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="how-the-dog-found-himself-a-new-master-prose-the-kite-poem.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 2</span><span class="pager-title">How the Dog Found Himself a New Master! (Prose) • The Kite (Poem)</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-6/index.html">Back to Class 6 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

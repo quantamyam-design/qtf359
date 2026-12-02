@@ -1,0 +1,263 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Perimeter and Area — Class 6 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Perimeter and Area — Class 6 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-6/index.html">Class 6</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 6 &middot; Maths &middot; Ganita Prakash</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 6: Perimeter and Area</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 18 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">6.1 Perimeter. The perimeter of a closed figure is the total length of its boundary — the distance around it. Perimeter of a rectangle = length + breadth + length + breadth = 2 × (length + breadth). Perimeter of a square = 4 × side. In general, the perimeter of a regular polygon (a closed figure with all sides and all angles equal) = number of sides × length of a side. On squared paper, perimeters can be counted in straight units (s) and diagonal units (d): the diagonal of a square is always longer than its side, so a triangle drawn across squares has a perimeter of more than 9 units, not 9. Example perimeters from the book: 8s + 2d, 4s + 6d, 12s + 6d, 18s + 6d.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Perimeter = distance around a closed figure. Area = region enclosed by it.</li>
+        <li>Perimeter of rectangle = 2 × (length + breadth); of a square = 4 × side; of a regular polygon = number of sides × side length.</li>
+        <li>Area of rectangle = length × breadth; of a square = side².</li>
+        <li>Area of a triangle = 1/2 × base × height (half the area of the rectangle on the same base and height).</li>
+        <li>Find areas by counting unit squares, splitting into rectangles, or rearranging parts.</li>
+        <li>Same area can have different perimeters; same perimeter can have different areas.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (18)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Find the total distance Akshi has covered in 5 rounds.</summary>
+<p class="nw-a"><b>Ans:</b> Perimeter of the outer track = 220 m. Total distance in 5 rounds = 5 × 220 = 1100 m.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Find the total distance Toshi has covered in 7 rounds. Who ran a longer distance?</summary>
+<p class="nw-a"><b>Ans:</b> Perimeter of the inner track = 180 m. Total distance in 7 rounds = 7 × 180 = 1260 m. Toshi ran a longer distance. Deep Dive: From point A to the flag, and from point B to the flag — which is longer? A. From A to the flag: 100 + 100 + 100 + 50 = 350 m. From B to the flag: 125 + 150 + 75 = 350 m. Both are equal. Q. Akshi says the perimeter of this triangle shape is 9 units. Toshi says it can't be 9 units and the perimeter will be more than 9 units. What do you think? A.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>The area of a rectangular garden 25 m long is 300 sq m. What is the width?</summary>
+<p class="nw-a"><b>Ans:</b> Width = 300 ÷ 25 = 12 m.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>What is the cost of tiling a rectangular plot 500 m long and 200 m wide at ₹8 per hundred sq m?</summary>
+<p class="nw-a"><b>Ans:</b> Area = 500 × 200 = 1,00,000 sq m. Cost = (1,00,000 ÷ 100) × 8 = ₹8000.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>A rectangular coconut grove is 100 m long and 50 m wide. If each coconut tree requires 25 sq m, what is the maximum number of trees that can be planted?</summary>
+<p class="nw-a"><b>Ans:</b> Area = 100 × 50 = 5000 sq m. Number of trees = 5000 ÷ 25 = 200.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>By splitting the following figures into rectangles, find their areas (all measures in metres).</summary>
+<p class="nw-a"><b>Ans:</b> (a) 28 sq m. (b) 9 sq m. Q. Find the area of the following figures (by counting unit squares). A. 4 sq units, 9 sq units, 10 sq units, 11 sq units. Q. Find the areas of the figures below by dividing them into rectangles. A. (a) 24 sq units (b) 30 sq units (c) 48 sq units (d) 16 sq units (e) 12 sq units. Q. Using 9 unit squares: (1) What is the smallest perimeter possible? (2) What is the largest perimeter possible? (3) Make a figure with a perimeter of 18 units.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Give the dimensions of a rectangle whose area is the sum of the areas of two rectangles measuring 5 m × 10 m and 2 m × 7 m.</summary>
+<p class="nw-a"><b>Ans:</b> Total area = 50 + 14 = 64 sq m. Possible dimensions: 16 m × 4 m, 32 m × 2 m, or 8 m × 8 m.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>The area of a rectangular garden 50 m long is 1000 sq m. Find its width.</summary>
+<p class="nw-a"><b>Ans:</b> Width = 1000 ÷ 50 = 20 m.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>The floor of a room is 5 m long and 4 m wide. A square carpet of side 3 m is laid on it. Find the area not carpeted.</summary>
+<p class="nw-a"><b>Ans:</b> Floor area = 20 sq m; carpet area = 9 sq m; area not carpeted = 11 sq m.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Four flower beds of 2 m × 1 m are dug at the four corners of a garden 15 m long and 12 m wide. How much area is now available for laying a lawn?</summary>
+<p class="nw-a"><b>Ans:</b> Garden area = 180 sq m; flower beds = 4 × 2 = 8 sq m; area for lawn = 172 sq m.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Shape A has area 18 square units and Shape B has area 20 square units. Shape A has a longer perimeter than Shape B. Draw two such shapes.</summary>
+<p class="nw-a"><b>Ans:</b> Possible dimensions for A: 6 m × 3 m (perimeter 18 m), 2 m × 9 m (22 m), 18 m × 1 m (38 m). For B: 5 m × 4 m (18 m), 10 m × 2 m (24 m), 20 m × 1 m (42 m). Take perimeter of A = 22 m or 38 m and perimeter of B = 18 m, and draw accordingly.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Draw a rectangle of 12 units × 8 units. Draw another rectangle inside it, without touching the outer rectangle, that occupies exactly half the area.</summary>
+<p class="nw-a"><b>Ans:</b> Area of the outer rectangle = 96 sq units; area of the inner rectangle = 48 sq units. Draw accordingly.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>A square piece of paper is folded in half and cut into two rectangles along the fold. Regardless of the size of the square, which statement is always true? (a) The area of each rectangle is larger than the area of the square. (b) The perimeter of the square is greater than the perimeters of both rectangles added together.</summary>
+<p class="nw-a"><b>Ans:</b> Only (c) is true.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Find the perimeter and area of a rectangle 12 cm long and 5 cm wide.</summary>
+<p class="nw-a"><b>Ans:</b> Perimeter = 2 × (12 + 5) = 34 cm. Area = 12 × 5 = 60 sq cm.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>A square has a perimeter of 36 cm. What is its side and its area?</summary>
+<p class="nw-a"><b>Ans:</b> Side = 36 ÷ 4 = 9 cm. Area = 9 × 9 = 81 sq cm.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Find the area of a triangle with base 10 cm and height 6 cm.</summary>
+<p class="nw-a"><b>Ans:</b> Area = ½ × 10 × 6 = 30 sq cm.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>A rectangular field is 40 m by 25 m. How much fencing is needed to go around it once?</summary>
+<p class="nw-a"><b>Ans:</b> Perimeter = 2 × (40 + 25) = 130 m of fencing.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Two rectangles have the same perimeter of 20 cm. One is 8 cm × 2 cm. Give the dimensions of another rectangle with the same perimeter but a different area.</summary>
+<p class="nw-a"><b>Ans:</b> 8 × 2 has area 16 sq cm. Another: 7 cm × 3 cm has perimeter 20 cm and area 21 sq cm — same perimeter, different area. End of Chapter 6 notes — Ganita Prakash, Class 6.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="6|Maths|Ganita Prakash|6" data-title="Perimeter and Area">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Find the total distance Akshi has covered in 5 rounds.","a":"Perimeter of the outer track = 220 m. Total distance in 5 rounds = 5 × 220 = 1100 m."},{"q":"Find the total distance Toshi has covered in 7 rounds. Who ran a longer distance?","a":"Perimeter of the inner track = 180 m. Total distance in 7 rounds = 7 × 180 = 1260 m. Toshi ran a longer distance. Deep Dive: From point A to the flag, and from point B to the flag — which is longer? A. From A to the flag: 100 + 100 + 100 + 50 = 350 m. From B to the flag: 125 + 150 + 75 = 350 m. Both are equal. Q. Akshi says the perimeter of this triangle shape is 9 units. Toshi says it can't be 9 units and the perimeter will be more than 9 units. What do you think? A."},{"q":"The area of a rectangular garden 25 m long is 300 sq m. What is the width?","a":"Width = 300 ÷ 25 = 12 m."},{"q":"What is the cost of tiling a rectangular plot 500 m long and 200 m wide at ₹8 per hundred sq m?","a":"Area = 500 × 200 = 1,00,000 sq m. Cost = (1,00,000 ÷ 100) × 8 = ₹8000."},{"q":"A rectangular coconut grove is 100 m long and 50 m wide. If each coconut tree requires 25 sq m, what is the maximum number of trees that can be planted?","a":"Area = 100 × 50 = 5000 sq m. Number of trees = 5000 ÷ 25 = 200."},{"q":"By splitting the following figures into rectangles, find their areas (all measures in metres).","a":"(a) 28 sq m. (b) 9 sq m. Q. Find the area of the following figures (by counting unit squares). A. 4 sq units, 9 sq units, 10 sq units, 11 sq units. Q. Find the areas of the figures below by dividing them into rectangles. A. (a) 24 sq units (b) 30 sq units (c) 48 sq units (d) 16 sq units (e) 12 sq units. Q. Using 9 unit squares: (1) What is the smallest perimeter possible? (2) What is the largest perimeter possible? (3) Make a figure with a perimeter of 18 units."},{"q":"Give the dimensions of a rectangle whose area is the sum of the areas of two rectangles measuring 5 m × 10 m and 2 m × 7 m.","a":"Total area = 50 + 14 = 64 sq m. Possible dimensions: 16 m × 4 m, 32 m × 2 m, or 8 m × 8 m."},{"q":"The area of a rectangular garden 50 m long is 1000 sq m. Find its width.","a":"Width = 1000 ÷ 50 = 20 m."},{"q":"The floor of a room is 5 m long and 4 m wide. A square carpet of side 3 m is laid on it. Find the area not carpeted.","a":"Floor area = 20 sq m; carpet area = 9 sq m; area not carpeted = 11 sq m."},{"q":"Four flower beds of 2 m × 1 m are dug at the four corners of a garden 15 m long and 12 m wide. How much area is now available for laying a lawn?","a":"Garden area = 180 sq m; flower beds = 4 × 2 = 8 sq m; area for lawn = 172 sq m."},{"q":"Shape A has area 18 square units and Shape B has area 20 square units. Shape A has a longer perimeter than Shape B. Draw two such shapes.","a":"Possible dimensions for A: 6 m × 3 m (perimeter 18 m), 2 m × 9 m (22 m), 18 m × 1 m (38 m). For B: 5 m × 4 m (18 m), 10 m × 2 m (24 m), 20 m × 1 m (42 m). Take perimeter of A = 22 m or 38 m and perimeter of B = 18 m, and draw accordingly."},{"q":"Draw a rectangle of 12 units × 8 units. Draw another rectangle inside it, without touching the outer rectangle, that occupies exactly half the area.","a":"Area of the outer rectangle = 96 sq units; area of the inner rectangle = 48 sq units. Draw accordingly."},{"q":"A square piece of paper is folded in half and cut into two rectangles along the fold. Regardless of the size of the square, which statement is always true? (a) The area of each rectangle is larger than the area of the square. (b) The perimeter of the square is greater than the perimeters of both rectangles added together.","a":"Only (c) is true."},{"q":"Find the perimeter and area of a rectangle 12 cm long and 5 cm wide.","a":"Perimeter = 2 × (12 + 5) = 34 cm. Area = 12 × 5 = 60 sq cm."},{"q":"A square has a perimeter of 36 cm. What is its side and its area?","a":"Side = 36 ÷ 4 = 9 cm. Area = 9 × 9 = 81 sq cm."},{"q":"Find the area of a triangle with base 10 cm and height 6 cm.","a":"Area = ½ × 10 × 6 = 30 sq cm."},{"q":"A rectangular field is 40 m by 25 m. How much fencing is needed to go around it once?","a":"Perimeter = 2 × (40 + 25) = 130 m of fencing."},{"q":"Two rectangles have the same perimeter of 20 cm. One is 8 cm × 2 cm. Give the dimensions of another rectangle with the same perimeter but a different area.","a":"8 × 2 has area 16 sq cm. Another: 7 cm × 3 cm has perimeter 20 cm and area 21 sq cm — same perimeter, different area. End of Chapter 6 notes — Ganita Prakash, Class 6."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">6 of 10 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="6 of 10 chapters in Maths"><i style="width:60%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="prime-time.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 5</span><span class="pager-title">Prime Time</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="fractions.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 7</span><span class="pager-title">Fractions</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-6/index.html">Back to Class 6 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

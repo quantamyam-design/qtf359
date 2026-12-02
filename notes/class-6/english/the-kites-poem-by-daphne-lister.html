@@ -1,0 +1,272 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="The Kites (Poem by Daphne Lister) — Class 6 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>The Kites (Poem by Daphne Lister) — Class 6 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-6/index.html">Class 6</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 6 &middot; English &middot; Poorvi</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 14: The Kites (Poem by Daphne Lister)</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 21 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Up in the air, see the kites fly, like coloured birds in the wind-whipped sky. The child wishes she were small and light as air, so she could climb on a kite and sail up there. Then she would drift upon the paper wings and hear the songs that the wild wind sings. What fun it would be to look right down, over the park and the rooftops of town! The people below would stand and stare, and wish they were her, high, high in the air. Message: A child's joyful daydream — to ride a kite, float in the sky, and see the world from above.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>The kites fly up in the air like coloured birds in the wind-whipped sky.</li>
+        <li>The child wishes she were small and light as air so she could climb on a kite and sail up there.</li>
+        <li>On the kite she would drift upon its paper wings and hear the songs the wild wind sings.</li>
+        <li>She would look right down over the park and the rooftops of the town.</li>
+        <li>The people below would stand and stare and wish they were her, high, high in the air.</li>
+        <li>The poem is by Daphne Lister.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (21)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Have you ever flown a kite or seen someone fly it? Where? When? Describe the kite (colour, shape, design of tail).</summary>
+<p class="nw-a"><b>Ans:</b> (Personal answers — discuss with your classmates and teacher.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Search the internet for videos on Kite Festivals. Share what you saw; would you like to participate? What kind of kite would you like to fly?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook/classroom — a video-watching and discussion activity.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Look at the picture and complete the sentences (words: windy, kite, flying, birds, sky, looking, has ribbons). 1. I can see ______, ______ and ______ in the picture. 2. The weather in the picture is ______. 3. The kite is ______ high in the sky. 4. The child is ______ from below. 5. The tail of the kite ______.</summary>
+<p class="nw-a"><b>Ans:</b> 1. I can see kites, birds and sky in the picture. 2. The weather in the picture is windy. 3. The kite is flying high in the sky. 4. The child is looking from below. 5. The tail of the kite has ribbons.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>List two more things you want to add to the picture. If I were the child, I would ______. If I were the kite, I would ______.</summary>
+<p class="nw-a"><b>Ans:</b> (Personal answers — share with your teacher.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Mark True or False: 1. The child is looking at the kites. 2. The kites look like birds of different colours. 3. It was a rainy day. 4. The child wants to be like a kite. 5. The child wishes to climb on a kite. 6. The kite is made of cloth and plastic. 7. The child wants to ride the kite. 8. The child knows they would have fun. 9. The child wants to look at the kite from a rooftop. 10.</summary>
+<p class="nw-a"><b>Ans:</b> 1. True — &quot;Up in the air / See the kites fly&quot;. 2. True — &quot;Like coloured birds&quot;. 3. False — it was a windy day, not rainy. 4. False — the child wishes to be small and light as air, not to be a kite. 5. True — &quot;I would climb on a kite&quot;. 6. False — the kite has paper wings. 7. True — she wants to ride/sail on the kite. 8. True — &quot;What fun it would be&quot;. 9. False — she wants to look down over the park and the rooftops from the kite. 10.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>1. The kites have been compared to b ______ because they ______. 2. The child wishes to be as l ______ t as ______ . The child wishes this to be able to c ______ m ______ on a kite and fly.</summary>
+<p class="nw-a"><b>Ans:</b> 1. The kites have been compared to birds because they fly in the sky like birds (coloured birds in the wind-whipped sky). 2. The child wishes to be as light as air. The child wishes this to be able to climb on a kite and fly. The poet uses simile in 1 and 2, using 'like' and 'as' to compare.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Find a set of words from the poem that begin with the same consonant sound. Stanza 1 — which consonant sound? Stanza 3 — which consonant sound? Create 4 other sets of words using alliteration.</summary>
+<p class="nw-a"><b>Ans:</b> Stanza 1: &quot;wind-whipped&quot; — /w/ sound. Stanza 3: &quot;wild wind&quot; — /w/ sound. (Other alliteration examples from the book: &quot;big bright blue bag&quot;, &quot;funny fan&quot;.) Create 4 of your own — e.g. &quot;sweet songs&quot;, &quot;happy home&quot;, &quot;red roses&quot;, &quot;tall trees&quot;.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>IV. In the last stanza, the two words that the poet repeats are ______, ______ to tell us that the kite is flying ______ high. V. Underline the rhyming words from the end of each line. Also circle the end words that do not rhyme.</summary>
+<p class="nw-a"><b>Ans:</b> IV. The repeated words are high, high — to tell us that the kite is flying very high. V. Rhyming end words: fly–sky; air–there; wings–sings; down–town; stare–air. (Do in your textbook for the underlining/circling.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>1. Circle the word that does not share the same feeling as 'fun': joy, excitement, care, happiness. 2. Which line tells us that the poet was somewhere above? 3. Choose the scene the child saw (pictures i–iv).</summary>
+<p class="nw-a"><b>Ans:</b> 1. care — joy, excitement and happiness all share the feeling of 'fun'; care does not. 2. &quot;To look right down, / Over the park / And the rooftops of town.&quot; 3. Do in your textbook — picture-based activity (the scene is the park and the rooftops of the town seen from above).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>How does the poet describe the kites in the first two lines?</summary>
+<p class="nw-a"><b>Ans:</b> &quot;Up in the air / See the kites fly, / Like coloured birds / In the wind-whipped sky&quot; — the kites fly high like colourful birds in the windy sky.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Why does the child say that they have to climb a tree first to get onto the kite?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — this question refers to the child's daydream in the poem; the poem itself says the child wishes to &quot;climb on a kite&quot; and sail up. (The question as printed asks about climbing — discuss it with your teacher.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>What are the songs that the child hears when flying atop the kite?</summary>
+<p class="nw-a"><b>Ans:</b> The songs that the wild wind sings — &quot;And hear the songs / That the wild wind sings.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Why did the people look up at the child and stare? If you looked up and saw that, what feelings would you have?</summary>
+<p class="nw-a"><b>Ans:</b> Because a child was riding a kite high, high in the air — a surprising, wonderful sight. (Personal feelings — discuss: I would feel amazed and happy, and wish I could fly too.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>If you were the kite carrying the child high up in the air, what would you tell them?</summary>
+<p class="nw-a"><b>Ans:</b> (Discussion — suggested answer.) &quot;Hold on tight! Look at the beautiful world below — the park, the rooftops, the birds — and enjoy the wind!&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Complete the conversation with parts of a kite (nose, spine, cover, tail, kite line, reel). Bina: I like the long t _ _ _ at the end of my kite. What is your kite like? Saroj: My kite's c _ _ _ _ _ is bright. The s _ _ _ e is black. Bina: Oh wonderful! My kite's l _ _ _ is attached to the r _ _ l that wraps it. I really like it. Saroj: Did you know that the tip of a kite is called a _ _ s _?</summary>
+<p class="nw-a"><b>Ans:</b> Bina: I like the long tail at the end of my kite. Saroj: My kite's cover is bright. The spine is black. Bina: My kite's line is attached to the reel that wraps it. Saroj: Did you know that the tip of a kite is called a nose?</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Create a cinquain poem (5 lines: subject — 1 word; 2 describing words; 3 action words; 2 words describing the action; 1 synonym).</summary>
+<p class="nw-a"><b>Ans:</b> The book's example (about a kite): kite / pretty, colourful / flying, floating, soaring / quickly, happily / paper-bird. Now create your own cinquain on anything you like.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>1. Circle the words that match with the 'drift' movement (slow, fast, quick, upward, downward, round and round, float). 2. Study other words about the kite's movement (glide, dive, soar, swoop, circle) and share what type of movement they show.</summary>
+<p class="nw-a"><b>Ans:</b> 1. slow, float, round and round. 2. glide — move smoothly and slowly through the air; dive — move down quickly; soar — fly high up; swoop — move down suddenly; circle — move round and round.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Expressions: up in the air; look right down; stay up there; stand and stare. Make sentences using these expressions.</summary>
+<p class="nw-a"><b>Ans:</b> (Write your own sentences.) Examples: &quot;The kite is up in the air.&quot; / &quot;From the terrace I look right down at the street.&quot; / &quot;The balloon stayed up there for a long time.&quot; / &quot;The people stand and stare at the colourful kites.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Listen about the Kite Festival in India. Circle the words that are not correct, then listen again and write the correct words. 1. Kite Festival is celebrated during the month of June. 2. The International Kite Festival is named Uttarayan in Eastern India. 3. Uttarayan is mainly celebrated in Gujarat, but also in Maharashtra and Telangana. 4.</summary>
+<p class="nw-a"><b>Ans:</b> 1. Wrong — June → January (during Makar Sankranti, in January). 2. Wrong — Eastern India → Western India (Uttarayan in Western India). 3. Wrong — Maharashtra → Rajasthan (Gujarat is the main centre; Uttarayan is also celebrated in Rajasthan and Telangana). 4. Correct. 5. Correct (once each year). 6. Correct (during Baisakhi and Basant Panchami). 7. Wrong — Earth Day → Independence Day (people fly kites to celebrate Independence Day).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Share a kite-flying experience with your classmates. Imagine yourself as a kite and write a paragraph of about 100 words with the title &quot;I am a Kite&quot; (shape, colours, parts, where you are, who you belong to, activities, friends, message for humans).</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — speaking and writing activities. (Write your own paragraph using the hints.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>I. Kites in ancient Indian texts — Namadeva called a kite a gudi, made from kaagad (paper). II. Types of kites: Parafoil, Delta, Rokkaku, Diamond-shaped kite, Box kites. Find out the steps to make a kite, create your own kite, and write a message on it.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — research and craft activity.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="6|English|Poorvi|14" data-title="The Kites (Poem by Daphne Lister)">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Have you ever flown a kite or seen someone fly it? Where? When? Describe the kite (colour, shape, design of tail).","a":"(Personal answers — discuss with your classmates and teacher.)"},{"q":"Search the internet for videos on Kite Festivals. Share what you saw; would you like to participate? What kind of kite would you like to fly?","a":"Do in your textbook/classroom — a video-watching and discussion activity."},{"q":"Look at the picture and complete the sentences (words: windy, kite, flying, birds, sky, looking, has ribbons). 1. I can see ______, ______ and ______ in the picture. 2. The weather in the picture is ______. 3. The kite is ______ high in the sky. 4. The child is ______ from below. 5. The tail of the kite ______.","a":"1. I can see kites, birds and sky in the picture. 2. The weather in the picture is windy. 3. The kite is flying high in the sky. 4. The child is looking from below. 5. The tail of the kite has ribbons."},{"q":"List two more things you want to add to the picture. If I were the child, I would ______. If I were the kite, I would ______.","a":"(Personal answers — share with your teacher.)"},{"q":"Mark True or False: 1. The child is looking at the kites. 2. The kites look like birds of different colours. 3. It was a rainy day. 4. The child wants to be like a kite. 5. The child wishes to climb on a kite. 6. The kite is made of cloth and plastic. 7. The child wants to ride the kite. 8. The child knows they would have fun. 9. The child wants to look at the kite from a rooftop. 10.","a":"1. True — \"Up in the air / See the kites fly\". 2. True — \"Like coloured birds\". 3. False — it was a windy day, not rainy. 4. False — the child wishes to be small and light as air, not to be a kite. 5. True — \"I would climb on a kite\". 6. False — the kite has paper wings. 7. True — she wants to ride/sail on the kite. 8. True — \"What fun it would be\". 9. False — she wants to look down over the park and the rooftops from the kite. 10."},{"q":"1. The kites have been compared to b ______ because they ______. 2. The child wishes to be as l ______ t as ______ . The child wishes this to be able to c ______ m ______ on a kite and fly.","a":"1. The kites have been compared to birds because they fly in the sky like birds (coloured birds in the wind-whipped sky). 2. The child wishes to be as light as air. The child wishes this to be able to climb on a kite and fly. The poet uses simile in 1 and 2, using 'like' and 'as' to compare."},{"q":"Find a set of words from the poem that begin with the same consonant sound. Stanza 1 — which consonant sound? Stanza 3 — which consonant sound? Create 4 other sets of words using alliteration.","a":"Stanza 1: \"wind-whipped\" — /w/ sound. Stanza 3: \"wild wind\" — /w/ sound. (Other alliteration examples from the book: \"big bright blue bag\", \"funny fan\".) Create 4 of your own — e.g. \"sweet songs\", \"happy home\", \"red roses\", \"tall trees\"."},{"q":"IV. In the last stanza, the two words that the poet repeats are ______, ______ to tell us that the kite is flying ______ high. V. Underline the rhyming words from the end of each line. Also circle the end words that do not rhyme.","a":"IV. The repeated words are high, high — to tell us that the kite is flying very high. V. Rhyming end words: fly–sky; air–there; wings–sings; down–town; stare–air. (Do in your textbook for the underlining/circling.)"},{"q":"1. Circle the word that does not share the same feeling as 'fun': joy, excitement, care, happiness. 2. Which line tells us that the poet was somewhere above? 3. Choose the scene the child saw (pictures i–iv).","a":"1. care — joy, excitement and happiness all share the feeling of 'fun'; care does not. 2. \"To look right down, / Over the park / And the rooftops of town.\" 3. Do in your textbook — picture-based activity (the scene is the park and the rooftops of the town seen from above)."},{"q":"How does the poet describe the kites in the first two lines?","a":"\"Up in the air / See the kites fly, / Like coloured birds / In the wind-whipped sky\" — the kites fly high like colourful birds in the windy sky."},{"q":"Why does the child say that they have to climb a tree first to get onto the kite?","a":"Do in your textbook — this question refers to the child's daydream in the poem; the poem itself says the child wishes to \"climb on a kite\" and sail up. (The question as printed asks about climbing — discuss it with your teacher.)"},{"q":"What are the songs that the child hears when flying atop the kite?","a":"The songs that the wild wind sings — \"And hear the songs / That the wild wind sings.\""},{"q":"Why did the people look up at the child and stare? If you looked up and saw that, what feelings would you have?","a":"Because a child was riding a kite high, high in the air — a surprising, wonderful sight. (Personal feelings — discuss: I would feel amazed and happy, and wish I could fly too.)"},{"q":"If you were the kite carrying the child high up in the air, what would you tell them?","a":"(Discussion — suggested answer.) \"Hold on tight! Look at the beautiful world below — the park, the rooftops, the birds — and enjoy the wind!\""},{"q":"Complete the conversation with parts of a kite (nose, spine, cover, tail, kite line, reel). Bina: I like the long t _ _ _ at the end of my kite. What is your kite like? Saroj: My kite's c _ _ _ _ _ is bright. The s _ _ _ e is black. Bina: Oh wonderful! My kite's l _ _ _ is attached to the r _ _ l that wraps it. I really like it. Saroj: Did you know that the tip of a kite is called a _ _ s _?","a":"Bina: I like the long tail at the end of my kite. Saroj: My kite's cover is bright. The spine is black. Bina: My kite's line is attached to the reel that wraps it. Saroj: Did you know that the tip of a kite is called a nose?"},{"q":"Create a cinquain poem (5 lines: subject — 1 word; 2 describing words; 3 action words; 2 words describing the action; 1 synonym).","a":"The book's example (about a kite): kite / pretty, colourful / flying, floating, soaring / quickly, happily / paper-bird. Now create your own cinquain on anything you like."},{"q":"1. Circle the words that match with the 'drift' movement (slow, fast, quick, upward, downward, round and round, float). 2. Study other words about the kite's movement (glide, dive, soar, swoop, circle) and share what type of movement they show.","a":"1. slow, float, round and round. 2. glide — move smoothly and slowly through the air; dive — move down quickly; soar — fly high up; swoop — move down suddenly; circle — move round and round."},{"q":"Expressions: up in the air; look right down; stay up there; stand and stare. Make sentences using these expressions.","a":"(Write your own sentences.) Examples: \"The kite is up in the air.\" / \"From the terrace I look right down at the street.\" / \"The balloon stayed up there for a long time.\" / \"The people stand and stare at the colourful kites.\""},{"q":"Listen about the Kite Festival in India. Circle the words that are not correct, then listen again and write the correct words. 1. Kite Festival is celebrated during the month of June. 2. The International Kite Festival is named Uttarayan in Eastern India. 3. Uttarayan is mainly celebrated in Gujarat, but also in Maharashtra and Telangana. 4.","a":"1. Wrong — June → January (during Makar Sankranti, in January). 2. Wrong — Eastern India → Western India (Uttarayan in Western India). 3. Wrong — Maharashtra → Rajasthan (Gujarat is the main centre; Uttarayan is also celebrated in Rajasthan and Telangana). 4. Correct. 5. Correct (once each year). 6. Correct (during Baisakhi and Basant Panchami). 7. Wrong — Earth Day → Independence Day (people fly kites to celebrate Independence Day)."},{"q":"Share a kite-flying experience with your classmates. Imagine yourself as a kite and write a paragraph of about 100 words with the title \"I am a Kite\" (shape, colours, parts, where you are, who you belong to, activities, friends, message for humans).","a":"Do in your textbook — speaking and writing activities. (Write your own paragraph using the hints.)"},{"q":"I. Kites in ancient Indian texts — Namadeva called a kite a gudi, made from kaagad (paper). II. Types of kites: Parafoil, Delta, Rokkaku, Diamond-shaped kite, Box kites. Find out the steps to make a kite, create your own kite, and write a message on it.","a":"Do in your textbook — research and craft activity."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">34 of 36 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="34 of 36 chapters in English"><i style="width:94%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="hamara-bharat-incredible-india-kalakritiyon-ka-bharat.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 13</span><span class="pager-title">Hamara Bharat — Incredible India! (Kalakritiyon ka Bharat)</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="ila-sachani-embroidering-dreams-with-her-feet.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 15</span><span class="pager-title">Ila Sachani: Embroidering Dreams with her Feet</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-6/index.html">Back to Class 6 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>
