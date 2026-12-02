@@ -111,8 +111,8 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;
 :focus{outline:none}
 :focus-visible{outline:2px solid var(--accent-deep);outline-offset:2px;border-radius:4px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.skip{position:absolute;left:16px;top:-60px;z-index:200;background:var(--ink);color:var(--board-text);padding:var(--space-3) var(--space-5);border-radius:var(--radius-sm);font-weight:600;text-decoration:none;transition:top .14s var(--ease)}
-.skip:focus{top:12px;color:var(--board-text)}
+.skip{position:absolute;left:16px;top:12px;transform:translateY(-72px);z-index:200;background:var(--ink);color:var(--board-text);padding:var(--space-3) var(--space-5);border-radius:var(--radius-sm);font-weight:600;text-decoration:none;transition:transform .14s var(--ease)}
+.skip:focus{transform:none;color:var(--board-text)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 var(--space-5)}
 .num{font-variant-numeric:tabular-nums}
 /* Run 22 (unslop-avivgerz) — tabular figures on EVERY metric, counter,
