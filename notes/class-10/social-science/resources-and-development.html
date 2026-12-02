@@ -1,0 +1,242 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Resources and Development — Class 10 Social Science notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Resources and Development — Class 10 Social Science — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-10/index.html">Class 10</a><span aria-hidden="true">/</span>
+    <span>Social Science</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 10 &middot; Social Science &middot; Contemporary India – II</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 1: Resources and Development</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 11 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Resources are things in the environment that satisfy human needs — but only when technology makes them usable. They are classified by origin (biotic/abiotic), exhaustibility (renewable/non-renewable), ownership (individual, community, national, international) and development status (potential, developed, stock, reserves). Sustainable development means using resources so that present needs are met without harming future generations. India's land is used for forests, agriculture, pasture and other purposes; its soils (alluvial, black, red, laterite, arid, forest) differ by region, and soil erosion must be controlled.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Resource: anything in the environment that can satisfy human needs and is technologically accessible, economically feasible and culturally acceptable.</li>
+        <li>Classification: (i) by origin — biotic (living: forests, animals) and abiotic (non-living: rocks, minerals); (ii) by exhaustibility — renewable (solar, water, f</li>
+        <li>Sustainable development: development that meets present needs without compromising the ability of future generations to meet theirs (Brundtland Commission, 1987</li>
+        <li>Land use in India: about 45% net sown area, ~22% forest, rest for pasture, non-agricultural uses and wasteland.</li>
+        <li>Land degradation: caused by deforestation, overgrazing, over-irrigation (waterlogging and salinity, e.g. in Punjab), mining and industrial waste.</li>
+        <li>Soil types: Alluvial (northern plains, river deltas — fertile, for rice, wheat, sugarcane); Black/regur (Deccan trap, Maharashtra, MP — rich in calcium, retains</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (11)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Multiple choice questions. (i) Which one of the following is the main cause of land degradation in Punjab? (a) intensive cultivation (b) deforestation (c) over irrigation (d) overgrazing (ii) In which one of the following states is terrace cultivation practised?</summary>
+<p class="nw-a"><b>Ans:</b> (i) (c) over irrigation — it causes waterlogging and salinity. (ii) (d) Uttarakhand. (iii) (b) Maharashtra.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Answer the following questions in about 30 words. (i) Name three states having black soil and the crop which is mainly grown in it. (ii) What type of soil is found in the river deltas of the eastern coast? Give three main features of this type of soil. (iii) What steps can be taken to control soil erosion in the hilly areas?</summary>
+<p class="nw-a"><b>Ans:</b> (i) Maharashtra, Madhya Pradesh and Gujarat (also Chhattisgarh and Andhra Pradesh) have black soil; cotton is the main crop grown in it. (ii) Alluvial soil is found in the river deltas of the eastern coast (Godavari, Krishna, Kaveri). Features: it is very fertile, rich in potash, phosphoric acid and lime, and it is made of fine silt deposited by rivers.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Answer the following questions in about 120 words. (i) Explain land use pattern in India and why has the land under forest not increased much since 1960–61? (ii) How have technical and economic development led to more consumption of resources?</summary>
+<p class="nw-a"><b>Ans:</b> (i) India's land is used as: net sown area about 45%, forests about 22–23%, and the rest for pasture, fallow land, non-agricultural uses and wasteland. Forest area has not increased much since 1960–61 because of pressure from a growing population — land is cleared for agriculture, housing, industry and infrastructure — and because of illegal felling and weak enforcement.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Solve the puzzle: (i) Natural endowments in the form of land, water, vegetation and minerals. (ii) A type of non-renewable resource. (iii) Soil with high water retaining capacity. (iv) Intensively leached soils of the monsoon climate. (v) Plantation of trees on a large scale to check soil erosion. (vi) The Great Plains of India are made up of these soils.</summary>
+<p class="nw-a"><b>Ans:</b> (i) RESOURCES (ii) MINERALS (iii) BLACK (soil) (iv) LATERITE (v) AFFORESTATION (vi) ALLUVIAL.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>What is sustainable development?</summary>
+<p class="nw-a"><b>Ans:</b> Development that meets the needs of the present without compromising the ability of future generations to meet their own needs.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Name two renewable and two non-renewable resources.</summary>
+<p class="nw-a"><b>Ans:</b> Renewable: solar energy, wind energy. Non-renewable: coal, petroleum.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Which soil is best for growing cotton and why?</summary>
+<p class="nw-a"><b>Ans:</b> Black (regur) soil — it is rich in calcium and retains moisture for a long time.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>What is contour ploughing?</summary>
+<p class="nw-a"><b>Ans:</b> Ploughing along the contours of a hill so that water does not run down the slope and wash away the soil.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>When and where was the Earth Summit held?</summary>
+<p class="nw-a"><b>Ans:</b> 1992, in Rio de Janeiro, Brazil.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>What is resource planning? Why is it needed in India?</summary>
+<p class="nw-a"><b>Ans:</b> Resource planning is the strategy for the judicious use of resources — identifying resources, planning their use and matching them with development plans. It is needed in India because resources are unevenly distributed (some regions are rich, others poor), some resources are over-used and depleting, and unplanned use causes wastage, environmental damage and regional imbalance.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>What is soil erosion? Name its main types.</summary>
+<p class="nw-a"><b>Ans:</b> Soil erosion is the removal of the top fertile layer of soil by running water, wind or other agents. Its main types are sheet erosion (thin layer washed away evenly), gully erosion (deep channels cut by running water) and wind erosion (topsoil blown away in dry, sandy areas).</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="10|Social Science|Contemporary India – II|1" data-title="Resources and Development">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Multiple choice questions. (i) Which one of the following is the main cause of land degradation in Punjab? (a) intensive cultivation (b) deforestation (c) over irrigation (d) overgrazing (ii) In which one of the following states is terrace cultivation practised?","a":"(i) (c) over irrigation — it causes waterlogging and salinity. (ii) (d) Uttarakhand. (iii) (b) Maharashtra."},{"q":"Answer the following questions in about 30 words. (i) Name three states having black soil and the crop which is mainly grown in it. (ii) What type of soil is found in the river deltas of the eastern coast? Give three main features of this type of soil. (iii) What steps can be taken to control soil erosion in the hilly areas?","a":"(i) Maharashtra, Madhya Pradesh and Gujarat (also Chhattisgarh and Andhra Pradesh) have black soil; cotton is the main crop grown in it. (ii) Alluvial soil is found in the river deltas of the eastern coast (Godavari, Krishna, Kaveri). Features: it is very fertile, rich in potash, phosphoric acid and lime, and it is made of fine silt deposited by rivers."},{"q":"Answer the following questions in about 120 words. (i) Explain land use pattern in India and why has the land under forest not increased much since 1960–61? (ii) How have technical and economic development led to more consumption of resources?","a":"(i) India's land is used as: net sown area about 45%, forests about 22–23%, and the rest for pasture, fallow land, non-agricultural uses and wasteland. Forest area has not increased much since 1960–61 because of pressure from a growing population — land is cleared for agriculture, housing, industry and infrastructure — and because of illegal felling and weak enforcement."},{"q":"Solve the puzzle: (i) Natural endowments in the form of land, water, vegetation and minerals. (ii) A type of non-renewable resource. (iii) Soil with high water retaining capacity. (iv) Intensively leached soils of the monsoon climate. (v) Plantation of trees on a large scale to check soil erosion. (vi) The Great Plains of India are made up of these soils.","a":"(i) RESOURCES (ii) MINERALS (iii) BLACK (soil) (iv) LATERITE (v) AFFORESTATION (vi) ALLUVIAL."},{"q":"What is sustainable development?","a":"Development that meets the needs of the present without compromising the ability of future generations to meet their own needs."},{"q":"Name two renewable and two non-renewable resources.","a":"Renewable: solar energy, wind energy. Non-renewable: coal, petroleum."},{"q":"Which soil is best for growing cotton and why?","a":"Black (regur) soil — it is rich in calcium and retains moisture for a long time."},{"q":"What is contour ploughing?","a":"Ploughing along the contours of a hill so that water does not run down the slope and wash away the soil."},{"q":"When and where was the Earth Summit held?","a":"1992, in Rio de Janeiro, Brazil."},{"q":"What is resource planning? Why is it needed in India?","a":"Resource planning is the strategy for the judicious use of resources — identifying resources, planning their use and matching them with development plans. It is needed in India because resources are unevenly distributed (some regions are rich, others poor), some resources are over-used and depleting, and unplanned use causes wastage, environmental damage and regional imbalance."},{"q":"What is soil erosion? Name its main types.","a":"Soil erosion is the removal of the top fertile layer of soil by running water, wind or other agents. Its main types are sheet erosion (thin layer washed away evenly), gully erosion (deep channels cut by running water) and wind erosion (topsoil blown away in dry, sandy areas)."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">1 of 22 chapters &middot; Social Science</span><span class="chapter-pos-bar" role="img" aria-label="1 of 22 chapters in Social Science"><i style="width:5%"></i></span></p>
+        <div class="chapter-pager-links">
+          <span class="pager-card pager-card--off" style="--i:0" aria-disabled="true"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Start of Social Science — this is the first chapter</span></span>
+          <a class="pager-card pager-card--next" style="--i:1" href="power-sharing.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 1</span><span class="pager-title">Power Sharing</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-10/index.html">Back to Class 10 &middot; Social Science</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

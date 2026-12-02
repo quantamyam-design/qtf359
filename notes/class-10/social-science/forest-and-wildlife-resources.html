@@ -1,0 +1,242 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Forest and Wildlife Resources — Class 10 Social Science notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Forest and Wildlife Resources — Class 10 Social Science — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-10/index.html">Class 10</a><span aria-hidden="true">/</span>
+    <span>Social Science</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 10 &middot; Social Science &middot; Contemporary India – II</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 2: Forest and Wildlife Resources</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 11 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">India is rich in biodiversity, but forests and wildlife are being depleted by deforestation, hunting, agriculture and development. The Wildlife Protection Act (1972) and projects like Project Tiger protect endangered species. Forests are classified as reserved, protected and unclassed. Community efforts — Chipko, Beej Bachao Andolan, Joint Forest Management — show that local people are the best protectors of nature.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Biodiversity: the variety of plants, animals and micro-organisms. India has about 8% of the world's species.</li>
+        <li>Depletion causes: deforestation for agriculture and industry, hunting and poaching, overgrazing, mining, shifting cultivation, and habitat destruction.</li>
+        <li>Endangered species: Asiatic lion, Bengal tiger, one-horned rhinoceros, blackbuck, crocodile, snow leopard, red panda, elephants.</li>
+        <li>Conservation laws: Indian Wildlife (Protection) Act, 1972 (banned hunting, set up national parks and sanctuaries); Project Tiger (1973); Project Elephant; the F</li>
+        <li>Forest types (by administration): Reserved forests (most valuable, over half of forest area — no felling or grazing without permission); Protected forests (abou</li>
+        <li>National parks and sanctuaries: e.g.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (11)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Multiple choice questions. (i) Which of the following conservation strategies do not directly involve community participation? (a) Joint forest management (b) Beej Bachao Andolan (c) Chipko Movement (d) Demarcation of Wildlife sanctuaries</summary>
+<p class="nw-a"><b>Ans:</b> (d) Demarcation of Wildlife sanctuaries — it is a government action, while the other three directly involve local communities.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Match the following. Reserved forests / Protected forests / Unclassed forests — with: (a) Other forests and wastelands belonging to both government and private individuals and communities. (b) Forests are regarded as most valuable as far as the conservation of forest and wildlife resources. (c) Forest lands are protected from any further depletion.</summary>
+<p class="nw-a"><b>Ans:</b> Reserved forests — (b) most valuable for conservation. Protected forests — (c) protected from further depletion. Unclassed forests — (a) other forests and wastelands belonging to government and private individuals and communities.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Answer the following questions in about 30 words. (i) What is biodiversity? Why is biodiversity important for human lives? (ii) How have human activities affected the depletion of flora and fauna? Explain.</summary>
+<p class="nw-a"><b>Ans:</b> (i) Biodiversity is the variety of plants, animals and micro-organisms in an area. It is important because it gives us food, medicines, raw materials, and keeps the ecological balance — pollination, soil formation, climate and water cycles all depend on it. (ii) Human activities have depleted flora and fauna by cutting forests for agriculture, industry and housing; hunting and poaching; overgrazing; mining; and polluting rivers and air, which destroy habitats.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Answer the following questions in about 120 words. (i) Describe how communities have conserved and protected forests and wildlife in India? (ii) Write a note on good practices towards conserving forest and wildlife.</summary>
+<p class="nw-a"><b>Ans:</b> (i) Communities have conserved nature in many ways: the Bishnoi community of Rajasthan protects blackbuck, chinkara and peacocks; sacred groves in Meghalaya, Rajasthan and Karnataka are protected for religious reasons; the Chipko Movement saw women hugging trees to prevent felling; the Beej Bachao Andolan saved traditional seeds; and Joint Forest Management involves villagers in protecting forests and sharing the benefits.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>When was the Wildlife Protection Act passed in India?</summary>
+<p class="nw-a"><b>Ans:</b> 1972.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Name the first national park of India.</summary>
+<p class="nw-a"><b>Ans:</b> Jim Corbett National Park, Uttarakhand (established 1936).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>What is Project Tiger? When was it launched?</summary>
+<p class="nw-a"><b>Ans:</b> A programme to protect the Bengal tiger and its habitat, launched in 1973.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Which animal is protected in Kaziranga National Park?</summary>
+<p class="nw-a"><b>Ans:</b> The one-horned rhinoceros.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>What is the Chipko Movement?</summary>
+<p class="nw-a"><b>Ans:</b> A 1970s movement in Uttarakhand in which villagers, especially women, hugged trees to stop them being cut.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>What are reserved forests and protected forests? How do they differ?</summary>
+<p class="nw-a"><b>Ans:</b> Reserved forests are the most valuable forests, permanently earmarked for the production of timber and other forest products and under full government protection — more than half of India's forest area is reserved. Protected forests are also protected from further depletion but allow some local use; about one-third of forest area is protected. The difference is the degree of protection and permitted use.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Name the three categories of forests in India and their share of total forest area.</summary>
+<p class="nw-a"><b>Ans:</b> Reserved forests (over 50%), protected forests (about one-third, 29–33%) and unclassed forests (about 16–17%), which belong to government and private individuals and communities.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="10|Social Science|Contemporary India – II|2" data-title="Forest and Wildlife Resources">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Multiple choice questions. (i) Which of the following conservation strategies do not directly involve community participation? (a) Joint forest management (b) Beej Bachao Andolan (c) Chipko Movement (d) Demarcation of Wildlife sanctuaries","a":"(d) Demarcation of Wildlife sanctuaries — it is a government action, while the other three directly involve local communities."},{"q":"Match the following. Reserved forests / Protected forests / Unclassed forests — with: (a) Other forests and wastelands belonging to both government and private individuals and communities. (b) Forests are regarded as most valuable as far as the conservation of forest and wildlife resources. (c) Forest lands are protected from any further depletion.","a":"Reserved forests — (b) most valuable for conservation. Protected forests — (c) protected from further depletion. Unclassed forests — (a) other forests and wastelands belonging to government and private individuals and communities."},{"q":"Answer the following questions in about 30 words. (i) What is biodiversity? Why is biodiversity important for human lives? (ii) How have human activities affected the depletion of flora and fauna? Explain.","a":"(i) Biodiversity is the variety of plants, animals and micro-organisms in an area. It is important because it gives us food, medicines, raw materials, and keeps the ecological balance — pollination, soil formation, climate and water cycles all depend on it. (ii) Human activities have depleted flora and fauna by cutting forests for agriculture, industry and housing; hunting and poaching; overgrazing; mining; and polluting rivers and air, which destroy habitats."},{"q":"Answer the following questions in about 120 words. (i) Describe how communities have conserved and protected forests and wildlife in India? (ii) Write a note on good practices towards conserving forest and wildlife.","a":"(i) Communities have conserved nature in many ways: the Bishnoi community of Rajasthan protects blackbuck, chinkara and peacocks; sacred groves in Meghalaya, Rajasthan and Karnataka are protected for religious reasons; the Chipko Movement saw women hugging trees to prevent felling; the Beej Bachao Andolan saved traditional seeds; and Joint Forest Management involves villagers in protecting forests and sharing the benefits."},{"q":"When was the Wildlife Protection Act passed in India?","a":"1972."},{"q":"Name the first national park of India.","a":"Jim Corbett National Park, Uttarakhand (established 1936)."},{"q":"What is Project Tiger? When was it launched?","a":"A programme to protect the Bengal tiger and its habitat, launched in 1973."},{"q":"Which animal is protected in Kaziranga National Park?","a":"The one-horned rhinoceros."},{"q":"What is the Chipko Movement?","a":"A 1970s movement in Uttarakhand in which villagers, especially women, hugged trees to stop them being cut."},{"q":"What are reserved forests and protected forests? How do they differ?","a":"Reserved forests are the most valuable forests, permanently earmarked for the production of timber and other forest products and under full government protection — more than half of India's forest area is reserved. Protected forests are also protected from further depletion but allow some local use; about one-third of forest area is protected. The difference is the degree of protection and permitted use."},{"q":"Name the three categories of forests in India and their share of total forest area.","a":"Reserved forests (over 50%), protected forests (about one-third, 29–33%) and unclassed forests (about 16–17%), which belong to government and private individuals and communities."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">5 of 22 chapters &middot; Social Science</span><span class="chapter-pos-bar" role="img" aria-label="5 of 22 chapters in Social Science"><i style="width:23%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="development.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 1</span><span class="pager-title">Development</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="federalism.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 2</span><span class="pager-title">Federalism</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-10/index.html">Back to Class 10 &middot; Social Science</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

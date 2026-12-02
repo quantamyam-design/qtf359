@@ -1,0 +1,286 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="A Letter to God — Class 10 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>A Letter to God — Class 10 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-10/index.html">Class 10</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 10 &middot; English &middot; First Flight</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 1: A Letter to God</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">5 key points · 26 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Lencho is a poor farmer whose house — the only one in the entire valley — sits on the crest of a low hill. After a drought, he hopes for rain for his ripe cornfield. The rain comes, and at first Lencho is happy: the raindrops look like &quot;new coins&quot; to him, because a good rain means a good harvest and money. But the rain turns into a hailstorm, and the hail destroys the whole crop — not a leaf remains on the trees, the corn is totally destroyed. Lencho, who has complete faith in God, writes a letter to God asking for a hundred pesos to sow his field again and live until the next crop.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Lencho's defining quality is his unquestioning, absolute faith in God.</li>
+        <li>The story has two conflicts: humans vs. nature (the hailstorm destroys the crop) and humans vs. humans (Lencho vs.</li>
+        <li>The irony: the very people who helped Lencho — the postmaster and his staff, who gave money out of kindness — are called &quot;a bunch of crooks&quot; by him.</li>
+        <li>The postmaster is kind, generous and sensitive: he does not want to shake Lencho's faith, so he signs the letter &quot;God&quot;.</li>
+        <li>Lencho is simple, honest and hard-working, but also naive: he never suspects that God would not use the post office, and never tries to find out who really sent</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (26)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>What did Lencho hope for?</summary>
+<p class="nw-a"><b>Ans:</b> Lencho hoped for rain — a good shower — so that his ripe cornfield would give a good harvest.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Why did Lencho say the raindrops were like 'new coins'?</summary>
+<p class="nw-a"><b>Ans:</b> Because rain meant a good crop, and a good crop meant money. The big drops looked to him like ten-cent pieces (new coins).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>How did the rain change? What happened to Lencho's fields?</summary>
+<p class="nw-a"><b>Ans:</b> The rain turned into a hailstorm, with very large hailstones falling for an hour. The hail destroyed everything — the corn was totally destroyed, the trees lost all their leaves, and the flowers were gone from the plants.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>What were Lencho's feelings when the hail stopped?</summary>
+<p class="nw-a"><b>Ans:</b> He was filled with sorrow and grief. He said, &quot;The hail has left nothing... This year we will have no corn... We will all go hungry.&quot; His only hope was help from God.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Who or what did Lencho have faith in? What did he do?</summary>
+<p class="nw-a"><b>Ans:</b> Lencho had complete faith in God. He wrote a letter to God asking Him for a hundred pesos to sow his field again and live until the crop came.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Who read the letter?</summary>
+<p class="nw-a"><b>Ans:</b> The postmaster read the letter. At first he laughed, but then he became serious and was moved by Lencho's faith.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>What did the postmaster do then?</summary>
+<p class="nw-a"><b>Ans:</b> He decided to answer the letter to keep Lencho's faith in God alive. He collected money from his employees and friends, gave part of his own salary, and sent seventy pesos to Lencho in an envelope, signing it &quot;God&quot;.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Was Lencho surprised to find a letter for him with money in it?</summary>
+<p class="nw-a"><b>Ans:</b> No. Lencho showed not the slightest surprise on seeing the money — such was his confidence that God would help him.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>What made him angry?</summary>
+<p class="nw-a"><b>Ans:</b> He counted the money and found only seventy pesos instead of the hundred he had asked for. He thought God could not have made a mistake, so he concluded that the post office employees had stolen the other thirty pesos.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Who does Lencho have complete faith in? Which sentences in the story tell you this?</summary>
+<p class="nw-a"><b>Ans:</b> Lencho has complete faith in God. Sentences that show this: &quot;Lencho showed not the slightest surprise on seeing the money; such was his confidence&quot;; &quot;But in the hearts of all who lived in that solitary house... there was a single hope: help from God&quot;; and his letter itself, &quot;God: ... send me the rest, since I need it very much.&quot; He writes to God as directly and trustingly as to a friend.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Why does the postmaster send money to Lencho? Why does he sign the letter 'God'?</summary>
+<p class="nw-a"><b>Ans:</b> The postmaster sends the money because he is moved by Lencho's unshakable faith and does not want to shake it — he wants to keep Lencho's faith in God alive. He signs the letter &quot;God&quot; so that Lencho believes the money really came from God.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Did Lencho try to find out who had sent the money to him? Why/Why not?</summary>
+<p class="nw-a"><b>Ans:</b> No. Lencho never tried to find out, because he was absolutely sure the money had come from God — he had asked God, and God had answered. His faith left no room for doubt or investigation.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Who does Lencho think has taken the rest of the money? What is the irony in the situation?</summary>
+<p class="nw-a"><b>Ans:</b> Lencho thinks the post office employees have taken the thirty pesos — he calls them &quot;a bunch of crooks&quot;. The irony is that those very employees are the ones who gave the money out of kindness: the postmaster and his staff collected the seventy pesos themselves. The helpers are blamed as thieves, while the real helper (the postmaster) is never thanked.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Are there people like Lencho in the real world? What kind of a person would you say he is?</summary>
+<p class="nw-a"><b>Ans:</b> Yes, there are people with simple, unquestioning faith like Lencho. He is naive and unquestioning, but also simple, honest and comical in his innocence — he is not greedy or selfish; he asks only for what he needs to sow his field and feed his family.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>There are two kinds of conflict in the story: between humans and nature, and between humans themselves. How are these conflicts illustrated?</summary>
+<p class="nw-a"><b>Ans:</b> Humans vs. nature: the hailstorm destroys Lencho's entire crop, leaving him helpless — nature is beyond his control. Humans vs. humans: Lencho's conflict with the post office employees, whom he accuses of stealing his money — a conflict born entirely of his misunderstanding, since they were actually his benefactors.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>What is a &quot;dust of snow&quot;? What does the poet say has changed his mood? How has the poet's mood changed?</summary>
+<p class="nw-a"><b>Ans:</b> A &quot;dust of snow&quot; is the fine powder of snow shaken from a hemlock tree by a crow. It fell on the poet and changed his mood: he had been sad and regretful about the day, but the moment lifted his spirits and &quot;saved some part of a day I had rued.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>How does Frost present nature in this poem?</summary>
+<p class="nw-a"><b>Ans:</b> Frost does not use the usual beautiful images of nature — no sweet birds or lovely trees. He uses a crow (usually a symbol of bad luck) and a hemlock tree (associated with poison and sadness). Yet these &quot;negative&quot; parts of nature bring about a positive change, showing that nature heals in unexpected, ordinary ways.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>(Personal response) Have you had a moment when something small changed a bad mood? — e.g. a friend's smile, rain after heat, or a bird's song lifting a dull morning. Any honest personal example is acceptable.</summary>
+<p class="nw-a nc-a-empty">Discuss this with your teacher. It is a personal-response question.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>There are many ideas about how the world will 'end'. Do you think the world will end some day?</summary>
+<p class="nw-a"><b>Ans:</b> (Personal/opinion answer.) The poem presents two views — fire and ice — and the poet accepts both as possible ends. A student may agree, saying everything that begins must end, or disagree, giving reasons.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>For Frost, what do 'fire' and 'ice' stand for?</summary>
+<p class="nw-a"><b>Ans:</b> Fire stands for desire — greed, avarice, lust, conflict, fury. Ice stands for hatred — coldness, indifference, rigidity, insensitivity. Both are destructive human emotions that can end the world.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>What is the rhyme scheme of the poem? How does it help in bringing out the contrasting ideas?</summary>
+<p class="nw-a"><b>Ans:</b> The rhyme scheme is abaa bcbcb (fire–ice–desire–fire; twice–hate–ice–twice–great). The tight, interlinked rhymes bind the two contrasting ideas — fire and ice — together in one short poem, just as the two emotions are bound together in human nature; the repetition of sounds (fire/desire, ice/twice) stresses the contrast.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Why did Lencho write a letter to God? What did he ask for?</summary>
+<p class="nw-a"><b>Ans:</b> Lencho's entire crop was destroyed by the hailstorm, leaving his family with nothing to eat and nothing to sow. Having complete faith in God, he wrote asking for a hundred pesos — to sow his field again and live until the crop came.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>How much money did the postmaster collect, and how?</summary>
+<p class="nw-a"><b>Ans:</b> Seventy pesos. The postmaster gave part of his salary, and asked his employees and friends to contribute — &quot;in order not to shake the writer's faith in God&quot;.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>What did Lencho write in his second letter?</summary>
+<p class="nw-a"><b>Ans:</b> &quot;God: Of the money that I asked for, only seventy pesos reached me. Send me the rest, since I need it very much. But don't send it to me through the mail because the post office employees are a bunch of crooks. Lencho.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>Give two examples of metaphors used in the story and explain them.</summary>
+<p class="nw-a"><b>Ans:</b> (1) &quot;The raindrops are new coins&quot; — the drops are compared to money because rain means a good harvest and income. (2) &quot;The field of ripe corn... was covered with a white sheet&quot; — the hail-covered field is compared to a white sheet; or &quot;an ox of a man&quot; — Lencho is compared to an ox for his strength and hard work.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>What does the story teach us about faith?</summary>
+<p class="nw-a"><b>Ans:</b> That sincere, unquestioning faith gives a person strength in the worst times — Lencho never loses hope even after total loss. But it also shows, with gentle humour, that blind faith can make a person misunderstand the good done by others.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="10|English|First Flight|1" data-title="A Letter to God">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"What did Lencho hope for?","a":"Lencho hoped for rain — a good shower — so that his ripe cornfield would give a good harvest."},{"q":"Why did Lencho say the raindrops were like 'new coins'?","a":"Because rain meant a good crop, and a good crop meant money. The big drops looked to him like ten-cent pieces (new coins)."},{"q":"How did the rain change? What happened to Lencho's fields?","a":"The rain turned into a hailstorm, with very large hailstones falling for an hour. The hail destroyed everything — the corn was totally destroyed, the trees lost all their leaves, and the flowers were gone from the plants."},{"q":"What were Lencho's feelings when the hail stopped?","a":"He was filled with sorrow and grief. He said, \"The hail has left nothing... This year we will have no corn... We will all go hungry.\" His only hope was help from God."},{"q":"Who or what did Lencho have faith in? What did he do?","a":"Lencho had complete faith in God. He wrote a letter to God asking Him for a hundred pesos to sow his field again and live until the crop came."},{"q":"Who read the letter?","a":"The postmaster read the letter. At first he laughed, but then he became serious and was moved by Lencho's faith."},{"q":"What did the postmaster do then?","a":"He decided to answer the letter to keep Lencho's faith in God alive. He collected money from his employees and friends, gave part of his own salary, and sent seventy pesos to Lencho in an envelope, signing it \"God\"."},{"q":"Was Lencho surprised to find a letter for him with money in it?","a":"No. Lencho showed not the slightest surprise on seeing the money — such was his confidence that God would help him."},{"q":"What made him angry?","a":"He counted the money and found only seventy pesos instead of the hundred he had asked for. He thought God could not have made a mistake, so he concluded that the post office employees had stolen the other thirty pesos."},{"q":"Who does Lencho have complete faith in? Which sentences in the story tell you this?","a":"Lencho has complete faith in God. Sentences that show this: \"Lencho showed not the slightest surprise on seeing the money; such was his confidence\"; \"But in the hearts of all who lived in that solitary house... there was a single hope: help from God\"; and his letter itself, \"God: ... send me the rest, since I need it very much.\" He writes to God as directly and trustingly as to a friend."},{"q":"Why does the postmaster send money to Lencho? Why does he sign the letter 'God'?","a":"The postmaster sends the money because he is moved by Lencho's unshakable faith and does not want to shake it — he wants to keep Lencho's faith in God alive. He signs the letter \"God\" so that Lencho believes the money really came from God."},{"q":"Did Lencho try to find out who had sent the money to him? Why/Why not?","a":"No. Lencho never tried to find out, because he was absolutely sure the money had come from God — he had asked God, and God had answered. His faith left no room for doubt or investigation."},{"q":"Who does Lencho think has taken the rest of the money? What is the irony in the situation?","a":"Lencho thinks the post office employees have taken the thirty pesos — he calls them \"a bunch of crooks\". The irony is that those very employees are the ones who gave the money out of kindness: the postmaster and his staff collected the seventy pesos themselves. The helpers are blamed as thieves, while the real helper (the postmaster) is never thanked."},{"q":"Are there people like Lencho in the real world? What kind of a person would you say he is?","a":"Yes, there are people with simple, unquestioning faith like Lencho. He is naive and unquestioning, but also simple, honest and comical in his innocence — he is not greedy or selfish; he asks only for what he needs to sow his field and feed his family."},{"q":"There are two kinds of conflict in the story: between humans and nature, and between humans themselves. How are these conflicts illustrated?","a":"Humans vs. nature: the hailstorm destroys Lencho's entire crop, leaving him helpless — nature is beyond his control. Humans vs. humans: Lencho's conflict with the post office employees, whom he accuses of stealing his money — a conflict born entirely of his misunderstanding, since they were actually his benefactors."},{"q":"What is a \"dust of snow\"? What does the poet say has changed his mood? How has the poet's mood changed?","a":"A \"dust of snow\" is the fine powder of snow shaken from a hemlock tree by a crow. It fell on the poet and changed his mood: he had been sad and regretful about the day, but the moment lifted his spirits and \"saved some part of a day I had rued.\""},{"q":"How does Frost present nature in this poem?","a":"Frost does not use the usual beautiful images of nature — no sweet birds or lovely trees. He uses a crow (usually a symbol of bad luck) and a hemlock tree (associated with poison and sadness). Yet these \"negative\" parts of nature bring about a positive change, showing that nature heals in unexpected, ordinary ways."},{"q":"(Personal response) Have you had a moment when something small changed a bad mood? — e.g. a friend's smile, rain after heat, or a bird's song lifting a dull morning. Any honest personal example is acceptable.","a":""},{"q":"There are many ideas about how the world will 'end'. Do you think the world will end some day?","a":"(Personal/opinion answer.) The poem presents two views — fire and ice — and the poet accepts both as possible ends. A student may agree, saying everything that begins must end, or disagree, giving reasons."},{"q":"For Frost, what do 'fire' and 'ice' stand for?","a":"Fire stands for desire — greed, avarice, lust, conflict, fury. Ice stands for hatred — coldness, indifference, rigidity, insensitivity. Both are destructive human emotions that can end the world."},{"q":"What is the rhyme scheme of the poem? How does it help in bringing out the contrasting ideas?","a":"The rhyme scheme is abaa bcbcb (fire–ice–desire–fire; twice–hate–ice–twice–great). The tight, interlinked rhymes bind the two contrasting ideas — fire and ice — together in one short poem, just as the two emotions are bound together in human nature; the repetition of sounds (fire/desire, ice/twice) stresses the contrast."},{"q":"Why did Lencho write a letter to God? What did he ask for?","a":"Lencho's entire crop was destroyed by the hailstorm, leaving his family with nothing to eat and nothing to sow. Having complete faith in God, he wrote asking for a hundred pesos — to sow his field again and live until the crop came."},{"q":"How much money did the postmaster collect, and how?","a":"Seventy pesos. The postmaster gave part of his salary, and asked his employees and friends to contribute — \"in order not to shake the writer's faith in God\"."},{"q":"What did Lencho write in his second letter?","a":"\"God: Of the money that I asked for, only seventy pesos reached me. Send me the rest, since I need it very much. But don't send it to me through the mail because the post office employees are a bunch of crooks. Lencho.\""},{"q":"Give two examples of metaphors used in the story and explain them.","a":"(1) \"The raindrops are new coins\" — the drops are compared to money because rain means a good harvest and income. (2) \"The field of ripe corn... was covered with a white sheet\" — the hail-covered field is compared to a white sheet; or \"an ox of a man\" — Lencho is compared to an ox for his strength and hard work."},{"q":"What does the story teach us about faith?","a":"That sincere, unquestioning faith gives a person strength in the worst times — Lencho never loses hope even after total loss. But it also shows, with gentle humour, that blind faith can make a person misunderstand the good done by others."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">1 of 27 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="1 of 27 chapters in English"><i style="width:4%"></i></span></p>
+        <div class="chapter-pager-links">
+          <span class="pager-card pager-card--off" style="--i:0" aria-disabled="true"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Start of English — this is the first chapter</span></span>
+          <a class="pager-card pager-card--next" style="--i:1" href="a-triumph-of-surgery.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 1</span><span class="pager-title">A Triumph of Surgery</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-10/index.html">Back to Class 10 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

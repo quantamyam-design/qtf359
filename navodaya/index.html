@@ -1,0 +1,328 @@
+<!doctype html>
+<!--
+  QTF359 v2 — Navodaya JNVST prep page (PLAN.md §5, §6)
+  Ported from the v1 single-file Navodaya section (source-snapshot.html,
+  renderNvPattern / renderNvSyllabus / renderNvTopics / renderNvSections /
+  practice runner / renderNvMock / renderNvDiagrams), reading the same
+  data globals from js/data/navodaya.js: NAV_BANK (object keyed by section,
+  NOT a flat array), NAV_MOCKS, NAV_PREP, NAV_DIAG.
+  Known v1 quirks preserved, not fixed: Mental Ability is 957 questions
+  (not 1,000); Arithmetic holds 100 off-syllabus "EXTRA" questions;
+  bank200 skews Arithmetic 90 / Mental 50 / EVS 40 / Language 10.
+  Mistakes are saved to localStorage key qtf359_mistakes with the same
+  shape as v1 ({type:"mock", s, q, opts, a, why}); the list itself is
+  shown on mistakes/index.html, so this page toasts instead of rendering it.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Navodaya JNVST Class 6 exam prep on QTF359 — 2027–28 pattern, syllabus, 3,957 practice questions, two full mock papers, a 200-question bank and 12 diagrams.">
+<link rel="icon" href="data:,">
+<title>Navodaya JNVST Class 6 prep — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to Navodaya prep</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../notes/index.html">Notes</a><a href="../vocab/index.html">Vocabulary</a><a href="../navodaya/index.html" aria-current="page">Navodaya Prep</a><a href="../mocks/index.html">Mock Test</a><a href="../mistakes/index.html">My Mistakes</a><a href="../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../notes/index.html">Notes</a>
+    <a href="../vocab/index.html">Vocabulary</a>
+    <a href="../navodaya/index.html">Navodaya Prep</a>
+    <a href="../mocks/index.html">Mock Test</a>
+    <a href="../mistakes/index.html">My Mistakes</a>
+    <a href="../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="path hf-stage" id="navodaya" tabindex="-1" aria-labelledby="navH" style="padding-top:28px"><div class="wrap">
+  <div class="section-head"><div><h1 id="navH">Navodaya JNVST Class 6: exam prep</h1><p>Everything for the Jawahar Navodaya Vidyalaya Selection Test, Class 6: the current 2027–28 pattern, the syllabus, two full mock papers, a 200-question practice bank, and 3,957 more practice questions by section and topic, plus 12 diagrams that explain the EVS and Science ideas. All practice questions here are original. They are not official NVS questions. 1.25 marks per question in the real exam, no negative marking.</p><!-- Thumb-first #15: the practice controls sit ~3 screens down behind the pattern + syllabus reference. A visible jump link (the site's own .tap-link, 44px) gives the thumb a direct path without reordering the reading order. --><p><a class="tap-link" href="#nvPractice">Practise now ↓</a></p></div></div>
+
+  <div class="quizbox"><h2>Exam pattern: 2027–28</h2><div id="nvPattern"></div><p id="nvQualify" class="quiz-intro"></p></div>
+
+  <div class="quizbox"><h2>Syllabus</h2><div id="nvSyllabus"></div></div>
+
+  <div class="quizbox nv-practice" id="nvPractice"><h2>Practise: pick a section</h2>
+    <div class="nc-filters">
+      <label class="sr-only" for="nvSection">Section</label><select id="nvSection" name="nvSection" aria-label="Section"></select>
+      <label class="sr-only" for="nvTopic">Topic</label><select id="nvTopic" name="nvTopic" aria-label="Topic"></select>
+      <button type="button" class="btn btn-primary" id="nvStart">Start 10 questions</button>
+    </div>
+    <p class="quiz-intro">10 questions at a time, from the section and topic you pick. Check your answers right away. Wrong ones are saved under <a class="tap-link" href="../mistakes/index.html">Revise your mistakes</a>.</p>
+    <div id="nvPracticeBox"></div>
+  </div>
+
+  <div class="quizbox"><h2>Full mock papers: 80 questions each</h2>
+    <p class="quiz-intro">A full paper, in the real pattern: Mental Ability 20, EVS 20, Arithmetic 20, Language 20. Work through 10 questions at a time and submit at the end for your score.</p>
+    <div class="quiz-actions">
+      <button type="button" class="btn btn-amber" data-nvmock="paper1">Mock paper 1</button>
+      <button type="button" class="btn btn-amber" data-nvmock="paper2">Mock paper 2</button>
+      <button type="button" class="btn btn-outline" data-nvmock="bank200">200-question practice bank</button>
+    </div>
+    <div id="nvMockBox"></div>
+  </div>
+
+  <div class="quizbox"><h2>Diagrams: see the idea, then answer</h2>
+    <p class="quiz-intro">12 diagrams from the EVS and Science syllabus. Tap one to see it big, read how it works, then try its 3 questions.</p>
+    <div class="nv-grid" id="nvDiagGrid"></div>
+    <div class="nv-diagram" id="nvDiagBox" style="margin-top:16px"></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../index.html">Home</a>
+    <a href="../notes/index.html">Notes</a>
+    <a href="../vocab/index.html">Vocabulary</a>
+    <a href="../navodaya/index.html">Navodaya Prep</a>
+    <a href="../mocks/index.html">Mock Test</a>
+    <a href="../mistakes/index.html">My Mistakes</a>
+    <a href="../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../js/data/navodaya.js"></script>
+<script src="../js/common.js"></script>
+<script>
+/* Navodaya page logic — ported from v1 (source-snapshot.html, "NAVODAYA JNVST
+   PREP" block). Same render functions, same practice/mock flow, same
+   mistake shape. Only change: v1 called renderMistakes() to refresh the
+   mistakes section on the same long page; here the list lives on
+   mistakes/index.html, so new mistakes are reported with a toast instead. */
+(function () {
+  "use strict";
+  var $ = QTF359.$;
+  var esc = QTF359.esc;
+  var shuffledCopy = QTF359.shuffle;
+  var reduceMotion = window.QTF359 ? window.QTF359.reduceMotion : false;
+  var toast = QTF359.toast;
+  var M_CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+
+  /* Mistakes — same key + shape as v1 (PLAN.md §1): deduped by key
+     ("m:" + question text for mock-type mistakes). */
+  var loadMistakes = QTF359.mistakes.load;
+  var saveMistakes = QTF359.mistakes.save;
+  var mistakeKey = QTF359.mistakes.key;
+  var addMistake = QTF359.mistakes.add;
+
+  /* ---- Exam pattern + qualifying marks ---- */
+  var NAV_SECTIONS = [["arithmetic", "Arithmetic"], ["mental", "Mental Ability"], ["evs", "Environmental Studies"], ["language", "Language"]];
+  function navSecName(k) {
+    for (var i = 0; i < NAV_SECTIONS.length; i++) {
+      if (NAV_SECTIONS[i][0] === k) return NAV_SECTIONS[i][1];
+    }
+    return k;
+  }
+  function renderNvPattern() {
+    var rows = NAV_PREP.pattern.map(function (p) {
+      return "<tr><td data-label=\"Section\">" + esc(p.section) + "</td><td class=\"num\" data-label=\"Questions\">" + p.questions + "</td><td class=\"num\" data-label=\"Marks\">" + p.marks + "</td><td data-label=\"Time\">" + esc(p.time) + "</td></tr>";
+    }).join("");
+    $("nvPattern").innerHTML = '<table class="nv-table"><thead><tr><th>Section</th><th>Questions</th><th>Marks</th><th>Time</th></tr></thead><tbody>' + rows + '</tbody></table><p class="quiz-intro">Total: ' + NAV_PREP.total.questions + ' questions, ' + NAV_PREP.total.marks + ' marks, ' + esc(NAV_PREP.total.time) + ', ' + NAV_PREP.total.marks_per_question + ' marks per question, ' + (NAV_PREP.total.negative_marking ? "negative marking applies" : "no negative marking") + '.</p><p class="quiz-intro">Pattern changed for 2027–28: Mental Ability is now 20 questions (was 40) and a new Environmental Studies section of 20 questions was added. Source: ' + esc(NAV_PREP.source) + '.</p>';
+    var q = NAV_PREP.qualifying_marks;
+    $("nvQualify").textContent = "To qualify you must clear every section floor: Mental Ability + EVS " + q["Mental Ability + EVS (combined, out of 50)"] + " of 50, Arithmetic " + q["Arithmetic (out of 25)"] + " of 25, Language " + q["Language (out of 25)"] + " of 25. Final selection is by total merit, district-wise and category-wise.";
+  }
+
+  /* ---- Syllabus ---- */
+  function renderNvSyllabus() {
+    var s = NAV_PREP.syllabus;
+    var html = "";
+    html += '<details class="acc"><summary><span>Mental Ability: 20 questions</span><span class="acc-meta">5 parts ' + M_CHEV + '</span></summary><ul class="nc-points">' + s.mental_ability.parts.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul></details>';
+    html += '<details class="acc"><summary><span>Environmental Studies: 20 questions, new</span><span class="acc-meta">4 areas ' + M_CHEV + '</span></summary><p style="line-height:1.65">Format: ' + esc(s.evs.format) + '.</p><ul class="nc-points">' + s.evs.areas.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul></details>';
+    html += '<details class="acc"><summary><span>Arithmetic: 20 questions</span><span class="acc-meta">9 topics ' + M_CHEV + '</span></summary><ul class="nc-points">' + s.arithmetic.topics.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul></details>';
+    html += '<details class="acc"><summary><span>Language: 20 questions</span><span class="acc-meta">' + M_CHEV + '</span></summary><p style="line-height:1.65">Purpose: ' + esc(s.language.purpose) + '. Format: ' + esc(s.language.format) + '.</p></details>';
+    $("nvSyllabus").innerHTML = html;
+  }
+
+  /* ---- Practice picker (section → topic) ---- */
+  function nvTopics(sec) {
+    var seen = {}, list = [];
+    NAV_BANK[sec].forEach(function (q) {
+      var t = q[3] || "General";
+      if (!seen[t]) { seen[t] = 1; list.push(t); }
+    });
+    return list;
+  }
+  function renderNvTopics() {
+    var sec = $("nvSection").value;
+    var html = '<option value="All">All topics (' + NAV_BANK[sec].length + ' questions)</option>';
+    nvTopics(sec).forEach(function (t) { html += '<option value="' + esc(t) + '">' + esc(t) + '</option>'; });
+    $("nvTopic").innerHTML = html;
+  }
+  function renderNvSections() {
+    var html = "";
+    NAV_SECTIONS.forEach(function (s) { html += '<option value="' + s[0] + '">' + s[1] + ' (' + NAV_BANK[s[0]].length + ')</option>'; });
+    $("nvSection").innerHTML = html;
+    renderNvTopics();
+  }
+  $("nvSection").addEventListener("change", renderNvTopics);
+
+  /* ---- Practice runner: 10 MCQs, check answers, wrong ones saved as mistakes ---- */
+  $("nvStart").addEventListener("click", function () {
+    var sec = $("nvSection").value, topic = $("nvTopic").value;
+    var pool = NAV_BANK[sec].filter(function (q) { return topic === "All" || (q[3] || "General") === topic; });
+    var set = shuffledCopy(pool).slice(0, 10);
+    var html = set.map(function (q, qi) {
+      var pass = q.length > 4 ? '<p class="nv-passage">' + esc(q[4]) + '</p>' : "";
+      var opts = q[1].map(function (o, oi) { return '<label><input type="radio" name="nv' + qi + '" value="' + oi + '"> <span>' + esc(o) + '</span></label>'; }).join("");
+      return '<div class="q"><p class="nv-topic">' + esc(navSecName(sec)) + (q[3] ? ", " + esc(q[3]) : "") + '</p>' + pass + '<fieldset class="q" style="margin:0"><legend>' + (qi + 1) + '. ' + esc(q[0]) + '</legend>' + opts + '</fieldset><p class="vq-fb" id="nvfb' + qi + '" role="status" aria-live="polite"></p></div>';
+    }).join("");
+    $("nvPracticeBox").innerHTML = html + '<button type="button" class="btn btn-amber" id="nvCheck">Check answers</button><div class="score" id="nvScore" role="status" aria-live="polite"></div>';
+    $("nvCheck").addEventListener("click", function () {
+      var correct = 0, answered = 0, newMist = 0;
+      set.forEach(function (q, qi) {
+        var sel = document.querySelector('input[name="nv' + qi + '"]:checked');
+        var fb = $("nvfb" + qi);
+        if (!sel) { fb.className = "vq-fb low"; fb.textContent = "Not answered. Correct answer: " + q[1][q[2]]; return; }
+        answered++;
+        if (parseInt(sel.value, 10) === q[2]) { correct++; fb.className = "vq-fb good"; fb.textContent = "Correct."; }
+        else {
+          fb.className = "vq-fb low";
+          fb.textContent = "Not quite. Correct answer: " + q[1][q[2]];
+          if (addMistake({ type: "mock", s: "Navodaya: " + navSecName(sec), q: q[0], opts: q[1].slice(), a: q[2], why: "Correct answer: " + q[1][q[2]] })) newMist++;
+        }
+      });
+      var box = $("nvScore");
+      box.className = "score " + (correct >= 7 ? "good" : "low");
+      box.textContent = "You scored " + correct + " out of " + set.length + (correct >= 7 ? ". Well done." : ". Keep practising.") + (answered < set.length ? " (" + (set.length - answered) + " not answered.)" : "");
+      if (newMist > 0) toast(newMist + (newMist === 1 ? " question" : " questions") + " saved in My Mistakes");
+      box.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+    });
+    $("nvPracticeBox").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  });
+
+  /* ---- Full mock papers: 2 papers + 200-Q bank, 10 at a time, submit + review ---- */
+  var nvMockSet = [], nvMockAns = [], nvMockPage = 0, nvMockName = "";
+  function renderNvMock() {
+    var per = 10, start = nvMockPage * per, set = nvMockSet.slice(start, start + per);
+    var html = '<p class="mock-count num">' + esc(nvMockName) + ': Questions ' + (start + 1) + '–' + Math.min(start + per, nvMockSet.length) + ' of ' + nvMockSet.length + '</p>';
+    html += set.map(function (q, qi) {
+      var gi = start + qi;
+      var pass = q.length > 4 ? '<p class="nv-passage">' + esc(q[4]) + '</p>' : "";
+      var opts = q[1].map(function (o, oi) { return '<label><input type="radio" name="nvm' + gi + '" value="' + oi + '"' + (nvMockAns[gi] === oi ? " checked" : "") + '> <span>' + esc(o) + '</span></label>'; }).join("");
+      return '<div class="q"><p class="nv-topic">' + esc(q[3] || "") + '</p>' + pass + '<fieldset class="q" style="margin:0"><legend>' + (gi + 1) + '. ' + esc(q[0]) + '</legend>' + opts + '</fieldset></div>';
+    }).join("");
+    html += '<div class="quiz-actions"><button type="button" class="btn btn-outline" id="nvMockPrev"' + (nvMockPage === 0 ? " disabled" : "") + '>Previous 10</button><button type="button" class="btn btn-outline" id="nvMockNext"' + ((start + per) >= nvMockSet.length ? " disabled" : "") + '>Next 10</button><button type="button" class="btn btn-amber" id="nvMockSubmit">Submit paper</button></div><div class="score" id="nvMockScore" role="status" aria-live="polite"></div><div id="nvMockReview"></div>';
+    $("nvMockBox").innerHTML = html;
+    var radios = $("nvMockBox").querySelectorAll('input[type="radio"]');
+    for (var r = 0; r < radios.length; r++) {
+      radios[r].addEventListener("change", function () {
+        var nm = this.getAttribute("name");
+        nvMockAns[parseInt(nm.slice(3), 10)] = parseInt(this.value, 10);
+      });
+    }
+    $("nvMockPrev").addEventListener("click", function () {
+      if (nvMockPage > 0) { nvMockPage--; renderNvMock(); $("nvMockBox").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); }
+    });
+    $("nvMockNext").addEventListener("click", function () {
+      if ((nvMockPage + 1) * 10 < nvMockSet.length) { nvMockPage++; renderNvMock(); $("nvMockBox").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); }
+    });
+    $("nvMockSubmit").addEventListener("click", function () {
+      var correct = 0, unans = 0, newMist = 0;
+      nvMockSet.forEach(function (q, i) {
+        if (nvMockAns[i] < 0) { unans++; }
+        else if (nvMockAns[i] === q[2]) { correct++; }
+        else if (addMistake({ type: "mock", s: "Navodaya — " + nvMockName, q: q[0], opts: q[1].slice(), a: q[2], why: "Correct answer: " + q[1][q[2]] })) { newMist++; }
+      });
+      var box = $("nvMockScore");
+      var pct = Math.round(correct / nvMockSet.length * 100);
+      box.className = "score " + (pct >= 70 ? "good" : "low");
+      box.textContent = "You scored " + correct + " out of " + nvMockSet.length + " (" + pct + "%)" + (unans ? ". " + unans + " not answered" : "") + (pct >= 70 ? ". That would pass in the real exam." : ". Keep practising and try again.");
+      var rev = nvMockSet.map(function (q, i) {
+        var ok = nvMockAns[i] === q[2];
+        return '<div class="review-item ' + (ok ? "good" : "low") + '"><b>' + (i + 1) + '. ' + esc(q[0]) + '</b>' + (q[3] ? '<span class="nv-topic">' + esc(q[3]) + '</span>' : '') + '<span>Your answer: ' + (nvMockAns[i] < 0 ? "Not answered" : esc(q[1][nvMockAns[i]])) + '</span><span class="nw-ans">Correct answer: ' + esc(q[1][q[2]]) + '</span></div>';
+      }).join("");
+      $("nvMockReview").innerHTML = rev;
+      if (newMist > 0) toast(newMist + (newMist === 1 ? " question" : " questions") + " saved in My Mistakes");
+      box.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+    });
+  }
+  var nvMockBtns = document.querySelectorAll("[data-nvmock]");
+  for (var mb = 0; mb < nvMockBtns.length; mb++) {
+    nvMockBtns[mb].addEventListener("click", function () {
+      var k = this.getAttribute("data-nvmock");
+      nvMockSet = NAV_MOCKS[k].slice();
+      nvMockAns = [];
+      for (var i = 0; i < nvMockSet.length; i++) nvMockAns.push(-1);
+      nvMockPage = 0;
+      nvMockName = k === "paper1" ? "Mock paper 1" : k === "paper2" ? "Mock paper 2" : "200-question practice bank";
+      renderNvMock();
+      $("nvMockBox").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      toast(nvMockName + " loaded — " + nvMockSet.length + " questions");
+    });
+  }
+
+  /* ---- Diagrams: 12, tap to open (SVG + points + Q&A) ---- */
+  function renderNvDiagrams() {
+    $("nvDiagGrid").innerHTML = NAV_DIAG.map(function (d, i) {
+      return '<button type="button" class="nv-dg" data-nvdiag="' + i + '"><h3>' + esc(d.title) + '</h3><p>' + esc(d.sub) + '</p></button>';
+    }).join("");
+    var bs = $("nvDiagGrid").querySelectorAll("[data-nvdiag]");
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].addEventListener("click", function () { openNvDiagram(parseInt(this.getAttribute("data-nvdiag"), 10)); });
+    }
+  }
+  function openNvDiagram(i) {
+    var d = NAV_DIAG[i];
+    if (!d) return;
+    var pts = d.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("");
+    var qa = d.qa.map(function (pair) { return '<details class="nc-qa-item"><summary>' + esc(pair[0]) + '</summary><p class="nc-a">' + esc(pair[1]) + '</p></details>'; }).join("");
+    $("nvDiagBox").innerHTML = '<h3 style="font-family:var(--serif);font-size:22px;margin:0 0 4px">' + esc(d.title) + '</h3><p style="color:var(--muted)">' + esc(d.sub) + '</p>' + d.svg + '<ul class="nv-points">' + pts + '</ul><h4>Try these questions</h4><div class="nc-qa">' + qa + '</div>';
+    $("nvDiagBox").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  }
+
+  renderNvPattern();
+  renderNvSyllabus();
+  renderNvSections();
+  renderNvDiagrams();
+})();
+</script>
+</body>
+</html>

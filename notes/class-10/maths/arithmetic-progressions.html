@@ -1,0 +1,370 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Arithmetic Progressions — Class 10 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Arithmetic Progressions — Class 10 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-10/index.html">Class 10</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 10 &middot; Maths &middot; Mathematics</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 5: Arithmetic Progressions</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">5 key points · 54 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">An arithmetic progression (AP) is a list of numbers in which each term (after the first) is obtained by adding a fixed number, the common difference d, to the preceding term. The nth term is aₙ = a + (n − 1)d and the sum of the first n terms is Sₙ = n/2 [2a + (n − 1)d] = n/2 (a + l), where l is the last term.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>An AP has the form a, a + d, a + 2d, a + 3d, … where a is the first term and d the common difference.</li>
+        <li>nth term: aₙ = a + (n − 1)d.</li>
+        <li>Sum of first n terms: Sₙ = n/2 [2a + (n − 1)d] = n/2 (first term + last term).</li>
+        <li>To check whether a list is an AP, check that the difference between consecutive terms is the same throughout.</li>
+        <li>aₙ = Sₙ − Sₙ₋₁.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (54)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>In which of the following situations, does the list of numbers involved make an arithmetic progression, and why? (i) The taxi fare after each km when the fare is ₹15 for the first km and ₹8 for each additional km. (ii) The amount of air present in a cylinder when a vacuum pump removes 1/4 of the air remaining in the cylinder at a time.</summary>
+<p class="nw-a"><b>Ans:</b> (i) Yes — fares 15, 23, 31, … form an AP with d = 8. (ii) No — the air left is V, 3V/4, 9V/16, …; the differences are not constant. (iii) Yes — costs 150, 200, 250, … form an AP with d = 50. (iv) No — amounts 10000, 10800, 11664, … grow by 8% each year, so the differences keep increasing.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Write first four terms of the AP, when the first term a and the common difference d are given as follows: (i) a = 10, d = 10 (ii) a = −2, d = 0 (iii) a = 4, d = −3 (iv) a = −1, d = 1/2 (v) a = −1.25, d = −0.25</summary>
+<p class="nw-a"><b>Ans:</b> (i) 10, 20, 30, 40. (ii) −2, −2, −2, −2. (iii) 4, 1, −2, −5. (iv) −1, −1/2, 0, 1/2. (v) −1.25, −1.50, −1.75, −2.00.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>For the following APs, write the first term and the common difference: (i) 3, 1, −1, −3, … (ii) −5, −1, 3, 7, … (iii) 1/3, 5/3, 9/3, 13/3, … (iv) 0.6, 1.7, 2.8, 3.9, …</summary>
+<p class="nw-a"><b>Ans:</b> (i) a = 3, d = −2. (ii) a = −5, d = 4. (iii) a = 1/3, d = 4/3. (iv) a = 0.6, d = 1.1.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Which of the following are APs? If they form an AP, find the common difference d and write three more terms. (i) 2, 4, 8, 16, … (ii) 2, 5/2, 3, 7/2, … (iii) −1.2, −3.2, −5.2, −7.2, … (iv) −10, −6, −2, 2, … (v) 3, 3 + √2, 3 + 2√2, 3 + 3√2, … (vi) 0.2, 0.22, 0.222, 0.2222, … (vii) 0, −4, −8, −12, … (viii) −1/2, −1/2, −1/2, −1/2, … (ix) 1, 3, 9, 27, … (x) a, 2a, 3a, 4a, … (xi) a, a², a³, a⁴, … (xii)</summary>
+<p class="nw-a"><b>Ans:</b> (i) Not an AP (differences 2, 4, 8). (ii) AP, d = 1/2; next terms 4, 9/2, 5. (iii) AP, d = −2; next −9.2, −11.2, −13.2. (iv) AP, d = 4; next 6, 10, 14. (v) AP, d = √2; next 3 + 4√2, 3 + 5√2, 3 + 6√2. (vi) Not an AP. (vii) AP, d = −4; next −16, −20, −24. (viii) AP, d = 0; next −1/2, −1/2, −1/2. (ix) Not an AP. (x) AP, d = a; next 5a, 6a, 7a. (xi) Not an AP (in general). (xii) AP, d = √2 (terms are √2, 2√2, 3√2, 4√2); next 5√2, 6√2, 7√2. (xiii) Not an AP.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Fill in the blanks in the following table, given that a is the first term, d the common difference and aₙ the nth term of the AP: (i) a = 7, d = 3, n = 8 (ii) a = −18, n = 10, aₙ = 0 (iii) d = −3, n = 18, aₙ = −5 (iv) a = −18.9, d = 2.5, aₙ = 3.6 (v) a = 3.5, d = 0, n = 105</summary>
+<p class="nw-a"><b>Ans:</b> (i) a₈ = 7 + 7 × 3 = 28. (ii) 0 = −18 + 9d → d = 2. (iii) −5 = a + 17 × (−3) → a = 46. (iv) 3.6 = −18.9 + (n − 1) × 2.5 → n = 10. (v) a₁₀₅ = 3.5.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Choose the correct choice in the following and justify: (i) 30th term of the AP: 10, 7, 4, …, is (A) 97 (B) 77 (C) −77 (D) −87 (ii) 11th term of the AP: −3, −1/2, 2, …, is (A) 28 (B) 22 (C) −38 (D) −48 1/2</summary>
+<p class="nw-a"><b>Ans:</b> (i) (C) −77: a₃₀ = 10 + 29 × (−3) = −77. (ii) (B) 22: d = 5/2, a₁₁ = −3 + 10 × (5/2) = 22.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>In the following APs, find the missing terms in the boxes: (i) 2, □, 26 (ii) □, 13, □, 3 (iii) 5, □, □, 9 1/2 (iv) −4, □, □, □, □, 6 (v) □, 38, □, □, □, −22</summary>
+<p class="nw-a"><b>Ans:</b> (i) 2, 14, 26. (ii) 18, 13, 8, 3. (iii) 5, 13/2, 8, 19/2. (iv) −4, −2, 0, 2, 4, 6. (v) 53, 38, 23, 8, −7, −22.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Which term of the AP: 3, 8, 13, 18, …, is 78?</summary>
+<p class="nw-a"><b>Ans:</b> 78 = 3 + (n − 1) × 5 → n − 1 = 15 → n = 16. The 16th term.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Find the number of terms in each of the following APs: (i) 7, 13, 19, …, 205 (ii) 18, 15 1/2, 13, …, −47</summary>
+<p class="nw-a"><b>Ans:</b> (i) 205 = 7 + (n − 1) × 6 → n = 34. (ii) −47 = 18 + (n − 1) × (−5/2) → n = 27.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Check whether −150 is a term of the AP: 11, 8, 5, 2 …</summary>
+<p class="nw-a"><b>Ans:</b> −150 = 11 + (n − 1) × (−3) → n − 1 = 161/3, not an integer. So −150 is not a term.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Find the 31st term of an AP whose 11th term is 38 and the 16th term is 73.</summary>
+<p class="nw-a"><b>Ans:</b> a + 10d = 38, a + 15d = 73 → 5d = 35 → d = 7, a = −32. a₃₁ = −32 + 30 × 7 = 178.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>An AP consists of 50 terms of which 3rd term is 12 and the last term is 106. Find the 29th term.</summary>
+<p class="nw-a"><b>Ans:</b> a + 2d = 12, a + 49d = 106 → 47d = 94 → d = 2, a = 8. a₂₉ = 8 + 28 × 2 = 64.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>If the 3rd and the 9th terms of an AP are 4 and −8 respectively, which term of this AP is zero?</summary>
+<p class="nw-a"><b>Ans:</b> a + 2d = 4, a + 8d = −8 → 6d = −12 → d = −2, a = 8. 0 = 8 + (n − 1)(−2) → n = 5. The 5th term is zero.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>The 17th term of an AP exceeds its 10th term by 7. Find the common difference.</summary>
+<p class="nw-a"><b>Ans:</b> a₁₇ − a₁₀ = 7d = 7 → d = 1.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Which term of the AP: 3, 15, 27, 39, … will be 132 more than its 54th term?</summary>
+<p class="nw-a"><b>Ans:</b> a₅₄ = 3 + 53 × 12 = 639. The term equal to 639 + 132 = 771: 771 = 3 + (n − 1) × 12 → n = 65. The 65th term.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Two APs have the same common difference. The difference between their 100th terms is 100, what is the difference between their 1000th terms?</summary>
+<p class="nw-a"><b>Ans:</b> 100. (The difference between corresponding terms of two APs with the same d is constant: a₁₀₀₀ − b₁₀₀₀ = (a + 999d) − (b + 999d) = a − b = 100.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>How many three-digit numbers are divisible by 7?</summary>
+<p class="nw-a"><b>Ans:</b> First is 105, last is 994, d = 7: 994 = 105 + (n − 1) × 7 → n = 128.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>How many multiples of 4 lie between 10 and 250?</summary>
+<p class="nw-a"><b>Ans:</b> First is 12, last is 248: 248 = 12 + (n − 1) × 4 → n = 60.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>For what value of n, are the nth terms of two APs: 63, 65, 67, … and 3, 10, 17, … equal?</summary>
+<p class="nw-a"><b>Ans:</b> 63 + (n − 1) × 2 = 3 + (n − 1) × 7 → 60 = 5(n − 1) → n = 13.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Determine the AP whose third term is 16 and the 7th term exceeds the 5th term by 12.</summary>
+<p class="nw-a"><b>Ans:</b> a + 2d = 16 and a₇ − a₅ = 2d = 12 → d = 6, a = 4. The AP is 4, 10, 16, 22, …</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Find the 20th term from the last term of the AP: 3, 8, 13, …, 253.</summary>
+<p class="nw-a"><b>Ans:</b> d = 5, last term 253. The 20th term from the last = 253 − 19 × 5 = 158.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>The sum of the 4th and 8th terms of an AP is 24 and the sum of the 6th and 10th terms is 44. Find the first three terms of the AP.</summary>
+<p class="nw-a"><b>Ans:</b> a₄ + a₈ = 2a + 10d = 24; a₆ + a₁₀ = 2a + 14d = 44 → 4d = 20 → d = 5, a = −13. First three terms: −13, −8, −3.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Subba Rao started work in 1995 at an annual salary of ₹5000 and received an increment of ₹200 each year. In which year did his income reach ₹7000?</summary>
+<p class="nw-a"><b>Ans:</b> 7000 = 5000 + (n − 1) × 200 → n = 11. The 11th year is 1995 + 10 = 2005.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>Ramkali saved ₹5 in the first week of a year and then increased her weekly savings by ₹1.75. If in the nth week, her weekly savings become ₹20.75, find n.</summary>
+<p class="nw-a"><b>Ans:</b> 20.75 = 5 + (n − 1) × 1.75 → n − 1 = 9 → n = 10.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>Find the sum of the following APs: (i) 2, 7, 12, …, to 10 terms. (ii) −37, −33, −29, …, to 12 terms. (iii) 0.6, 1.7, 2.8, …, to 100 terms. (iv) 1/15, 1/12, 1/10, …, to 11 terms.</summary>
+<p class="nw-a"><b>Ans:</b> (i) S₁₀ = 10/2 [4 + 9 × 5] = 245. (ii) S₁₂ = 12/2 [−74 + 11 × 4] = 6 × (−30) = −180. (iii) S₁₀₀ = 100/2 [1.2 + 99 × 1.1] = 50 × 110.1 = 5505. (iv) d = 1/60, S₁₁ = 11/2 [2/15 + 10/60] = 11/2 × 3/10 = 33/20.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>Find the sums given below: (i) 7 + 10 1/2 + 14 + … + 84 (ii) 34 + 32 + 30 + … + 10 (iii) −5 + (−8) + (−11) + … + (−230)</summary>
+<p class="nw-a"><b>Ans:</b> (i) a = 7, d = 7/2, l = 84 → n = 23, S = 23/2 × (7 + 84) = 1046.5. (ii) n = 13, S = 13/2 × (34 + 10) = 286. (iii) d = −3, n = 76, S = 76/2 × (−5 − 230) = −8930.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>In an AP: (i) given a = 5, d = 3, aₙ = 50, find n and Sₙ. (ii) given a = 7, a₁₃ = 35, find d and S₁₃. (iii) given a₁₂ = 37, d = 3, find a and S₁₂. (iv) given a₃ = 15, S₁₀ = 125, find d and a₁₀. (v) given d = 5, S₉ = 75, find a and a₉. (vi) given a = 2, d = 8, Sₙ = 90, find n and aₙ. (vii) given a = 8, aₙ = 62, Sₙ = 210, find n and d. (viii) given aₙ = 4, d = 2, Sₙ = −14, find n and a.</summary>
+<p class="nw-a"><b>Ans:</b> (i) n = 16, Sₙ = 440. (ii) 35 = 7 + 12d → d = 7/3; S₁₃ = 13/2 × (7 + 35) = 273. (iii) 37 = a + 33 → a = 4; S₁₂ = 12/2 × (4 + 37) = 246. (iv) a + 2d = 15; S₁₀ = 5(2a + 9d) = 125 → 2a + 9d = 25 → d = −1, a = 17, a₁₀ = 8. (v) 75 = 9/2 (2a + 40) → a = −35/3, a₉ = 85/3. (vi) 90 = n/2 (4 + (n−1)8) → n = 5, a₅ = 34. (vii) 210 = n/2 × 70 → n = 6; 62 = 8 + 5d → d = 54/5. (viii) n = 7, a = −8. (ix) 192 = 4(6 + 7d) → d = 6. (x) 144 = 9/2 (a + 28) → a = 4.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>How many terms of the AP: 9, 17, 25, … must be taken to give a sum of 636?</summary>
+<p class="nw-a"><b>Ans:</b> 636 = n/2 [18 + (n−1)8] → 4n² + 5n − 636 = 0 → (n − 12)(4n + 53) = 0 → n = 12.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>The first term of an AP is 5, the last term is 45 and the sum is 400. Find the number of terms and the common difference.</summary>
+<p class="nw-a"><b>Ans:</b> 400 = n/2 × 50 → n = 16; 45 = 5 + 15d → d = 8/3.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>The first and the last terms of an AP are 17 and 350 respectively. If the common difference is 9, how many terms are there and what is their sum?</summary>
+<p class="nw-a"><b>Ans:</b> 350 = 17 + (n − 1) × 9 → n = 38; S = 38/2 × (17 + 350) = 6973.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>Find the sum of first 22 terms of an AP in which d = 7 and 22nd term is 149.</summary>
+<p class="nw-a"><b>Ans:</b> a = 149 − 21 × 7 = 2; S₂₂ = 22/2 × (2 + 149) = 1661.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>Find the sum of first 51 terms of an AP whose second and third terms are 14 and 18 respectively.</summary>
+<p class="nw-a"><b>Ans:</b> d = 4, a = 10; S₅₁ = 51/2 × (20 + 50 × 4) = 5610.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>If the sum of first 7 terms of an AP is 49 and that of 17 terms is 289, find the sum of first n terms.</summary>
+<p class="nw-a"><b>Ans:</b> S₇ = 7/2 (2a + 6d) = 49 → a + 3d = 7; S₁₇ = 17/2 (2a + 16d) = 289 → a + 8d = 17 → d = 2, a = 1. Sₙ = n/2 (2 + (n−1)2) = n².</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q34</span>Show that a₁, a₂, …, aₙ, … form an AP where aₙ is defined as below: (i) aₙ = 3 + 4n (ii) aₙ = 9 − 5n. Also find the sum of the first 15 terms in each case.</summary>
+<p class="nw-a"><b>Ans:</b> (i) Terms: 7, 11, 15, … (d = 4, an AP). S₁₅ = 15/2 (7 + 63) = 525. (ii) Terms: 4, −1, −6, … (d = −5, an AP). a₁₅ = 9 − 75 = −66; S₁₅ = 15/2 × (4 − 66) = −465.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q35</span>If the sum of the first n terms of an AP is 4n − n², what is the first term (that is S₁)? What is the sum of first two terms? What is the second term? Similarly, find the 3rd, the 10th and the nth terms.</summary>
+<p class="nw-a"><b>Ans:</b> S₁ = 3 → a₁ = 3. S₂ = 4 → a₂ = 4 − 3 = 1. a₃ = S₃ − S₂ = 3 − 4 = −1. a₁₀ = S₁₀ − S₉ = (40 − 100) − (36 − 81) = −60 + 45 = −15. aₙ = Sₙ − Sₙ₋₁ = 5 − 2n.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q36</span>Find the sum of the first 40 positive integers divisible by 6.</summary>
+<p class="nw-a"><b>Ans:</b> 6, 12, …, 240: S₄₀ = 40/2 × (6 + 240) = 4920.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q37</span>Find the sum of the first 15 multiples of 8.</summary>
+<p class="nw-a"><b>Ans:</b> 8, 16, …, 120: S₁₅ = 15/2 × (8 + 120) = 960.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q38</span>Find the sum of the odd numbers between 0 and 50.</summary>
+<p class="nw-a"><b>Ans:</b> 1, 3, …, 49 (25 terms): S = 25/2 × (1 + 49) = 625.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q39</span>A contract on construction job specifies a penalty for delay of completion beyond a certain date as follows: ₹200 for the first day, ₹250 for the second day, ₹300 for the third day, etc., the penalty for each succeeding day being ₹50 more than for the preceding day. How much money the contractor has to pay as penalty, if he has delayed the work by 30 days?</summary>
+<p class="nw-a"><b>Ans:</b> S₃₀ = 30/2 [400 + 29 × 50] = 15 × 1850 = ₹27750.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q40</span>A sum of ₹700 is to be used to give seven cash prizes to students of a school for their overall academic performance. If each prize is ₹20 less than its preceding prize, find the value of each of the prizes.</summary>
+<p class="nw-a"><b>Ans:</b> Let first prize = a, d = −20: 700 = 7/2 (2a − 120) → a = 160. Prizes: ₹160, ₹140, ₹120, ₹100, ₹80, ₹60, ₹40.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q41</span>In a school, students thought of planting trees in and around the school to reduce air pollution. It was decided that the number of trees, that each section of each class will plant, will be the same as the class, in which they are studying, e.g., a section of Class I will plant 1 tree, a section of Class II will plant 2 trees and so on till Class XII. There are three sections of each class.</summary>
+<p class="nw-a"><b>Ans:</b> Trees = 3 × (1 + 2 + … + 12) = 3 × 78 = 234.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q42</span>A spiral is made up of successive semicircles, with centres alternately at A and B, starting with centre at A, of radii 0.5 cm, 1.0 cm, 1.5 cm, 2.0 cm, … What is the total length of such a spiral made up of thirteen consecutive semicircles? (Take π = 22/7)</summary>
+<p class="nw-a"><b>Ans:</b> Length = π × (0.5 + 1.0 + … + 6.5) = (22/7) × 45.5 = 143 cm.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q43</span>200 logs are stacked in the following manner: 20 logs in the bottom row, 19 in the next row, 18 in the row next to it and so on. In how many rows are the 200 logs placed and how many logs are in the top row?</summary>
+<p class="nw-a"><b>Ans:</b> Sₙ = 200 = n/2 [40 + (n−1)(−1)] → n² − 41n + 400 = 0 → (n − 16)(n − 25) = 0. n = 25 would give a₂₅ = −4 (impossible), so n = 16 rows, and the top row has 20 − 15 = 5 logs.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q44</span>In a potato race, a bucket is placed at the starting point, which is 5 m from the first potato, and the other potatoes are placed 3 m apart in a straight line. There are ten potatoes in the line. A competitor starts from the bucket, picks up the nearest potato, runs back with it, drops it in the bucket, runs back to pick up the next potato, runs to the bucket to drop it in, and she continues in th</summary>
+<p class="nw-a"><b>Ans:</b> Distances: 2 × 5, 2 × 8, 2 × 11, …, 2 × 32 — an AP with a = 10, d = 6, n = 10. Total = 10/2 [20 + 9 × 6] = 5 × 74 = 370 m.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q45</span>Which term of the AP: 121, 117, 113, …, is its first negative term?</summary>
+<p class="nw-a"><b>Ans:</b> aₙ = 121 + (n − 1)(−4) &lt; 0 → n &gt; 31.25 → n = 32. The 32nd term is the first negative term.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q46</span>The sum of the third and the seventh terms of an AP is 6 and their product is 8. Find the sum of first sixteen terms of the AP.</summary>
+<p class="nw-a"><b>Ans:</b> a₃ + a₇ = 2a + 8d = 6 → a + 4d = 3; a₃ × a₇ = (3 − 2d)(3 + 2d) = 8 → 9 − 4d² = 8 → d = ±1/2. If d = 1/2, a = 1, S₁₆ = 76. If d = −1/2, a = 5, S₁₆ = 20.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q47</span>A ladder has rungs 25 cm apart. The rungs decrease uniformly in length from 45 cm at the bottom to 25 cm at the top. If the top and the bottom rungs are 2 1/2 m apart, what is the length of the wood required for the rungs?</summary>
+<p class="nw-a"><b>Ans:</b> Number of rungs = 250/25 + 1 = 11. Length = 11/2 × (45 + 25) = 385 cm.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q48</span>The houses of a row are numbered consecutively from 1 to 49. Show that there is a value of x such that the sum of the numbers of the houses preceding the house numbered x is equal to the sum of the numbers of the houses following it. Find this value of x.</summary>
+<p class="nw-a"><b>Ans:</b> Sₓ₋₁ = S₄₉ − Sₓ → (x−1)x/2 = 49×50/2 − x(x+1)/2 → x² = 1225 → x = 35. The house numbered 35.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q49</span>A small terrace at a football ground comprises of 15 steps each of which is 50 m long and built of solid concrete. Each step has a rise of 1/4 m and a tread of 1/2 m. Calculate the total volume of concrete required to build the terrace.</summary>
+<p class="nw-a"><b>Ans:</b> Volume of step k = 50 × (1/2) × (k/4) m³. Total = 25/4 × (1 + 2 + … + 15) = 25/4 × 120 = 750 m³.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q50</span>Find the 15th term of the AP 5, 9, 13, …</summary>
+<p class="nw-a"><b>Ans:</b> a₁₅ = 5 + 14 × 4 = 61.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q51</span>How many terms of the AP 3, 7, 11, … must be taken so that their sum is 210?</summary>
+<p class="nw-a"><b>Ans:</b> 210 = n/2 (6 + (n−1)4) → n² + n − 105 = 0 → n = 10.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q52</span>The 5th term of an AP is 17 and the 9th term is 29. Find the AP.</summary>
+<p class="nw-a"><b>Ans:</b> 4d = 12 → d = 3, a = 5. The AP is 5, 8, 11, …</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q53</span>Find the sum of all two-digit numbers divisible by 3.</summary>
+<p class="nw-a"><b>Ans:</b> 12, 15, …, 99 — 30 terms: S = 30/2 × (12 + 99) = 1665.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q54</span>If aₙ = 2n + 1, show the sequence is an AP and find its 10th term and S₁₀.</summary>
+<p class="nw-a"><b>Ans:</b> Terms: 3, 5, 7, … (d = 2, an AP). a₁₀ = 21, S₁₀ = 10/2 × (3 + 21) = 120.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="10|Maths|Mathematics|5" data-title="Arithmetic Progressions">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"In which of the following situations, does the list of numbers involved make an arithmetic progression, and why? (i) The taxi fare after each km when the fare is ₹15 for the first km and ₹8 for each additional km. (ii) The amount of air present in a cylinder when a vacuum pump removes 1/4 of the air remaining in the cylinder at a time.","a":"(i) Yes — fares 15, 23, 31, … form an AP with d = 8. (ii) No — the air left is V, 3V/4, 9V/16, …; the differences are not constant. (iii) Yes — costs 150, 200, 250, … form an AP with d = 50. (iv) No — amounts 10000, 10800, 11664, … grow by 8% each year, so the differences keep increasing."},{"q":"Write first four terms of the AP, when the first term a and the common difference d are given as follows: (i) a = 10, d = 10 (ii) a = −2, d = 0 (iii) a = 4, d = −3 (iv) a = −1, d = 1/2 (v) a = −1.25, d = −0.25","a":"(i) 10, 20, 30, 40. (ii) −2, −2, −2, −2. (iii) 4, 1, −2, −5. (iv) −1, −1/2, 0, 1/2. (v) −1.25, −1.50, −1.75, −2.00."},{"q":"For the following APs, write the first term and the common difference: (i) 3, 1, −1, −3, … (ii) −5, −1, 3, 7, … (iii) 1/3, 5/3, 9/3, 13/3, … (iv) 0.6, 1.7, 2.8, 3.9, …","a":"(i) a = 3, d = −2. (ii) a = −5, d = 4. (iii) a = 1/3, d = 4/3. (iv) a = 0.6, d = 1.1."},{"q":"Which of the following are APs? If they form an AP, find the common difference d and write three more terms. (i) 2, 4, 8, 16, … (ii) 2, 5/2, 3, 7/2, … (iii) −1.2, −3.2, −5.2, −7.2, … (iv) −10, −6, −2, 2, … (v) 3, 3 + √2, 3 + 2√2, 3 + 3√2, … (vi) 0.2, 0.22, 0.222, 0.2222, … (vii) 0, −4, −8, −12, … (viii) −1/2, −1/2, −1/2, −1/2, … (ix) 1, 3, 9, 27, … (x) a, 2a, 3a, 4a, … (xi) a, a², a³, a⁴, … (xii)","a":"(i) Not an AP (differences 2, 4, 8). (ii) AP, d = 1/2; next terms 4, 9/2, 5. (iii) AP, d = −2; next −9.2, −11.2, −13.2. (iv) AP, d = 4; next 6, 10, 14. (v) AP, d = √2; next 3 + 4√2, 3 + 5√2, 3 + 6√2. (vi) Not an AP. (vii) AP, d = −4; next −16, −20, −24. (viii) AP, d = 0; next −1/2, −1/2, −1/2. (ix) Not an AP. (x) AP, d = a; next 5a, 6a, 7a. (xi) Not an AP (in general). (xii) AP, d = √2 (terms are √2, 2√2, 3√2, 4√2); next 5√2, 6√2, 7√2. (xiii) Not an AP."},{"q":"Fill in the blanks in the following table, given that a is the first term, d the common difference and aₙ the nth term of the AP: (i) a = 7, d = 3, n = 8 (ii) a = −18, n = 10, aₙ = 0 (iii) d = −3, n = 18, aₙ = −5 (iv) a = −18.9, d = 2.5, aₙ = 3.6 (v) a = 3.5, d = 0, n = 105","a":"(i) a₈ = 7 + 7 × 3 = 28. (ii) 0 = −18 + 9d → d = 2. (iii) −5 = a + 17 × (−3) → a = 46. (iv) 3.6 = −18.9 + (n − 1) × 2.5 → n = 10. (v) a₁₀₅ = 3.5."},{"q":"Choose the correct choice in the following and justify: (i) 30th term of the AP: 10, 7, 4, …, is (A) 97 (B) 77 (C) −77 (D) −87 (ii) 11th term of the AP: −3, −1/2, 2, …, is (A) 28 (B) 22 (C) −38 (D) −48 1/2","a":"(i) (C) −77: a₃₀ = 10 + 29 × (−3) = −77. (ii) (B) 22: d = 5/2, a₁₁ = −3 + 10 × (5/2) = 22."},{"q":"In the following APs, find the missing terms in the boxes: (i) 2, □, 26 (ii) □, 13, □, 3 (iii) 5, □, □, 9 1/2 (iv) −4, □, □, □, □, 6 (v) □, 38, □, □, □, −22","a":"(i) 2, 14, 26. (ii) 18, 13, 8, 3. (iii) 5, 13/2, 8, 19/2. (iv) −4, −2, 0, 2, 4, 6. (v) 53, 38, 23, 8, −7, −22."},{"q":"Which term of the AP: 3, 8, 13, 18, …, is 78?","a":"78 = 3 + (n − 1) × 5 → n − 1 = 15 → n = 16. The 16th term."},{"q":"Find the number of terms in each of the following APs: (i) 7, 13, 19, …, 205 (ii) 18, 15 1/2, 13, …, −47","a":"(i) 205 = 7 + (n − 1) × 6 → n = 34. (ii) −47 = 18 + (n − 1) × (−5/2) → n = 27."},{"q":"Check whether −150 is a term of the AP: 11, 8, 5, 2 …","a":"−150 = 11 + (n − 1) × (−3) → n − 1 = 161/3, not an integer. So −150 is not a term."},{"q":"Find the 31st term of an AP whose 11th term is 38 and the 16th term is 73.","a":"a + 10d = 38, a + 15d = 73 → 5d = 35 → d = 7, a = −32. a₃₁ = −32 + 30 × 7 = 178."},{"q":"An AP consists of 50 terms of which 3rd term is 12 and the last term is 106. Find the 29th term.","a":"a + 2d = 12, a + 49d = 106 → 47d = 94 → d = 2, a = 8. a₂₉ = 8 + 28 × 2 = 64."},{"q":"If the 3rd and the 9th terms of an AP are 4 and −8 respectively, which term of this AP is zero?","a":"a + 2d = 4, a + 8d = −8 → 6d = −12 → d = −2, a = 8. 0 = 8 + (n − 1)(−2) → n = 5. The 5th term is zero."},{"q":"The 17th term of an AP exceeds its 10th term by 7. Find the common difference.","a":"a₁₇ − a₁₀ = 7d = 7 → d = 1."},{"q":"Which term of the AP: 3, 15, 27, 39, … will be 132 more than its 54th term?","a":"a₅₄ = 3 + 53 × 12 = 639. The term equal to 639 + 132 = 771: 771 = 3 + (n − 1) × 12 → n = 65. The 65th term."},{"q":"Two APs have the same common difference. The difference between their 100th terms is 100, what is the difference between their 1000th terms?","a":"100. (The difference between corresponding terms of two APs with the same d is constant: a₁₀₀₀ − b₁₀₀₀ = (a + 999d) − (b + 999d) = a − b = 100.)"},{"q":"How many three-digit numbers are divisible by 7?","a":"First is 105, last is 994, d = 7: 994 = 105 + (n − 1) × 7 → n = 128."},{"q":"How many multiples of 4 lie between 10 and 250?","a":"First is 12, last is 248: 248 = 12 + (n − 1) × 4 → n = 60."},{"q":"For what value of n, are the nth terms of two APs: 63, 65, 67, … and 3, 10, 17, … equal?","a":"63 + (n − 1) × 2 = 3 + (n − 1) × 7 → 60 = 5(n − 1) → n = 13."},{"q":"Determine the AP whose third term is 16 and the 7th term exceeds the 5th term by 12.","a":"a + 2d = 16 and a₇ − a₅ = 2d = 12 → d = 6, a = 4. The AP is 4, 10, 16, 22, …"},{"q":"Find the 20th term from the last term of the AP: 3, 8, 13, …, 253.","a":"d = 5, last term 253. The 20th term from the last = 253 − 19 × 5 = 158."},{"q":"The sum of the 4th and 8th terms of an AP is 24 and the sum of the 6th and 10th terms is 44. Find the first three terms of the AP.","a":"a₄ + a₈ = 2a + 10d = 24; a₆ + a₁₀ = 2a + 14d = 44 → 4d = 20 → d = 5, a = −13. First three terms: −13, −8, −3."},{"q":"Subba Rao started work in 1995 at an annual salary of ₹5000 and received an increment of ₹200 each year. In which year did his income reach ₹7000?","a":"7000 = 5000 + (n − 1) × 200 → n = 11. The 11th year is 1995 + 10 = 2005."},{"q":"Ramkali saved ₹5 in the first week of a year and then increased her weekly savings by ₹1.75. If in the nth week, her weekly savings become ₹20.75, find n.","a":"20.75 = 5 + (n − 1) × 1.75 → n − 1 = 9 → n = 10."},{"q":"Find the sum of the following APs: (i) 2, 7, 12, …, to 10 terms. (ii) −37, −33, −29, …, to 12 terms. (iii) 0.6, 1.7, 2.8, …, to 100 terms. (iv) 1/15, 1/12, 1/10, …, to 11 terms.","a":"(i) S₁₀ = 10/2 [4 + 9 × 5] = 245. (ii) S₁₂ = 12/2 [−74 + 11 × 4] = 6 × (−30) = −180. (iii) S₁₀₀ = 100/2 [1.2 + 99 × 1.1] = 50 × 110.1 = 5505. (iv) d = 1/60, S₁₁ = 11/2 [2/15 + 10/60] = 11/2 × 3/10 = 33/20."},{"q":"Find the sums given below: (i) 7 + 10 1/2 + 14 + … + 84 (ii) 34 + 32 + 30 + … + 10 (iii) −5 + (−8) + (−11) + … + (−230)","a":"(i) a = 7, d = 7/2, l = 84 → n = 23, S = 23/2 × (7 + 84) = 1046.5. (ii) n = 13, S = 13/2 × (34 + 10) = 286. (iii) d = −3, n = 76, S = 76/2 × (−5 − 230) = −8930."},{"q":"In an AP: (i) given a = 5, d = 3, aₙ = 50, find n and Sₙ. (ii) given a = 7, a₁₃ = 35, find d and S₁₃. (iii) given a₁₂ = 37, d = 3, find a and S₁₂. (iv) given a₃ = 15, S₁₀ = 125, find d and a₁₀. (v) given d = 5, S₉ = 75, find a and a₉. (vi) given a = 2, d = 8, Sₙ = 90, find n and aₙ. (vii) given a = 8, aₙ = 62, Sₙ = 210, find n and d. (viii) given aₙ = 4, d = 2, Sₙ = −14, find n and a.","a":"(i) n = 16, Sₙ = 440. (ii) 35 = 7 + 12d → d = 7/3; S₁₃ = 13/2 × (7 + 35) = 273. (iii) 37 = a + 33 → a = 4; S₁₂ = 12/2 × (4 + 37) = 246. (iv) a + 2d = 15; S₁₀ = 5(2a + 9d) = 125 → 2a + 9d = 25 → d = −1, a = 17, a₁₀ = 8. (v) 75 = 9/2 (2a + 40) → a = −35/3, a₉ = 85/3. (vi) 90 = n/2 (4 + (n−1)8) → n = 5, a₅ = 34. (vii) 210 = n/2 × 70 → n = 6; 62 = 8 + 5d → d = 54/5. (viii) n = 7, a = −8. (ix) 192 = 4(6 + 7d) → d = 6. (x) 144 = 9/2 (a + 28) → a = 4."},{"q":"How many terms of the AP: 9, 17, 25, … must be taken to give a sum of 636?","a":"636 = n/2 [18 + (n−1)8] → 4n² + 5n − 636 = 0 → (n − 12)(4n + 53) = 0 → n = 12."},{"q":"The first term of an AP is 5, the last term is 45 and the sum is 400. Find the number of terms and the common difference.","a":"400 = n/2 × 50 → n = 16; 45 = 5 + 15d → d = 8/3."},{"q":"The first and the last terms of an AP are 17 and 350 respectively. If the common difference is 9, how many terms are there and what is their sum?","a":"350 = 17 + (n − 1) × 9 → n = 38; S = 38/2 × (17 + 350) = 6973."},{"q":"Find the sum of first 22 terms of an AP in which d = 7 and 22nd term is 149.","a":"a = 149 − 21 × 7 = 2; S₂₂ = 22/2 × (2 + 149) = 1661."},{"q":"Find the sum of first 51 terms of an AP whose second and third terms are 14 and 18 respectively.","a":"d = 4, a = 10; S₅₁ = 51/2 × (20 + 50 × 4) = 5610."},{"q":"If the sum of first 7 terms of an AP is 49 and that of 17 terms is 289, find the sum of first n terms.","a":"S₇ = 7/2 (2a + 6d) = 49 → a + 3d = 7; S₁₇ = 17/2 (2a + 16d) = 289 → a + 8d = 17 → d = 2, a = 1. Sₙ = n/2 (2 + (n−1)2) = n²."},{"q":"Show that a₁, a₂, …, aₙ, … form an AP where aₙ is defined as below: (i) aₙ = 3 + 4n (ii) aₙ = 9 − 5n. Also find the sum of the first 15 terms in each case.","a":"(i) Terms: 7, 11, 15, … (d = 4, an AP). S₁₅ = 15/2 (7 + 63) = 525. (ii) Terms: 4, −1, −6, … (d = −5, an AP). a₁₅ = 9 − 75 = −66; S₁₅ = 15/2 × (4 − 66) = −465."},{"q":"If the sum of the first n terms of an AP is 4n − n², what is the first term (that is S₁)? What is the sum of first two terms? What is the second term? Similarly, find the 3rd, the 10th and the nth terms.","a":"S₁ = 3 → a₁ = 3. S₂ = 4 → a₂ = 4 − 3 = 1. a₃ = S₃ − S₂ = 3 − 4 = −1. a₁₀ = S₁₀ − S₉ = (40 − 100) − (36 − 81) = −60 + 45 = −15. aₙ = Sₙ − Sₙ₋₁ = 5 − 2n."},{"q":"Find the sum of the first 40 positive integers divisible by 6.","a":"6, 12, …, 240: S₄₀ = 40/2 × (6 + 240) = 4920."},{"q":"Find the sum of the first 15 multiples of 8.","a":"8, 16, …, 120: S₁₅ = 15/2 × (8 + 120) = 960."},{"q":"Find the sum of the odd numbers between 0 and 50.","a":"1, 3, …, 49 (25 terms): S = 25/2 × (1 + 49) = 625."},{"q":"A contract on construction job specifies a penalty for delay of completion beyond a certain date as follows: ₹200 for the first day, ₹250 for the second day, ₹300 for the third day, etc., the penalty for each succeeding day being ₹50 more than for the preceding day. How much money the contractor has to pay as penalty, if he has delayed the work by 30 days?","a":"S₃₀ = 30/2 [400 + 29 × 50] = 15 × 1850 = ₹27750."},{"q":"A sum of ₹700 is to be used to give seven cash prizes to students of a school for their overall academic performance. If each prize is ₹20 less than its preceding prize, find the value of each of the prizes.","a":"Let first prize = a, d = −20: 700 = 7/2 (2a − 120) → a = 160. Prizes: ₹160, ₹140, ₹120, ₹100, ₹80, ₹60, ₹40."},{"q":"In a school, students thought of planting trees in and around the school to reduce air pollution. It was decided that the number of trees, that each section of each class will plant, will be the same as the class, in which they are studying, e.g., a section of Class I will plant 1 tree, a section of Class II will plant 2 trees and so on till Class XII. There are three sections of each class.","a":"Trees = 3 × (1 + 2 + … + 12) = 3 × 78 = 234."},{"q":"A spiral is made up of successive semicircles, with centres alternately at A and B, starting with centre at A, of radii 0.5 cm, 1.0 cm, 1.5 cm, 2.0 cm, … What is the total length of such a spiral made up of thirteen consecutive semicircles? (Take π = 22/7)","a":"Length = π × (0.5 + 1.0 + … + 6.5) = (22/7) × 45.5 = 143 cm."},{"q":"200 logs are stacked in the following manner: 20 logs in the bottom row, 19 in the next row, 18 in the row next to it and so on. In how many rows are the 200 logs placed and how many logs are in the top row?","a":"Sₙ = 200 = n/2 [40 + (n−1)(−1)] → n² − 41n + 400 = 0 → (n − 16)(n − 25) = 0. n = 25 would give a₂₅ = −4 (impossible), so n = 16 rows, and the top row has 20 − 15 = 5 logs."},{"q":"In a potato race, a bucket is placed at the starting point, which is 5 m from the first potato, and the other potatoes are placed 3 m apart in a straight line. There are ten potatoes in the line. A competitor starts from the bucket, picks up the nearest potato, runs back with it, drops it in the bucket, runs back to pick up the next potato, runs to the bucket to drop it in, and she continues in th","a":"Distances: 2 × 5, 2 × 8, 2 × 11, …, 2 × 32 — an AP with a = 10, d = 6, n = 10. Total = 10/2 [20 + 9 × 6] = 5 × 74 = 370 m."},{"q":"Which term of the AP: 121, 117, 113, …, is its first negative term?","a":"aₙ = 121 + (n − 1)(−4) \u003c 0 → n > 31.25 → n = 32. The 32nd term is the first negative term."},{"q":"The sum of the third and the seventh terms of an AP is 6 and their product is 8. Find the sum of first sixteen terms of the AP.","a":"a₃ + a₇ = 2a + 8d = 6 → a + 4d = 3; a₃ × a₇ = (3 − 2d)(3 + 2d) = 8 → 9 − 4d² = 8 → d = ±1/2. If d = 1/2, a = 1, S₁₆ = 76. If d = −1/2, a = 5, S₁₆ = 20."},{"q":"A ladder has rungs 25 cm apart. The rungs decrease uniformly in length from 45 cm at the bottom to 25 cm at the top. If the top and the bottom rungs are 2 1/2 m apart, what is the length of the wood required for the rungs?","a":"Number of rungs = 250/25 + 1 = 11. Length = 11/2 × (45 + 25) = 385 cm."},{"q":"The houses of a row are numbered consecutively from 1 to 49. Show that there is a value of x such that the sum of the numbers of the houses preceding the house numbered x is equal to the sum of the numbers of the houses following it. Find this value of x.","a":"Sₓ₋₁ = S₄₉ − Sₓ → (x−1)x/2 = 49×50/2 − x(x+1)/2 → x² = 1225 → x = 35. The house numbered 35."},{"q":"A small terrace at a football ground comprises of 15 steps each of which is 50 m long and built of solid concrete. Each step has a rise of 1/4 m and a tread of 1/2 m. Calculate the total volume of concrete required to build the terrace.","a":"Volume of step k = 50 × (1/2) × (k/4) m³. Total = 25/4 × (1 + 2 + … + 15) = 25/4 × 120 = 750 m³."},{"q":"Find the 15th term of the AP 5, 9, 13, …","a":"a₁₅ = 5 + 14 × 4 = 61."},{"q":"How many terms of the AP 3, 7, 11, … must be taken so that their sum is 210?","a":"210 = n/2 (6 + (n−1)4) → n² + n − 105 = 0 → n = 10."},{"q":"The 5th term of an AP is 17 and the 9th term is 29. Find the AP.","a":"4d = 12 → d = 3, a = 5. The AP is 5, 8, 11, …"},{"q":"Find the sum of all two-digit numbers divisible by 3.","a":"12, 15, …, 99 — 30 terms: S = 30/2 × (12 + 99) = 1665."},{"q":"If aₙ = 2n + 1, show the sequence is an AP and find its 10th term and S₁₀.","a":"Terms: 3, 5, 7, … (d = 2, an AP). a₁₀ = 21, S₁₀ = 10/2 × (3 + 21) = 120."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">5 of 14 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="5 of 14 chapters in Maths"><i style="width:36%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="quadratic-equations.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 4</span><span class="pager-title">Quadratic Equations</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="triangles.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 6</span><span class="pager-title">Triangles</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-10/index.html">Back to Class 10 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

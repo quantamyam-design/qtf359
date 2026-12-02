@@ -1,0 +1,272 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Nelson Mandela: Long Walk to Freedom — Class 10 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Nelson Mandela: Long Walk to Freedom — Class 10 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-10/index.html">Class 10</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 10 &middot; English &middot; First Flight</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 2: Nelson Mandela: Long Walk to Freedom</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 21 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">On 10 May 1994, Nelson Mandela was inaugurated as the first black President of South Africa, at the Union Buildings in Pretoria. Leaders and dignitaries from more than 140 countries attended — the largest gathering of international leaders ever on South African soil — marking the triumph of justice over apartheid and the end of decades of racial oppression. Mandela speaks of the &quot;twin obligations&quot; every man has: obligations to his family and to his people and country. Under apartheid, a black man could not fulfil either. As a boy, freedom meant running in the fields, swimming in streams and riding on the backs of bulls; as a student, it meant staying out at night, reading what he pleased and</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Apartheid: a political system in South Africa that separated people by race; black people had almost no rights.</li>
+        <li>10 May 1994: the inauguration day; dawn of a new, democratic South Africa.</li>
+        <li>Twin obligations: (1) to one's family — wife, children; (2) to one's people, community and country.</li>
+        <li>Transitory freedoms vs.</li>
+        <li>The oppressor is not free: he is a prisoner of hatred, prejudice and narrow-mindedness; oppressor and oppressed alike are robbed of their humanity.</li>
+        <li>&quot;Depths of oppression create heights of character&quot;: suffering produced extraordinary courage and character in South Africans.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (21)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Where did the ceremonies take place? Can you name any public buildings in India that are made of sandstone?</summary>
+<p class="nw-a"><b>Ans:</b> The ceremonies took place at the Union Buildings in Pretoria, in the sandstone amphitheatre formed by the Union Buildings. Examples of sandstone public buildings in India: the Red Fort and Rashtrapati Bhavan in Delhi.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Can you say how 10 May is an 'autumn day' in South Africa?</summary>
+<p class="nw-a"><b>Ans:</b> 10 May falls in autumn in South Africa because South Africa is in the Southern Hemisphere, where the seasons are opposite to those in the Northern Hemisphere — May is autumn there.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>At the beginning of his speech, Mandela mentions &quot;an extraordinary human disaster&quot;. What does he mean by this?</summary>
+<p class="nw-a"><b>Ans:</b> He means the practice of apartheid in South Africa — decades of racial oppression and suffering.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>What does Mandela thank the international leaders for?</summary>
+<p class="nw-a"><b>Ans:</b> He thanks them for coming to take possession with the people of South Africa of what is, after all, a common victory for justice, peace and human dignity — for joining in the triumph of the new South Africa.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>What ideals does he set out for the future of South Africa?</summary>
+<p class="nw-a"><b>Ans:</b> A society in which all South Africans, both black and white, will be able to walk tall, without fear in their hearts; a land of freedom, justice, peace and human dignity, where no one is oppressed.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>What &quot;twin obligations&quot; does Mandela mention?</summary>
+<p class="nw-a"><b>Ans:</b> The twin obligations are: (1) obligations to one's family — to one's wife and children; and (2) obligations to one's people, community and country.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>What did being free mean to Mandela as a boy, and as a student? How does he contrast these &quot;transitory freedoms&quot; with the &quot;basic and honourable freedoms&quot;?</summary>
+<p class="nw-a"><b>Ans:</b> As a boy, freedom meant running in the fields near his mother's hut, swimming in the clear stream, roasting mealies and riding on the broad backs of bulls. As a student, it meant staying out at night, reading what he pleased and going where he chose. These were &quot;transitory freedoms&quot; — limited and temporary. The &quot;basic and honourable freedoms&quot; are the freedoms of achieving one's potential, of living with dignity, of being free from fear and oppression — the real freedoms he later fought for.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Does Mandela think the oppressor is free? Why/Why not?</summary>
+<p class="nw-a"><b>Ans:</b> No. Mandela says the oppressor is not free either: &quot;A man who takes away another man's freedom is a prisoner of hatred; he is locked behind the bars of prejudice and narrow-mindedness.&quot; The oppressor is robbed of his humanity just as the oppressed is.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Why did such a large number of international leaders attend the inauguration? What did it signify the triumph of?</summary>
+<p class="nw-a"><b>Ans:</b> They attended because it was a historic occasion — the first democratic, non-racial government in South Africa. It signified the triumph of justice over injustice, of good over evil, and of the common humanity of all people.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>What does Mandela mean when he says he is &quot;simply the sum of all those African patriots&quot; who had gone before him?</summary>
+<p class="nw-a"><b>Ans:</b> He means that he is not a hero by himself: his courage and achievements are the sum of the sacrifices, struggles and examples of all the patriots who fought and suffered before him — Oliver Tambo, Walter Sisulu, Chief Luthuli and others.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Would you agree that the &quot;depths of oppression&quot; create &quot;heights of character&quot;? How does Mandela illustrate this? Can you add your own examples to this argument?</summary>
+<p class="nw-a"><b>Ans:</b> Yes. Mandela illustrates it with the South African people: decades of brutal oppression produced men and women of extraordinary courage and character — people who &quot;were prepared to risk their lives&quot; for freedom. Own examples: freedom fighters of India, such as Bhagat Singh, Mahatma Gandhi and Rani Lakshmibai, whose characters were shaped by the struggle against British rule.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>How did Mandela's understanding of freedom change with age and experience?</summary>
+<p class="nw-a"><b>Ans:</b> As a boy he thought freedom was to run free and do as he pleased; as a young man he wanted the basic and honourable freedoms of achieving his potential; as he grew older he realised that freedom is not just for himself but for his people — that he could not enjoy freedom while his people were oppressed. His hunger for his own freedom became a hunger for the freedom of his people.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>How did Mandela's 'hunger for freedom' change his life?</summary>
+<p class="nw-a"><b>Ans:</b> It transformed him: &quot;It was this desire for the freedom of my people to live their lives with dignity and self-respect that animated my life, that transformed a frightened young man into a bold one, that drove a law-abiding attorney to become a criminal, that turned a family-loving husband into a man without a home.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Read the poem again, and work in pairs or groups to answer: (i) contrast the tiger in the cage with the tiger in the wild; (ii) what does the poet want to say about the tiger's life in the zoo?</summary>
+<p class="nw-a"><b>Ans:</b> In the cage, the tiger is locked in a concrete cell, walks in a narrow cage in quiet rage, ignores visitors, and stares at the stars. In the wild, he is free, strong and fearsome — sliding through grass, lurking near the water hole, showing his fangs and claws, and terrorising the village. The poet wants to say that a zoo is no place for a wild animal: captivity crushes its natural strength and spirit.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Notice the use of a word repeated in lines such as: &quot;On pads of velvet quiet, / In his quiet rage.&quot; and &quot;And stares with his brilliant eyes / At the brilliant stars.&quot; What do you think is the effect of this repetition?</summary>
+<p class="nw-a"><b>Ans:</b> The repetition emphasises the contrast: &quot;quiet&quot; is repeated to stress the tiger's suppressed, silent anger — he cannot roar or act, so his rage is quiet. &quot;Brilliant&quot; links the tiger's bright eyes with the bright stars, showing that even in a cage the tiger's wild nature still looks up to the free sky. The repetition makes the images vivid and memorable.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Read the poems about the tiger and the panther. Discuss: Are zoos necessary for the protection or conservation of some species? Are they useful for educating the public? Are there alternatives to zoos?</summary>
+<p class="nw-a"><b>Ans:</b> (Discussion answer.) Zoos can help protect endangered species and educate people about wildlife, but they also keep animals in unnatural, cramped conditions. Alternatives: wildlife sanctuaries, national parks and reserves, where animals live in their natural habitat and are protected without being caged for display.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>When and where was Mandela inaugurated as President?</summary>
+<p class="nw-a"><b>Ans:</b> On 10 May 1994, at the Union Buildings in Pretoria, South Africa. He became the first black President of the country.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>What is apartheid?</summary>
+<p class="nw-a"><b>Ans:</b> Apartheid was a political system in South Africa that separated people according to their race and denied black people basic rights and freedoms.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Why does Mandela say that the oppressor must be liberated just as surely as the oppressed?</summary>
+<p class="nw-a"><b>Ans:</b> Because the oppressor too is a prisoner — of hatred, prejudice and narrow-mindedness. Taking away another's freedom robs both of humanity, so both need liberation.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Who were the African patriots Mandela names?</summary>
+<p class="nw-a"><b>Ans:</b> Oliver Tambo, Walter Sisulu, Chief Luthuli, Yusuf Dadoo, Bram Fischer, Robert Sobukwe and others who fought and suffered against apartheid.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>In &quot;A Tiger in the Zoo&quot;, how does the poet describe the tiger's walk in the cage?</summary>
+<p class="nw-a"><b>Ans:</b> He walks &quot;in his quiet rage&quot; on &quot;pads of velvet quiet&quot; — silently, in suppressed anger, locked in a concrete cell, ignoring visitors and staring at the stars.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="10|English|First Flight|2" data-title="Nelson Mandela: Long Walk to Freedom">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Where did the ceremonies take place? Can you name any public buildings in India that are made of sandstone?","a":"The ceremonies took place at the Union Buildings in Pretoria, in the sandstone amphitheatre formed by the Union Buildings. Examples of sandstone public buildings in India: the Red Fort and Rashtrapati Bhavan in Delhi."},{"q":"Can you say how 10 May is an 'autumn day' in South Africa?","a":"10 May falls in autumn in South Africa because South Africa is in the Southern Hemisphere, where the seasons are opposite to those in the Northern Hemisphere — May is autumn there."},{"q":"At the beginning of his speech, Mandela mentions \"an extraordinary human disaster\". What does he mean by this?","a":"He means the practice of apartheid in South Africa — decades of racial oppression and suffering."},{"q":"What does Mandela thank the international leaders for?","a":"He thanks them for coming to take possession with the people of South Africa of what is, after all, a common victory for justice, peace and human dignity — for joining in the triumph of the new South Africa."},{"q":"What ideals does he set out for the future of South Africa?","a":"A society in which all South Africans, both black and white, will be able to walk tall, without fear in their hearts; a land of freedom, justice, peace and human dignity, where no one is oppressed."},{"q":"What \"twin obligations\" does Mandela mention?","a":"The twin obligations are: (1) obligations to one's family — to one's wife and children; and (2) obligations to one's people, community and country."},{"q":"What did being free mean to Mandela as a boy, and as a student? How does he contrast these \"transitory freedoms\" with the \"basic and honourable freedoms\"?","a":"As a boy, freedom meant running in the fields near his mother's hut, swimming in the clear stream, roasting mealies and riding on the broad backs of bulls. As a student, it meant staying out at night, reading what he pleased and going where he chose. These were \"transitory freedoms\" — limited and temporary. The \"basic and honourable freedoms\" are the freedoms of achieving one's potential, of living with dignity, of being free from fear and oppression — the real freedoms he later fought for."},{"q":"Does Mandela think the oppressor is free? Why/Why not?","a":"No. Mandela says the oppressor is not free either: \"A man who takes away another man's freedom is a prisoner of hatred; he is locked behind the bars of prejudice and narrow-mindedness.\" The oppressor is robbed of his humanity just as the oppressed is."},{"q":"Why did such a large number of international leaders attend the inauguration? What did it signify the triumph of?","a":"They attended because it was a historic occasion — the first democratic, non-racial government in South Africa. It signified the triumph of justice over injustice, of good over evil, and of the common humanity of all people."},{"q":"What does Mandela mean when he says he is \"simply the sum of all those African patriots\" who had gone before him?","a":"He means that he is not a hero by himself: his courage and achievements are the sum of the sacrifices, struggles and examples of all the patriots who fought and suffered before him — Oliver Tambo, Walter Sisulu, Chief Luthuli and others."},{"q":"Would you agree that the \"depths of oppression\" create \"heights of character\"? How does Mandela illustrate this? Can you add your own examples to this argument?","a":"Yes. Mandela illustrates it with the South African people: decades of brutal oppression produced men and women of extraordinary courage and character — people who \"were prepared to risk their lives\" for freedom. Own examples: freedom fighters of India, such as Bhagat Singh, Mahatma Gandhi and Rani Lakshmibai, whose characters were shaped by the struggle against British rule."},{"q":"How did Mandela's understanding of freedom change with age and experience?","a":"As a boy he thought freedom was to run free and do as he pleased; as a young man he wanted the basic and honourable freedoms of achieving his potential; as he grew older he realised that freedom is not just for himself but for his people — that he could not enjoy freedom while his people were oppressed. His hunger for his own freedom became a hunger for the freedom of his people."},{"q":"How did Mandela's 'hunger for freedom' change his life?","a":"It transformed him: \"It was this desire for the freedom of my people to live their lives with dignity and self-respect that animated my life, that transformed a frightened young man into a bold one, that drove a law-abiding attorney to become a criminal, that turned a family-loving husband into a man without a home.\""},{"q":"Read the poem again, and work in pairs or groups to answer: (i) contrast the tiger in the cage with the tiger in the wild; (ii) what does the poet want to say about the tiger's life in the zoo?","a":"In the cage, the tiger is locked in a concrete cell, walks in a narrow cage in quiet rage, ignores visitors, and stares at the stars. In the wild, he is free, strong and fearsome — sliding through grass, lurking near the water hole, showing his fangs and claws, and terrorising the village. The poet wants to say that a zoo is no place for a wild animal: captivity crushes its natural strength and spirit."},{"q":"Notice the use of a word repeated in lines such as: \"On pads of velvet quiet, / In his quiet rage.\" and \"And stares with his brilliant eyes / At the brilliant stars.\" What do you think is the effect of this repetition?","a":"The repetition emphasises the contrast: \"quiet\" is repeated to stress the tiger's suppressed, silent anger — he cannot roar or act, so his rage is quiet. \"Brilliant\" links the tiger's bright eyes with the bright stars, showing that even in a cage the tiger's wild nature still looks up to the free sky. The repetition makes the images vivid and memorable."},{"q":"Read the poems about the tiger and the panther. Discuss: Are zoos necessary for the protection or conservation of some species? Are they useful for educating the public? Are there alternatives to zoos?","a":"(Discussion answer.) Zoos can help protect endangered species and educate people about wildlife, but they also keep animals in unnatural, cramped conditions. Alternatives: wildlife sanctuaries, national parks and reserves, where animals live in their natural habitat and are protected without being caged for display."},{"q":"When and where was Mandela inaugurated as President?","a":"On 10 May 1994, at the Union Buildings in Pretoria, South Africa. He became the first black President of the country."},{"q":"What is apartheid?","a":"Apartheid was a political system in South Africa that separated people according to their race and denied black people basic rights and freedoms."},{"q":"Why does Mandela say that the oppressor must be liberated just as surely as the oppressed?","a":"Because the oppressor too is a prisoner — of hatred, prejudice and narrow-mindedness. Taking away another's freedom robs both of humanity, so both need liberation."},{"q":"Who were the African patriots Mandela names?","a":"Oliver Tambo, Walter Sisulu, Chief Luthuli, Yusuf Dadoo, Bram Fischer, Robert Sobukwe and others who fought and suffered against apartheid."},{"q":"In \"A Tiger in the Zoo\", how does the poet describe the tiger's walk in the cage?","a":"He walks \"in his quiet rage\" on \"pads of velvet quiet\" — silently, in suppressed anger, locked in a concrete cell, ignoring visitors and staring at the stars."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">4 of 27 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="4 of 27 chapters in English"><i style="width:15%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="a-letter-to-god-words-and-expressions-2.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 1</span><span class="pager-title">A Letter to God</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="the-thief-s-story.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 2</span><span class="pager-title">The Thief's Story</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-10/index.html">Back to Class 10 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

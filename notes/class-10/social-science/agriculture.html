@@ -1,0 +1,242 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Agriculture — Class 10 Social Science notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Agriculture — Class 10 Social Science — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-10/index.html">Class 10</a><span aria-hidden="true">/</span>
+    <span>Social Science</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 10 &middot; Social Science &middot; Contemporary India – II</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 4: Agriculture</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 11 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Agriculture employs about half of India's workers and provides food and raw materials. India has three cropping seasons (kharif, rabi, zaid) and many farming types — from primitive subsistence to plantation and commercial farming. Major crops are rice, wheat, millets, pulses, sugarcane, tea, coffee, cotton and jute, each needing specific temperature, rainfall and soil. The government supports farmers through land reforms, HYV seeds, MSP, crop insurance, Kisan Credit Cards and food security (PDS, FCI).</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Types of farming: Primitive subsistence (shifting cultivation — 'slash and burn', e.g.</li>
+        <li>Cropping seasons: Kharif (sown with the monsoon, June–July; harvested Sept–Oct — rice, maize, jowar, bajra, cotton, groundnut); Rabi (sown Oct–Dec, harvested Ap</li>
+        <li>Major crops:</li>
+        <li>Rice: needs high temperature (above 25 °C), high rainfall (above 100 cm), alluvial soil; grown in West Bengal, UP, Punjab, Tamil Nadu.</li>
+        <li>Wheat: needs cool growing season (10–15 °C) and bright sunshine at ripening, 50–75 cm rainfall; grown in Punjab, Haryana, UP, MP, Bihar. Green Revolution crop.</li>
+        <li>Millets: jowar, bajra, ragi — coarse grains, need less water, grow in dry areas (Rajasthan, Karnataka, Maharashtra).</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (11)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Multiple choice questions. (i) Which one of the following describes a system of agriculture where a single crop is grown on a large area? (a) Shifting Agriculture (b) Plantation Agriculture (c) Horticulture (d) Intensive Agriculture (ii) Which one of the following is a rabi crop? (a) Rice (b) Gram (c) Millets (d) Cotton (iii) Which one of the following is a leguminous crop?</summary>
+<p class="nw-a"><b>Ans:</b> (i) (b) Plantation Agriculture. (ii) (b) Gram. (iii) (a) Pulses.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Answer the following questions in 30 words. (i) Name one important beverage crop and specify the geographical conditions required for its growth. (ii) Name one staple crop of India and the regions where it is produced. (iii) Enlist the various institutional reform programmes introduced by the government in the interest of farmers.</summary>
+<p class="nw-a"><b>Ans:</b> (i) Tea: needs 20–30 °C temperature, 150–300 cm rainfall, well-drained fertile soil and shade; grown in Assam, Darjeeling and the Nilgiris. (ii) Rice is a staple crop of India, produced mainly in West Bengal, Uttar Pradesh, Punjab, Tamil Nadu and Odisha. (iii) Institutional reforms: abolition of zamindari, land ceiling and consolidation of holdings, cooperatives, crop insurance, Kisan Credit Cards, Minimum Support Price, and the Public Distribution System.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Answer the following questions in about 120 words. (i) Suggest the initiative taken by the government to ensure the increase in agricultural production. (ii) Describe the geographical conditions required for the growth of rice.</summary>
+<p class="nw-a"><b>Ans:</b> (i) The government has taken many steps: the Green Revolution (HYV seeds, fertilisers, pesticides), expansion of irrigation, Minimum Support Price, crop insurance, Kisan Credit Cards, subsidies on inputs, land reforms, and the Public Distribution System to assure farmers a market. (ii) Rice needs a hot and humid climate: temperature above 25 °C, annual rainfall above 100 cm, and fertile alluvial soil with standing water.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Puzzle: 1. The two staple food crops of India. 2. This is the summer cropping season of India. 3. Pulses like arhar, moong, gram, urad contain… 4. It is a coarse grain. 5. The two important beverages in India are… 6. One of the four major fibers grown on black soils.</summary>
+<p class="nw-a"><b>Ans:</b> 1. Rice and wheat. 2. Zaid. 3. Protein. 4. Jowar (or bajra/ragi). 5. Tea and coffee. 6. Cotton.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Name the three cropping seasons of India with one crop each.</summary>
+<p class="nw-a"><b>Ans:</b> Kharif — rice; Rabi — wheat; Zaid — watermelon.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Which state is the largest producer of rice in India?</summary>
+<p class="nw-a"><b>Ans:</b> West Bengal.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>What is the Green Revolution?</summary>
+<p class="nw-a"><b>Ans:</b> The sharp increase in foodgrain production in the 1960s from HYV seeds, chemical fertilisers and irrigation.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Why are pulses grown in rotation with other crops?</summary>
+<p class="nw-a"><b>Ans:</b> Pulses are leguminous — they fix nitrogen in the soil and restore its fertility.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>What is jute called and where is it mainly grown?</summary>
+<p class="nw-a"><b>Ans:</b> The 'golden fibre'; mainly in West Bengal.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>What is plantation agriculture? Give two examples.</summary>
+<p class="nw-a"><b>Ans:</b> Plantation agriculture is a type of commercial farming in which a single crop is grown on a large area using capital-intensive inputs and migrant labour, mainly for sale in the market. Examples: tea in Assam and North Bengal, coffee in Karnataka, and rubber in Kerala.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>What is the difference between subsistence farming and commercial farming?</summary>
+<p class="nw-a"><b>Ans:</b> In subsistence farming, crops are grown mainly for the farmer's own family, on small plots with low technology — e.g. primitive subsistence and intensive subsistence farming. In commercial farming, crops are grown mainly for sale in the market, on large areas with modern inputs — e.g. plantation agriculture and commercial grain farming.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="10|Social Science|Contemporary India – II|4" data-title="Agriculture">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Multiple choice questions. (i) Which one of the following describes a system of agriculture where a single crop is grown on a large area? (a) Shifting Agriculture (b) Plantation Agriculture (c) Horticulture (d) Intensive Agriculture (ii) Which one of the following is a rabi crop? (a) Rice (b) Gram (c) Millets (d) Cotton (iii) Which one of the following is a leguminous crop?","a":"(i) (b) Plantation Agriculture. (ii) (b) Gram. (iii) (a) Pulses."},{"q":"Answer the following questions in 30 words. (i) Name one important beverage crop and specify the geographical conditions required for its growth. (ii) Name one staple crop of India and the regions where it is produced. (iii) Enlist the various institutional reform programmes introduced by the government in the interest of farmers.","a":"(i) Tea: needs 20–30 °C temperature, 150–300 cm rainfall, well-drained fertile soil and shade; grown in Assam, Darjeeling and the Nilgiris. (ii) Rice is a staple crop of India, produced mainly in West Bengal, Uttar Pradesh, Punjab, Tamil Nadu and Odisha. (iii) Institutional reforms: abolition of zamindari, land ceiling and consolidation of holdings, cooperatives, crop insurance, Kisan Credit Cards, Minimum Support Price, and the Public Distribution System."},{"q":"Answer the following questions in about 120 words. (i) Suggest the initiative taken by the government to ensure the increase in agricultural production. (ii) Describe the geographical conditions required for the growth of rice.","a":"(i) The government has taken many steps: the Green Revolution (HYV seeds, fertilisers, pesticides), expansion of irrigation, Minimum Support Price, crop insurance, Kisan Credit Cards, subsidies on inputs, land reforms, and the Public Distribution System to assure farmers a market. (ii) Rice needs a hot and humid climate: temperature above 25 °C, annual rainfall above 100 cm, and fertile alluvial soil with standing water."},{"q":"Puzzle: 1. The two staple food crops of India. 2. This is the summer cropping season of India. 3. Pulses like arhar, moong, gram, urad contain… 4. It is a coarse grain. 5. The two important beverages in India are… 6. One of the four major fibers grown on black soils.","a":"1. Rice and wheat. 2. Zaid. 3. Protein. 4. Jowar (or bajra/ragi). 5. Tea and coffee. 6. Cotton."},{"q":"Name the three cropping seasons of India with one crop each.","a":"Kharif — rice; Rabi — wheat; Zaid — watermelon."},{"q":"Which state is the largest producer of rice in India?","a":"West Bengal."},{"q":"What is the Green Revolution?","a":"The sharp increase in foodgrain production in the 1960s from HYV seeds, chemical fertilisers and irrigation."},{"q":"Why are pulses grown in rotation with other crops?","a":"Pulses are leguminous — they fix nitrogen in the soil and restore its fertility."},{"q":"What is jute called and where is it mainly grown?","a":"The 'golden fibre'; mainly in West Bengal."},{"q":"What is plantation agriculture? Give two examples.","a":"Plantation agriculture is a type of commercial farming in which a single crop is grown on a large area using capital-intensive inputs and migrant labour, mainly for sale in the market. Examples: tea in Assam and North Bengal, coffee in Karnataka, and rubber in Kerala."},{"q":"What is the difference between subsistence farming and commercial farming?","a":"In subsistence farming, crops are grown mainly for the farmer's own family, on small plots with low technology — e.g. primitive subsistence and intensive subsistence farming. In commercial farming, crops are grown mainly for sale in the market, on large areas with modern inputs — e.g. plantation agriculture and commercial grain farming."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">13 of 22 chapters &middot; Social Science</span><span class="chapter-pos-bar" role="img" aria-label="13 of 22 chapters in Social Science"><i style="width:59%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="money-and-credit.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 3</span><span class="pager-title">Money and Credit</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="political-parties.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 4</span><span class="pager-title">Political Parties</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-10/index.html">Back to Class 10 &middot; Social Science</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

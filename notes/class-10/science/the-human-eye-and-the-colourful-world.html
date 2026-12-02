@@ -1,0 +1,260 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="The Human Eye and the Colourful World — Class 10 Science notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>The Human Eye and the Colourful World — Class 10 Science — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-10/index.html">Class 10</a><span aria-hidden="true">/</span>
+    <span>Science</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 10 &middot; Science &middot; Science</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 10: The Human Eye and the Colourful World</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 17 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">The eye forms a real, inverted image on the retina; the brain interprets it as erect. The ciliary muscles change the eye lens's focal length (accommodation) to focus near and far objects. Myopia (short sight) is corrected with a concave lens, hypermetropia (long sight) with a convex lens, and presbyopia (old age) with bifocals. White light disperses into seven colours through a prism; the sky is blue because air scatters blue light most; stars twinkle because of atmospheric refraction.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Parts of the eye: cornea (refracts light), iris (controls pupil size), pupil (lets light in), eye lens (focuses), ciliary muscles (change the lens shape), retin</li>
+        <li>Accommodation: the ability of the eye to adjust its focal length to see near and distant objects clearly, by the action of the ciliary muscles.</li>
+        <li>Near point (least distance of distinct vision): about 25 cm for a young adult. Far point: infinity for a normal eye.</li>
+        <li>Myopia (near/short-sightedness): the image of a distant object forms in front of the retina (eyeball too long or lens too strong).</li>
+        <li>Hypermetropia (far/long-sightedness): the image of a nearby object forms behind the retina (eyeball too short).</li>
+        <li>Presbyopia: with age the eye loses accommodation; corrected by bifocal lenses (upper part concave for distance, lower part convex for reading).</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (17)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>The human eye can focus on objects at different distances by adjusting the focal length of the eye lens. This is due to (a) presbyopia (b) accommodation (c) near-sightedness (d) far-sightedness.</summary>
+<p class="nw-a"><b>Ans:</b> (b) accommodation.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>The human eye forms the image of an object at its (a) cornea (b) iris (c) pupil (d) retina.</summary>
+<p class="nw-a"><b>Ans:</b> (d) retina.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>The least distance of distinct vision for a young adult with normal vision is about (a) 25 m (b) 2.5 cm (c) 25 cm (d) 2.5 m.</summary>
+<p class="nw-a"><b>Ans:</b> (c) 25 cm.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>The change in focal length of an eye lens is caused by the action of the (a) pupil (b) retina (c) ciliary muscles (d) iris.</summary>
+<p class="nw-a"><b>Ans:</b> (c) ciliary muscles.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>A person needs a lens of power −5.5 dioptres for correcting his distant vision. For correcting his near vision he needs a lens of power +1.5 dioptre. What is the focal length of the lens required for correcting (i) distant vision, and (ii) near vision?</summary>
+<p class="nw-a"><b>Ans:</b> (i) f = 1/(−5.5) = −0.18 m = −18.18 cm (concave lens). (ii) f = 1/1.5 = 0.67 m = 66.7 cm (convex lens).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>The far point of a myopic person is 80 cm in front of the eye. What is the nature and power of the lens required to correct the problem?</summary>
+<p class="nw-a"><b>Ans:</b> A concave lens with f = −80 cm = −0.8 m. Power = 1/(−0.8) = −1.25 D.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Make a diagram to show how hypermetropia is corrected. The near point of a hypermetropic eye is 1 m. What is the power of the lens required to correct this defect? Assume that the near point of the normal eye is 25 cm.</summary>
+<p class="nw-a"><b>Ans:</b> The correcting lens must form the image of an object at 25 cm at the eye's near point (1 m): u = −25 cm, v = −100 cm. 1/f = 1/v − 1/u = −1/100 + 1/25 = 3/100 → f = 33.33 cm = 0.333 m. Power = +3.0 D (convex lens). (Draw the diagram in your textbook: rays from a near object are converged by the convex lens so that they appear to come from the eye's near point.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Why is a normal eye not able to see clearly the objects placed closer than 25 cm?</summary>
+<p class="nw-a"><b>Ans:</b> The ciliary muscles cannot make the eye lens thick enough (focal length short enough) to focus the rays from such a near object on the retina; the image forms behind the retina and looks blurred.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>What happens to the image distance in the eye when we increase the distance of the object from the eye?</summary>
+<p class="nw-a"><b>Ans:</b> It stays the same — the image is always formed on the retina (fixed distance). The eye adjusts the focal length of its lens (accommodation) to keep the image on the retina.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Why do stars twinkle?</summary>
+<p class="nw-a"><b>Ans:</b> Starlight passes through the atmosphere, whose refractive index keeps changing (moving air, varying temperature). The star's apparent position and brightness change continuously, so the star appears to twinkle.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Explain why the planets do not twinkle.</summary>
+<p class="nw-a"><b>Ans:</b> Planets are much closer and appear as extended discs (many point sources together). The twinkling of different points averages out, so the total brightness stays steady.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Why does the sky appear dark instead of blue to an astronaut?</summary>
+<p class="nw-a"><b>Ans:</b> There is no atmosphere in space to scatter sunlight, so no scattered blue light reaches the astronaut's eyes and the sky looks dark (black).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>What type of lens is used to correct myopia?</summary>
+<p class="nw-a"><b>Ans:</b> A concave (diverging) lens.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>What is the far point of a normal eye?</summary>
+<p class="nw-a"><b>Ans:</b> Infinity.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Why does the Sun appear red at sunrise and sunset?</summary>
+<p class="nw-a"><b>Ans:</b> Sunlight travels a long path through the atmosphere; blue light is scattered away and mainly red light (least scattered) reaches our eyes.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Name the seven colours of the spectrum in order.</summary>
+<p class="nw-a"><b>Ans:</b> Violet, Indigo, Blue, Green, Yellow, Orange, Red (VIBGYOR).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>What is a rainbow and how is it formed?</summary>
+<p class="nw-a"><b>Ans:</b> A rainbow is the spectrum of sunlight formed by dispersion and total internal reflection of light in raindrops.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="10|Science|Science|10" data-title="The Human Eye and the Colourful World">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"The human eye can focus on objects at different distances by adjusting the focal length of the eye lens. This is due to (a) presbyopia (b) accommodation (c) near-sightedness (d) far-sightedness.","a":"(b) accommodation."},{"q":"The human eye forms the image of an object at its (a) cornea (b) iris (c) pupil (d) retina.","a":"(d) retina."},{"q":"The least distance of distinct vision for a young adult with normal vision is about (a) 25 m (b) 2.5 cm (c) 25 cm (d) 2.5 m.","a":"(c) 25 cm."},{"q":"The change in focal length of an eye lens is caused by the action of the (a) pupil (b) retina (c) ciliary muscles (d) iris.","a":"(c) ciliary muscles."},{"q":"A person needs a lens of power −5.5 dioptres for correcting his distant vision. For correcting his near vision he needs a lens of power +1.5 dioptre. What is the focal length of the lens required for correcting (i) distant vision, and (ii) near vision?","a":"(i) f = 1/(−5.5) = −0.18 m = −18.18 cm (concave lens). (ii) f = 1/1.5 = 0.67 m = 66.7 cm (convex lens)."},{"q":"The far point of a myopic person is 80 cm in front of the eye. What is the nature and power of the lens required to correct the problem?","a":"A concave lens with f = −80 cm = −0.8 m. Power = 1/(−0.8) = −1.25 D."},{"q":"Make a diagram to show how hypermetropia is corrected. The near point of a hypermetropic eye is 1 m. What is the power of the lens required to correct this defect? Assume that the near point of the normal eye is 25 cm.","a":"The correcting lens must form the image of an object at 25 cm at the eye's near point (1 m): u = −25 cm, v = −100 cm. 1/f = 1/v − 1/u = −1/100 + 1/25 = 3/100 → f = 33.33 cm = 0.333 m. Power = +3.0 D (convex lens). (Draw the diagram in your textbook: rays from a near object are converged by the convex lens so that they appear to come from the eye's near point.)"},{"q":"Why is a normal eye not able to see clearly the objects placed closer than 25 cm?","a":"The ciliary muscles cannot make the eye lens thick enough (focal length short enough) to focus the rays from such a near object on the retina; the image forms behind the retina and looks blurred."},{"q":"What happens to the image distance in the eye when we increase the distance of the object from the eye?","a":"It stays the same — the image is always formed on the retina (fixed distance). The eye adjusts the focal length of its lens (accommodation) to keep the image on the retina."},{"q":"Why do stars twinkle?","a":"Starlight passes through the atmosphere, whose refractive index keeps changing (moving air, varying temperature). The star's apparent position and brightness change continuously, so the star appears to twinkle."},{"q":"Explain why the planets do not twinkle.","a":"Planets are much closer and appear as extended discs (many point sources together). The twinkling of different points averages out, so the total brightness stays steady."},{"q":"Why does the sky appear dark instead of blue to an astronaut?","a":"There is no atmosphere in space to scatter sunlight, so no scattered blue light reaches the astronaut's eyes and the sky looks dark (black)."},{"q":"What type of lens is used to correct myopia?","a":"A concave (diverging) lens."},{"q":"What is the far point of a normal eye?","a":"Infinity."},{"q":"Why does the Sun appear red at sunrise and sunset?","a":"Sunlight travels a long path through the atmosphere; blue light is scattered away and mainly red light (least scattered) reaches our eyes."},{"q":"Name the seven colours of the spectrum in order.","a":"Violet, Indigo, Blue, Green, Yellow, Orange, Red (VIBGYOR)."},{"q":"What is a rainbow and how is it formed?","a":"A rainbow is the spectrum of sunlight formed by dispersion and total internal reflection of light in raindrops."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">10 of 13 chapters &middot; Science</span><span class="chapter-pos-bar" role="img" aria-label="10 of 13 chapters in Science"><i style="width:77%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="light-reflection-and-refraction.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 9</span><span class="pager-title">Light: Reflection and Refraction</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="electricity.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 11</span><span class="pager-title">Electricity</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-10/index.html">Back to Class 10 &middot; Science</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

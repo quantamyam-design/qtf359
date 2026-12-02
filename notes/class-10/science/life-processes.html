@@ -1,0 +1,272 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Life Processes — Class 10 Science notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Life Processes — Class 10 Science — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-10/index.html">Class 10</a><span aria-hidden="true">/</span>
+    <span>Science</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 10 &middot; Science &middot; Science</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 5: Life Processes</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 21 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Life processes maintain the body: nutrition, respiration, transportation and excretion. Plants make food by photosynthesis; humans digest food in the alimentary canal, absorb it in the small intestine, and transport it in blood pumped by the four-chambered heart. Breathing brings in oxygen for aerobic respiration in the mitochondria, which releases energy as ATP. In plants, xylem carries water and minerals up and phloem carries food; in humans the kidneys filter blood through nephrons to make urine.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Nutrition: Autotrophic (plants make food by photosynthesis: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂, using chlorophyll and sunlight); heterotrophic (animals eat other organ</li>
+        <li>Human digestion: Mouth (saliva — salivary amylase digests starch), stomach (HCl + pepsin digest proteins), small intestine (bile emulsifies fats; pancreatic jui</li>
+        <li>Respiration: Breakdown of glucose: aerobic (in mitochondria: glucose → CO₂ + H₂O + energy, 38 ATP) vs anaerobic (in yeast: glucose → ethanol + CO₂ + energy; in</li>
+        <li>Transport in humans: Double circulation — the heart has 4 chambers (2 atria, 2 ventricles); oxygenated blood goes to the body and deoxygenated blood to the lung</li>
+        <li>Transport in plants: Xylem carries water and minerals from roots (transpiration pull); phloem carries food by translocation (uses energy, ATP).</li>
+        <li>Excretion in humans: Kidneys filter blood; the functional unit is the nephron (glomerulus → Bowman's capsule → tubule → collecting duct).</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (21)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>The kidneys in human beings are a part of the system for (a) nutrition (b) respiration (c) excretion (d) transportation.</summary>
+<p class="nw-a"><b>Ans:</b> (c) excretion.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>The xylem in plants are responsible for (a) transport of water (b) transport of food (c) transport of amino acids (d) transport of oxygen.</summary>
+<p class="nw-a"><b>Ans:</b> (a) transport of water.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>The autotrophic mode of nutrition requires (a) carbon dioxide and water (b) chlorophyll (c) sunlight (d) all of the above.</summary>
+<p class="nw-a"><b>Ans:</b> (d) all of the above.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>The breakdown of pyruvate to give carbon dioxide, water and energy takes place in (a) cytoplasm (b) mitochondria (c) chloroplast (d) nucleus.</summary>
+<p class="nw-a"><b>Ans:</b> (b) mitochondria.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>How are fats digested in our bodies? Where does this process take place?</summary>
+<p class="nw-a"><b>Ans:</b> Fats are digested in the small intestine. Bile from the liver emulsifies fats into small droplets; then lipase (from pancreatic juice and intestinal juice) breaks them into fatty acids and glycerol, which are absorbed into the lymph.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>What is the role of saliva in the digestion of food?</summary>
+<p class="nw-a"><b>Ans:</b> Saliva moistens food for swallowing and contains salivary amylase (ptyalin), which begins the digestion of starch into sugars in the mouth.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>What are the necessary conditions for autotrophic nutrition and what are its by-products?</summary>
+<p class="nw-a"><b>Ans:</b> Necessary conditions: carbon dioxide, water, chlorophyll and sunlight. Products: glucose (food) and oxygen (by-product, released through stomata).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>What are the differences between aerobic and anaerobic respiration? Name some organisms that use the anaerobic mode of respiration.</summary>
+<p class="nw-a"><b>Ans:</b> Aerobic respiration uses oxygen, occurs in mitochondria, breaks glucose completely into CO₂ and water and releases much more energy. Anaerobic respiration occurs without oxygen (in cytoplasm), breaks glucose partly (into ethanol + CO₂ in yeast, or lactic acid in muscle cells) and releases little energy. Anaerobic organisms: yeast, some bacteria (e.g. Lactobacillus); our muscle cells also respire anaerobically during heavy exercise.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>How are the alveoli designed to maximise the exchange of gases?</summary>
+<p class="nw-a"><b>Ans:</b> Alveoli are tiny balloon-like sacs with very thin walls, a huge total surface area (millions of them), and a dense network of blood capillaries around them, so oxygen and carbon dioxide diffuse quickly.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>What would be the consequences of a deficiency of haemoglobin in our bodies?</summary>
+<p class="nw-a"><b>Ans:</b> Less oxygen would reach the body cells (anaemia), causing tiredness, weakness, breathlessness and pale skin, because haemoglobin carries oxygen in the blood.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Describe double circulation of blood in human beings. Why is it necessary?</summary>
+<p class="nw-a"><b>Ans:</b> Blood passes through the heart twice in one complete circuit: (i) pulmonary circulation — deoxygenated blood from the right ventricle goes to the lungs, gets oxygenated and returns to the left atrium; (ii) systemic circulation — oxygenated blood from the left ventricle goes to the body and returns deoxygenated to the right atrium. It is necessary because it keeps oxygenated and deoxygenated blood separate, so the body gets a fast, efficient supply of oxygen.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>What are the differences between the transport of materials in xylem and phloem?</summary>
+<p class="nw-a"><b>Ans:</b> Xylem transports water and minerals from roots to leaves, in one direction (upwards), through dead vessels, driven by transpiration pull (no energy used). Phloem transports food (and amino acids) from leaves to all parts, in both directions, through living sieve tubes, using energy (ATP) — translocation.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Compare the functioning of alveoli in the lungs and nephrons in the kidneys with respect to their structure and functioning.</summary>
+<p class="nw-a"><b>Ans:</b> Both are built for efficient exchange over a large surface area. Alveoli: balloon-like sacs with thin walls and capillaries — exchange gases (O₂ in, CO₂ out). Nephrons: a coiled tubule with a glomerulus (a tuft of capillaries) in Bowman's capsule — filter blood and reabsorb useful substances, forming urine. Both use a rich blood supply and thin membranes to maximise exchange.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Describe the structure and functioning of nephrons.</summary>
+<p class="nw-a"><b>Ans:</b> A nephron has a cup-like Bowman's capsule containing a tuft of capillaries (glomerulus), a long coiled tubule and a collecting duct. Blood is filtered in the glomerulus (filtration); useful substances (glucose, amino acids, salts, water) are reabsorbed from the tubule into the blood; remaining waste (urea, excess salts and water) collects as urine in the collecting duct.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>What are the methods used by plants to get rid of excretory products?</summary>
+<p class="nw-a"><b>Ans:</b> Plants store waste in cell vacuoles, bark, and as gums and resins; they shed it with falling leaves; and excrete some waste into the surrounding soil.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>How is the amount of urine produced regulated?</summary>
+<p class="nw-a"><b>Ans:</b> By the amount of water in the body and the hormone ADH (vasopressin): when the body needs water, ADH increases water reabsorption in the nephrons and less urine is produced; when there is excess water, less ADH is released and more urine is formed.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Name the enzyme in saliva and the food it digests.</summary>
+<p class="nw-a"><b>Ans:</b> Salivary amylase; it digests starch.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Why do we get muscle cramps during sudden heavy exercise?</summary>
+<p class="nw-a"><b>Ans:</b> Muscles respire anaerobically and lactic acid accumulates, causing cramps.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>What is the function of the platelets in blood?</summary>
+<p class="nw-a"><b>Ans:</b> They help in clotting of blood at a wound.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Name the tissue that transports food in plants and the tissue that transports water.</summary>
+<p class="nw-a"><b>Ans:</b> Phloem transports food; xylem transports water and minerals.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Why is the small intestine so long and why does it have villi?</summary>
+<p class="nw-a"><b>Ans:</b> The length and villi increase the surface area for absorption of digested food into the blood.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="10|Science|Science|5" data-title="Life Processes">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"The kidneys in human beings are a part of the system for (a) nutrition (b) respiration (c) excretion (d) transportation.","a":"(c) excretion."},{"q":"The xylem in plants are responsible for (a) transport of water (b) transport of food (c) transport of amino acids (d) transport of oxygen.","a":"(a) transport of water."},{"q":"The autotrophic mode of nutrition requires (a) carbon dioxide and water (b) chlorophyll (c) sunlight (d) all of the above.","a":"(d) all of the above."},{"q":"The breakdown of pyruvate to give carbon dioxide, water and energy takes place in (a) cytoplasm (b) mitochondria (c) chloroplast (d) nucleus.","a":"(b) mitochondria."},{"q":"How are fats digested in our bodies? Where does this process take place?","a":"Fats are digested in the small intestine. Bile from the liver emulsifies fats into small droplets; then lipase (from pancreatic juice and intestinal juice) breaks them into fatty acids and glycerol, which are absorbed into the lymph."},{"q":"What is the role of saliva in the digestion of food?","a":"Saliva moistens food for swallowing and contains salivary amylase (ptyalin), which begins the digestion of starch into sugars in the mouth."},{"q":"What are the necessary conditions for autotrophic nutrition and what are its by-products?","a":"Necessary conditions: carbon dioxide, water, chlorophyll and sunlight. Products: glucose (food) and oxygen (by-product, released through stomata)."},{"q":"What are the differences between aerobic and anaerobic respiration? Name some organisms that use the anaerobic mode of respiration.","a":"Aerobic respiration uses oxygen, occurs in mitochondria, breaks glucose completely into CO₂ and water and releases much more energy. Anaerobic respiration occurs without oxygen (in cytoplasm), breaks glucose partly (into ethanol + CO₂ in yeast, or lactic acid in muscle cells) and releases little energy. Anaerobic organisms: yeast, some bacteria (e.g. Lactobacillus); our muscle cells also respire anaerobically during heavy exercise."},{"q":"How are the alveoli designed to maximise the exchange of gases?","a":"Alveoli are tiny balloon-like sacs with very thin walls, a huge total surface area (millions of them), and a dense network of blood capillaries around them, so oxygen and carbon dioxide diffuse quickly."},{"q":"What would be the consequences of a deficiency of haemoglobin in our bodies?","a":"Less oxygen would reach the body cells (anaemia), causing tiredness, weakness, breathlessness and pale skin, because haemoglobin carries oxygen in the blood."},{"q":"Describe double circulation of blood in human beings. Why is it necessary?","a":"Blood passes through the heart twice in one complete circuit: (i) pulmonary circulation — deoxygenated blood from the right ventricle goes to the lungs, gets oxygenated and returns to the left atrium; (ii) systemic circulation — oxygenated blood from the left ventricle goes to the body and returns deoxygenated to the right atrium. It is necessary because it keeps oxygenated and deoxygenated blood separate, so the body gets a fast, efficient supply of oxygen."},{"q":"What are the differences between the transport of materials in xylem and phloem?","a":"Xylem transports water and minerals from roots to leaves, in one direction (upwards), through dead vessels, driven by transpiration pull (no energy used). Phloem transports food (and amino acids) from leaves to all parts, in both directions, through living sieve tubes, using energy (ATP) — translocation."},{"q":"Compare the functioning of alveoli in the lungs and nephrons in the kidneys with respect to their structure and functioning.","a":"Both are built for efficient exchange over a large surface area. Alveoli: balloon-like sacs with thin walls and capillaries — exchange gases (O₂ in, CO₂ out). Nephrons: a coiled tubule with a glomerulus (a tuft of capillaries) in Bowman's capsule — filter blood and reabsorb useful substances, forming urine. Both use a rich blood supply and thin membranes to maximise exchange."},{"q":"Describe the structure and functioning of nephrons.","a":"A nephron has a cup-like Bowman's capsule containing a tuft of capillaries (glomerulus), a long coiled tubule and a collecting duct. Blood is filtered in the glomerulus (filtration); useful substances (glucose, amino acids, salts, water) are reabsorbed from the tubule into the blood; remaining waste (urea, excess salts and water) collects as urine in the collecting duct."},{"q":"What are the methods used by plants to get rid of excretory products?","a":"Plants store waste in cell vacuoles, bark, and as gums and resins; they shed it with falling leaves; and excrete some waste into the surrounding soil."},{"q":"How is the amount of urine produced regulated?","a":"By the amount of water in the body and the hormone ADH (vasopressin): when the body needs water, ADH increases water reabsorption in the nephrons and less urine is produced; when there is excess water, less ADH is released and more urine is formed."},{"q":"Name the enzyme in saliva and the food it digests.","a":"Salivary amylase; it digests starch."},{"q":"Why do we get muscle cramps during sudden heavy exercise?","a":"Muscles respire anaerobically and lactic acid accumulates, causing cramps."},{"q":"What is the function of the platelets in blood?","a":"They help in clotting of blood at a wound."},{"q":"Name the tissue that transports food in plants and the tissue that transports water.","a":"Phloem transports food; xylem transports water and minerals."},{"q":"Why is the small intestine so long and why does it have villi?","a":"The length and villi increase the surface area for absorption of digested food into the blood."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">5 of 13 chapters &middot; Science</span><span class="chapter-pos-bar" role="img" aria-label="5 of 13 chapters in Science"><i style="width:38%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="carbon-and-its-compounds.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 4</span><span class="pager-title">Carbon and its Compounds</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="control-and-coordination.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 6</span><span class="pager-title">Control and Coordination</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-10/index.html">Back to Class 10 &middot; Science</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

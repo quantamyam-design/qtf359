@@ -1,0 +1,283 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Two Stories about Flying — Class 10 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Two Stories about Flying — Class 10 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-10/index.html">Class 10</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 10 &middot; English &middot; First Flight</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 3: Two Stories about Flying</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">5 key points · 25 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">A young seagull is alone on his ledge. His two brothers and his sister flew away the day before, but he is afraid to fly — he fears his wings will not support him. His parents try everything: they threaten him, cajole him, call to him, and even pretend to fly with food. At last his mother flies towards him with a piece of fish in her beak, then stops just out of reach. Maddened by hunger, the young seagull dives at the food — and falls. For a moment he is terrified, but then his wings spread, the wind rushes against his breast feathers, and he finds he can fly. His family flies around him, cheering, and he lands on the green sea with his family.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>His First Flight: fear is overcome only by trying — the young seagull could not learn to fly by watching; he had to take the plunge.</li>
+        <li>The Black Aeroplane: a story of mystery — the narrator takes the risk of flying into the storm because he wants to be home; a strange black aeroplane guides him</li>
+        <li>Both stories are about flying and fear: the seagull's fear of his first flight and the pilot's fear inside the storm clouds.</li>
+        <li>The seagull's family uses both threats and cajoling (persuasion) to make him fly.</li>
+        <li>The pilot's instruments fail: compass turns round and round, radio dead — he is &quot;lost in the storm clouds&quot; with no way to know where he is.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (25)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Why was the young seagull afraid to fly? Do you think all young birds are afraid to make their first flight, or are some birds more timid than others? Do you think a human baby also finds it a challenge to take its first steps?</summary>
+<p class="nw-a"><b>Ans:</b> The young seagull was afraid his wings would not support him — he felt his wings would not fly. Like all young creatures, some birds are more timid than others; the seagull's brothers and sister flew easily, but he was afraid. Yes, a human baby too finds its first steps a challenge — it is afraid of falling, just as the seagull was afraid of falling into the sea.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>&quot;The sight of the food maddened him.&quot; What does this suggest? What compelled the young seagull to finally fly?</summary>
+<p class="nw-a"><b>Ans:</b> It suggests that hunger overcame his fear — the sight of the fish made him so hungry and desperate that he forgot his fear. What compelled him was his mother's trick: she flew towards him with the fish and stopped just out of reach, and his hunger drove him to dive for it.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>&quot;They were beckoning to him, calling shrilly.&quot; Why did the seagull's father and mother threaten him and cajole him to fly?</summary>
+<p class="nw-a"><b>Ans:</b> His parents wanted him to fly because flying is necessary for a seagull's life — he could not live on the ledge forever; he had to learn to fly to catch food and survive. They threatened and cajoled him because he was too afraid to try on his own.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Have you ever had a similar experience, where your parents encouraged you to do something that you were too scared to try?</summary>
+<p class="nw-a"><b>Ans:</b> (Personal response.) For example, learning to ride a bicycle or to swim — parents encourage the child to try despite fear, and once the child tries, the fear disappears.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>In the case of a bird flying, it seems a natural act, and a foregone conclusion that it should succeed. In the examples you have given in answer to the previous question, was your success guaranteed, or was it important for you to try, regardless of a possibility of failure?</summary>
+<p class="nw-a"><b>Ans:</b> Success was not guaranteed — a child learning to swim or ride a bicycle can fall and fail. But it was important to try, because without trying one can never learn; failure is part of learning, just as the seagull had to risk falling to learn to fly.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>&quot;I'll take the risk.&quot; What is the risk? Why does the narrator take it?</summary>
+<p class="nw-a"><b>Ans:</b> The risk is flying straight into the huge black storm clouds instead of going back to Paris. The narrator takes it because he wants to reach home in England in time for breakfast with his family — he does not want to miss the chance of being home, and he thinks he can get through the storm.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Describe the narrator's experience as he flew the aeroplane into the storm.</summary>
+<p class="nw-a"><b>Ans:</b> Inside the clouds everything was suddenly black; he could see nothing outside. His compass and other instruments stopped working — the compass turned round and round — and his radio was dead. He was lost in the storm, with no way to know where he was going, until the black aeroplane appeared beside him.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Why does the narrator say, &quot;I landed and was not sorry to walk away from the old Dakota…&quot;?</summary>
+<p class="nw-a"><b>Ans:</b> Because the flight through the storm had been a terrifying experience, and the old Dakota was the aeroplane that had carried him through it. He was relieved and glad to be safe on the ground, and happy to leave the aeroplane behind.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>What made the woman in the control centre look at the narrator strangely?</summary>
+<p class="nw-a"><b>Ans:</b> She looked at him strangely because he asked about the other pilot who had guided him — but according to the radar, his was the only aeroplane flying that night. There was no other plane, so his question made no sense to her.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Who do you think helped the narrator to reach safely? Discuss this among yourselves and give reasons for your answer.</summary>
+<p class="nw-a"><b>Ans:</b> (Open answer.) Some think it was a ghost pilot or a guardian angel who guided him; others think the narrator imagined the black aeroplane in his fear and desperation, and his own skill brought him through. The story deliberately leaves it a mystery.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Does 'dyin' really rhyme with 'lion'? Can you say it in such a way that it does?</summary>
+<p class="nw-a"><b>Ans:</b> Yes — if you pronounce &quot;lion&quot; as &quot;lyin&quot; (in the poet's playful way), it rhymes with &quot;dyin'&quot;. The poet takes liberties with spelling and pronunciation for humour.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>How does the poet suggest that you identify the lion and the tiger? When can you do so, according to him?</summary>
+<p class="nw-a"><b>Ans:</b> You can identify the lion when it roars at you and you are dying — &quot;If you hear a roar and you are dying, you will know it is the Asian lion.&quot; The tiger can be identified by its stripes — &quot;If you see a beast with black stripes on a yellow ground, it is the Bengal tiger.&quot; You can do so only when you are face to face with the animal (and, the poet jokes, when it is too late).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Do you think the words 'lept' and 'lep' in the third stanza are spelt correctly? Why does the poet spell them like this?</summary>
+<p class="nw-a"><b>Ans:</b> No, they are not spelt correctly — the correct forms are &quot;leapt&quot; and &quot;leap&quot;. The poet spells them like this to keep the rhyme and rhythm of the poem and to add humour — it is a playful liberty with language.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Do you know what a 'bearhug' is? ... Are there similar expressions and popular ideas about wild animals in your own language(s)?</summary>
+<p class="nw-a"><b>Ans:</b> A &quot;bearhug&quot; is a very tight, strong hug — like the hug of a bear. Similarly, hyenas are said to laugh and crocodiles to weep &quot;crocodile tears&quot;. In Hindi, for example, we say &quot;लोमड़ी जैसी चालाक&quot; (clever as a fox) and &quot;गधे जैसा&quot; (stubborn as a donkey).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Look at the line &quot;A novice might nonplus&quot;. How would you write this 'correctly'? Why is the poet's 'incorrect' line better in the poem?</summary>
+<p class="nw-a"><b>Ans:</b> Correctly it would be &quot;A novice might be nonplussed&quot; (confused). The poet's version is better because it keeps the metre and rhyme, and adds to the humour — the &quot;incorrect&quot; English is part of the joke.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Why does the poet say, &quot;I would not intrude on him&quot;? Why doesn't he offer him money to buy another ball?</summary>
+<p class="nw-a"><b>Ans:</b> The poet does not intrude because the boy is learning a deep lesson from his loss. Money for a new ball would not help — a new ball would not be the same ball, and the boy must learn that losses in life cannot simply be bought back.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>&quot;… staring down / All his young days into the harbour where / His ball went …&quot; Do you think the boy has had the ball for a long time? Is it linked to the memories of days when he played with it?</summary>
+<p class="nw-a"><b>Ans:</b> Yes — the ball is linked with &quot;all his young days&quot;. He has played with it for a long time, and it holds his childhood memories. That is why losing it feels so big.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>What does &quot;in the world of possessions&quot; mean?</summary>
+<p class="nw-a"><b>Ans:</b> It means the material world, where people own things — and where things can be lost. The boy is learning that possessions are not permanent.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Do you think the boy has lost anything earlier? Pick out the words that suggest the answer.</summary>
+<p class="nw-a"><b>Ans:</b> No — this seems to be his first loss. The words &quot;He is learning&quot; and &quot;A dime, another ball, is worthless&quot; suggest he is learning about loss for the first time; &quot;desperate eyes&quot; shows how deeply the loss affects him.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>What does the poet say the boy is learning from the loss of the ball? Try to explain this in your own words.</summary>
+<p class="nw-a"><b>Ans:</b> The boy is learning how to stand up after a loss — that in life we lose things we love, and we must accept the loss and go on. This is &quot;the epistemology of loss&quot;: the knowledge that loss is a part of life, and that one must learn to live with it.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>How did the young seagull's mother tempt him to fly?</summary>
+<p class="nw-a"><b>Ans:</b> She picked up a piece of fish and flew towards him, then stopped just out of his reach, holding the fish in her beak. Maddened by hunger, the seagull dived at it and found himself flying.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>What happened when the seagull's wings spread out?</summary>
+<p class="nw-a"><b>Ans:</b> He felt the wind rushing against his breast feathers and under his wings; he was no longer falling — he was flying, and soon his family was flying around him, screaming with joy.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>What was the narrator's destination, and why was he in a hurry?</summary>
+<p class="nw-a"><b>Ans:</b> He was flying from Paris to England, to reach home in time for breakfast with his family. That is why he decided to take the risk of flying through the storm.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>What did the narrator see when he looked at his compass inside the storm?</summary>
+<p class="nw-a"><b>Ans:</b> His compass was turning round and round and round — it had stopped working, and his radio was dead, so he had no way of knowing where he was.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>What lesson do the two stories teach?</summary>
+<p class="nw-a"><b>Ans:</b> That fear can be overcome only by facing it — the seagull learned to fly only when hunger drove him to try; and that in moments of danger, help can come from unexpected and mysterious sources, as the black aeroplane helped the pilot.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="10|English|First Flight|3" data-title="Two Stories about Flying">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Why was the young seagull afraid to fly? Do you think all young birds are afraid to make their first flight, or are some birds more timid than others? Do you think a human baby also finds it a challenge to take its first steps?","a":"The young seagull was afraid his wings would not support him — he felt his wings would not fly. Like all young creatures, some birds are more timid than others; the seagull's brothers and sister flew easily, but he was afraid. Yes, a human baby too finds its first steps a challenge — it is afraid of falling, just as the seagull was afraid of falling into the sea."},{"q":"\"The sight of the food maddened him.\" What does this suggest? What compelled the young seagull to finally fly?","a":"It suggests that hunger overcame his fear — the sight of the fish made him so hungry and desperate that he forgot his fear. What compelled him was his mother's trick: she flew towards him with the fish and stopped just out of reach, and his hunger drove him to dive for it."},{"q":"\"They were beckoning to him, calling shrilly.\" Why did the seagull's father and mother threaten him and cajole him to fly?","a":"His parents wanted him to fly because flying is necessary for a seagull's life — he could not live on the ledge forever; he had to learn to fly to catch food and survive. They threatened and cajoled him because he was too afraid to try on his own."},{"q":"Have you ever had a similar experience, where your parents encouraged you to do something that you were too scared to try?","a":"(Personal response.) For example, learning to ride a bicycle or to swim — parents encourage the child to try despite fear, and once the child tries, the fear disappears."},{"q":"In the case of a bird flying, it seems a natural act, and a foregone conclusion that it should succeed. In the examples you have given in answer to the previous question, was your success guaranteed, or was it important for you to try, regardless of a possibility of failure?","a":"Success was not guaranteed — a child learning to swim or ride a bicycle can fall and fail. But it was important to try, because without trying one can never learn; failure is part of learning, just as the seagull had to risk falling to learn to fly."},{"q":"\"I'll take the risk.\" What is the risk? Why does the narrator take it?","a":"The risk is flying straight into the huge black storm clouds instead of going back to Paris. The narrator takes it because he wants to reach home in England in time for breakfast with his family — he does not want to miss the chance of being home, and he thinks he can get through the storm."},{"q":"Describe the narrator's experience as he flew the aeroplane into the storm.","a":"Inside the clouds everything was suddenly black; he could see nothing outside. His compass and other instruments stopped working — the compass turned round and round — and his radio was dead. He was lost in the storm, with no way to know where he was going, until the black aeroplane appeared beside him."},{"q":"Why does the narrator say, \"I landed and was not sorry to walk away from the old Dakota…\"?","a":"Because the flight through the storm had been a terrifying experience, and the old Dakota was the aeroplane that had carried him through it. He was relieved and glad to be safe on the ground, and happy to leave the aeroplane behind."},{"q":"What made the woman in the control centre look at the narrator strangely?","a":"She looked at him strangely because he asked about the other pilot who had guided him — but according to the radar, his was the only aeroplane flying that night. There was no other plane, so his question made no sense to her."},{"q":"Who do you think helped the narrator to reach safely? Discuss this among yourselves and give reasons for your answer.","a":"(Open answer.) Some think it was a ghost pilot or a guardian angel who guided him; others think the narrator imagined the black aeroplane in his fear and desperation, and his own skill brought him through. The story deliberately leaves it a mystery."},{"q":"Does 'dyin' really rhyme with 'lion'? Can you say it in such a way that it does?","a":"Yes — if you pronounce \"lion\" as \"lyin\" (in the poet's playful way), it rhymes with \"dyin'\". The poet takes liberties with spelling and pronunciation for humour."},{"q":"How does the poet suggest that you identify the lion and the tiger? When can you do so, according to him?","a":"You can identify the lion when it roars at you and you are dying — \"If you hear a roar and you are dying, you will know it is the Asian lion.\" The tiger can be identified by its stripes — \"If you see a beast with black stripes on a yellow ground, it is the Bengal tiger.\" You can do so only when you are face to face with the animal (and, the poet jokes, when it is too late)."},{"q":"Do you think the words 'lept' and 'lep' in the third stanza are spelt correctly? Why does the poet spell them like this?","a":"No, they are not spelt correctly — the correct forms are \"leapt\" and \"leap\". The poet spells them like this to keep the rhyme and rhythm of the poem and to add humour — it is a playful liberty with language."},{"q":"Do you know what a 'bearhug' is? ... Are there similar expressions and popular ideas about wild animals in your own language(s)?","a":"A \"bearhug\" is a very tight, strong hug — like the hug of a bear. Similarly, hyenas are said to laugh and crocodiles to weep \"crocodile tears\". In Hindi, for example, we say \"लोमड़ी जैसी चालाक\" (clever as a fox) and \"गधे जैसा\" (stubborn as a donkey)."},{"q":"Look at the line \"A novice might nonplus\". How would you write this 'correctly'? Why is the poet's 'incorrect' line better in the poem?","a":"Correctly it would be \"A novice might be nonplussed\" (confused). The poet's version is better because it keeps the metre and rhyme, and adds to the humour — the \"incorrect\" English is part of the joke."},{"q":"Why does the poet say, \"I would not intrude on him\"? Why doesn't he offer him money to buy another ball?","a":"The poet does not intrude because the boy is learning a deep lesson from his loss. Money for a new ball would not help — a new ball would not be the same ball, and the boy must learn that losses in life cannot simply be bought back."},{"q":"\"… staring down / All his young days into the harbour where / His ball went …\" Do you think the boy has had the ball for a long time? Is it linked to the memories of days when he played with it?","a":"Yes — the ball is linked with \"all his young days\". He has played with it for a long time, and it holds his childhood memories. That is why losing it feels so big."},{"q":"What does \"in the world of possessions\" mean?","a":"It means the material world, where people own things — and where things can be lost. The boy is learning that possessions are not permanent."},{"q":"Do you think the boy has lost anything earlier? Pick out the words that suggest the answer.","a":"No — this seems to be his first loss. The words \"He is learning\" and \"A dime, another ball, is worthless\" suggest he is learning about loss for the first time; \"desperate eyes\" shows how deeply the loss affects him."},{"q":"What does the poet say the boy is learning from the loss of the ball? Try to explain this in your own words.","a":"The boy is learning how to stand up after a loss — that in life we lose things we love, and we must accept the loss and go on. This is \"the epistemology of loss\": the knowledge that loss is a part of life, and that one must learn to live with it."},{"q":"How did the young seagull's mother tempt him to fly?","a":"She picked up a piece of fish and flew towards him, then stopped just out of his reach, holding the fish in her beak. Maddened by hunger, the seagull dived at it and found himself flying."},{"q":"What happened when the seagull's wings spread out?","a":"He felt the wind rushing against his breast feathers and under his wings; he was no longer falling — he was flying, and soon his family was flying around him, screaming with joy."},{"q":"What was the narrator's destination, and why was he in a hurry?","a":"He was flying from Paris to England, to reach home in time for breakfast with his family. That is why he decided to take the risk of flying through the storm."},{"q":"What did the narrator see when he looked at his compass inside the storm?","a":"His compass was turning round and round and round — it had stopped working, and his radio was dead, so he had no way of knowing where he was."},{"q":"What lesson do the two stories teach?","a":"That fear can be overcome only by facing it — the seagull learned to fly only when hunger drove him to try; and that in moments of danger, help can come from unexpected and mysterious sources, as the black aeroplane helped the pilot."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">7 of 27 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="7 of 27 chapters in English"><i style="width:26%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="nelson-mandela-long-walk-to-freedom-words-and-expressions-2.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 2</span><span class="pager-title">Nelson Mandela: Long Walk to Freedom</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="the-midnight-visitor.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 3</span><span class="pager-title">The Midnight Visitor</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-10/index.html">Back to Class 10 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Coordinate Geometry — Class 10 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Coordinate Geometry — Class 10 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-10/index.html">Class 10</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 10 &middot; Maths &middot; Mathematics</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 7: Coordinate Geometry</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">5 key points · 25 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Coordinate geometry locates points with (x, y). The distance between P(x₁, y₁) and Q(x₂, y₂) is √[(x₂−x₁)² + (y₂−y₁)²]. The section formula gives the coordinates of a point dividing a segment in a given ratio, and the mid-point formula is its special case (ratio 1:1).</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Distance formula: PQ = √[(x₂ − x₁)² + (y₂ − y₁)²]. Distance of P(x, y) from the origin = √(x² + y²).</li>
+        <li>Section formula: A point dividing the join of (x₁, y₁) and (x₂, y₂) in the ratio m₁:m₂ is ((m₁x₂ + m₂x₁)/(m₁ + m₂), (m₁y₂ + m₂y₁)/(m₁ + m₂)).</li>
+        <li>Mid-point: ((x₁ + x₂)/2, (y₁ + y₂)/2).</li>
+        <li>Three points are collinear if the area of the triangle they form is zero, or if one distance equals the sum of the other two.</li>
+        <li>In a parallelogram, the diagonals bisect each other (mid-points coincide) — a useful test.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (25)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Find the distance between the following pairs of points: (i) (2, 3), (4, 1) (ii) (−5, 7), (−1, 3) (iii) (a, b), (−a, −b)</summary>
+<p class="nw-a"><b>Ans:</b> (i) √[(4−2)² + (1−3)²] = √8 = 2√2 units. (ii) √[(−1+5)² + (3−7)²] = √32 = 4√2 units. (iii) √[(−2a)² + (−2b)²] = 2√(a² + b²) units.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Find the distance between the points (0, 0) and (36, 15). Can you now find the distance between the two towns A and B discussed in Section 7.2.</summary>
+<p class="nw-a"><b>Ans:</b> Distance = √(36² + 15²) = √1521 = 39 units. So the towns A and B are 39 km apart.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Determine if the points (1, 5), (2, 3) and (−2, −11) are collinear.</summary>
+<p class="nw-a"><b>Ans:</b> No. Distances: between (1, 5) and (2, 3) = √5; between (2, 3) and (−2, −11) = √212; between (1, 5) and (−2, −11) = √265. Since √5 + √212 ≠ √265, the points are not collinear. (The area of the triangle they form is 11 sq units, not zero.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Check whether (5, −2), (6, 4) and (7, −2) are the vertices of an isosceles triangle.</summary>
+<p class="nw-a"><b>Ans:</b> Yes. Distances: (5,−2) to (6,4) = √37; (6,4) to (7,−2) = √37; (5,−2) to (7,−2) = 2. Two sides are equal (√37 each), so it is an isosceles triangle.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>In a classroom, 4 friends are seated at the points A, B, C and D as shown in Fig. 7.8. Champa and Chameli walk into the class and after observing for a few minutes Champa asks Chameli, &quot;Don't you think ABCD is a square?&quot; Chameli disagrees. Using distance formula, find which of them is correct.</summary>
+<p class="nw-a"><b>Ans:</b> Champa is correct. From Fig. 7.8 the points are A(3, 4), B(6, 7), C(9, 4), D(6, 1). AB = BC = CD = DA = 3√2 units and diagonals AC = BD = 6 units. All sides equal and diagonals equal → ABCD is a square.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Name the type of quadrilateral formed, if any, by the following points, and give reasons for your answer: (i) (−1, −2), (1, 0), (−1, 2), (−3, 0) (ii) (−3, 5), (3, 1), (0, 3), (−1, −4) (iii) (4, 5), (7, 6), (4, 3), (1, 2)</summary>
+<p class="nw-a"><b>Ans:</b> (i) Square: all four sides = 2√2 units and both diagonals = 4 units. (ii) No quadrilateral is formed: the point (0, 3) lies on the line joining (−3, 5) and (3, 1) (same slope −2/3), so three of the points are collinear. (iii) Parallelogram: opposite sides are equal (√10 and √18), but the diagonals are unequal.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Find the point on the x-axis which is equidistant from (2, −5) and (−2, 9).</summary>
+<p class="nw-a"><b>Ans:</b> Let the point be (x, 0). (x−2)² + 25 = (x+2)² + 81 → −4x + 29 = 4x + 85 → x = −7. The point is (−7, 0).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Find the values of y for which the distance between the points P(2, −3) and Q(10, y) is 10 units.</summary>
+<p class="nw-a"><b>Ans:</b> (10−2)² + (y+3)² = 100 → (y+3)² = 36 → y + 3 = ±6 → y = 3 or y = −9.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>If Q(0, 1) is equidistant from P(5, −3) and R(x, 6), find the values of x. Also find the distances QR and PR.</summary>
+<p class="nw-a"><b>Ans:</b> QP = √(25 + 16) = √41. QR = √(x² + 25) = √41 → x² = 16 → x = ±4. QR = √41 units. If x = 4, PR = √82 units; if x = −4, PR = 9√2 units.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Find a relation between x and y such that the point (x, y) is equidistant from the point (3, 6) and (−3, 4).</summary>
+<p class="nw-a"><b>Ans:</b> (x−3)² + (y−6)² = (x+3)² + (y−4)² → 3x + y = 5.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Find the coordinates of the point which divides the join of (−1, 7) and (4, −3) in the ratio 2:3.</summary>
+<p class="nw-a"><b>Ans:</b> ((2×4 + 3×(−1))/5, (2×(−3) + 3×7)/5) = (1, 3).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Find the coordinates of the points of trisection of the line segment joining (4, −1) and (−2, −3).</summary>
+<p class="nw-a"><b>Ans:</b> The trisection points divide the segment in the ratios 1:2 and 2:1: (2, −5/3) and (0, −7/3).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>To conduct Sports Day activities, in your rectangular shaped school ground ABCD, lines have been drawn with chalk powder at a distance of 1 m each. 100 flower pots have been placed at a distance of 1 m from each other along AD, as shown in Fig. 7.12. Niharika runs 1/4th the distance AD on the 2nd line and posts a green flag.</summary>
+<p class="nw-a"><b>Ans:</b> Taking A as the origin, the green flag is at (2, 25) and the red flag at (8, 20). Distance = √(36 + 25) = √61 m. The blue flag goes at the mid-point: ((2+8)/2, (25+20)/2) = (5, 22.5), i.e. on the 5th line, 22.5 m along AD.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Find the ratio in which the line segment joining the points (−3, 10) and (6, −8) is divided by (−1, 6).</summary>
+<p class="nw-a"><b>Ans:</b> Let the ratio be k:1. (−1, 6) = ((6k − 3)/(k+1), (−8k + 10)/(k+1)). From the x-coordinate: 6k − 3 = −k − 1 → 7k = 2 → k = 2/7. The ratio is 2:7.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Find the ratio in which the line segment joining A(1, −5) and B(−4, 5) is divided by the x-axis. Also find the coordinates of the point of division.</summary>
+<p class="nw-a"><b>Ans:</b> On the x-axis y = 0. Let the ratio be k:1: 0 = (5k − 5)/(k+1) → k = 1. The ratio is 1:1 and the point is ((−4+1)/2, 0) = (−3/2, 0).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>If (1, 2), (4, y), (x, 6) and (3, 5) are the vertices of a parallelogram taken in order, find x and y.</summary>
+<p class="nw-a"><b>Ans:</b> Diagonals bisect each other, so mid-points coincide: ((1+x)/2, (2+6)/2) = ((4+3)/2, (y+5)/2) → 1 + x = 7 → x = 6; 4 = (y+5)/2 → y = 3.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Find the coordinates of a point A, where AB is the diameter of a circle whose centre is (2, −3) and B is (1, 4).</summary>
+<p class="nw-a"><b>Ans:</b> The centre is the mid-point of AB. Let A = (x, y): (x+1)/2 = 2 → x = 3; (y+4)/2 = −3 → y = −10. A is (3, −10).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>If A and B are (−2, −2) and (2, −4), respectively, find the coordinates of P such that AP = (3/7) AB and P lies on the line segment AB.</summary>
+<p class="nw-a"><b>Ans:</b> AP:PB = 3:4. P = ((3×2 + 4×(−2))/7, (3×(−4) + 4×(−2))/7) = (−2/7, −20/7).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Find the coordinates of the points which divide the line segment joining A(−2, 2) and B(2, 8) into four equal parts.</summary>
+<p class="nw-a"><b>Ans:</b> The division points are at ratios 1:3, 1:1 and 3:1: (−1, 7/2), (0, 5) and (1, 13/2).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Find the area of a rhombus if its vertices are (3, 0), (4, 5), (−1, 4) and (−2, −1) taken in order. [Hint: Area of a rhombus = 1/2 (product of its diagonals)]</summary>
+<p class="nw-a"><b>Ans:</b> Diagonals: between (3, 0) and (−1, 4) = √32 = 4√2; between (4, 5) and (−2, −1) = √72 = 6√2. Area = 1/2 × 4√2 × 6√2 = 24 sq units.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Find the distance between (3, 4) and (7, 1).</summary>
+<p class="nw-a"><b>Ans:</b> √(16 + 9) = 5 units.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Find the mid-point of the segment joining (−4, 6) and (2, −2).</summary>
+<p class="nw-a"><b>Ans:</b> ((−4+2)/2, (6−2)/2) = (−1, 2).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Find the point dividing the join of (2, 3) and (8, 9) in the ratio 1:2.</summary>
+<p class="nw-a"><b>Ans:</b> ((8+4)/3, (9+6)/3) = (4, 5).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>Show that (0, 0), (3, 0) and (0, 4) form a right triangle and find its area.</summary>
+<p class="nw-a"><b>Ans:</b> Sides 3, 4, 5 (3² + 4² = 5²) → right-angled at the origin. Area = 1/2 × 3 × 4 = 6 sq units.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>Find the value of k if the point (k, 3) is equidistant from (2, 1) and (4, 5).</summary>
+<p class="nw-a"><b>Ans:</b> (k−2)² + 4 = (k−4)² + 4 → k² − 4k + 8 = k² − 8k + 20 → k = 3.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="10|Maths|Mathematics|7" data-title="Coordinate Geometry">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Find the distance between the following pairs of points: (i) (2, 3), (4, 1) (ii) (−5, 7), (−1, 3) (iii) (a, b), (−a, −b)","a":"(i) √[(4−2)² + (1−3)²] = √8 = 2√2 units. (ii) √[(−1+5)² + (3−7)²] = √32 = 4√2 units. (iii) √[(−2a)² + (−2b)²] = 2√(a² + b²) units."},{"q":"Find the distance between the points (0, 0) and (36, 15). Can you now find the distance between the two towns A and B discussed in Section 7.2.","a":"Distance = √(36² + 15²) = √1521 = 39 units. So the towns A and B are 39 km apart."},{"q":"Determine if the points (1, 5), (2, 3) and (−2, −11) are collinear.","a":"No. Distances: between (1, 5) and (2, 3) = √5; between (2, 3) and (−2, −11) = √212; between (1, 5) and (−2, −11) = √265. Since √5 + √212 ≠ √265, the points are not collinear. (The area of the triangle they form is 11 sq units, not zero.)"},{"q":"Check whether (5, −2), (6, 4) and (7, −2) are the vertices of an isosceles triangle.","a":"Yes. Distances: (5,−2) to (6,4) = √37; (6,4) to (7,−2) = √37; (5,−2) to (7,−2) = 2. Two sides are equal (√37 each), so it is an isosceles triangle."},{"q":"In a classroom, 4 friends are seated at the points A, B, C and D as shown in Fig. 7.8. Champa and Chameli walk into the class and after observing for a few minutes Champa asks Chameli, \"Don't you think ABCD is a square?\" Chameli disagrees. Using distance formula, find which of them is correct.","a":"Champa is correct. From Fig. 7.8 the points are A(3, 4), B(6, 7), C(9, 4), D(6, 1). AB = BC = CD = DA = 3√2 units and diagonals AC = BD = 6 units. All sides equal and diagonals equal → ABCD is a square."},{"q":"Name the type of quadrilateral formed, if any, by the following points, and give reasons for your answer: (i) (−1, −2), (1, 0), (−1, 2), (−3, 0) (ii) (−3, 5), (3, 1), (0, 3), (−1, −4) (iii) (4, 5), (7, 6), (4, 3), (1, 2)","a":"(i) Square: all four sides = 2√2 units and both diagonals = 4 units. (ii) No quadrilateral is formed: the point (0, 3) lies on the line joining (−3, 5) and (3, 1) (same slope −2/3), so three of the points are collinear. (iii) Parallelogram: opposite sides are equal (√10 and √18), but the diagonals are unequal."},{"q":"Find the point on the x-axis which is equidistant from (2, −5) and (−2, 9).","a":"Let the point be (x, 0). (x−2)² + 25 = (x+2)² + 81 → −4x + 29 = 4x + 85 → x = −7. The point is (−7, 0)."},{"q":"Find the values of y for which the distance between the points P(2, −3) and Q(10, y) is 10 units.","a":"(10−2)² + (y+3)² = 100 → (y+3)² = 36 → y + 3 = ±6 → y = 3 or y = −9."},{"q":"If Q(0, 1) is equidistant from P(5, −3) and R(x, 6), find the values of x. Also find the distances QR and PR.","a":"QP = √(25 + 16) = √41. QR = √(x² + 25) = √41 → x² = 16 → x = ±4. QR = √41 units. If x = 4, PR = √82 units; if x = −4, PR = 9√2 units."},{"q":"Find a relation between x and y such that the point (x, y) is equidistant from the point (3, 6) and (−3, 4).","a":"(x−3)² + (y−6)² = (x+3)² + (y−4)² → 3x + y = 5."},{"q":"Find the coordinates of the point which divides the join of (−1, 7) and (4, −3) in the ratio 2:3.","a":"((2×4 + 3×(−1))/5, (2×(−3) + 3×7)/5) = (1, 3)."},{"q":"Find the coordinates of the points of trisection of the line segment joining (4, −1) and (−2, −3).","a":"The trisection points divide the segment in the ratios 1:2 and 2:1: (2, −5/3) and (0, −7/3)."},{"q":"To conduct Sports Day activities, in your rectangular shaped school ground ABCD, lines have been drawn with chalk powder at a distance of 1 m each. 100 flower pots have been placed at a distance of 1 m from each other along AD, as shown in Fig. 7.12. Niharika runs 1/4th the distance AD on the 2nd line and posts a green flag.","a":"Taking A as the origin, the green flag is at (2, 25) and the red flag at (8, 20). Distance = √(36 + 25) = √61 m. The blue flag goes at the mid-point: ((2+8)/2, (25+20)/2) = (5, 22.5), i.e. on the 5th line, 22.5 m along AD."},{"q":"Find the ratio in which the line segment joining the points (−3, 10) and (6, −8) is divided by (−1, 6).","a":"Let the ratio be k:1. (−1, 6) = ((6k − 3)/(k+1), (−8k + 10)/(k+1)). From the x-coordinate: 6k − 3 = −k − 1 → 7k = 2 → k = 2/7. The ratio is 2:7."},{"q":"Find the ratio in which the line segment joining A(1, −5) and B(−4, 5) is divided by the x-axis. Also find the coordinates of the point of division.","a":"On the x-axis y = 0. Let the ratio be k:1: 0 = (5k − 5)/(k+1) → k = 1. The ratio is 1:1 and the point is ((−4+1)/2, 0) = (−3/2, 0)."},{"q":"If (1, 2), (4, y), (x, 6) and (3, 5) are the vertices of a parallelogram taken in order, find x and y.","a":"Diagonals bisect each other, so mid-points coincide: ((1+x)/2, (2+6)/2) = ((4+3)/2, (y+5)/2) → 1 + x = 7 → x = 6; 4 = (y+5)/2 → y = 3."},{"q":"Find the coordinates of a point A, where AB is the diameter of a circle whose centre is (2, −3) and B is (1, 4).","a":"The centre is the mid-point of AB. Let A = (x, y): (x+1)/2 = 2 → x = 3; (y+4)/2 = −3 → y = −10. A is (3, −10)."},{"q":"If A and B are (−2, −2) and (2, −4), respectively, find the coordinates of P such that AP = (3/7) AB and P lies on the line segment AB.","a":"AP:PB = 3:4. P = ((3×2 + 4×(−2))/7, (3×(−4) + 4×(−2))/7) = (−2/7, −20/7)."},{"q":"Find the coordinates of the points which divide the line segment joining A(−2, 2) and B(2, 8) into four equal parts.","a":"The division points are at ratios 1:3, 1:1 and 3:1: (−1, 7/2), (0, 5) and (1, 13/2)."},{"q":"Find the area of a rhombus if its vertices are (3, 0), (4, 5), (−1, 4) and (−2, −1) taken in order. [Hint: Area of a rhombus = 1/2 (product of its diagonals)]","a":"Diagonals: between (3, 0) and (−1, 4) = √32 = 4√2; between (4, 5) and (−2, −1) = √72 = 6√2. Area = 1/2 × 4√2 × 6√2 = 24 sq units."},{"q":"Find the distance between (3, 4) and (7, 1).","a":"√(16 + 9) = 5 units."},{"q":"Find the mid-point of the segment joining (−4, 6) and (2, −2).","a":"((−4+2)/2, (6−2)/2) = (−1, 2)."},{"q":"Find the point dividing the join of (2, 3) and (8, 9) in the ratio 1:2.","a":"((8+4)/3, (9+6)/3) = (4, 5)."},{"q":"Show that (0, 0), (3, 0) and (0, 4) form a right triangle and find its area.","a":"Sides 3, 4, 5 (3² + 4² = 5²) → right-angled at the origin. Area = 1/2 × 3 × 4 = 6 sq units."},{"q":"Find the value of k if the point (k, 3) is equidistant from (2, 1) and (4, 5).","a":"(k−2)² + 4 = (k−4)² + 4 → k² − 4k + 8 = k² − 8k + 20 → k = 3."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">7 of 14 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="7 of 14 chapters in Maths"><i style="width:50%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="triangles.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 6</span><span class="pager-title">Triangles</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="introduction-to-trigonometry.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 8</span><span class="pager-title">Introduction to Trigonometry</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-10/index.html">Back to Class 10 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

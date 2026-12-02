@@ -1,0 +1,375 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Chemical Reactions and Equations — Class 10 Science notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Chemical Reactions and Equations — Class 10 Science — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-10/index.html">Class 10</a><span aria-hidden="true">/</span>
+    <span>Science</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 10 &middot; Science &middot; Science</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 1: Chemical Reactions and Equations</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 25 book questions · 26 previous-year questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">A chemical reaction rearranges atoms: reactants change into products, shown by a balanced chemical equation (atoms are neither created nor destroyed). Reactions are classified as combination, decomposition, displacement, double displacement (including precipitation) and oxidation–reduction. Exothermic reactions release heat; endothermic reactions absorb it. Iron rusts (corrosion) and oily food goes stale (rancidity).</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Chemical equation: reactants → products. It must be balanced — the number of atoms of each element must be the same on both sides (law of conservation of mass).</li>
+        <li>Signs of a chemical reaction: change in state, colour, temperature, or evolution of a gas.</li>
+        <li>Combination reaction: two or more substances combine into one product, e.g. CaO + H₂O → Ca(OH)₂ (slaking of lime, exothermic).</li>
+        <li>Decomposition reaction: one substance breaks into two or more, e.g. CaCO₃ → CaO + CO₂ (on heating) or 2AgCl → 2Ag + Cl₂ (in sunlight).</li>
+        <li>Displacement reaction: a more reactive element displaces a less reactive one, e.g. Zn + CuSO₄ → ZnSO₄ + Cu.</li>
+        <li>Double displacement reaction: two compounds exchange ions, e.g. Na₂SO₄ + BaCl₂ → BaSO₄↓ + 2NaCl.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (25)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Which of the statements about the reaction below are incorrect? 2PbO(s) + C(s) → 2Pb(s) + CO₂(g) (a) Lead is getting reduced. (b) Carbon dioxide is getting oxidised. (c) Carbon is getting oxidised. (d) Lead oxide is getting reduced. (i) (a) and (b) (ii) (a) and (c) (iii) (a), (b) and (c) (iv) all</summary>
+<p class="nw-a"><b>Ans:</b> (i) (a) and (b). Lead oxide loses oxygen (is reduced) and carbon gains oxygen (is oxidised), so (c) and (d) are correct and (a) and (b) are incorrect.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Fe₂O₃ + 2Al → Al₂O₃ + 2Fe. The above reaction is an example of a (a) combination reaction (b) double displacement reaction (c) decomposition reaction (d) displacement reaction.</summary>
+<p class="nw-a"><b>Ans:</b> (d) displacement reaction — aluminium displaces iron from iron oxide.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>What happens when dilute hydrochloric acid is added to iron fillings? Tick the correct answer. (a) Hydrogen gas and iron chloride are produced. (b) Chlorine gas and iron hydroxide are produced. (c) No reaction takes place. (d) Iron salt and water are produced.</summary>
+<p class="nw-a"><b>Ans:</b> (a) Hydrogen gas and iron chloride are produced: Fe + 2HCl → FeCl₂ + H₂↑.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>What is a balanced chemical equation? Why should chemical equations be balanced?</summary>
+<p class="nw-a"><b>Ans:</b> A balanced equation has the same number of atoms of each element on both sides. Equations must be balanced to follow the law of conservation of mass — atoms are neither created nor destroyed in a chemical reaction.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Translate the following statements into chemical equations and then balance them. (a) Hydrogen gas combines with nitrogen to form ammonia. (b) Hydrogen sulphide gas burns in air to give water and sulphur dioxide. (c) Barium chloride reacts with aluminium sulphate to give aluminium chloride and a precipitate of barium sulphate.</summary>
+<p class="nw-a"><b>Ans:</b> (a) N₂ + 3H₂ → 2NH₃. (b) 2H₂S + 3O₂ → 2H₂O + 2SO₂. (c) 3BaCl₂ + Al₂(SO₄)₃ → 2AlCl₃ + 3BaSO₄↓. (d) 2K + 2H₂O → 2KOH + H₂↑.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Balance the following chemical equations. (a) HNO₃ + Ca(OH)₂ → Ca(NO₃)₂ + H₂O (b) NaOH + H₂SO₄ → Na₂SO₄ + H₂O (c) NaCl + AgNO₃ → AgCl + NaNO₃ (d) BaCl₂ + H₂SO₄ → BaSO₄ + HCl</summary>
+<p class="nw-a"><b>Ans:</b> (a) 2HNO₃ + Ca(OH)₂ → Ca(NO₃)₂ + 2H₂O. (b) 2NaOH + H₂SO₄ → Na₂SO₄ + 2H₂O. (c) Already balanced: NaCl + AgNO₃ → AgCl + NaNO₃. (d) BaCl₂ + H₂SO₄ → BaSO₄ + 2HCl.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Write the balanced chemical equations for the following reactions. (a) Calcium hydroxide + Carbon dioxide → Calcium carbonate + Water (b) Zinc + Silver nitrate → Zinc nitrate + Silver (c) Aluminium + Copper chloride → Aluminium chloride + Copper (d) Barium chloride + Potassium sulphate → Barium sulphate + Potassium chloride</summary>
+<p class="nw-a"><b>Ans:</b> (a) Ca(OH)₂ + CO₂ → CaCO₃ + H₂O. (b) Zn + 2AgNO₃ → Zn(NO₃)₂ + 2Ag. (c) 2Al + 3CuCl₂ → 2AlCl₃ + 3Cu. (d) BaCl₂ + K₂SO₄ → BaSO₄↓ + 2KCl.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Write the balanced chemical equation for the following and identify the type of reaction in each case. (a) Potassium bromide(aq) + Barium iodide(aq) → Potassium iodide(aq) + Barium bromide(s) (b) Zinc carbonate(s) → Zinc oxide(s) + Carbon dioxide(g) (c) Hydrogen(g) + Chlorine(g) → Hydrogen chloride(g) (d) Magnesium(s) + Hydrochloric acid(aq) → Magnesium chloride(aq) + Hydrogen(g)</summary>
+<p class="nw-a"><b>Ans:</b> (a) 2KBr + BaI₂ → 2KI + BaBr₂ — double displacement. (b) ZnCO₃ → ZnO + CO₂ — decomposition. (c) H₂ + Cl₂ → 2HCl — combination. (d) Mg + 2HCl → MgCl₂ + H₂↑ — displacement.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>What does one mean by exothermic and endothermic reactions? Give examples.</summary>
+<p class="nw-a"><b>Ans:</b> Exothermic reactions release heat, e.g. burning of natural gas, respiration, slaking of lime (CaO + H₂O → Ca(OH)₂ + heat). Endothermic reactions absorb heat, e.g. photosynthesis, electrolysis of water, decomposition of calcium carbonate on heating.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Why is respiration considered an exothermic reaction? Explain.</summary>
+<p class="nw-a"><b>Ans:</b> During respiration, glucose is oxidised by oxygen: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy. Energy (heat) is released, so it is exothermic.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Why are decomposition reactions called the opposite of combination reactions? Write equations for these reactions.</summary>
+<p class="nw-a"><b>Ans:</b> In combination, two or more substances join to form one product; in decomposition, one substance splits into two or more — the reverse process. Combination: CaO + H₂O → Ca(OH)₂. Decomposition: CaCO₃ → CaO + CO₂ (on heating).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Write one equation each for decomposition reactions where energy is supplied in the form of heat, light or electricity.</summary>
+<p class="nw-a"><b>Ans:</b> Heat: CaCO₃ → CaO + CO₂. Light: 2AgCl → 2Ag + Cl₂ (sunlight). Electricity: 2H₂O → 2H₂ + O₂.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>What is the difference between displacement and double displacement reactions? Write equations for these reactions.</summary>
+<p class="nw-a"><b>Ans:</b> In displacement, one element displaces another from its compound (Zn + CuSO₄ → ZnSO₄ + Cu). In double displacement, two compounds exchange ions (Na₂SO₄ + BaCl₂ → BaSO₄↓ + 2NaCl).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>In the refining of silver, the recovery of silver from silver nitrate solution involved displacement by copper metal. Write down the reaction involved.</summary>
+<p class="nw-a"><b>Ans:</b> Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>What do you mean by a precipitation reaction? Explain by giving examples.</summary>
+<p class="nw-a"><b>Ans:</b> A reaction in which an insoluble solid (precipitate) is formed, e.g. BaCl₂ + Na₂SO₄ → BaSO₄↓ (white precipitate) + 2NaCl; also Pb(NO₃)₂ + 2KI → PbI₂↓ (yellow precipitate) + 2KNO₃.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Explain the following in terms of gain or loss of oxygen with two examples each. (a) Oxidation (b) Reduction</summary>
+<p class="nw-a"><b>Ans:</b> (a) Oxidation is gain of oxygen: 2Cu + O₂ → 2CuO; C + O₂ → CO₂. (Also loss of hydrogen: H₂S + Cl₂ → 2HCl + S.) (b) Reduction is loss of oxygen: CuO + H₂ → Cu + H₂O; ZnO + C → Zn + CO. (Also gain of hydrogen.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>A shiny brown coloured element 'X' on heating in air becomes black in colour. Name the element 'X' and the black coloured compound formed.</summary>
+<p class="nw-a"><b>Ans:</b> X is copper (Cu). On heating it forms black copper(II) oxide: 2Cu + O₂ → 2CuO.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Why do we apply paint on iron articles?</summary>
+<p class="nw-a"><b>Ans:</b> Paint forms a protective layer that keeps iron away from air and moisture, preventing rusting (corrosion).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Oil and fat containing food items are flushed with nitrogen. Why?</summary>
+<p class="nw-a"><b>Ans:</b> Nitrogen is inert and prevents oxidation of the fats and oils, so the food does not become rancid.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Explain the following terms with one example each. (a) Corrosion (b) Rancidity</summary>
+<p class="nw-a"><b>Ans:</b> (a) Corrosion is the slow eating away of metals by air, water or chemicals — e.g. rusting of iron (Fe₂O₃·xH₂O). (b) Rancidity is the spoiling of fats/oils by oxidation, giving a bad smell and taste — e.g. stale chips or butter kept open.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Why is the reaction 2Mg + O₂ → 2MgO called a combination reaction?</summary>
+<p class="nw-a"><b>Ans:</b> Two substances (magnesium and oxygen) combine to form a single product, magnesium oxide.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Balance: Fe + H₂O → Fe₃O₄ + H₂.</summary>
+<p class="nw-a"><b>Ans:</b> 3Fe + 4H₂O → Fe₃O₄ + 4H₂.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Give one example each of a displacement reaction and a double displacement reaction.</summary>
+<p class="nw-a"><b>Ans:</b> Displacement: Fe + CuSO₄ → FeSO₄ + Cu. Double displacement: AgNO₃ + NaCl → AgCl↓ + NaNO₃.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>Is the burning of magnesium in air exothermic or endothermic? Why?</summary>
+<p class="nw-a"><b>Ans:</b> Exothermic — it releases heat and light.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>Why does silver chloride turn grey in sunlight?</summary>
+<p class="nw-a"><b>Ans:</b> It decomposes by light: 2AgCl → 2Ag + Cl₂. The grey colour is due to the silver formed.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="10|Science|Science|1" data-title="Chemical Reactions and Equations">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Which of the statements about the reaction below are incorrect? 2PbO(s) + C(s) → 2Pb(s) + CO₂(g) (a) Lead is getting reduced. (b) Carbon dioxide is getting oxidised. (c) Carbon is getting oxidised. (d) Lead oxide is getting reduced. (i) (a) and (b) (ii) (a) and (c) (iii) (a), (b) and (c) (iv) all","a":"(i) (a) and (b). Lead oxide loses oxygen (is reduced) and carbon gains oxygen (is oxidised), so (c) and (d) are correct and (a) and (b) are incorrect."},{"q":"Fe₂O₃ + 2Al → Al₂O₃ + 2Fe. The above reaction is an example of a (a) combination reaction (b) double displacement reaction (c) decomposition reaction (d) displacement reaction.","a":"(d) displacement reaction — aluminium displaces iron from iron oxide."},{"q":"What happens when dilute hydrochloric acid is added to iron fillings? Tick the correct answer. (a) Hydrogen gas and iron chloride are produced. (b) Chlorine gas and iron hydroxide are produced. (c) No reaction takes place. (d) Iron salt and water are produced.","a":"(a) Hydrogen gas and iron chloride are produced: Fe + 2HCl → FeCl₂ + H₂↑."},{"q":"What is a balanced chemical equation? Why should chemical equations be balanced?","a":"A balanced equation has the same number of atoms of each element on both sides. Equations must be balanced to follow the law of conservation of mass — atoms are neither created nor destroyed in a chemical reaction."},{"q":"Translate the following statements into chemical equations and then balance them. (a) Hydrogen gas combines with nitrogen to form ammonia. (b) Hydrogen sulphide gas burns in air to give water and sulphur dioxide. (c) Barium chloride reacts with aluminium sulphate to give aluminium chloride and a precipitate of barium sulphate.","a":"(a) N₂ + 3H₂ → 2NH₃. (b) 2H₂S + 3O₂ → 2H₂O + 2SO₂. (c) 3BaCl₂ + Al₂(SO₄)₃ → 2AlCl₃ + 3BaSO₄↓. (d) 2K + 2H₂O → 2KOH + H₂↑."},{"q":"Balance the following chemical equations. (a) HNO₃ + Ca(OH)₂ → Ca(NO₃)₂ + H₂O (b) NaOH + H₂SO₄ → Na₂SO₄ + H₂O (c) NaCl + AgNO₃ → AgCl + NaNO₃ (d) BaCl₂ + H₂SO₄ → BaSO₄ + HCl","a":"(a) 2HNO₃ + Ca(OH)₂ → Ca(NO₃)₂ + 2H₂O. (b) 2NaOH + H₂SO₄ → Na₂SO₄ + 2H₂O. (c) Already balanced: NaCl + AgNO₃ → AgCl + NaNO₃. (d) BaCl₂ + H₂SO₄ → BaSO₄ + 2HCl."},{"q":"Write the balanced chemical equations for the following reactions. (a) Calcium hydroxide + Carbon dioxide → Calcium carbonate + Water (b) Zinc + Silver nitrate → Zinc nitrate + Silver (c) Aluminium + Copper chloride → Aluminium chloride + Copper (d) Barium chloride + Potassium sulphate → Barium sulphate + Potassium chloride","a":"(a) Ca(OH)₂ + CO₂ → CaCO₃ + H₂O. (b) Zn + 2AgNO₃ → Zn(NO₃)₂ + 2Ag. (c) 2Al + 3CuCl₂ → 2AlCl₃ + 3Cu. (d) BaCl₂ + K₂SO₄ → BaSO₄↓ + 2KCl."},{"q":"Write the balanced chemical equation for the following and identify the type of reaction in each case. (a) Potassium bromide(aq) + Barium iodide(aq) → Potassium iodide(aq) + Barium bromide(s) (b) Zinc carbonate(s) → Zinc oxide(s) + Carbon dioxide(g) (c) Hydrogen(g) + Chlorine(g) → Hydrogen chloride(g) (d) Magnesium(s) + Hydrochloric acid(aq) → Magnesium chloride(aq) + Hydrogen(g)","a":"(a) 2KBr + BaI₂ → 2KI + BaBr₂ — double displacement. (b) ZnCO₃ → ZnO + CO₂ — decomposition. (c) H₂ + Cl₂ → 2HCl — combination. (d) Mg + 2HCl → MgCl₂ + H₂↑ — displacement."},{"q":"What does one mean by exothermic and endothermic reactions? Give examples.","a":"Exothermic reactions release heat, e.g. burning of natural gas, respiration, slaking of lime (CaO + H₂O → Ca(OH)₂ + heat). Endothermic reactions absorb heat, e.g. photosynthesis, electrolysis of water, decomposition of calcium carbonate on heating."},{"q":"Why is respiration considered an exothermic reaction? Explain.","a":"During respiration, glucose is oxidised by oxygen: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy. Energy (heat) is released, so it is exothermic."},{"q":"Why are decomposition reactions called the opposite of combination reactions? Write equations for these reactions.","a":"In combination, two or more substances join to form one product; in decomposition, one substance splits into two or more — the reverse process. Combination: CaO + H₂O → Ca(OH)₂. Decomposition: CaCO₃ → CaO + CO₂ (on heating)."},{"q":"Write one equation each for decomposition reactions where energy is supplied in the form of heat, light or electricity.","a":"Heat: CaCO₃ → CaO + CO₂. Light: 2AgCl → 2Ag + Cl₂ (sunlight). Electricity: 2H₂O → 2H₂ + O₂."},{"q":"What is the difference between displacement and double displacement reactions? Write equations for these reactions.","a":"In displacement, one element displaces another from its compound (Zn + CuSO₄ → ZnSO₄ + Cu). In double displacement, two compounds exchange ions (Na₂SO₄ + BaCl₂ → BaSO₄↓ + 2NaCl)."},{"q":"In the refining of silver, the recovery of silver from silver nitrate solution involved displacement by copper metal. Write down the reaction involved.","a":"Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag."},{"q":"What do you mean by a precipitation reaction? Explain by giving examples.","a":"A reaction in which an insoluble solid (precipitate) is formed, e.g. BaCl₂ + Na₂SO₄ → BaSO₄↓ (white precipitate) + 2NaCl; also Pb(NO₃)₂ + 2KI → PbI₂↓ (yellow precipitate) + 2KNO₃."},{"q":"Explain the following in terms of gain or loss of oxygen with two examples each. (a) Oxidation (b) Reduction","a":"(a) Oxidation is gain of oxygen: 2Cu + O₂ → 2CuO; C + O₂ → CO₂. (Also loss of hydrogen: H₂S + Cl₂ → 2HCl + S.) (b) Reduction is loss of oxygen: CuO + H₂ → Cu + H₂O; ZnO + C → Zn + CO. (Also gain of hydrogen.)"},{"q":"A shiny brown coloured element 'X' on heating in air becomes black in colour. Name the element 'X' and the black coloured compound formed.","a":"X is copper (Cu). On heating it forms black copper(II) oxide: 2Cu + O₂ → 2CuO."},{"q":"Why do we apply paint on iron articles?","a":"Paint forms a protective layer that keeps iron away from air and moisture, preventing rusting (corrosion)."},{"q":"Oil and fat containing food items are flushed with nitrogen. Why?","a":"Nitrogen is inert and prevents oxidation of the fats and oils, so the food does not become rancid."},{"q":"Explain the following terms with one example each. (a) Corrosion (b) Rancidity","a":"(a) Corrosion is the slow eating away of metals by air, water or chemicals — e.g. rusting of iron (Fe₂O₃·xH₂O). (b) Rancidity is the spoiling of fats/oils by oxidation, giving a bad smell and taste — e.g. stale chips or butter kept open."},{"q":"Why is the reaction 2Mg + O₂ → 2MgO called a combination reaction?","a":"Two substances (magnesium and oxygen) combine to form a single product, magnesium oxide."},{"q":"Balance: Fe + H₂O → Fe₃O₄ + H₂.","a":"3Fe + 4H₂O → Fe₃O₄ + 4H₂."},{"q":"Give one example each of a displacement reaction and a double displacement reaction.","a":"Displacement: Fe + CuSO₄ → FeSO₄ + Cu. Double displacement: AgNO₃ + NaCl → AgCl↓ + NaNO₃."},{"q":"Is the burning of magnesium in air exothermic or endothermic? Why?","a":"Exothermic — it releases heat and light."},{"q":"Why does silver chloride turn grey in sunlight?","a":"It decomposes by light: 2AgCl → 2Ag + Cl₂. The grey colour is due to the silver formed."}]</script>
+
+<div class="hf-stage"><h2 class="nw-hand hf-stage hf-kinetic">Previous year questions (26)</h2>
+<h2 class="nw-pyq-head">PYQs: 1 mark</h2>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">P1</span>What change in the colour of iron nails and copper sulphate solution do you observe after keeping the iron nails dipped in copper sulphate solution for about 30 minutes? <span class="nw-tag">PYQ, 1M, 2010</span></summary>
+<p class="nw-a"><b>Ans:</b> The iron nails become brownish in colour and the copper sulphate solution changes from blue to light green, because iron displaces copper: Fe + CuSO₄ → FeSO₄ + Cu.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">P2</span>Name a reducing agent that may be used to obtain manganese from manganese dioxide. <span class="nw-tag">PYQ, 1M, 2009</span></summary>
+<p class="nw-a"><b>Ans:</b> Carbon (coke), or aluminium. Example: MnO₂ + C → Mn + CO₂. (The PDF's printed answer 'HCl' is wrong — HCl is not the reducing agent here.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">P3</span>What are the products formed on strongly heating ferrous sulphate crystals? What type of chemical reaction occurs in this change? <span class="nw-tag">PYQ, 1M, 2009</span></summary>
+<p class="nw-a"><b>Ans:</b> Ferric oxide, sulphur dioxide and sulphur trioxide: 2FeSO₄ → Fe₂O₃ + SO₂ + SO₃. It is a decomposition reaction.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">P4</span>What is the colour of ferrous sulphate crystals? How does this colour change after heating? <span class="nw-tag">PYQ, 1M, 2009</span></summary>
+<p class="nw-a"><b>Ans:</b> Ferrous sulphate crystals are light green. On heating they become white, because they lose their water of crystallisation.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">P5</span>Calcium oxide reacts vigorously with water to produce slaked lime: CaO + H₂O → Ca(OH)₂. This reaction can be classified as: (A) Combination reaction (B) Exothermic reaction (C) Endothermic reaction (D) Oxidation reaction. Which is the correct option: (a) (A) and (C) (b) (C) and (D) (c) (A), (C) and (D) (d) (A) and (B)? <span class="nw-tag">PYQ, 1M, 2020</span></summary>
+<p class="nw-a"><b>Ans:</b> (d) (A) and (B) — it is a combination reaction (two substances join into one product) and exothermic, because heat is released.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">P6</span>In a double displacement reaction such as the reaction between sodium sulphate solution and barium chloride solution: (A) exchange of atoms takes place (B) a precipitate is produced (C) exchange of ions takes place (D) an insoluble salt is produced. The correct option is: (a) (B) and (D) (b) (A) and (C) (c) only (B) (d) (B), (C) and (D). <span class="nw-tag">PYQ, 1M, 2020</span></summary>
+<p class="nw-a"><b>Ans:</b> (d) (B), (C) and (D) — ions are exchanged and barium sulphate, an insoluble salt, precipitates: Na₂SO₄ + BaCl₂ → BaSO₄↓ + 2NaCl.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">P7</span>Why is photosynthesis considered an endothermic reaction? <span class="nw-tag">PYQ, 1M, 2011</span></summary>
+<p class="nw-a"><b>Ans:</b> Photosynthesis absorbs light energy from the sun to make glucose and oxygen from carbon dioxide and water. Any process that absorbs energy is endothermic: 6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">P8</span>Why do copper vessels lose their shine when exposed to air? <span class="nw-tag">PYQ, 1M, 2017</span></summary>
+<p class="nw-a"><b>Ans:</b> Copper reacts with oxygen in the air to form a black coating of copper oxide: 2Cu + O₂ → 2CuO.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">P9</span>State the type of chemical reaction used for the extraction of metals from their naturally occurring chlorides or oxides. <span class="nw-tag">PYQ, 1M, 2011</span></summary>
+<p class="nw-a"><b>Ans:</b> Electrolytic reduction — electrolysis of the molten chloride or oxide.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">P10</span>Why do silver articles become black after some time when exposed to air? <span class="nw-tag">PYQ, 1M, 2011</span></summary>
+<p class="nw-a"><b>Ans:</b> Silver reacts with sulphur (hydrogen sulphide, H₂S) in the air to form black silver sulphide: 2Ag + H₂S → Ag₂S + H₂.</p>
+</details>
+<h2 class="nw-pyq-head">PYQs: 2 marks</h2>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">P1</span>Mention the colour of FeSO₄· 7H₂O crystals. How does this colour change upon heating? Give a balanced chemical equation for the change. <span class="nw-tag">PYQ, 2M, 2012</span></summary>
+<p class="nw-a"><b>Ans:</b> FeSO₄· 7H₂O is light green (blue-green). On heating it loses water and becomes white, anhydrous FeSO₄, which then decomposes: 2FeSO₄ → Fe₂O₃ + SO₂ + SO₃.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">P2</span>What happens when an aqueous solution of sodium sulphate reacts with an aqueous solution of barium chloride? State the physical conditions of reactants in which the reaction between them will not take place. Write the balanced chemical equation and name the type of reaction. <span class="nw-tag">PYQ, 2M, 2010</span></summary>
+<p class="nw-a"><b>Ans:</b> White barium sulphate precipitates and sodium chloride solution remains: Na₂SO₄(aq) + BaCl₂(aq) → BaSO₄(s)↓ + 2NaCl(aq). It is a double displacement (precipitation) reaction. If both reactants are solids, no reaction takes place — they must be dissolved in water.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">P3</span>Give an example of a decomposition reaction. Describe an activity to illustrate such a reaction by heating. <span class="nw-tag">PYQ, 2M, 2008</span></summary>
+<p class="nw-a"><b>Ans:</b> Example: 2Pb(NO₃)₂ → 2PbO + 4NO₂ + O₂ (on heating). Activity: heat about 2 g of lead nitrate powder in a boiling tube — brown fumes of nitrogen dioxide (NO₂) are seen.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">P4</span>A silver article generally turns black when kept in the open for a few days. The article, when rubbed with toothpaste, again starts shining. (a) Why do silver articles turn black when kept in the open? Name the phenomenon involved. (b) Name the black substance formed and give its chemical formula. <span class="nw-tag">PYQ, 2M, NCERT Exemplar</span></summary>
+<p class="nw-a"><b>Ans:</b> (a) Silver reacts with hydrogen sulphide in the air to form a black layer of silver sulphide — this is corrosion of silver. (b) The black substance is silver sulphide, Ag₂S.</p>
+</details>
+<h2 class="nw-pyq-head">PYQs: 3 marks</h2>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">P1</span>Identify the type of reaction taking place in each case and write the balanced chemical equation: (i) Zinc reacts with silver nitrate to produce zinc nitrate and silver. (ii) Potassium iodide reacts with lead nitrate to produce potassium nitrate and lead iodide. <span class="nw-tag">PYQ, 3M, 2019</span></summary>
+<p class="nw-a"><b>Ans:</b> (i) Displacement reaction: Zn + 2AgNO₃ → Zn(NO₃)₂ + 2Ag. (ii) Double displacement reaction: Pb(NO₃)₂ + 2KI → PbI₂ + 2KNO₃.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">P2</span>No chemical reaction takes place when granules of a solid A are mixed with the powder of another solid B. However, when the mixture is heated, a reaction takes place. One product C is a metal and settles down in the molten state, while the other product D floats over it. The reaction is highly exothermic. (i) Make an assumption about A and B and write a chemical equation, indicating conditions, physical states and thermal status. (ii) Mention any two types of reaction under which this reaction can be classified. <span class="nw-tag">PYQ, 3M, 2010</span></summary>
+<p class="nw-a"><b>Ans:</b> (i) A is iron(III) oxide (Fe₂O₃) and B is aluminium powder. Fe₂O₃(s) + 2Al(s) → 2Fe(l) + Al₂O₃(s) + heat. C is molten iron, D is aluminium oxide. This is the thermite reaction, used for welding broken railway tracks. (ii) Displacement reaction and oxidation–reduction (redox) reaction.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">P3</span>1 g of copper powder was taken in a china dish and heated. What change takes place on heating? When hydrogen gas is passed over this heated substance, a visible change is seen. Give the chemical equation of the reactions, and the name and colour of the products formed in each case. <span class="nw-tag">PYQ, 3M, 2020</span></summary>
+<p class="nw-a"><b>Ans:</b> On heating, black copper(II) oxide is formed — oxidation: 2Cu + O₂ → 2CuO (black). When hydrogen is passed over it, CuO is reduced back to brown copper: CuO + H₂ → Cu + H₂O.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">P4</span>Write the chemical equation involved in the following chemical reactions: (a) White washing (b) Black and white photography. <span class="nw-tag">PYQ, 3M, 2020</span></summary>
+<p class="nw-a"><b>Ans:</b> (a) Quicklime combines with water to form slaked lime: CaO + H₂O → Ca(OH)₂. It then combines with CO₂ in the air to form a layer of calcium carbonate: Ca(OH)₂ + CO₂ → CaCO₃ + H₂O. (b) Silver chloride decomposes in sunlight: 2AgCl → 2Ag + Cl₂ (silver bromide can also be used: 2AgBr → 2Ag + Br₂).</p>
+</details>
+<h2 class="nw-pyq-head">PYQs: 5 marks</h2>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">P1</span>Define a chemical reaction. State four observations which help us to determine that a chemical reaction has taken place. Write one example of each observation with a balanced chemical equation. <span class="nw-tag">PYQ, 5M, 2017</span></summary>
+<p class="nw-a"><b>Ans:</b> A chemical reaction is a process in which new substances with new properties are formed by the rearrangement of atoms. (i) Evolution of gas: Zn + H₂SO₄ → ZnSO₄ + H₂↑. (ii) Change in colour: Pb(NO₃)₂ + 2KI → 2KNO₃ + PbI₂ (yellow). (iii) Formation of precipitate: BaCl₂ + H₂SO₄ → 2HCl + BaSO₄↓ (white). (iv) Change in temperature: CaO + H₂O → Ca(OH)₂ + heat.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">P2</span>Identify the type of chemical reaction in the following statements and define each of them: (i) Digestion of food in our body (ii) Rusting of iron (iii) Heating of manganese dioxide with aluminium powder (iv) Blue colour of copper sulphate solution disappears when iron filings are added to it (v) Dil. HCl is added to sodium hydroxide solution to form sodium chloride and water. <span class="nw-tag">PYQ, 5M, 2016</span></summary>
+<p class="nw-a"><b>Ans:</b> (i) Decomposition — food (carbohydrates) is broken down into glucose. (ii) Oxidation — iron left in moist air gets a red-brown flaky layer of rust. (iii) Displacement — a more reactive metal displaces a less reactive one from its compound. (iv) Displacement — iron displaces copper from copper sulphate. (v) Double displacement — two compounds exchange ions (neutralisation).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">P3</span>Balance the chemical equations: (A) (i) NaOH + H₂SO₄ → Na₂SO₄ + H₂O (ii) PbO + C → Pb + CO₂ (iii) Fe₂O₃ + Al → Al₂O₃ + Fe + heat. (B) Write the balanced chemical equations for: (i) Barium chloride + potassium sulphate → barium sulphate (ii) Zinc + silver nitrate → zinc nitrate + silver. <span class="nw-tag">PYQ, 5M, 2016</span></summary>
+<p class="nw-a"><b>Ans:</b> (A) (i) 2NaOH + H₂SO₄ → Na₂SO₄ + 2H₂O. (ii) 2PbO + C → 2Pb + CO₂. (iii) Fe₂O₃ + 2Al → Al₂O₃ + 2Fe + heat. (B) (i) BaCl₂ + K₂SO₄ → BaSO₄ + 2KCl. (ii) Zn + 2AgNO₃ → Zn(NO₃)₂ + 2Ag.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">P4</span>Illustrate an activity to show that a change in the state of matter and a change in temperature take place during a chemical reaction. Also write balanced chemical equations for: (i) Natural gas burns and combines with oxygen to produce carbon dioxide and water. (ii) Ferrous sulphate crystals on heating break up into ferric oxide, sulphur dioxide and sulphur trioxide. <span class="nw-tag">PYQ, 5M, 2015</span></summary>
+<p class="nw-a"><b>Ans:</b> (A) Take about 5 g of quicklime in a beaker and add about 50 mL of water. A brisk reaction takes place and a lot of heat is evolved: CaO(s) + H₂O(l) → Ca(OH)₂(aq) + heat. The white solid quicklime becomes a clear solution — so both the state of matter and the temperature have changed. (B) (i) CH₄ + 2O₂ → CO₂ + 2H₂O. (ii) 2FeSO₄· 7H₂O → Fe₂O₃ + SO₂ + SO₃ + 14H₂O (on heating).</p>
+</details>
+<h2 class="nw-pyq-head">PYQs: Assertion-Reasoning</h2>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">P1</span>Assertion (A): In the reaction MnO₂ + 4HCl → MnCl₂ + 2H₂O + Cl₂, HCl is getting oxidised while MnO₂ is getting reduced. Reason (R): The process in which oxygen is added to a substance is called oxidation, whereas the process in which oxygen is removed is called reduction. Choose: (a) Both (A) and (R) are true and (R) is the correct explanation of (A). (b) Both true, but (R) is not the correct explanation. (c) (A) true, (R) false. (d) (A) false, (R) true. <span class="nw-tag">PYQ, Assertion-Reason</span></summary>
+<p class="nw-a"><b>Ans:</b> (a) Both (A) and (R) are true and (R) is the correct explanation of (A).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">P2</span>Assertion (A): Magnesium ribbon keeps on burning in the atmosphere of nitrogen. Reason (R): Magnesium reacts with nitrogen to form magnesium nitride and this reaction is a combination reaction. Choose (a)–(d) as above. <span class="nw-tag">PYQ, Assertion-Reason</span></summary>
+<p class="nw-a"><b>Ans:</b> (a) Both (A) and (R) are true and (R) is the correct explanation of (A).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">P3</span>Assertion (A): Zinc reacts with sulphuric acid to form zinc sulphate and hydrogen gas and it is a displacement reaction. Reason (R): Zinc reacts with oxygen to form zinc oxide. Choose (a)–(d) as above. <span class="nw-tag">PYQ, Assertion-Reason</span></summary>
+<p class="nw-a"><b>Ans:</b> (b) Both (A) and (R) are true, but (R) is not the correct explanation of (A).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">P4</span>Assertion (A): Lead nitrate on thermal decomposition gives lead oxide, brown coloured nitrogen dioxide and oxygen gas. Reason (R): Lead nitrate reacts with potassium iodide to form yellow precipitate of lead iodide and the reaction is double displacement as well as precipitation. Choose (a)–(d) as above. <span class="nw-tag">PYQ, Assertion-Reason</span></summary>
+<p class="nw-a"><b>Ans:</b> (b) Both (A) and (R) are true, but (R) is not the correct explanation of (A).</p>
+</details>
+</div>
+<div class="nw-k3b hf-stage"><b>Kuch Kaam Ki Baat (K³B):</b> Slaking of lime (CaO + H₂O → Ca(OH)₂) is BOTH a combination reaction AND an exothermic reaction — boards ask this again and again. Rusting needs BOTH air and water; paint, oil or galvanising (a zinc coating) blocks both.</div>
+<div class="nw-worked hf-stage"><h3>Lallu Problem — Balance: Fe + H₂O → Fe₃O₄ + H₂</h3>
+<ol>
+<li><b>Step 1 — Count atoms:</b> LHS: Fe 1, H 2, O 1. RHS: Fe 3, H 2, O 4.</li>
+<li><b>Step 2 — Balance oxygen first:</b> multiply H₂O by 4: Fe + 4H₂O → Fe₃O₄ + H₂.</li>
+<li><b>Step 3 — Balance hydrogen:</b> multiply H₂ by 4: Fe + 4H₂O → Fe₃O₄ + 4H₂.</li>
+<li><b>Step 4 — Balance iron:</b> multiply Fe by 3: 3Fe + 4H₂O → Fe₃O₄ + 4H₂.</li>
+<li><b>Step 5 — Check again:</b> Fe 3 = 3, H 8 = 8, O 4 = 4. Balanced!</li>
+</ol></div>
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">1 of 13 chapters &middot; Science</span><span class="chapter-pos-bar" role="img" aria-label="1 of 13 chapters in Science"><i style="width:8%"></i></span></p>
+        <div class="chapter-pager-links">
+          <span class="pager-card pager-card--off" style="--i:0" aria-disabled="true"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Start of Science — this is the first chapter</span></span>
+          <a class="pager-card pager-card--next" style="--i:1" href="acids-bases-and-salts.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 2</span><span class="pager-title">Acids, Bases and Salts</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-10/index.html">Back to Class 10 &middot; Science</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

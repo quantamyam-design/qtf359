@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Revise your mistakes — practise exactly what tripped you up. QTF359.">
+<link rel="icon" href="data:,">
+<title>Revise your mistakes — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to my mistakes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../notes/index.html">Notes</a><a href="../vocab/index.html">Vocabulary</a><a href="../navodaya/index.html">Navodaya Prep</a><a href="../mocks/index.html">Mock Test</a><a href="../mistakes/index.html" aria-current="page">My Mistakes</a><a href="../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../notes/index.html">Notes</a>
+    <a href="../vocab/index.html">Vocabulary</a>
+    <a href="../navodaya/index.html">Navodaya Prep</a>
+    <a href="../mocks/index.html">Mock Test</a>
+    <a href="../mistakes/index.html">My Mistakes</a>
+    <a href="../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="mistakeH" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a><span aria-hidden="true">/</span>
+    <span>My Mistakes</span>
+  </nav>
+
+  <div class="section-head"><div><h1 class="nw-hand" id="mistakeH" style="margin:0">Revise your mistakes</h1><p>Every word you miss in the 5-word test, every question you miss in the mock test, and every chapter question you tap “Save as mistake” on in the notes is saved here on this device, so you can practise exactly what tripped you up. Answer a mistake correctly in practice and it leaves the list.</p></div></div>
+
+  <div class="quizbox" id="mistakeBox" style="margin-top:0">
+    <p class="mistake-count num" id="mistakeCount" role="status" aria-live="polite"></p>
+    <div id="mistakeList"></div>
+    <div class="quiz-actions">
+      <button type="button" class="btn btn-amber" id="mistakeStart">Practise my mistakes</button>
+      <button type="button" class="btn btn-outline" id="mistakeClear">Clear all mistakes</button>
+    </div>
+    <div class="mistake-run" id="mistakeRun" style="display:none">
+      <span class="mock-count num" id="mistakeRunCount"></span>
+      <div id="mistakeRunQ"></div>
+      <div class="quiz-actions">
+        <button type="button" class="btn btn-amber" id="mistakeCheck">Check answer</button>
+        <button type="button" class="btn btn-outline" id="mistakeNext" style="display:none">Next</button>
+      </div>
+      <div class="score" id="mistakeRunScore" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../index.html">Home</a>
+    <a href="../notes/index.html">Notes</a>
+    <a href="../vocab/index.html">Vocabulary</a>
+    <a href="../navodaya/index.html">Navodaya Prep</a>
+    <a href="../mocks/index.html">Mock Test</a>
+    <a href="../mistakes/index.html">My Mistakes</a>
+    <a href="../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../js/common.js"></script>
+<script>
+/* Revise your mistakes — ported from the v1 single-file script
+   (loadMistakes / renderMistakes / renderMistakeQ / checkMistakeQ).
+   Mistakes live in localStorage key qtf359_mistakes, deduped by key
+   "v:" + word (vocab) or "m:" + question text (mock / chapter).
+   A correct answer in practice removes the item — same as v1.
+   NOTE (v2, this page only): v1 built vocab distractors from VOCAB_BANK.
+   This page loads no data file, so vocab distractors come from the Hindi
+   meanings of other saved vocab mistakes; with fewer than two options the
+   item falls back to reveal-and-self-mark practice. Mock questions and
+   chapter questions saved from notes pages practise exactly as in v1. */
+(function () {
+  "use strict";
+  var $ = QTF359.$;
+  var esc = QTF359.esc;
+  var shuffledCopy = QTF359.shuffle;
+  var reduceMotion = window.QTF359 ? window.QTF359.reduceMotion : false;
+
+  var loadMistakes = QTF359.mistakes.load;
+  var saveMistakes = QTF359.mistakes.save;
+  var mistakeKey = QTF359.mistakes.key;
+  function renderMistakes() {
+    var list = loadMistakes();
+    $("mistakeCount").textContent = list.length === 0
+      ? "No mistakes saved yet."
+      : (list.length + (list.length === 1 ? " mistake" : " mistakes") + " to revise. They stay saved on this device until you answer them right in practice.");
+    $("mistakeStart").disabled = list.length === 0;
+    $("mistakeClear").disabled = list.length === 0;
+    if (!list.length) {
+      $("mistakeList").innerHTML = '<div class="empty ui-empty"><b class="ui-empty-title">Nothing to revise yet</b><span class="ui-empty-description">Take the 5-word test on the <a class="tap-link" href="../vocab/index.html">Vocabulary</a> page or the <a class="tap-link" href="../mocks/index.html">mock test</a>. Anything you get wrong will wait for you here.</span></div>';
+    } else {
+      $("mistakeList").innerHTML = list.map(function (m) {
+        if (m.type === "vocab") {
+          return '<div class="mistake-item"><span class="mistake-sub">Vocabulary</span><b>' + esc(m.word) + '</b><span>Correct Hindi meaning: ' + esc(m.hindi) + "</span><span>English: " + esc(m.eng || "") + "</span></div>";
+        }
+        if (m.opts && typeof m.a === "number") {
+          return '<div class="mistake-item"><span class="mistake-sub">' + esc(m.s || "Mock test") + ', Mock test</span><b>' + esc(m.q) + "</b><span>Correct answer: " + esc(m.opts[m.a]) + '</span><span class="mistake-why">' + esc(m.why || "") + "</span></div>";
+        }
+        /* Chapter self-test shape {q, a, sub} — saved from a notes page. */
+        return '<div class="mistake-item"><span class="mistake-sub">' + esc(m.sub || "Chapter question") + '</span><b>' + esc(m.q) + "</b><span>Correct answer: " + esc(m.a || "Discuss this with your teacher. It is a personal-response question.") + "</span></div>";
+      }).join("");
+    }
+  }
+
+  var mistakeRun = [], mistakeIdx = 0, mistakeCleared = 0, mistakeAnswered = false;
+  function startMistakePractice() {
+    var list = loadMistakes();
+    if (!list.length) return;
+    mistakeRun = shuffledCopy(list);
+    mistakeIdx = 0; mistakeCleared = 0;
+    $("mistakeRun").style.display = "";
+    $("mistakeRunScore").className = "score";
+    $("mistakeRunScore").textContent = "";
+    renderMistakeQ();
+    $("mistakeRun").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  }
+
+  /* Vocab options without the word bank: the right Hindi meaning plus the
+     Hindi meanings of other saved vocab mistakes as distractors. */
+  function vocabOptions(m) {
+    var others = loadMistakes().filter(function (x) {
+      return x.type === "vocab" && x.word !== m.word && x.hindi && x.hindi !== m.hindi;
+    }).map(function (x) { return x.hindi; });
+    return shuffledCopy([m.hindi].concat(shuffledCopy(others).slice(0, 3)));
+  }
+  function correctText(m) {
+    if (m.type === "vocab") return m.hindi;
+    if (m.opts && typeof m.a === "number") return m.opts[m.a];
+    return m.a || "";
+  }
+  function isMcq(m) {
+    if (m.opts && typeof m.a === "number") return true;
+    if (m.type === "vocab") return vocabOptions(m).length >= 2;
+    return false;
+  }
+
+  function renderMistakeQ() {
+    var m = mistakeRun[mistakeIdx];
+    mistakeAnswered = false;
+    $("mistakeRunCount").textContent = "Mistake " + (mistakeIdx + 1) + " of " + mistakeRun.length + (m.type === "vocab" ? " \u00b7 Vocabulary" : " \u00b7 " + (m.s || m.sub || "Mock test") + (m.type === "mock" ? " (mock test)" : ""));
+    $("mistakeRunScore").className = "score";
+    $("mistakeRunScore").textContent = "";
+    $("mistakeNext").style.display = "none";
+    var html = "";
+    if (isMcq(m)) {
+      $("mistakeCheck").style.display = "";
+      var opts = m.type === "vocab" ? vocabOptions(m) : m.opts;
+      if (m.type === "vocab") {
+        html = '<fieldset class="q"><legend>What is the Hindi meaning of \u201c' + esc(m.word) + "\u201d?</legend>";
+        opts.forEach(function (o) { html += '<label><input type="radio" name="mk" value="' + esc(o) + '">' + esc(o) + "</label>"; });
+      } else {
+        html = '<fieldset class="q"><legend>' + esc(m.q) + "</legend>";
+        opts.forEach(function (o, oi) { html += '<label><input type="radio" name="mk" value="' + oi + '">' + esc(o) + "</label>"; });
+      }
+      html += "</fieldset>";
+      $("mistakeRunQ").innerHTML = html;
+    } else {
+      /* Reveal-and-self-mark: chapter questions and lone vocab words. */
+      $("mistakeCheck").style.display = "none";
+      var qText = m.type === "vocab" ? "What is the Hindi meaning of \u201c" + esc(m.word) + "\u201d?" : esc(m.q);
+      html = '<div class="selftest" style="margin:0 0 12px"><p class="st-q">' + qText + '</p>'
+        + '<p class="st-a" id="mkReveal">' + (correctText(m) ? "<b>Ans:</b> " + esc(correctText(m)) : "Discuss this with your teacher. It is a personal-response question.") + "</p>"
+        + '<div class="st-actions"><button class="btn btn-outline btn-sm" type="button" id="mkShow">Show answer</button></div>'
+        + '<div class="st-actions" id="mkSelfMark" style="display:none">'
+        + '<button class="btn btn-green btn-sm" type="button" id="mkRight">I got it right</button>'
+        + '<button class="btn btn-outline btn-sm" type="button" id="mkWrong">I got it wrong</button>'
+        + "</div></div>";
+      $("mistakeRunQ").innerHTML = html;
+      $("mkShow").addEventListener("click", function () {
+        $("mkReveal").classList.add("show");
+        $("mkShow").disabled = true;
+        $("mkSelfMark").style.display = "";
+      });
+      $("mkRight").addEventListener("click", function () { selfMarkMistake(true); });
+      $("mkWrong").addEventListener("click", function () { selfMarkMistake(false); });
+    }
+  }
+  function clearCurrentMistake() {
+    var m = mistakeRun[mistakeIdx];
+    var list = loadMistakes();
+    list = list.filter(function (x) { return mistakeKey(x) !== mistakeKey(m); });
+    saveMistakes(list);
+  }
+  function afterAnswer(right) {
+    mistakeAnswered = true;
+    var s = $("mistakeRunScore");
+    if (right) {
+      mistakeCleared++;
+      clearCurrentMistake();
+      s.textContent = "\u2713 Correct. This mistake is cleared from your list.";
+      s.className = "score good";
+    } else {
+      s.textContent = "\u2717 Not yet. The right answer is " + correctText(mistakeRun[mistakeIdx]) + ". It stays on your list, so try it again later.";
+      s.className = "score low";
+    }
+    $("mistakeCheck").style.display = "none";
+    $("mistakeNext").style.display = "";
+    $("mistakeNext").textContent = mistakeIdx === mistakeRun.length - 1 ? "Finish" : "Next mistake";
+    renderMistakes();
+  }
+  function selfMarkMistake(right) { if (!mistakeAnswered) afterAnswer(right); }
+  function checkMistakeQ() {
+    if (mistakeAnswered) return;
+    var m = mistakeRun[mistakeIdx];
+    var chosen = document.querySelector('input[name="mk"]:checked');
+    var s = $("mistakeRunScore");
+    if (!chosen) { s.textContent = "Pick an answer first, then check it."; s.className = "score low"; return; }
+    var right = m.type === "vocab" ? chosen.value === m.hindi : parseInt(chosen.value, 10) === m.a;
+    afterAnswer(right);
+  }
+  function nextMistakeQ() {
+    if (mistakeIdx < mistakeRun.length - 1) { mistakeIdx++; renderMistakeQ(); }
+    else {
+      var left = loadMistakes().length;
+      $("mistakeRun").style.display = "none";
+      if (window.QTF359) window.QTF359.toast(mistakeCleared > 0 ? ("Cleared " + mistakeCleared + (mistakeCleared === 1 ? " mistake" : " mistakes") + ". " + left + " left to revise.") : "No mistakes cleared this time. They are still on your list.");
+      $("mistakeBox").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    }
+  }
+  $("mistakeStart").addEventListener("click", startMistakePractice);
+  $("mistakeCheck").addEventListener("click", checkMistakeQ);
+  $("mistakeNext").addEventListener("click", nextMistakeQ);
+  /* Thumb-first #15 (Hurff: a destructive action needs reach friction or
+     a confirm — never one tap next to the primary action): "Clear all
+     mistakes" sat directly under "Practise my mistakes" in the thumb band
+     and wiped the whole list in one tap. First tap arms it ("Tap again to
+     clear all"); a second tap within 4 seconds clears; otherwise the
+     label reverts. Same two-tap shape as POS "Clear ticket" (#7). */
+  var mistakeClearArmed = false, mistakeClearTimer = null;
+  $("mistakeClear").addEventListener("click", function () {
+    var btn = $("mistakeClear");
+    if (!mistakeClearArmed) {
+      mistakeClearArmed = true;
+      btn.textContent = "Tap again to clear all";
+      mistakeClearTimer = setTimeout(function () {
+        mistakeClearArmed = false;
+        btn.textContent = "Clear all mistakes";
+      }, 4000);
+      return;
+    }
+    clearTimeout(mistakeClearTimer);
+    mistakeClearArmed = false;
+    btn.textContent = "Clear all mistakes";
+    saveMistakes([]);
+    $("mistakeRun").style.display = "none";
+    renderMistakes();
+    if (window.QTF359) window.QTF359.toast("Mistake list cleared");
+  });
+  renderMistakes();
+})();
+</script>
+</body>
+</html>

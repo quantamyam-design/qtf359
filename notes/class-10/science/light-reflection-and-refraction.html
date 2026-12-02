@@ -1,0 +1,275 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Light: Reflection and Refraction — Class 10 Science notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Light: Reflection and Refraction — Class 10 Science — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-10/index.html">Class 10</a><span aria-hidden="true">/</span>
+    <span>Science</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 10 &middot; Science &middot; Science</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 9: Light: Reflection and Refraction</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 22 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Light travels in straight lines and reflects off mirrors and refracts through lenses. Plane, concave and convex mirrors form images by the laws of reflection; lenses form images by refraction. The mirror formula (1/v + 1/u = 1/f) and lens formula (1/v − 1/u = 1/f) with sign conventions let us find image positions, and the power of a lens (P = 1/f, in dioptres) measures its converging/diverging strength.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Laws of reflection: angle of incidence = angle of reflection; the incident ray, reflected ray and normal lie in the same plane.</li>
+        <li>Plane mirror: image is virtual, erect, same size as the object, laterally inverted, and as far behind the mirror as the object is in front. Magnification = +1.</li>
+        <li>Spherical mirrors: concave (converging) and convex (diverging). Principal focus F, centre of curvature C, R = 2f.</li>
+        <li>Concave mirror images: object at infinity → point image at F; beyond C → real, inverted, diminished (between F and C); at C → real, inverted, same size (at C);</li>
+        <li>Convex mirror: always virtual, erect, diminished image behind the mirror. Uses: rear-view mirrors in vehicles (wide field of view).</li>
+        <li>Refraction: light bends when it goes from one medium to another. Snell's law: n = sin i / sin r.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (22)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Which one of the following materials cannot be used to make a lens? (a) Water (b) Glass (c) Plastic (d) Clay</summary>
+<p class="nw-a"><b>Ans:</b> (d) Clay — it is opaque; a lens must be transparent.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>The image formed by a concave mirror is observed to be virtual, erect and larger than the object. Where should be the position of the object? (a) Between the principal focus and the centre of curvature (b) At the centre of curvature (c) Beyond the centre of curvature (d) Between the pole of the mirror and its principal focus.</summary>
+<p class="nw-a"><b>Ans:</b> (d) Between the pole of the mirror and its principal focus.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Where should an object be placed in front of a convex lens to get a real image of the size of the object? (a) At the principal focus of the lens (b) At twice the focal length (c) At infinity (d) Between the optical centre of the lens and its principal focus.</summary>
+<p class="nw-a"><b>Ans:</b> (b) At twice the focal length (at 2F).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>A spherical mirror and a thin spherical lens have each a focal length of −15 cm. The mirror and the lens are likely to be (a) both concave (b) both convex (c) the mirror is concave and the lens is convex (d) the mirror is convex, but the lens is concave.</summary>
+<p class="nw-a"><b>Ans:</b> (a) both concave — both have negative focal lengths by sign convention.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>No matter how far you stand from a mirror, your image appears erect. The mirror is likely to be (a) only plane (b) only concave (c) only convex (d) either plane or convex.</summary>
+<p class="nw-a"><b>Ans:</b> (d) either plane or convex — both always give an erect image.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Which of the following lenses would you prefer to use while reading small letters found in a dictionary? (a) A convex lens of focal length 50 cm (b) A concave lens of focal length 50 cm (c) A convex lens of focal length 5 cm (d) A concave lens of focal length 5 cm.</summary>
+<p class="nw-a"><b>Ans:</b> (c) A convex lens of focal length 5 cm — a convex lens magnifies, and the shorter the focal length, the greater the magnification.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>We wish to obtain an erect image of an object, using a concave mirror of focal length 15 cm. What should be the range of distance of the object from the mirror? What is the nature of the image? Is the image larger or smaller than the object? Draw a ray diagram to show the image formation in this case.</summary>
+<p class="nw-a"><b>Ans:</b> The object must be within 15 cm of the mirror (between the pole and the focus, i.e. 0–15 cm). The image is virtual, erect, formed behind the mirror, and larger than the object. (Draw the ray diagram in your textbook: one ray parallel to the axis reflects through F, another through F reflects parallel; the reflected rays diverge and meet behind the mirror.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Name the type of mirror used in the following situations. (a) Headlights of a car. (b) Side/rear-view mirror of a vehicle. (c) Solar furnace. Support your answer with reason.</summary>
+<p class="nw-a"><b>Ans:</b> (a) Concave mirror — it converges the bulb's light into a powerful parallel beam. (b) Convex mirror — it gives a virtual, erect, diminished image with a wide field of view. (c) Concave mirror — it converges sunlight to a focus, producing high temperatures.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>One-half of a convex lens is covered with a black paper. Will this lens produce a complete image of the object? Verify your answer experimentally. Explain your observations.</summary>
+<p class="nw-a"><b>Ans:</b> Yes — the complete image is still formed, but it is less bright (fainter). Every part of the lens forms the whole image; covering half only reduces the amount of light, so the image becomes dimmer.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>An object 5 cm in length is held 25 cm away from a converging lens of focal length 10 cm. Draw the ray diagram and find the position, size and the nature of the image formed.</summary>
+<p class="nw-a"><b>Ans:</b> u = −25 cm, f = +10 cm. 1/v = 1/f + 1/u = 1/10 − 1/25 = 3/50 → v = +16.67 cm. Magnification m = v/u = −0.67, so image height = 5 × (−0.67) = −3.33 cm. The image is real, inverted, 3.33 cm long, formed 16.67 cm from the lens on the other side.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>A concave lens of focal length 15 cm forms an image 10 cm from the lens. How far is the object placed from the lens? Draw the ray diagram.</summary>
+<p class="nw-a"><b>Ans:</b> f = −15 cm, v = −10 cm. 1/u = 1/v − 1/f = −1/10 + 1/15 = −1/30 → u = −30 cm. The object is 30 cm from the lens.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>An object is placed at a distance of 10 cm from a convex mirror of focal length 15 cm. Find the position and nature of the image.</summary>
+<p class="nw-a"><b>Ans:</b> u = −10 cm, f = +15 cm. 1/v = 1/f − 1/u = 1/15 + 1/10 = 1/6 → v = +6 cm. The image is virtual, erect and diminished, formed 6 cm behind the mirror.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>The magnification produced by a plane mirror is +1. What does this mean?</summary>
+<p class="nw-a"><b>Ans:</b> The image is the same size as the object (m = 1) and erect (positive sign).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>An object 5.0 cm in length is placed at a distance of 20 cm in front of a convex mirror of radius of curvature 30 cm. Find the position of the image, its nature and size.</summary>
+<p class="nw-a"><b>Ans:</b> f = R/2 = +15 cm, u = −20 cm. 1/v = 1/15 + 1/20 = 7/60 → v = +8.57 cm. m = −v/u = 0.43; image height = 5 × 0.43 = 2.14 cm. The image is virtual, erect and diminished (2.14 cm), 8.57 cm behind the mirror.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>An object of size 7.0 cm is placed at 27 cm in front of a concave mirror of focal length 18 cm. At what distance from the mirror should a screen be placed, so that a sharp focussed image can be obtained? Find the size and the nature of the image.</summary>
+<p class="nw-a"><b>Ans:</b> u = −27 cm, f = −18 cm. 1/v = 1/f − 1/u = −1/18 + 1/27 = −1/54 → v = −54 cm. The screen should be placed 54 cm in front of the mirror. m = −v/u = −2; image height = −14 cm. The image is real, inverted and enlarged (14 cm).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Find the focal length of a lens of power −2.0 D. What type of lens is this?</summary>
+<p class="nw-a"><b>Ans:</b> f = 1/P = 1/(−2.0) = −0.5 m = −50 cm. It is a concave (diverging) lens.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>A doctor has prescribed a corrective lens of power +1.5 D. Find the focal length of the lens. Is the prescribed lens diverging or converging?</summary>
+<p class="nw-a"><b>Ans:</b> f = 1/1.5 = 0.67 m = 66.7 cm. Positive power means it is a converging (convex) lens.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>What is the focal length of a plane mirror?</summary>
+<p class="nw-a"><b>Ans:</b> Infinity (its radius of curvature is infinite).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>A ray of light goes from air into glass (n = 1.5). If the angle of incidence is 60°, find the angle of refraction.</summary>
+<p class="nw-a"><b>Ans:</b> sin r = sin 60°/1.5 = 0.577 → r ≈ 35.3°.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Why does a convex mirror give a wider field of view than a plane mirror?</summary>
+<p class="nw-a"><b>Ans:</b> It diverges the reflected rays, so it can show a larger area in a small mirror.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>State the laws of reflection.</summary>
+<p class="nw-a"><b>Ans:</b> (i) The angle of incidence equals the angle of reflection. (ii) The incident ray, the reflected ray and the normal all lie in the same plane.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>An object is placed 30 cm from a concave mirror of focal length 15 cm. Where is the image?</summary>
+<p class="nw-a"><b>Ans:</b> At the centre of curvature, 30 cm in front of the mirror — real, inverted, same size.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="10|Science|Science|9" data-title="Light: Reflection and Refraction">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Which one of the following materials cannot be used to make a lens? (a) Water (b) Glass (c) Plastic (d) Clay","a":"(d) Clay — it is opaque; a lens must be transparent."},{"q":"The image formed by a concave mirror is observed to be virtual, erect and larger than the object. Where should be the position of the object? (a) Between the principal focus and the centre of curvature (b) At the centre of curvature (c) Beyond the centre of curvature (d) Between the pole of the mirror and its principal focus.","a":"(d) Between the pole of the mirror and its principal focus."},{"q":"Where should an object be placed in front of a convex lens to get a real image of the size of the object? (a) At the principal focus of the lens (b) At twice the focal length (c) At infinity (d) Between the optical centre of the lens and its principal focus.","a":"(b) At twice the focal length (at 2F)."},{"q":"A spherical mirror and a thin spherical lens have each a focal length of −15 cm. The mirror and the lens are likely to be (a) both concave (b) both convex (c) the mirror is concave and the lens is convex (d) the mirror is convex, but the lens is concave.","a":"(a) both concave — both have negative focal lengths by sign convention."},{"q":"No matter how far you stand from a mirror, your image appears erect. The mirror is likely to be (a) only plane (b) only concave (c) only convex (d) either plane or convex.","a":"(d) either plane or convex — both always give an erect image."},{"q":"Which of the following lenses would you prefer to use while reading small letters found in a dictionary? (a) A convex lens of focal length 50 cm (b) A concave lens of focal length 50 cm (c) A convex lens of focal length 5 cm (d) A concave lens of focal length 5 cm.","a":"(c) A convex lens of focal length 5 cm — a convex lens magnifies, and the shorter the focal length, the greater the magnification."},{"q":"We wish to obtain an erect image of an object, using a concave mirror of focal length 15 cm. What should be the range of distance of the object from the mirror? What is the nature of the image? Is the image larger or smaller than the object? Draw a ray diagram to show the image formation in this case.","a":"The object must be within 15 cm of the mirror (between the pole and the focus, i.e. 0–15 cm). The image is virtual, erect, formed behind the mirror, and larger than the object. (Draw the ray diagram in your textbook: one ray parallel to the axis reflects through F, another through F reflects parallel; the reflected rays diverge and meet behind the mirror.)"},{"q":"Name the type of mirror used in the following situations. (a) Headlights of a car. (b) Side/rear-view mirror of a vehicle. (c) Solar furnace. Support your answer with reason.","a":"(a) Concave mirror — it converges the bulb's light into a powerful parallel beam. (b) Convex mirror — it gives a virtual, erect, diminished image with a wide field of view. (c) Concave mirror — it converges sunlight to a focus, producing high temperatures."},{"q":"One-half of a convex lens is covered with a black paper. Will this lens produce a complete image of the object? Verify your answer experimentally. Explain your observations.","a":"Yes — the complete image is still formed, but it is less bright (fainter). Every part of the lens forms the whole image; covering half only reduces the amount of light, so the image becomes dimmer."},{"q":"An object 5 cm in length is held 25 cm away from a converging lens of focal length 10 cm. Draw the ray diagram and find the position, size and the nature of the image formed.","a":"u = −25 cm, f = +10 cm. 1/v = 1/f + 1/u = 1/10 − 1/25 = 3/50 → v = +16.67 cm. Magnification m = v/u = −0.67, so image height = 5 × (−0.67) = −3.33 cm. The image is real, inverted, 3.33 cm long, formed 16.67 cm from the lens on the other side."},{"q":"A concave lens of focal length 15 cm forms an image 10 cm from the lens. How far is the object placed from the lens? Draw the ray diagram.","a":"f = −15 cm, v = −10 cm. 1/u = 1/v − 1/f = −1/10 + 1/15 = −1/30 → u = −30 cm. The object is 30 cm from the lens."},{"q":"An object is placed at a distance of 10 cm from a convex mirror of focal length 15 cm. Find the position and nature of the image.","a":"u = −10 cm, f = +15 cm. 1/v = 1/f − 1/u = 1/15 + 1/10 = 1/6 → v = +6 cm. The image is virtual, erect and diminished, formed 6 cm behind the mirror."},{"q":"The magnification produced by a plane mirror is +1. What does this mean?","a":"The image is the same size as the object (m = 1) and erect (positive sign)."},{"q":"An object 5.0 cm in length is placed at a distance of 20 cm in front of a convex mirror of radius of curvature 30 cm. Find the position of the image, its nature and size.","a":"f = R/2 = +15 cm, u = −20 cm. 1/v = 1/15 + 1/20 = 7/60 → v = +8.57 cm. m = −v/u = 0.43; image height = 5 × 0.43 = 2.14 cm. The image is virtual, erect and diminished (2.14 cm), 8.57 cm behind the mirror."},{"q":"An object of size 7.0 cm is placed at 27 cm in front of a concave mirror of focal length 18 cm. At what distance from the mirror should a screen be placed, so that a sharp focussed image can be obtained? Find the size and the nature of the image.","a":"u = −27 cm, f = −18 cm. 1/v = 1/f − 1/u = −1/18 + 1/27 = −1/54 → v = −54 cm. The screen should be placed 54 cm in front of the mirror. m = −v/u = −2; image height = −14 cm. The image is real, inverted and enlarged (14 cm)."},{"q":"Find the focal length of a lens of power −2.0 D. What type of lens is this?","a":"f = 1/P = 1/(−2.0) = −0.5 m = −50 cm. It is a concave (diverging) lens."},{"q":"A doctor has prescribed a corrective lens of power +1.5 D. Find the focal length of the lens. Is the prescribed lens diverging or converging?","a":"f = 1/1.5 = 0.67 m = 66.7 cm. Positive power means it is a converging (convex) lens."},{"q":"What is the focal length of a plane mirror?","a":"Infinity (its radius of curvature is infinite)."},{"q":"A ray of light goes from air into glass (n = 1.5). If the angle of incidence is 60°, find the angle of refraction.","a":"sin r = sin 60°/1.5 = 0.577 → r ≈ 35.3°."},{"q":"Why does a convex mirror give a wider field of view than a plane mirror?","a":"It diverges the reflected rays, so it can show a larger area in a small mirror."},{"q":"State the laws of reflection.","a":"(i) The angle of incidence equals the angle of reflection. (ii) The incident ray, the reflected ray and the normal all lie in the same plane."},{"q":"An object is placed 30 cm from a concave mirror of focal length 15 cm. Where is the image?","a":"At the centre of curvature, 30 cm in front of the mirror — real, inverted, same size."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">9 of 13 chapters &middot; Science</span><span class="chapter-pos-bar" role="img" aria-label="9 of 13 chapters in Science"><i style="width:69%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="heredity.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 8</span><span class="pager-title">Heredity</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="the-human-eye-and-the-colourful-world.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 10</span><span class="pager-title">The Human Eye and the Colourful World</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-10/index.html">Back to Class 10 &middot; Science</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

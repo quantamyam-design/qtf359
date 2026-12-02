@@ -1,0 +1,254 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="The Sermon at Benares — Class 10 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>The Sermon at Benares — Class 10 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-10/index.html">Class 10</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 10 &middot; English &middot; First Flight</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 8: The Sermon at Benares</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 15 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Gautama Buddha (563 B.C. – 483 B.C.) was born a prince named Siddhartha Gautama in northern India. At twelve he was sent away for schooling in the sacred scriptures, and at sixteen he married a princess. They had a son and lived for ten years as befitted royalty. But when he saw the suffering of the world — sickness, old age and death — he left his home at twenty-five to seek enlightenment, and after seven years of wandering he attained enlightenment under a peepal tree at Bodh Gaya. Then he began to teach. Kisa Gotami, whose only son had died, was mad with grief. She went from house to house asking for medicine that could cure her son, but no one could help her.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Gautama Buddha: born Siddhartha Gautama, prince of northern India; left home at 25; attained enlightenment at Bodh Gaya after 7 years of wandering; then taught.</li>
+        <li>Kisa Gotami: a mother whose only son dies; her grief makes her go from house to house seeking medicine.</li>
+        <li>The mustard seed test: the Buddha asks for mustard seed from a house where no one has ever died — an impossible condition, designed to teach her the truth.</li>
+        <li>Kisa Gotami's realisation: death is common to all; &quot;the living are few, but the dead are many&quot;; she had been &quot;selfish in her grief&quot;.</li>
+        <li>The Buddha's teaching: the world is afflicted with death and decay; he who has overcome sorrow is free; &quot;He who seeks peace should draw out the arrow of lamenta</li>
+        <li>Theme: death is universal and inevitable; acceptance of this truth ends sorrow.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (15)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>When her son dies, Kisa Gotami goes from house to house. What does she ask for? Does she get it? Why not?</summary>
+<p class="nw-a"><b>Ans:</b> She asks for medicine that can cure her dead son — she begs for a drug that will bring him back to life. She does not get it, because no medicine can bring a dead person back to life; death is final.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Kisa Gotami again goes from house to house after she speaks with the Buddha. What does she ask for, the second time around? Does she get it? Why not?</summary>
+<p class="nw-a"><b>Ans:</b> The second time she asks for a handful of mustard seed from a house where no one has lost a child, husband, parent or friend. She does not get it, because there is no such house — death has visited every home.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>What does Kisa Gotami understand the second time that she failed to understand the first time? Was this what the Buddha wanted her to understand?</summary>
+<p class="nw-a"><b>Ans:</b> The second time she understands that death is common to all — that she is not alone in her suffering, and that death is a universal, inevitable truth. Yes, this is exactly what the Buddha wanted her to understand: he gave her the mustard seed task so that she would discover this truth herself.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Why do you think Kisa Gotami understood this only the second time? In what way did the Buddha change her understanding?</summary>
+<p class="nw-a"><b>Ans:</b> The first time, her grief was selfish — she thought only of her own son. The Buddha did not argue with her; he gave her a task that made her see other people's losses. Going from house to house, she saw that everyone had suffered death, and her own grief became part of a shared human truth. The Buddha changed her understanding by making her discover the truth through experience, not by preaching.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>How do you usually understand the idea of 'selfishness'? Do you agree with Kisa Gotami that she was being 'selfish in her grief'?</summary>
+<p class="nw-a"><b>Ans:</b> Selfishness usually means thinking only of oneself and one's own advantage. Yes, Kisa Gotami was selfish in her grief: she thought her loss was unique and that the world should stop for her sorrow. She realised that every family suffers loss, and that her grief was not greater than anyone else's.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>What does the young man mean by &quot;great honey-coloured / Ramparts at your ear?&quot; Why does he say that young men are &quot;thrown into despair&quot; by them?</summary>
+<p class="nw-a"><b>Ans:</b> He means Anne Gregory's beautiful honey-coloured (golden-yellow) hair, which falls like walls (&quot;ramparts&quot;) beside her ears. Young men are thrown into despair because her beauty makes them love her hopelessly — they love her hair, not her, and can never be sure of being loved back.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>What colour is the young woman's hair? What does she say she can change it to? Why would she want to do so?</summary>
+<p class="nw-a"><b>Ans:</b> Her hair is yellow (honey-coloured / golden). She says she can dye it brown, black or carrot (red) — she wants to do so to prove that a man can love her for herself alone, and not for her yellow hair.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Objects have qualities which make them desirable to others... Imagine you were trying to sell an object: what qualities would you emphasise?</summary>
+<p class="nw-a"><b>Ans:</b> (Discussion.) For a car, one would emphasise speed, comfort, mileage, safety; for a phone, camera, battery, design. The point is that we value objects for their qualities.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>What about people? Do we love others because we like their qualities, whether physical or mental? Or is it possible to love someone &quot;for themselves alone&quot;?</summary>
+<p class="nw-a"><b>Ans:</b> (Discussion.) Usually we love people for their qualities — kindness, humour, beauty, intelligence. The poem argues that it is almost impossible to separate a person from their qualities: even a mother's love for a newborn or a challenged child is love for the child as they are. The young man concludes that no one has loved &quot;for themselves alone&quot;.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Yeats asks: &quot;How can we separate the dancer from the dance?&quot; Is it possible to separate 'the person himself or herself' from how the person looks, sounds, walks, and so on?</summary>
+<p class="nw-a"><b>Ans:</b> (Discussion.) No — a person is the sum of how they look, speak, walk and act. Just as a dance cannot exist without the dancer, a person cannot be separated from their qualities.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>What did the Buddha ask Kisa Gotami to bring?</summary>
+<p class="nw-a"><b>Ans:</b> A handful of mustard seed from a house where no one had lost a child, husband, parent or friend.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Why did Kisa Gotami fail to get the mustard seed?</summary>
+<p class="nw-a"><b>Ans:</b> Because death had visited every house — in every family someone had died, so no house could give her mustard seed on that condition.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>What did Kisa Gotami learn from the Buddha?</summary>
+<p class="nw-a"><b>Ans:</b> That death is common to all living beings, that the living are few and the dead are many, and that one who accepts this truth is freed from sorrow.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>What is the central message of the Sermon at Benares?</summary>
+<p class="nw-a"><b>Ans:</b> That sorrow, decay and death are a part of life; no one can escape them, and peace comes from accepting them rather than grieving selfishly over them.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>In &quot;For Anne Gregory&quot;, why does Anne want to change her hair colour?</summary>
+<p class="nw-a"><b>Ans:</b> To prove that a young man can love her for herself alone, and not for her beautiful yellow hair.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="10|English|First Flight|8" data-title="The Sermon at Benares">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"When her son dies, Kisa Gotami goes from house to house. What does she ask for? Does she get it? Why not?","a":"She asks for medicine that can cure her dead son — she begs for a drug that will bring him back to life. She does not get it, because no medicine can bring a dead person back to life; death is final."},{"q":"Kisa Gotami again goes from house to house after she speaks with the Buddha. What does she ask for, the second time around? Does she get it? Why not?","a":"The second time she asks for a handful of mustard seed from a house where no one has lost a child, husband, parent or friend. She does not get it, because there is no such house — death has visited every home."},{"q":"What does Kisa Gotami understand the second time that she failed to understand the first time? Was this what the Buddha wanted her to understand?","a":"The second time she understands that death is common to all — that she is not alone in her suffering, and that death is a universal, inevitable truth. Yes, this is exactly what the Buddha wanted her to understand: he gave her the mustard seed task so that she would discover this truth herself."},{"q":"Why do you think Kisa Gotami understood this only the second time? In what way did the Buddha change her understanding?","a":"The first time, her grief was selfish — she thought only of her own son. The Buddha did not argue with her; he gave her a task that made her see other people's losses. Going from house to house, she saw that everyone had suffered death, and her own grief became part of a shared human truth. The Buddha changed her understanding by making her discover the truth through experience, not by preaching."},{"q":"How do you usually understand the idea of 'selfishness'? Do you agree with Kisa Gotami that she was being 'selfish in her grief'?","a":"Selfishness usually means thinking only of oneself and one's own advantage. Yes, Kisa Gotami was selfish in her grief: she thought her loss was unique and that the world should stop for her sorrow. She realised that every family suffers loss, and that her grief was not greater than anyone else's."},{"q":"What does the young man mean by \"great honey-coloured / Ramparts at your ear?\" Why does he say that young men are \"thrown into despair\" by them?","a":"He means Anne Gregory's beautiful honey-coloured (golden-yellow) hair, which falls like walls (\"ramparts\") beside her ears. Young men are thrown into despair because her beauty makes them love her hopelessly — they love her hair, not her, and can never be sure of being loved back."},{"q":"What colour is the young woman's hair? What does she say she can change it to? Why would she want to do so?","a":"Her hair is yellow (honey-coloured / golden). She says she can dye it brown, black or carrot (red) — she wants to do so to prove that a man can love her for herself alone, and not for her yellow hair."},{"q":"Objects have qualities which make them desirable to others... Imagine you were trying to sell an object: what qualities would you emphasise?","a":"(Discussion.) For a car, one would emphasise speed, comfort, mileage, safety; for a phone, camera, battery, design. The point is that we value objects for their qualities."},{"q":"What about people? Do we love others because we like their qualities, whether physical or mental? Or is it possible to love someone \"for themselves alone\"?","a":"(Discussion.) Usually we love people for their qualities — kindness, humour, beauty, intelligence. The poem argues that it is almost impossible to separate a person from their qualities: even a mother's love for a newborn or a challenged child is love for the child as they are. The young man concludes that no one has loved \"for themselves alone\"."},{"q":"Yeats asks: \"How can we separate the dancer from the dance?\" Is it possible to separate 'the person himself or herself' from how the person looks, sounds, walks, and so on?","a":"(Discussion.) No — a person is the sum of how they look, speak, walk and act. Just as a dance cannot exist without the dancer, a person cannot be separated from their qualities."},{"q":"What did the Buddha ask Kisa Gotami to bring?","a":"A handful of mustard seed from a house where no one had lost a child, husband, parent or friend."},{"q":"Why did Kisa Gotami fail to get the mustard seed?","a":"Because death had visited every house — in every family someone had died, so no house could give her mustard seed on that condition."},{"q":"What did Kisa Gotami learn from the Buddha?","a":"That death is common to all living beings, that the living are few and the dead are many, and that one who accepts this truth is freed from sorrow."},{"q":"What is the central message of the Sermon at Benares?","a":"That sorrow, decay and death are a part of life; no one can escape them, and peace comes from accepting them rather than grieving selfishly over them."},{"q":"In \"For Anne Gregory\", why does Anne want to change her hair colour?","a":"To prove that a young man can love her for herself alone, and not for her beautiful yellow hair."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">22 of 27 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="22 of 27 chapters in English"><i style="width:81%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="madam-rides-the-bus-words-and-expressions-2.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 7</span><span class="pager-title">Madam Rides the Bus</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="bholi.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 8</span><span class="pager-title">Bholi</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-10/index.html">Back to Class 10 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

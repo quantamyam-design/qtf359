@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="NCERT notes for Classes 4, 5, 6, 7 and 10 on QTF359 — summaries, key points and questions with answers.">
+<link rel="icon" href="data:,">
+<title>NCERT notes, Classes 4 to 10 — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../notes/index.html" aria-current="page">Notes</a><a href="../vocab/index.html">Vocabulary</a><a href="../navodaya/index.html">Navodaya Prep</a><a href="../mocks/index.html">Mock Test</a><a href="../mistakes/index.html">My Mistakes</a><a href="../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../notes/index.html">Notes</a>
+    <a href="../vocab/index.html">Vocabulary</a>
+    <a href="../navodaya/index.html">Navodaya Prep</a>
+    <a href="../mocks/index.html">Mock Test</a>
+    <a href="../mistakes/index.html">My Mistakes</a>
+    <a href="../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="notesH" style="padding-top:28px"><div class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a><span aria-hidden="true">/</span>
+    <span>Notes</span>
+  </nav>
+  <div class="nw-banner">NCERT Notes &middot; Classes 4 to 10</div>
+  <h1 class="nw-hand" id="notesH">NCERT notes, by class</h1>
+  <p style="color:var(--muted);font-size:16px;line-height:1.65;max-width:62ch">300 chapters with summaries, key points and questions with answers: 6,322 questions in all. Pick your class, then a subject, and open any chapter to read it. Tick &ldquo;Mark as done&rdquo; on a chapter page and the tick is saved on this device and shows on the class list.</p>
+  <!-- QUICK-JUMP CHAPTER FINDER — Run 30 (aitmpl, principles only): the
+       same component as the home page (js/common.js + css/style.css),
+       mounted here with data-base="../". Data:
+       ../js/data/chapters-index.js, generated from
+       data/chapters/index.json. -->
+  <section class="finder hf-stage" data-finder data-base="../" aria-labelledby="finderH"><div class="wrap">
+    <h2 id="finderH" class="hf-stage hf-kinetic">Find a chapter, fast</h2>
+    <p class="finder-lede">All 300 chapters in one box — type a title, a subject or a class and jump straight to it. Your last few chapters wait below the box while it is empty.</p>
+    <div class="finder-box">
+      <label class="finder-label" for="finderInput">Search all 300 chapters</label>
+      <input class="finder-input" id="finderInput" name="finderInput" type="search" role="combobox" aria-expanded="false" aria-controls="finderPanel" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Try &ldquo;fractions&rdquo;, &ldquo;chemical reactions&rdquo; or &ldquo;Class 10 Science&rdquo;">
+      <div class="finder-chips" role="group" aria-label="Filter by subject"></div>
+      <div class="finder-panel" id="finderPanel" hidden>
+        <p class="finder-count" role="status"></p>
+        <ul class="finder-results" role="listbox" aria-label="Matching chapters"></ul>
+        <div class="finder-recent" hidden>
+          <h3>Recently opened</h3>
+          <ul class="finder-recent-list"></ul>
+        </div>
+      </div>
+    </div>
+  </div></section>
+  <!-- Run 19 (avoid-ai-design) — was the last equal-width card grid in
+       the tree (design-system drift vs the home page's ruled lists, run
+       18). Same device as the home page now: class number, title, one
+       honest line, real counts. No arrows, no boxes. -->
+  <div class="ruled-list" style="margin-top:22px">
+    <a class="ruled-row" href="class-4/index.html"><span class="ruled-num" aria-hidden="true">4</span><div><h3>Class 4</h3><p>English 21 &middot; Maths 14 &middot; EVS 10</p></div><span class="ruled-meta">45<small>chapters &middot; 1,150 questions</small></span></a>
+    <a class="ruled-row" href="class-5/index.html"><span class="ruled-num" aria-hidden="true">5</span><div><h3>Class 5</h3><p>English 20 &middot; Maths 15 &middot; EVS 10</p></div><span class="ruled-meta">45<small>chapters &middot; 1,449 questions</small></span></a>
+    <a class="ruled-row" href="class-6/index.html"><span class="ruled-num" aria-hidden="true">6</span><div><h3>Class 6</h3><p>English 36 &middot; Maths 10 &middot; Science 12 &middot; Social Science 14</p></div><span class="ruled-meta">72<small>chapters &middot; 1,185 questions</small></span></a>
+    <a class="ruled-row" href="class-7/index.html"><span class="ruled-num" aria-hidden="true">7</span><div><h3>Class 7</h3><p>English 15 &middot; Maths 15 &middot; Science 12 &middot; Social Science 20</p></div><span class="ruled-meta">62<small>chapters &middot; 1,174 questions</small></span></a>
+    <a class="ruled-row" href="class-10/index.html"><span class="ruled-num" aria-hidden="true">10</span><div><h3>Class 10</h3><p>English 27 &middot; Maths 14 &middot; Science 13 &middot; Social Science 22</p></div><span class="ruled-meta">76<small>chapters &middot; 1,364 questions</small></span></a>
+  </div>
+  <p style="margin-top:22px;color:var(--muted);font-size:15px;line-height:1.65">Classes 8 and 9 are not here yet. The notes cover Classes 4, 5, 6, 7 and 10. Class 10 chapters also carry previous year questions with answers.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../index.html">Home</a>
+    <a href="../notes/index.html">Notes</a>
+    <a href="../vocab/index.html">Vocabulary</a>
+    <a href="../navodaya/index.html">Navodaya Prep</a>
+    <a href="../mocks/index.html">Mock Test</a>
+    <a href="../mistakes/index.html">My Mistakes</a>
+    <a href="../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../js/data/chapters-index.js"></script>
+<script src="../js/common.js"></script>
+</body>
+</html>

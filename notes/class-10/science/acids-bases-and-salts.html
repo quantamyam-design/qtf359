@@ -1,0 +1,269 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Acids, Bases and Salts — Class 10 Science notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Acids, Bases and Salts — Class 10 Science — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-10/index.html">Class 10</a><span aria-hidden="true">/</span>
+    <span>Science</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 10 &middot; Science &middot; Science</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 2: Acids, Bases and Salts</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 20 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Acids release H⁺ ions in water and turn blue litmus red; bases release OH⁻ ions and turn red litmus blue. The pH scale (0–14) measures acidity: below 7 is acidic, 7 is neutral, above 7 is alkaline. Acids react with metals (giving H₂), carbonates (giving CO₂) and bases (neutralisation, giving salt + water). Common salts — baking soda, washing soda, bleaching powder and Plaster of Paris — are made from common salt and limestone and have many everyday uses.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Acids taste sour, turn blue litmus red, and give H⁺ (hydronium, H₃O⁺) ions in water. Strong acids: HCl, H₂SO₄, HNO₃. Weak acids: acetic acid, citric acid.</li>
+        <li>Bases taste bitter, feel soapy, turn red litmus blue, and give OH⁻ ions in water. Alkalis are water-soluble bases (NaOH, KOH). Strong bases: NaOH, Ca(OH)₂.</li>
+        <li>Indicators: litmus (acid red, base blue), phenolphthalein (colourless in acid, pink in base), methyl orange (red in acid, yellow in base), universal indicator (</li>
+        <li>pH scale: 0–14. pH &lt; 7 acidic, pH = 7 neutral, pH &gt; 7 basic. As pH increases, H⁺ concentration decreases.</li>
+        <li>Reactions: Acid + metal → salt + H₂. Acid + metal carbonate/hydrogencarbonate → salt + water + CO₂. Acid + base → salt + water (neutralisation).</li>
+        <li>Salts: formed by neutralisation. Acidic, basic or neutral depending on the parent acid/base.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (20)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>A solution turns red litmus blue, its pH is likely to be (a) 1 (b) 4 (c) 5 (d) 10</summary>
+<p class="nw-a"><b>Ans:</b> (d) 10 — the solution is basic, so its pH is above 7.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>A solution reacts with crushed egg-shells to give a gas that turns lime-water milky. The solution contains (a) NaCl (b) HCl (c) LiCl (d) KCl</summary>
+<p class="nw-a"><b>Ans:</b> (b) HCl — the acid reacts with calcium carbonate in the egg-shells to give CO₂, which turns lime-water milky.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>10 mL of a solution of NaOH is found to be completely neutralised by 8 mL of a given solution of HCl. If we take 20 mL of the same solution of NaOH, the amount of HCl solution (the same solution as before) required to neutralise it will be (a) 4 mL (b) 8 mL (c) 12 mL (d) 16 mL</summary>
+<p class="nw-a"><b>Ans:</b> (d) 16 mL — double the NaOH needs double the HCl.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Which one of the following types of medicines is used for treating indigestion? (a) Antibiotic (b) Analgesic (c) Antacid (d) Antiseptic</summary>
+<p class="nw-a"><b>Ans:</b> (c) Antacid — it neutralises the excess acid in the stomach (e.g. milk of magnesia, baking soda).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Write word equations and then balanced equations for the reaction taking place when — (a) dilute sulphuric acid reacts with zinc granules. (b) dilute hydrochloric acid reacts with magnesium ribbon. (c) dilute sulphuric acid reacts with aluminium powder. (d) dilute hydrochloric acid reacts with iron filings.</summary>
+<p class="nw-a"><b>Ans:</b> (a) Sulphuric acid + zinc → zinc sulphate + hydrogen: Zn + H₂SO₄ → ZnSO₄ + H₂↑. (b) Hydrochloric acid + magnesium → magnesium chloride + hydrogen: Mg + 2HCl → MgCl₂ + H₂↑. (c) Sulphuric acid + aluminium → aluminium sulphate + hydrogen: 2Al + 3H₂SO₄ → Al₂(SO₄)₃ + 3H₂↑. (d) Hydrochloric acid + iron → iron(II) chloride + hydrogen: Fe + 2HCl → FeCl₂ + H₂↑.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Compounds such as alcohols and glucose also contain hydrogen but are not categorised as acids. Describe an Activity to prove it.</summary>
+<p class="nw-a"><b>Ans:</b> Alcohols and glucose do not produce H⁺ ions in water, so their solutions do not conduct electricity and do not turn blue litmus red. Activity: take solutions of glucose, alcohol and HCl in water; test with a bulb circuit — the HCl solution conducts (bulb glows) but glucose and alcohol solutions do not.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Why does distilled water not conduct electricity, whereas rain water does?</summary>
+<p class="nw-a"><b>Ans:</b> Distilled water has no ions. Rain water dissolves CO₂ (forming carbonic acid) and other gases/salts, producing ions that conduct electricity.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Why does dry HCl gas not show acidic behaviour in the absence of water?</summary>
+<p class="nw-a"><b>Ans:</b> Acids show their character only by releasing H⁺ (H₃O⁺) ions, which needs water. Dry HCl has no H⁺ ions, so it does not turn litmus red or react as an acid.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Five solutions A, B, C, D and E when tested with universal indicator showed pH as 4, 1, 11, 7 and 9, respectively. Which solution is (a) neutral? (b) strongly alkaline? (c) strongly acidic? (d) weakly acidic? (e) weakly alkaline? Arrange the pH in increasing order of hydrogen-ion concentration.</summary>
+<p class="nw-a"><b>Ans:</b> (a) D (pH 7) (b) C (pH 11) (c) B (pH 1) (d) A (pH 4) (e) E (pH 9). Increasing order of H⁺ concentration (highest pH = lowest H⁺): C (11) &lt; E (9) &lt; D (7) &lt; A (4) &lt; B (1).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Equal lengths of magnesium ribbons are taken in test tubes A and B. Hydrochloric acid (HCl) is added to test tube A, while acetic acid (CH₃COOH) is added to test tube B. Amount and concentration taken for both the acids are same. In which test tube will the fizzing occur more vigorously and why?</summary>
+<p class="nw-a"><b>Ans:</b> In test tube A (HCl). HCl is a strong acid and ionises almost completely, giving more H⁺ ions, so hydrogen is released faster. Acetic acid is weak and ionises only partly.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Fresh milk has a pH of 6. How do you think the pH will change as it turns into curd? Explain your answer.</summary>
+<p class="nw-a"><b>Ans:</b> The pH will fall (become more acidic). Bacteria convert lactose into lactic acid, increasing the H⁺ concentration.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>A milkman adds a very small amount of baking soda to fresh milk. (a) Why does he shift the pH of the fresh milk from 6 to slightly alkaline? (b) Why does this milk take a long time to set as curd?</summary>
+<p class="nw-a"><b>Ans:</b> (a) Baking soda is basic; it neutralises the lactic acid formed and prevents the milk from souring quickly. (b) The alkaline medium slows the action of the bacteria that turn milk into curd, so curd sets slowly.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Plaster of Paris should be stored in a moisture-proof container. Explain why?</summary>
+<p class="nw-a"><b>Ans:</b> Plaster of Paris (CaSO₄·½H₂O) absorbs moisture and sets into hard gypsum (CaSO₄·2H₂O), so it would become useless if exposed to damp air.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>What is a neutralisation reaction? Give two examples.</summary>
+<p class="nw-a"><b>Ans:</b> A reaction in which an acid and a base react to form a salt and water, e.g. HCl + NaOH → NaCl + H₂O; H₂SO₄ + 2KOH → K₂SO₄ + 2H₂O.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Give two important uses of washing soda and baking soda.</summary>
+<p class="nw-a"><b>Ans:</b> Washing soda: (i) softening hard water, (ii) cleaning agent in soap/glass/paper industries. Baking soda: (i) baking (it releases CO₂ and makes cakes soft and spongy), (ii) antacid and in soda-acid fire extinguishers.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>What is the pH of a neutral solution at 25 °C?</summary>
+<p class="nw-a"><b>Ans:</b> 7.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Name the acid present in vinegar and in citrus fruits.</summary>
+<p class="nw-a"><b>Ans:</b> Acetic acid in vinegar; citric acid in citrus fruits.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>What happens when zinc reacts with dilute hydrochloric acid? Write the equation.</summary>
+<p class="nw-a"><b>Ans:</b> Zn + 2HCl → ZnCl₂ + H₂↑ — hydrogen gas is released.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Why are metal oxides called basic oxides?</summary>
+<p class="nw-a"><b>Ans:</b> They react with acids to form salt and water, e.g. CuO + 2HCl → CuCl₂ + H₂O.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Give the chemical formula of bleaching powder and one use.</summary>
+<p class="nw-a"><b>Ans:</b> CaOCl₂; used for bleaching cotton/linen and for disinfecting drinking water.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="10|Science|Science|2" data-title="Acids, Bases and Salts">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"A solution turns red litmus blue, its pH is likely to be (a) 1 (b) 4 (c) 5 (d) 10","a":"(d) 10 — the solution is basic, so its pH is above 7."},{"q":"A solution reacts with crushed egg-shells to give a gas that turns lime-water milky. The solution contains (a) NaCl (b) HCl (c) LiCl (d) KCl","a":"(b) HCl — the acid reacts with calcium carbonate in the egg-shells to give CO₂, which turns lime-water milky."},{"q":"10 mL of a solution of NaOH is found to be completely neutralised by 8 mL of a given solution of HCl. If we take 20 mL of the same solution of NaOH, the amount of HCl solution (the same solution as before) required to neutralise it will be (a) 4 mL (b) 8 mL (c) 12 mL (d) 16 mL","a":"(d) 16 mL — double the NaOH needs double the HCl."},{"q":"Which one of the following types of medicines is used for treating indigestion? (a) Antibiotic (b) Analgesic (c) Antacid (d) Antiseptic","a":"(c) Antacid — it neutralises the excess acid in the stomach (e.g. milk of magnesia, baking soda)."},{"q":"Write word equations and then balanced equations for the reaction taking place when — (a) dilute sulphuric acid reacts with zinc granules. (b) dilute hydrochloric acid reacts with magnesium ribbon. (c) dilute sulphuric acid reacts with aluminium powder. (d) dilute hydrochloric acid reacts with iron filings.","a":"(a) Sulphuric acid + zinc → zinc sulphate + hydrogen: Zn + H₂SO₄ → ZnSO₄ + H₂↑. (b) Hydrochloric acid + magnesium → magnesium chloride + hydrogen: Mg + 2HCl → MgCl₂ + H₂↑. (c) Sulphuric acid + aluminium → aluminium sulphate + hydrogen: 2Al + 3H₂SO₄ → Al₂(SO₄)₃ + 3H₂↑. (d) Hydrochloric acid + iron → iron(II) chloride + hydrogen: Fe + 2HCl → FeCl₂ + H₂↑."},{"q":"Compounds such as alcohols and glucose also contain hydrogen but are not categorised as acids. Describe an Activity to prove it.","a":"Alcohols and glucose do not produce H⁺ ions in water, so their solutions do not conduct electricity and do not turn blue litmus red. Activity: take solutions of glucose, alcohol and HCl in water; test with a bulb circuit — the HCl solution conducts (bulb glows) but glucose and alcohol solutions do not."},{"q":"Why does distilled water not conduct electricity, whereas rain water does?","a":"Distilled water has no ions. Rain water dissolves CO₂ (forming carbonic acid) and other gases/salts, producing ions that conduct electricity."},{"q":"Why does dry HCl gas not show acidic behaviour in the absence of water?","a":"Acids show their character only by releasing H⁺ (H₃O⁺) ions, which needs water. Dry HCl has no H⁺ ions, so it does not turn litmus red or react as an acid."},{"q":"Five solutions A, B, C, D and E when tested with universal indicator showed pH as 4, 1, 11, 7 and 9, respectively. Which solution is (a) neutral? (b) strongly alkaline? (c) strongly acidic? (d) weakly acidic? (e) weakly alkaline? Arrange the pH in increasing order of hydrogen-ion concentration.","a":"(a) D (pH 7) (b) C (pH 11) (c) B (pH 1) (d) A (pH 4) (e) E (pH 9). Increasing order of H⁺ concentration (highest pH = lowest H⁺): C (11) \u003c E (9) \u003c D (7) \u003c A (4) \u003c B (1)."},{"q":"Equal lengths of magnesium ribbons are taken in test tubes A and B. Hydrochloric acid (HCl) is added to test tube A, while acetic acid (CH₃COOH) is added to test tube B. Amount and concentration taken for both the acids are same. In which test tube will the fizzing occur more vigorously and why?","a":"In test tube A (HCl). HCl is a strong acid and ionises almost completely, giving more H⁺ ions, so hydrogen is released faster. Acetic acid is weak and ionises only partly."},{"q":"Fresh milk has a pH of 6. How do you think the pH will change as it turns into curd? Explain your answer.","a":"The pH will fall (become more acidic). Bacteria convert lactose into lactic acid, increasing the H⁺ concentration."},{"q":"A milkman adds a very small amount of baking soda to fresh milk. (a) Why does he shift the pH of the fresh milk from 6 to slightly alkaline? (b) Why does this milk take a long time to set as curd?","a":"(a) Baking soda is basic; it neutralises the lactic acid formed and prevents the milk from souring quickly. (b) The alkaline medium slows the action of the bacteria that turn milk into curd, so curd sets slowly."},{"q":"Plaster of Paris should be stored in a moisture-proof container. Explain why?","a":"Plaster of Paris (CaSO₄·½H₂O) absorbs moisture and sets into hard gypsum (CaSO₄·2H₂O), so it would become useless if exposed to damp air."},{"q":"What is a neutralisation reaction? Give two examples.","a":"A reaction in which an acid and a base react to form a salt and water, e.g. HCl + NaOH → NaCl + H₂O; H₂SO₄ + 2KOH → K₂SO₄ + 2H₂O."},{"q":"Give two important uses of washing soda and baking soda.","a":"Washing soda: (i) softening hard water, (ii) cleaning agent in soap/glass/paper industries. Baking soda: (i) baking (it releases CO₂ and makes cakes soft and spongy), (ii) antacid and in soda-acid fire extinguishers."},{"q":"What is the pH of a neutral solution at 25 °C?","a":"7."},{"q":"Name the acid present in vinegar and in citrus fruits.","a":"Acetic acid in vinegar; citric acid in citrus fruits."},{"q":"What happens when zinc reacts with dilute hydrochloric acid? Write the equation.","a":"Zn + 2HCl → ZnCl₂ + H₂↑ — hydrogen gas is released."},{"q":"Why are metal oxides called basic oxides?","a":"They react with acids to form salt and water, e.g. CuO + 2HCl → CuCl₂ + H₂O."},{"q":"Give the chemical formula of bleaching powder and one use.","a":"CaOCl₂; used for bleaching cotton/linen and for disinfecting drinking water."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">2 of 13 chapters &middot; Science</span><span class="chapter-pos-bar" role="img" aria-label="2 of 13 chapters in Science"><i style="width:15%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="chemical-reactions-and-equations.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 1</span><span class="pager-title">Chemical Reactions and Equations</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="metals-and-non-metals.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 3</span><span class="pager-title">Metals and Non-metals</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-10/index.html">Back to Class 10 &middot; Science</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Circles — Class 10 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Circles — Class 10 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-10/index.html">Class 10</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 10 &middot; Maths &middot; Mathematics</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 10: Circles</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 22 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">A tangent touches a circle at exactly one point (the point of contact) and is perpendicular to the radius through that point. From an exterior point exactly two tangents can be drawn, and their lengths are equal. A line cutting the circle at two points is a secant.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Tangent: a line that meets the circle in exactly one point. A circle has infinitely many tangents.</li>
+        <li>Theorem 1: The tangent at any point of a circle is perpendicular to the radius through the point of contact.</li>
+        <li>Theorem 2: The lengths of tangents drawn from an external point to a circle are equal.</li>
+        <li>No tangent can be drawn through a point inside the circle; one tangent through a point on the circle; two tangents through a point outside the circle.</li>
+        <li>A circle can have at most two parallel tangents (at the ends of a diameter).</li>
+        <li>Tangents at the ends of a diameter are parallel to each other.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (22)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>How many tangents can a circle have?</summary>
+<p class="nw-a"><b>Ans:</b> Infinitely many — one at each point of the circle.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Fill in the blanks: (i) A tangent to a circle intersects it in ______ point(s). (ii) A line intersecting a circle in two points is called a ______. (iii) A circle can have ______ parallel tangents at the most. (iv) The common point of a tangent to a circle and the circle is called ______.</summary>
+<p class="nw-a"><b>Ans:</b> (i) one (ii) secant (iii) two (iv) the point of contact.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>A tangent PQ at a point P of a circle of radius 5 cm meets a line through the centre O at a point Q so that OQ = 12 cm. Length PQ is: (A) 12 cm (B) 13 cm (C) 8.5 cm (D) √119 cm.</summary>
+<p class="nw-a"><b>Ans:</b> (D) √119 cm. OP ⊥ PQ, so PQ = √(OQ² − OP²) = √(144 − 25) = √119 cm.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Draw a circle and two lines parallel to a given line such that one is a tangent and the other, a secant to the circle.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — draw a circle, draw a tangent touching it at one point, and a second line parallel to the tangent cutting the circle at two points.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>From a point Q, the length of the tangent to a circle is 24 cm and the distance of Q from the centre is 25 cm. The radius of the circle is (A) 7 cm (B) 12 cm (C) 15 cm (D) 24.5 cm</summary>
+<p class="nw-a"><b>Ans:</b> (A) 7 cm: r = √(25² − 24²) = √49 = 7 cm.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>In Fig. 10.11, if TP and TQ are the two tangents to a circle with centre O so that ∠POQ = 110°, then ∠PTQ is equal to (A) 60° (B) 70° (C) 80° (D) 90°</summary>
+<p class="nw-a"><b>Ans:</b> (B) 70°: ∠OPT = ∠OQT = 90°, so in quadrilateral OPTQ, ∠PTQ = 360° − 90° − 90° − 110° = 70°.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>If tangents PA and PB from a point P to a circle with centre O are inclined to each other at angle of 80°, then ∠POA is equal to (A) 50° (B) 60° (C) 70° (D) 80°</summary>
+<p class="nw-a"><b>Ans:</b> (A) 50°: ∠APB = 80° → ∠AOB = 100°; OP bisects ∠AOB, so ∠POA = 50°.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Prove that the tangents drawn at the ends of a diameter of a circle are parallel.</summary>
+<p class="nw-a"><b>Ans:</b> Let AB be a diameter and the tangents at A and B be l and m. OA ⊥ l and OB ⊥ m. Since OA and OB are the same line (the diameter), l and m are both perpendicular to AB, hence parallel.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Prove that the perpendicular at the point of contact to the tangent to a circle passes through the centre.</summary>
+<p class="nw-a"><b>Ans:</b> The tangent at P is perpendicular to the radius OP. The perpendicular to the tangent at P is therefore the line OP itself, which passes through the centre O.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>The length of a tangent from a point A at distance 5 cm from the centre of the circle is 4 cm. Find the radius of the circle.</summary>
+<p class="nw-a"><b>Ans:</b> r = √(5² − 4²) = 3 cm.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Two concentric circles are of radii 5 cm and 3 cm. Find the length of the chord of the larger circle which touches the smaller circle.</summary>
+<p class="nw-a"><b>Ans:</b> The chord is a tangent to the smaller circle, so the radius of the smaller circle is perpendicular to it and bisects it. Half-chord = √(5² − 3²) = 4 cm, so the chord is 8 cm.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>A quadrilateral ABCD is drawn to circumscribe a circle (see Fig. 10.12). Prove that AB + CD = AD + BC.</summary>
+<p class="nw-a"><b>Ans:</b> Tangents from an exterior point are equal. Let the points of contact on AB, BC, CD, DA be P, Q, R, S. Then AP = AS, BP = BQ, CR = CQ, DR = DS. Adding: AB + CD = (AP + BP) + (CR + DR) = (AS + BQ) + (CQ + DS) = AD + BC.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>In Fig. 10.13, XY and X′Y′ are two parallel tangents to a circle with centre O and another tangent AB with point of contact C intersecting XY at A and X′Y′ at B. Prove that ∠AOB = 90°.</summary>
+<p class="nw-a"><b>Ans:</b> OA bisects ∠XOC and OB bisects ∠COY′ (tangents from A and B). ∠XOC + ∠COY′ = 180° (straight line), so ∠AOC + ∠COB = 90°, i.e. ∠AOB = 90°.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Prove that the angle between the two tangents drawn from an external point to a circle is supplementary to the angle subtended by the line-segment joining the points of contact at the centre.</summary>
+<p class="nw-a"><b>Ans:</b> In quadrilateral OPTQ (O centre, P and Q points of contact), ∠OPT = ∠OQT = 90°, so ∠PTQ + ∠POQ = 180°.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Prove that the parallelogram circumscribing a circle is a rhombus.</summary>
+<p class="nw-a"><b>Ans:</b> For a circumscribed quadrilateral, AB + CD = AD + BC. In a parallelogram AB = CD and AD = BC, so 2AB = 2AD → AB = AD. All sides equal → rhombus.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>A triangle ABC is drawn to circumscribe a circle of radius 4 cm such that the segments BD and DC into which BC is divided by the point of contact D are of lengths 8 cm and 6 cm respectively (see Fig. 10.14). Find the sides AB and AC.</summary>
+<p class="nw-a"><b>Ans:</b> Let the contact points on AB and AC be F and E: AF = AE = x, BF = BD = 8, CE = CD = 6. So AB = x + 8, AC = x + 6, BC = 14. Area of ΔABC = r × s = 4 × (x + 14). Also by Heron, area² = (x + 14)(x + 14 − 14)(x + 14 − (x+8))(x + 14 − (x+6)) = (x+14)(x)(6)(8) = 48x(x+14). So 16(x+14)² = 48x(x+14) → x + 14 = 3x → x = 7. Hence AB = 15 cm, AC = 13 cm.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Prove that opposite sides of a quadrilateral circumscribing a circle subtend supplementary angles at the centre of the circle.</summary>
+<p class="nw-a"><b>Ans:</b> Join the centre O to the four vertices and to the points of contact. The two triangles formed at each vertex are congruent (tangents from one point), so the angles at O on either side of each vertex-line are equal. The four pairs sum to 360°, so the angles subtended by opposite sides sum to 180°.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>The radius of a circle is 6 cm. Find the length of the tangent from a point 10 cm from the centre.</summary>
+<p class="nw-a"><b>Ans:</b> √(100 − 36) = 8 cm.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Two tangents from a point P are 12 cm long. If OP = 13 cm, find the radius.</summary>
+<p class="nw-a"><b>Ans:</b> r = √(169 − 144) = 5 cm.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>What is the angle between the tangent at a point and the radius through that point?</summary>
+<p class="nw-a"><b>Ans:</b> 90°.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Can a tangent be drawn to a circle from a point inside it?</summary>
+<p class="nw-a"><b>Ans:</b> No — every line through an interior point cuts the circle at two points.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Two circles of radii 4 cm and 3 cm are concentric. Find the length of the chord of the larger circle tangent to the smaller.</summary>
+<p class="nw-a"><b>Ans:</b> 2 × √(16 − 9) = 2√7 cm.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="10|Maths|Mathematics|10" data-title="Circles">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"How many tangents can a circle have?","a":"Infinitely many — one at each point of the circle."},{"q":"Fill in the blanks: (i) A tangent to a circle intersects it in ______ point(s). (ii) A line intersecting a circle in two points is called a ______. (iii) A circle can have ______ parallel tangents at the most. (iv) The common point of a tangent to a circle and the circle is called ______.","a":"(i) one (ii) secant (iii) two (iv) the point of contact."},{"q":"A tangent PQ at a point P of a circle of radius 5 cm meets a line through the centre O at a point Q so that OQ = 12 cm. Length PQ is: (A) 12 cm (B) 13 cm (C) 8.5 cm (D) √119 cm.","a":"(D) √119 cm. OP ⊥ PQ, so PQ = √(OQ² − OP²) = √(144 − 25) = √119 cm."},{"q":"Draw a circle and two lines parallel to a given line such that one is a tangent and the other, a secant to the circle.","a":"Do in your textbook — draw a circle, draw a tangent touching it at one point, and a second line parallel to the tangent cutting the circle at two points."},{"q":"From a point Q, the length of the tangent to a circle is 24 cm and the distance of Q from the centre is 25 cm. The radius of the circle is (A) 7 cm (B) 12 cm (C) 15 cm (D) 24.5 cm","a":"(A) 7 cm: r = √(25² − 24²) = √49 = 7 cm."},{"q":"In Fig. 10.11, if TP and TQ are the two tangents to a circle with centre O so that ∠POQ = 110°, then ∠PTQ is equal to (A) 60° (B) 70° (C) 80° (D) 90°","a":"(B) 70°: ∠OPT = ∠OQT = 90°, so in quadrilateral OPTQ, ∠PTQ = 360° − 90° − 90° − 110° = 70°."},{"q":"If tangents PA and PB from a point P to a circle with centre O are inclined to each other at angle of 80°, then ∠POA is equal to (A) 50° (B) 60° (C) 70° (D) 80°","a":"(A) 50°: ∠APB = 80° → ∠AOB = 100°; OP bisects ∠AOB, so ∠POA = 50°."},{"q":"Prove that the tangents drawn at the ends of a diameter of a circle are parallel.","a":"Let AB be a diameter and the tangents at A and B be l and m. OA ⊥ l and OB ⊥ m. Since OA and OB are the same line (the diameter), l and m are both perpendicular to AB, hence parallel."},{"q":"Prove that the perpendicular at the point of contact to the tangent to a circle passes through the centre.","a":"The tangent at P is perpendicular to the radius OP. The perpendicular to the tangent at P is therefore the line OP itself, which passes through the centre O."},{"q":"The length of a tangent from a point A at distance 5 cm from the centre of the circle is 4 cm. Find the radius of the circle.","a":"r = √(5² − 4²) = 3 cm."},{"q":"Two concentric circles are of radii 5 cm and 3 cm. Find the length of the chord of the larger circle which touches the smaller circle.","a":"The chord is a tangent to the smaller circle, so the radius of the smaller circle is perpendicular to it and bisects it. Half-chord = √(5² − 3²) = 4 cm, so the chord is 8 cm."},{"q":"A quadrilateral ABCD is drawn to circumscribe a circle (see Fig. 10.12). Prove that AB + CD = AD + BC.","a":"Tangents from an exterior point are equal. Let the points of contact on AB, BC, CD, DA be P, Q, R, S. Then AP = AS, BP = BQ, CR = CQ, DR = DS. Adding: AB + CD = (AP + BP) + (CR + DR) = (AS + BQ) + (CQ + DS) = AD + BC."},{"q":"In Fig. 10.13, XY and X′Y′ are two parallel tangents to a circle with centre O and another tangent AB with point of contact C intersecting XY at A and X′Y′ at B. Prove that ∠AOB = 90°.","a":"OA bisects ∠XOC and OB bisects ∠COY′ (tangents from A and B). ∠XOC + ∠COY′ = 180° (straight line), so ∠AOC + ∠COB = 90°, i.e. ∠AOB = 90°."},{"q":"Prove that the angle between the two tangents drawn from an external point to a circle is supplementary to the angle subtended by the line-segment joining the points of contact at the centre.","a":"In quadrilateral OPTQ (O centre, P and Q points of contact), ∠OPT = ∠OQT = 90°, so ∠PTQ + ∠POQ = 180°."},{"q":"Prove that the parallelogram circumscribing a circle is a rhombus.","a":"For a circumscribed quadrilateral, AB + CD = AD + BC. In a parallelogram AB = CD and AD = BC, so 2AB = 2AD → AB = AD. All sides equal → rhombus."},{"q":"A triangle ABC is drawn to circumscribe a circle of radius 4 cm such that the segments BD and DC into which BC is divided by the point of contact D are of lengths 8 cm and 6 cm respectively (see Fig. 10.14). Find the sides AB and AC.","a":"Let the contact points on AB and AC be F and E: AF = AE = x, BF = BD = 8, CE = CD = 6. So AB = x + 8, AC = x + 6, BC = 14. Area of ΔABC = r × s = 4 × (x + 14). Also by Heron, area² = (x + 14)(x + 14 − 14)(x + 14 − (x+8))(x + 14 − (x+6)) = (x+14)(x)(6)(8) = 48x(x+14). So 16(x+14)² = 48x(x+14) → x + 14 = 3x → x = 7. Hence AB = 15 cm, AC = 13 cm."},{"q":"Prove that opposite sides of a quadrilateral circumscribing a circle subtend supplementary angles at the centre of the circle.","a":"Join the centre O to the four vertices and to the points of contact. The two triangles formed at each vertex are congruent (tangents from one point), so the angles at O on either side of each vertex-line are equal. The four pairs sum to 360°, so the angles subtended by opposite sides sum to 180°."},{"q":"The radius of a circle is 6 cm. Find the length of the tangent from a point 10 cm from the centre.","a":"√(100 − 36) = 8 cm."},{"q":"Two tangents from a point P are 12 cm long. If OP = 13 cm, find the radius.","a":"r = √(169 − 144) = 5 cm."},{"q":"What is the angle between the tangent at a point and the radius through that point?","a":"90°."},{"q":"Can a tangent be drawn to a circle from a point inside it?","a":"No — every line through an interior point cuts the circle at two points."},{"q":"Two circles of radii 4 cm and 3 cm are concentric. Find the length of the chord of the larger circle tangent to the smaller.","a":"2 × √(16 − 9) = 2√7 cm."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">10 of 14 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="10 of 14 chapters in Maths"><i style="width:71%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="some-applications-of-trigonometry.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 9</span><span class="pager-title">Some Applications of Trigonometry</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="areas-related-to-circles.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 11</span><span class="pager-title">Areas Related to Circles</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-10/index.html">Back to Class 10 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

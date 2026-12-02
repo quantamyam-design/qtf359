@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Timed mock test — Navodaya style. 10 questions, 15 minutes. QTF359.">
+<link rel="icon" href="data:,">
+<title>Timed mock test — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to mock test</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../notes/index.html">Notes</a><a href="../vocab/index.html">Vocabulary</a><a href="../navodaya/index.html">Navodaya Prep</a><a href="../mocks/index.html" aria-current="page">Mock Test</a><a href="../mistakes/index.html">My Mistakes</a><a href="../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../notes/index.html">Notes</a>
+    <a href="../vocab/index.html">Vocabulary</a>
+    <a href="../navodaya/index.html">Navodaya Prep</a>
+    <a href="../mocks/index.html">Mock Test</a>
+    <a href="../mistakes/index.html">My Mistakes</a>
+    <a href="../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="mockH" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a><span aria-hidden="true">/</span>
+    <span>Mock Test</span>
+  </nav>
+
+  <div class="section-head"><div><h1 class="nw-hand" id="mockH" style="margin:0">Timed mock test: Navodaya style</h1><p>Ten mixed questions from Maths, Mental Ability, EVS and Language, set like the real JNVST Class 6 paper. You get 15 minutes. Answer one question at a time, jump between questions with the numbers, and review every answer, with the reason, when you finish.</p></div></div>
+
+  <div class="quizbox" id="mockBox" style="margin-top:0">
+    <div id="mockIntro">
+      <p class="quiz-intro">Best score so far: <b id="mockBest">No test taken yet</b>. 10 questions, 15 minutes, 7 or more to pass. Your best score is saved on this device.</p>
+      <div class="quiz-actions">
+        <button type="button" class="btn btn-amber" id="mockStart">Start the 15-minute test</button>
+      </div>
+    </div>
+    <div id="mockRun" style="display:none">
+      <div class="mock-top hf-stage"><span class="mock-count num" id="mockCount">Question 1 of 10</span><span class="mock-timer num" id="mockTimer" role="timer">15:00 left</span></div>
+      <div class="mock-bar hf-stage" aria-hidden="true"><span id="mockBarFill"></span></div>
+      <div class="mock-dots hf-stage" id="mockDots" role="group" aria-label="Jump to a question"></div>
+      <div id="mockQ" class="hf-stage"></div>
+      <div class="quiz-actions">
+        <button type="button" class="btn btn-outline" id="mockPrev">&larr; Previous</button>
+        <button type="button" class="btn btn-outline" id="mockNext">Next &rarr;</button>
+      </div>
+      <div class="quiz-actions" style="margin-top:10px">
+        <button type="button" class="btn btn-amber" id="mockSubmit">Finish and see my score</button>
+      </div>
+      <p class="quiz-intro" style="margin-top:12px">The test ends on its own when the 15 minutes run out. Unanswered questions count as wrong.</p>
+    </div>
+    <div id="mockResult" style="display:none">
+      <div class="score" id="mockScore" role="status" aria-live="polite"></div>
+      <div id="mockReview" class="hf-stage"></div>
+      <div class="quiz-actions">
+        <button type="button" class="btn btn-amber" id="mockAgain">Take a fresh test</button>
+        <a class="btn btn-outline" href="../mistakes/index.html">Revise my mistakes</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../index.html">Home</a>
+    <a href="../notes/index.html">Notes</a>
+    <a href="../vocab/index.html">Vocabulary</a>
+    <a href="../navodaya/index.html">Navodaya Prep</a>
+    <a href="../mocks/index.html">Mock Test</a>
+    <a href="../mistakes/index.html">My Mistakes</a>
+    <a href="../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../js/data/mocks.js"></script>
+<script src="../js/common.js"></script>
+<script>
+/* Timed mock test — ported from the v1 single-file script (MOCK_TIME 900s,
+   showMockBest / renderMockQ / renderMockDotsOnly / finishMock).
+   Best score: localStorage qtf359_mock_best. Wrong answers are saved to
+   qtf359_mistakes (deduped by key "m:" + question text) for the mistakes page. */
+(function () {
+  "use strict";
+  var $ = QTF359.$;
+  var esc = QTF359.esc;
+  var shuffledCopy = QTF359.shuffle;
+  var reduceMotion = window.QTF359 ? window.QTF359.reduceMotion : false;
+
+  var MOCK_TIME = 900; /* 15 minutes, same as v1 */
+  var loadMistakes = QTF359.mistakes.load;
+  var saveMistakes = QTF359.mistakes.save;
+  var mistakeKey = QTF359.mistakes.key;
+  var addMistake = QTF359.mistakes.add;
+
+  var mockSet = [], mockAns = [], mockIdx = 0, mockLeft = MOCK_TIME, mockTimer = null;
+  function mockBest() {
+    try { var v = parseInt(localStorage.getItem("qtf359_mock_best") || "-1", 10); return isNaN(v) ? -1 : v; }
+    catch (e) { return -1; }
+  }
+  function showMockBest() {
+    var b = mockBest();
+    $("mockBest").textContent = b < 0 ? "No test taken yet" : b + " out of 10";
+  }
+  function fmtTime(s) {
+    var m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+  }
+  function startMock() {
+    mockSet = shuffledCopy(MOCK_QS);
+    mockAns = [];
+    for (var i = 0; i < mockSet.length; i++) mockAns.push(-1);
+    mockIdx = 0; mockLeft = MOCK_TIME;
+    $("mockIntro").style.display = "none";
+    $("mockResult").style.display = "none";
+    $("mockRun").style.display = "";
+    renderMockQ();
+    startMockTimer();
+    $("mockBox").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  }
+  function startMockTimer() {
+    if (mockTimer) clearInterval(mockTimer);
+    tickMockTimer();
+    mockTimer = setInterval(function () {
+      mockLeft--;
+      if (mockLeft <= 0) { mockLeft = 0; tickMockTimer(); finishMock(true); }
+      else { tickMockTimer(); }
+    }, 1000);
+  }
+  function tickMockTimer() {
+    var t = $("mockTimer");
+    t.textContent = fmtTime(mockLeft) + " left";
+    t.classList.toggle("low", mockLeft <= 120);
+    $("mockBarFill").style.width = (mockLeft / MOCK_TIME * 100) + "%";
+  }
+  function renderMockQ() {
+    var q = mockSet[mockIdx];
+    $("mockCount").textContent = "Question " + (mockIdx + 1) + " of " + mockSet.length + ", " + q.s;
+    var dots = "";
+    for (var i = 0; i < mockSet.length; i++) {
+      dots += '<button type="button" class="mock-dot' + (i === mockIdx ? " current" : "") + (mockAns[i] >= 0 ? " done" : "") + '" data-mockdot="' + i + '" aria-label="Question ' + (i + 1) + (mockAns[i] >= 0 ? ", answered" : "") + '">' + (i + 1) + "</button>";
+    }
+    $("mockDots").innerHTML = dots;
+    var ds = $("mockDots").querySelectorAll("[data-mockdot]");
+    for (var d = 0; d < ds.length; d++) {
+      ds[d].addEventListener("click", function () { mockIdx = parseInt(this.getAttribute("data-mockdot"), 10); renderMockQ(); });
+    }
+    var html = '<fieldset class="q"><legend>' + (mockIdx + 1) + ". " + esc(q.q) + "</legend>";
+    q.opts.forEach(function (opt, oi) {
+      html += '<label><input type="radio" name="mq" value="' + oi + '"' + (mockAns[mockIdx] === oi ? " checked" : "") + ">" + esc(opt) + "</label>";
+    });
+    html += "</fieldset>";
+    $("mockQ").innerHTML = html;
+    /* Run 29: re-stage the question card on every question change --
+       remove .in, force one reflow, re-add .in so the 450ms rise
+       replays deterministically for the new question. */
+    var mq = $("mockQ");
+    mq.classList.remove("in"); void mq.offsetWidth; mq.classList.add("in");
+    var radios = $("mockQ").querySelectorAll('input[name="mq"]');
+    for (var r = 0; r < radios.length; r++) {
+      radios[r].addEventListener("change", function () { mockAns[mockIdx] = parseInt(this.value, 10); renderMockDotsOnly(); });
+    }
+    $("mockPrev").disabled = mockIdx === 0;
+    $("mockNext").disabled = mockIdx === mockSet.length - 1;
+  }
+  function renderMockDotsOnly() {
+    var ds = $("mockDots").querySelectorAll("[data-mockdot]");
+    for (var i = 0; i < ds.length; i++) { ds[i].classList.toggle("done", mockAns[i] >= 0); }
+  }
+  function finishMock(timeUp) {
+    if (mockTimer) { clearInterval(mockTimer); mockTimer = null; }
+    var correct = 0, bySub = {}, newMockMistakes = 0;
+    mockSet.forEach(function (q, i) {
+      var ok = mockAns[i] === q.a;
+      if (ok) correct++;
+      else if (addMistake({ type: "mock", s: q.s, q: q.q, opts: q.opts.slice(), a: q.a, why: q.why })) newMockMistakes++;
+      if (!bySub[q.s]) bySub[q.s] = { c: 0, n: 0 };
+      bySub[q.s].n++;
+      if (ok) bySub[q.s].c++;
+    });
+    var best = mockBest();
+    if (correct > best) { try { localStorage.setItem("qtf359_mock_best", String(correct)); } catch (e) {} }
+    $("mockRun").style.display = "none";
+    $("mockResult").style.display = "";
+    var s = $("mockScore");
+    s.textContent = (timeUp ? "Time is up. " : "") + "You scored " + correct + " out of " + mockSet.length + (correct >= 7 ? ". Well done, that is a pass." : ". Keep practising and try again.");
+    s.className = "score " + (correct >= 7 ? "good" : "low");
+    var subHtml = '<p class="mock-subs">By subject: ' + Object.keys(bySub).map(function (k) { return esc(k) + " " + bySub[k].c + "/" + bySub[k].n; }).join(", ") + "</p>";
+    var rev = "";
+    mockSet.forEach(function (q, i) {
+      var ok = mockAns[i] === q.a;
+      rev += '<div class="review-item ' + (ok ? "good" : "low") + '"><span class="review-verdict">' + (ok ? "Correct" : "Review this") + '</span><b>' + (i + 1) + ". " + esc(q.q) + "</b><span>Your answer: " + (mockAns[i] < 0 ? "Not answered" : esc(q.opts[mockAns[i]])) + "</span><span>Correct answer: " + esc(q.opts[q.a]) + '</span><span class="review-why">' + esc(q.why) + "</span></div>";
+    });
+    $("mockReview").innerHTML = subHtml + rev;
+    if (newMockMistakes > 0) {
+      $("mockReview").innerHTML += '<p class="mock-subs">' + newMockMistakes + (newMockMistakes === 1 ? " question" : " questions") + ' saved in <a href="../mistakes/index.html">Revise your mistakes</a>. Practise them when you are ready.</p>';
+    }
+    showMockBest();
+    $("mockScore").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+  }
+  $("mockStart").addEventListener("click", startMock);
+  $("mockPrev").addEventListener("click", function () { if (mockIdx > 0) { mockIdx--; renderMockQ(); } });
+  $("mockNext").addEventListener("click", function () { if (mockIdx < mockSet.length - 1) { mockIdx++; renderMockQ(); } });
+  $("mockSubmit").addEventListener("click", function () { finishMock(false); });
+  $("mockAgain").addEventListener("click", function () {
+    $("mockResult").style.display = "none";
+    $("mockIntro").style.display = "";
+    showMockBest();
+  });
+  showMockBest();
+})();
+</script>
+</body>
+</html>

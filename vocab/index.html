@@ -1,0 +1,600 @@
+<!doctype html>
+<!--
+  QTF359 v2 — Vocabulary page (PLAN.md §5, §6)
+  Ported faithfully from the v1 vocab section in source-snapshot.html
+  (read-only — never edited). Data: js/data/vocab.js — VOCAB_BANK is
+  ALREADY in runtime order (seed-first, then alphabetical, then newer
+  words); this page must NOT re-run any reorder. Use VOCAB_BANK as loaded.
+  Entry shape (7 fields): [word, part of speech, English meaning,
+  English example, synonym, Hindi meaning, Hindi example].
+  Unlock: vocabDayInfo() — start 30 Nov 2026, day 0 = 100 words, +22/day.
+  Search scoring 0–6 (exact → starts-with → contains → Hindi → English →
+  synonym → example), max 240 rows. "Mark learned" persists in
+  localStorage key qtf359_vocab_learned. Quiz: 5 random unlocked words,
+  pick the Hindi meaning. Flashcards: 20 cards (learned words, else
+  today's newest words). Wrong quiz answers are saved to
+  qtf359_mistakes (key v:<word>) for the My Mistakes page.
+  Vocab CSS lives in the <style> block below (ported from v1) so this
+  page does not touch the shared css/style.css while other Phase 2
+  agents work on it; it can be merged into style.css later.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Navodaya vocabulary — English to Hindi word list for QTF359. Search in English or Hindi, test yourself, revise with flashcards.">
+<link rel="icon" href="data:,">
+<title>Navodaya vocabulary: English to Hindi — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+/* Vocab page styles — ported from the v1 single-file <style> (vocab section).
+   Tokens come from the shared stylesheet; nothing here overrides them. */
+.vocab-meta{display:flex;gap:12px 24px;flex-wrap:wrap;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:16px 4px;margin-bottom:20px;font-size:14.5px}
+.vocab-meta b{font-family:var(--serif);font-size:19px;color:var(--ink)}
+.vocab-meta span{color:var(--muted);font-weight:700;display:flex;flex-direction:column;line-height:1.35}
+.vocab-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.vocab-search{flex:1;min-width:220px;max-width:740px;display:flex;align-items:center;gap:12px;background:var(--surface);border:1.5px solid var(--line-strong);border-radius:12px;padding:4px 8px 4px 16px}
+.vocab-search .s-icon{display:grid;place-items:center;color:var(--muted);flex-shrink:0}
+.vocab-search .s-icon svg{width:20px;height:20px}
+.vocab-search input{flex:1;border:0;outline:0;background:transparent;min-height:50px;font-size:16px;min-width:0;color:var(--ink)}
+.vocab-search input:focus-visible{outline:2px solid var(--accent-deep);outline-offset:2px;border-radius:4px}
+.vocab-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft)}
+.letter-row{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:20px}
+.letter-btn{border:1px solid var(--line-strong);background:var(--surface);color:var(--muted);min-width:44px;height:44px;padding:0 8px;border-radius:6px;font-weight:700;font-size:13.5px;cursor:pointer;transition:background-color .12s var(--ease),color .12s var(--ease)}
+.letter-btn:hover{border-color:var(--accent-deep);color:var(--accent-deep)}
+.letter-btn.active{background:var(--ink);border-color:var(--ink);color:var(--board-text)}
+.word-list{border-top:2px solid var(--ink);padding-top:12px}
+.word-row{display:flex;gap:16px;align-items:flex-start;padding:20px 4px;border-top:1px solid var(--line-strong);margin-bottom:0}
+.word-main{flex:1;min-width:0}
+.word-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.word-top h3{font-size:19px;font-weight:600;text-transform:capitalize}
+.pos, .new-tag {font-size:12px;font-weight:700;color:var(--accent-deep);text-transform:uppercase;letter-spacing:.06em}
+.new-tag::before{content:"\00b7 "}
+.w-meaning-hi{margin:8px 0 0;font-size:19px;font-weight:700;color:var(--accent-deep)}
+.w-meaning{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.w-example-hi{margin:4px 0 0;font-size:15px;color:var(--ink)}
+.w-example{margin:3px 0 0;font-size:14.5px;color:var(--muted);font-style:italic}
+.w-syn{margin:3px 0 0;font-size:13.5px;color:var(--muted)}
+.w-syn b{color:var(--accent-deep)}
+.learn-btn{flex-shrink:0;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font-weight:700;font-size:13.5px;padding:9px 16px;min-height:44px;border-radius:6px;cursor:pointer;transition:background-color .12s var(--ease),border-color .12s var(--ease),color .12s var(--ease)}
+.learn-btn:hover{border-color:var(--green);color:var(--green)}
+.learn-btn.on{background:var(--success);border-color:var(--success);color:var(--on-fill)}
+.word-row.learned{background:var(--green-soft)}
+.word-row mark{background:var(--mark);color:inherit;padding:0 1px;border-radius:2px}
+.vocab-note{color:var(--muted);font-size:13.5px;margin-top:12px}
+/* Run 26 (scrapling) — Word of the day, live: a ruled-notebook card fed by
+   the Free Dictionary API, with an honest fallback to the local word bank.
+   No new fonts; tokens only. */
+.wotd{background:var(--soft);border:1.5px solid var(--line-strong);border-top:2px solid var(--ink);border-radius:12px;padding:20px 24px 16px;margin-bottom:20px}
+.wotd h2{font-family:var(--hand);font-size:32px;font-weight:700;color:var(--accent-deep);line-height:1.1;margin:0}
+.wotd-date{color:var(--muted);font-size:13.5px;font-weight:700;margin:2px 0 0}
+.wotd-word{font-family:var(--serif);font-size:28px;font-weight:700;color:var(--ink);text-transform:capitalize;margin:12px 0 0;line-height:1.2}
+.wotd-phon{color:var(--muted);font-size:15px;margin:2px 0 0}
+.wotd-pos{font-size:12px;font-weight:700;color:var(--accent-deep);text-transform:uppercase;letter-spacing:.06em;margin:8px 0 0}
+.wotd-defs{margin:8px 0 0;padding-left:24px;color:var(--ink);font-size:15px;line-height:1.6}
+.wotd-defs li{margin-bottom:8px}
+.wotd-ex{display:block;color:var(--muted);font-style:italic;font-size:14px}
+.wotd-listen{display:inline-block;min-height:44px;line-height:2.75;font-weight:700;color:var(--accent-deep)}
+.wotd-links{margin:8px 0 0}
+.wotd-links a{font-weight:700;color:var(--accent-deep)}
+.wotd-src{color:var(--muted);font-size:13px;margin:12px 0 0;border-top:1px solid var(--line);padding-top:12px}
+.wotd-fail{color:var(--muted);font-size:15px;margin:12px 0 0}
+@media(max-width:760px){.wotd{padding:20px 16px 16px}.wotd h2{font-size:28px}.wotd-word{font-size:24px}}
+.search-fields{font-size:13px;color:var(--muted);margin:12px 0 0}
+.active-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}
+.active-filters:empty{display:none}
+.f-chip{display:inline-flex;align-items:center;gap:8px;background:var(--grey-surface);border:1px solid var(--line);border-radius:999px;padding:0 2px 0 12px;font-size:13px;min-height:44px}
+.f-chip button{border:0;background:none;cursor:pointer;font-size:16px;line-height:1;padding:0;color:var(--muted);min-height:44px;min-width:44px}
+.clear-filters{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:44px}
+.quizbox{border-top:2px solid var(--ink);padding:24px 2px 0;margin-top:24px}
+.quizbox h2,.quizbox h4{margin-bottom:8px;font-size:18px;font-weight:600;display:flex;align-items:center;gap:8px}
+.quizbox .quiz-intro{color:var(--muted);font-size:14px;margin:0 0 16px}
+.q{border:0;padding:0;margin:0 0 20px;min-width:0}
+.q legend{font-weight:700;color:var(--ink);margin:0 0 12px;padding:0;font-size:15.5px;line-height:1.45}
+.q label{display:flex;gap:12px;align-items:center;padding:11px 12px;border:1.5px solid var(--line);border-radius:6px;margin-bottom:7px;cursor:pointer;font-size:14.5px;min-height:44px;transition:border-color .12s var(--ease),background-color .12s var(--ease)}
+.q label:hover{border-color:var(--line-strong);background:var(--soft)}
+.q label:has(input:checked){border-color:var(--accent-deep);background:var(--soft)}
+.q label:has(input:focus-visible){outline:2px solid var(--accent-deep);outline-offset:2px}
+.q input{accent-color:var(--accent);width:18px;height:18px;flex-shrink:0}
+.score{margin-top:16px;padding:16px;border-radius:6px;font-weight:700;display:none;font-size:15px}
+.score.good{display:block;background:var(--green-soft);color:var(--green)}
+.score.low{display:block;background:var(--soft);color:var(--accent-deep)}
+.quiz-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+.quiz-actions .btn{flex:1 1 auto}
+.vq-fb{margin:8px 0 0;font-size:14px;font-weight:700}
+.vq-fb.good{color:var(--green)}
+.vq-fb.low{color:var(--accent-deep)}
+.flash-deck-note{color:var(--muted);font-size:14px;margin:0 0 16px}
+.flashcard{display:block;width:100%;min-height:230px;background:var(--surface);border:1.5px solid var(--line-strong);border-radius:16px;padding:32px 24px;cursor:pointer;text-align:center;transition:border-color .12s var(--ease),background-color .12s var(--ease)}
+.flashcard:hover{border-color:var(--accent-deep);background:var(--soft)}
+.flash-kicker{display:block;font-size:13px;font-weight:700;color:var(--accent-deep);margin-bottom:12px}
+.flash-word{display:block;font-family:var(--serif);font-size:34px;font-weight:700;color:var(--ink);line-height:1.2}
+.flash-word.flash-hi{font-size:38px}
+.flash-pos{display:block;color:var(--muted);font-size:14px;margin-top:8px}
+.flash-hint{display:block;color:var(--muted);font-size:15px;margin-top:12px}
+.flash-en{display:block;color:var(--muted);font-size:14px;margin-top:8px}
+.flash-count{text-align:center;color:var(--muted);font-size:14px;font-weight:700;margin:12px 0 16px}
+@media(max-width:760px){
+  .vocab-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}
+  .vocab-search{flex:1 1 100%;min-width:0}
+  .vocab-controls .btn{flex:1}
+  .word-row{flex-direction:column;gap:12px}
+  .learn-btn{align-self:stretch;min-height:44px}
+  .letter-btn{min-width:44px;height:44px;font-size:14px}
+  .vocab-search input{min-height:50px}
+}
+</style>
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to vocabulary</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../notes/index.html">Notes</a><a href="../vocab/index.html" aria-current="page">Vocabulary</a><a href="../navodaya/index.html">Navodaya Prep</a><a href="../mocks/index.html">Mock Test</a><a href="../mistakes/index.html">My Mistakes</a><a href="../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../notes/index.html">Notes</a>
+    <a href="../vocab/index.html">Vocabulary</a>
+    <a href="../navodaya/index.html">Navodaya Prep</a>
+    <a href="../mocks/index.html">Mock Test</a>
+    <a href="../mistakes/index.html">My Mistakes</a>
+    <a href="../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section id="vocab" aria-labelledby="vocabH" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a><span aria-hidden="true">/</span>
+    <span>Vocabulary</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner">Navodaya Vocabulary &middot; English to Hindi &middot; Class 4 to 5</div>
+    <div class="nw-head">
+      <h1 class="nw-hand" id="vocabH" style="margin:0">Navodaya vocabulary: English to Hindi</h1>
+      <p>Words from Navodaya and Class 5 textbooks that often feel new, like <b>contaminated</b> and <b>recycle</b>, explained in Hindi, with a Hindi example sentence. The English meaning, example and synonym sit underneath. New words are added every day.</p>
+    </div>
+    <div class="chapter-body">
+
+      <!-- Thumb-first #15 (continued): the stats strip is status, not
+           interaction — it sat between the intro and the search and pushed
+           the search input to the very fold edge (y≈813 at 390px, only its
+           top sliver visible). It moves down with the Word of the Day, so
+           the search lands fully visible in the first viewport. -->
+      <!-- Thumb-first #15: the search is this page's primary action — it was
+           below the fold (y≈1200 at 390px) behind the stats + Word of the
+           Day. The WOTD section moves below the search + word list so the
+           search lands in the first viewport's lower band; WOTD itself is
+           unchanged, just demoted. -->
+      <div class="vocab-controls">
+        <div class="vocab-search">
+          <label class="sr-only" for="vocabSearch">Search words</label>
+          <span class="s-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
+          <input id="vocabSearch" name="vocabSearch" type="search" aria-describedby="vocabSearchHint" placeholder="Search in English or Hindi: try water, पानी, clean, grow…" autocomplete="off">
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="vocabLearnedToggle" aria-pressed="false">Show learned only</button>
+      </div>
+      <p class="search-fields" id="vocabSearchHint">Search looks in the English word, the Hindi meaning, the English meaning, the synonym and the examples. Exact word matches come first.</p>
+      <div class="letter-row" id="letterRow" role="group" aria-label="Filter words by first letter"></div>
+      <div class="active-filters" id="activeFilters" aria-live="polite"></div>
+      <div class="word-list" id="wordList"></div>
+      <p class="result-count num" id="vocabCount" role="status" aria-live="polite"></p>
+      <p class="vocab-note">Words you mark as learned are saved on this device (in your browser), so they stay ticked when you come back. The word list itself grows by 22 new words every day from a large built-in word bank.</p>
+
+      <div class="vocab-meta" aria-label="Vocabulary status">
+        <span>Today<b class="num" id="vocabDate">—</b></span>
+        <span>Words available<b class="num" id="vocabTotal">0</b></span>
+        <span>Added today<b class="num" id="vocabNew">0</b></span>
+        <span>Words you learned<b class="num" id="vocabLearned">0</b></span>
+        <span>Whole word bank<b class="num" id="vocabBank">0</b></span>
+      </div>
+
+      <section class="wotd hf-stage" id="wotd" aria-labelledby="wotdH">
+        <h2 id="wotdH">Word of the day</h2>
+        <p class="wotd-date" id="wotdDate"></p>
+        <div id="wotdBody"><div class="ui-skeleton" style="height:28px;width:60%" aria-hidden="true"></div><div class="ui-skeleton" style="height:16px;width:90%;margin-top:10px" aria-hidden="true"></div><p class="sr-only">Fetching today&rsquo;s word from the dictionary&hellip;</p></div>
+      </section>
+
+      <div class="quizbox" id="vocabQuizBox">
+        <h2>Test yourself: 5 words</h2>
+        <p class="quiz-intro">Pick the right Hindi meaning for each English word. Every test draws a fresh set of 5 words from the words available today, so it changes as the list grows. This test doesn’t earn XP. It shows what you know, and words you miss are saved under Revise your mistakes.</p>
+        <div id="vocabQuiz"></div>
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-amber" id="vocabQuizStart">Start a 5-word test</button>
+          <button type="button" class="btn btn-amber" id="vocabQuizCheck" style="display:none">Check my answers</button>
+          <button type="button" class="btn btn-outline" id="vocabQuizNew" style="display:none">Try 5 new words</button>
+        </div>
+        <div class="score" id="vocabQuizScore" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="quizbox hf-stage" id="flashBox">
+        <h2>Revise with flashcards</h2>
+        <p class="quiz-intro">Tap a card to flip it and see the Hindi meaning. The deck is built from the words you have marked learned. Until you mark any, it uses today’s newest words.</p>
+        <p class="flash-deck-note" id="flashDeckNote" role="status" aria-live="polite"></p>
+        <button type="button" class="flashcard" id="flashCard" aria-label="Flashcard, tap to flip"></button>
+        <p class="flash-count num" id="flashCount" role="status" aria-live="polite"></p>
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-outline" id="flashPrev">&larr; Previous</button>
+          <button type="button" class="btn btn-outline" id="flashFlip">Flip card</button>
+          <button type="button" class="btn btn-outline" id="flashNext">Next &rarr;</button>
+        </div>
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-outline" id="flashShuffle">Shuffle deck</button>
+          <button type="button" class="btn btn-green" id="flashKnownBtn" aria-pressed="false">Mark this word learned</button>
+        </div>
+      </div>
+
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../index.html">Home</a>
+    <a href="../notes/index.html">Notes</a>
+    <a href="../vocab/index.html">Vocabulary</a>
+    <a href="../navodaya/index.html">Navodaya Prep</a>
+    <a href="../mocks/index.html">Mock Test</a>
+    <a href="../mistakes/index.html">My Mistakes</a>
+    <a href="../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../js/data/vocab.js"></script>
+<script src="../js/common.js"></script>
+<script>
+/* Vocab page logic — ported verbatim in behaviour from the v1 vocab
+   section of source-snapshot.html. VOCAB_BANK is used exactly as loaded
+   from js/data/vocab.js (already in runtime order — NO reorder here).
+   Helpers esc/pl/hi and addMistake are the v1 originals. */
+(function () {
+  "use strict";
+  var $ = QTF359.$;
+  var toast = QTF359.toast;
+  var esc = QTF359.esc;
+  function pl(n, sing, plur) { return n + " " + (n === 1 ? sing : plur); }
+  function hi(s, q) {
+    var t = esc(s || "");
+    if (!q) return t;
+    var n = esc(q);
+    var i = t.toLowerCase().indexOf(n.toLowerCase());
+    if (i === -1) return t;
+    return t.slice(0, i) + "<mark>" + t.slice(i, i + n.length) + "</mark>" + t.slice(i + n.length);
+  }
+
+  /* Mistakes (same key/shape as v1; the list itself renders on the
+     My Mistakes page, so there is no renderMistakes() call here). */
+  var loadMistakes = QTF359.mistakes.load;
+  var saveMistakes = QTF359.mistakes.save;
+  var mistakeKey = QTF359.mistakes.key;
+  var addMistake = QTF359.mistakes.add;
+
+  var vocabState = { query: "", letter: "All", learnedOnly: false };
+  var vocabLearned = {};
+  try { vocabLearned = JSON.parse(localStorage.getItem("qtf359_vocab_learned") || "{}"); } catch (e) { vocabLearned = {}; }
+
+  function vocabDayInfo() {
+    var start = new Date(2026, 10, 30); start.setHours(0, 0, 0, 0);
+    var now = new Date(); var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var days = Math.max(0, Math.round((today - start) / 86400000));
+    var count = Math.min(VOCAB_BANK.length, 100 + days * 22);
+    var newCount = days === 0 ? count : Math.min(22, count - (100 + (days - 1) * 22));
+    return { days: days, count: count, newCount: Math.max(0, newCount), date: now };
+  }
+  function saveLearned() { try { localStorage.setItem("qtf359_vocab_learned", JSON.stringify(vocabLearned)); } catch (e) {} }
+  function learnedCount() {
+    var n = 0; var info = vocabDayInfo();
+    for (var i = 0; i < info.count; i++) { if (vocabLearned[VOCAB_BANK[i][0]]) n++; }
+    return n;
+  }
+
+  function renderVocab() {
+    var info = vocabDayInfo();
+    $("vocabDate").textContent = info.date.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    $("vocabTotal").textContent = pl(info.count, "word", "words");
+    $("vocabBank").textContent = VOCAB_BANK.length.toLocaleString("en-IN") + " words";
+    $("vocabNew").textContent = info.days === 0 ? info.count + " (first set)" : "+" + info.newCount + " today";
+    $("vocabLearned").textContent = pl(learnedCount(), "word", "words");
+    var letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    var lh = '<button type="button" class="letter-btn' + (vocabState.letter === "All" ? " active" : "") + '" data-letter="All" aria-pressed="' + (vocabState.letter === "All") + '" aria-label="Show all words">All</button>';
+    for (var li = 0; li < letters.length; li++) {
+      lh += '<button type="button" class="letter-btn' + (vocabState.letter === letters[li] ? " active" : "") + '" data-letter="' + letters[li] + '" aria-pressed="' + (vocabState.letter === letters[li]) + '" aria-label="Show words starting with ' + letters[li] + '">' + letters[li] + "</button>";
+    }
+    $("letterRow").innerHTML = lh;
+    var lb = $("letterRow").querySelectorAll("[data-letter]");
+    for (var b = 0; b < lb.length; b++) {
+      lb[b].addEventListener("click", function () { vocabState.letter = this.getAttribute("data-letter"); renderVocab(); });
+    }
+    var visible = VOCAB_BANK.slice(0, info.count);
+    var newStart = info.count - info.newCount;
+    var q = vocabState.query.toLowerCase();
+    var filtered = [];
+    for (var i = 0; i < visible.length; i++) {
+      var w = visible[i];
+      if (vocabState.letter !== "All" && w[0].charAt(0).toUpperCase() !== vocabState.letter) continue;
+      if (vocabState.learnedOnly && !vocabLearned[w[0]]) continue;
+      var score = 0;
+      if (q) {
+        var wl = w[0].toLowerCase();
+        if (wl === q) score = 0;
+        else if (wl.indexOf(q) === 0) score = 1;
+        else if (wl.indexOf(q) > -1) score = 2;
+        else if ((w[5] || "").toLowerCase().indexOf(q) > -1) score = 3;
+        else if (w[2].toLowerCase().indexOf(q) > -1) score = 4;
+        else if (w[4].toLowerCase().indexOf(q) > -1) score = 5;
+        else if (w[3].toLowerCase().indexOf(q) > -1 || (w[6] || "").toLowerCase().indexOf(q) > -1) score = 6;
+        else continue;
+      }
+      filtered.push({ w: w, idx: i, score: score });
+    }
+    if (q) { filtered.sort(function (a, b) { return a.score - b.score || a.idx - b.idx; }); }
+    var chips = [];
+    if (q) chips.push('<span class="f-chip">Search: &ldquo;' + esc(vocabState.query) + '&rdquo; <button type="button" data-clear="q" aria-label="Clear search">\u00d7</button></span>');
+    if (vocabState.letter !== "All") chips.push('<span class="f-chip">Letter: ' + esc(vocabState.letter) + ' <button type="button" data-clear="letter" aria-label="Clear letter filter">\u00d7</button></span>');
+    if (vocabState.learnedOnly) chips.push('<span class="f-chip">Learned only <button type="button" data-clear="learned" aria-label="Clear learned filter">\u00d7</button></span>');
+    if (chips.length) { $("activeFilters").innerHTML = chips.join("") + '<button type="button" class="clear-filters" id="clearAllFilters">Clear all filters</button>'; }
+    else { $("activeFilters").innerHTML = ""; }
+    var cb = $("activeFilters").querySelectorAll("[data-clear]");
+    for (var c = 0; c < cb.length; c++) {
+      cb[c].addEventListener("click", function () {
+        var k = this.getAttribute("data-clear");
+        if (k === "q") { vocabState.query = ""; $("vocabSearch").value = ""; }
+        else if (k === "letter") { vocabState.letter = "All"; }
+        else { vocabState.learnedOnly = false; }
+        renderVocab();
+      });
+    }
+    var caf = $("clearAllFilters");
+    if (caf) {
+      caf.addEventListener("click", function () {
+        vocabState.query = ""; vocabState.letter = "All"; vocabState.learnedOnly = false;
+        $("vocabSearch").value = ""; renderVocab();
+      });
+    }
+    var MAXSHOW = 240;
+    var shown = filtered.slice(0, MAXSHOW);
+    if (!shown.length) {
+      $("wordList").innerHTML = '<div class="empty ui-empty"><b class="ui-empty-title">No words match.</b><span class="ui-empty-description">Try a different letter or search word.' + (chips.length ? " Tap &ldquo;Clear all filters&rdquo; above to reset." : "") + '</span></div>';
+    } else {
+      $("wordList").innerHTML = shown.map(function (item, ri) {
+        var w = item.w; var learned = !!vocabLearned[w[0]]; var isNew = info.days > 0 && item.idx >= newStart;
+        return '<div class="word-row hf-stage' + (learned ? " learned" : "") + '" style="--i:' + Math.min(ri, 9) + '"><div class="word-main"><div class="word-top"><h3>' + hi(w[0], q) + '</h3><span class="pos">' + esc(w[1]) + "</span>" + (isNew ? '<span class="new-tag">New today</span>' : "") + '</div><p class="w-meaning-hi">' + hi(w[5] || "", q) + '</p><p class="w-meaning">English: ' + hi(w[2], q) + '</p><p class="w-example-hi">&ldquo;' + hi(w[6] || "", q) + '&rdquo;</p><p class="w-example">English: &ldquo;' + hi(w[3], q) + '&rdquo;</p><p class="w-syn">Synonym: <b>' + hi(w[4], q) + "</b></p></div>" +
+          '<button type="button" class="learn-btn' + (learned ? " on" : "") + '" data-learn="' + esc(w[0]) + '" aria-pressed="' + learned + '">' + (learned ? "\u2713 Learned" : "Mark learned") + "</button></div>";
+      }).join("");
+      var btns = $("wordList").querySelectorAll("[data-learn]");
+      for (var j = 0; j < btns.length; j++) {
+        btns[j].addEventListener("click", function () {
+          var word = this.getAttribute("data-learn");
+          if (vocabLearned[word]) { delete vocabLearned[word]; } else { vocabLearned[word] = true; toast("Word learned: " + word); }
+          saveLearned(); renderVocab(); buildFlashDeck();
+        });
+      }
+    }
+    $("vocabCount").textContent = pl(filtered.length, "word", "words") + " of " + info.count + " available shown" + (filtered.length > MAXSHOW ? " (first " + MAXSHOW + ")" : "") + ", bank holds " + VOCAB_BANK.length + " words and grows daily";
+    $("vocabLearnedToggle").setAttribute("aria-pressed", vocabState.learnedOnly ? "true" : "false");
+    $("vocabLearnedToggle").textContent = vocabState.learnedOnly ? "Showing learned only" : "Show learned only";
+    if (window.QTF359 && QTF359.refreshStages) QTF359.refreshStages();
+  }
+  $("vocabSearch").addEventListener("input", function () { vocabState.query = this.value.trim(); renderVocab(); });
+  $("vocabLearnedToggle").addEventListener("click", function () { vocabState.learnedOnly = !vocabState.learnedOnly; renderVocab(); });
+
+  /* ---- Vocab self-test: 5 random words, pick the Hindi meaning ---- */
+  var vocabQuizSet = [];
+  var shuffledCopy = QTF359.shuffle;
+  function startVocabQuiz() {
+    var info = vocabDayInfo();
+    var pool = VOCAB_BANK.slice(0, info.count).filter(function (w) { return w[5]; });
+    var picked = shuffledCopy(pool).slice(0, 5);
+    vocabQuizSet = picked.map(function (w) {
+      var opts = [w[5]];
+      var others = shuffledCopy(pool.filter(function (x) { return x[0] !== w[0] && x[5] && x[5] !== w[5]; }));
+      for (var i = 0; i < others.length && opts.length < 4; i++) { opts.push(others[i][5]); }
+      return { word: w, opts: shuffledCopy(opts) };
+    });
+    var html = "";
+    vocabQuizSet.forEach(function (item, qi) {
+      html += '<fieldset class="q"><legend>' + (qi + 1) + '. What is the Hindi meaning of &ldquo;' + esc(item.word[0]) + '&rdquo;?</legend>';
+      item.opts.forEach(function (opt) {
+        html += '<label><input type="radio" name="vq' + qi + '" value="' + esc(opt) + '">' + esc(opt) + "</label>";
+      });
+      html += '<p class="vq-fb" id="vqfb' + qi + '" role="status" aria-live="polite"></p></fieldset>';
+    });
+    $("vocabQuiz").innerHTML = html;
+    $("vocabQuizScore").className = "score"; $("vocabQuizScore").textContent = "";
+    $("vocabQuizStart").style.display = "none";
+    $("vocabQuizCheck").style.display = "";
+    $("vocabQuizNew").style.display = "";
+  }
+  function checkVocabQuiz() {
+    var correct = 0; var newMistakes = 0;
+    vocabQuizSet.forEach(function (item, qi) {
+      var chosen = document.querySelector('input[name="vq' + qi + '"]:checked');
+      var fb = $("vqfb" + qi);
+      if (chosen && chosen.value === item.word[5]) { correct++; fb.textContent = "\u2713 Correct: " + item.word[5]; fb.className = "vq-fb good"; }
+      else {
+        fb.textContent = (chosen ? "\u2717 Not quite. The Hindi meaning is " : "No answer picked. The Hindi meaning is ") + item.word[5];
+        fb.className = "vq-fb low";
+        if (addMistake({ type: "vocab", word: item.word[0], hindi: item.word[5], eng: item.word[2] })) newMistakes++;
+      }
+    });
+    var s = $("vocabQuizScore");
+    s.textContent = "You scored " + correct + " out of " + vocabQuizSet.length + (correct >= 4 ? ". Well done." : ". Try again with 5 new words.");
+    s.className = "score " + (correct >= 4 ? "good" : "low");
+    if (newMistakes > 0) { toast(newMistakes + (newMistakes === 1 ? " word" : " words") + " saved to Revise your mistakes"); }
+    s.scrollIntoView({ behavior: (window.QTF359 && window.QTF359.reduceMotion) ? "auto" : "smooth", block: "nearest" });
+  }
+  $("vocabQuizStart").addEventListener("click", startVocabQuiz);
+  $("vocabQuizCheck").addEventListener("click", checkVocabQuiz);
+  $("vocabQuizNew").addEventListener("click", startVocabQuiz);
+
+  /* ---- Flashcards: revise words you marked learned ---- */
+  var flashDeck = []; var flashIdx = 0; var flashFlipped = false; var flashFromLearned = false;
+  function updateFlashNote() {
+    var n = learnedCount();
+    $("flashDeckNote").textContent = flashFromLearned
+      ? ("Revising your " + n + " learned word" + (n === 1 ? "" : "s") + ", shuffled, up to 20 cards. Mark more words learned in the list above and shuffle to add them.")
+      : "You haven't marked any words learned yet, so this deck uses today's newest words. Mark words learned in the list above, then shuffle to revise them.";
+  }
+  function buildFlashDeck() {
+    var info = vocabDayInfo();
+    var avail = VOCAB_BANK.slice(0, info.count).filter(function (w) { return w[5]; });
+    var learned = avail.filter(function (w) { return vocabLearned[w[0]]; });
+    flashFromLearned = learned.length > 0;
+    var pool = flashFromLearned ? learned : avail.slice(-Math.min(22, avail.length));
+    flashDeck = shuffledCopy(pool).slice(0, 20);
+    flashIdx = 0; flashFlipped = false;
+    updateFlashNote(); renderFlashCard();
+  }
+  function renderFlashCard() {
+    var card = $("flashCard");
+    if (!flashDeck.length) {
+      card.innerHTML = '<b class="flash-word">No words yet</b><span class="flash-hint">Come back after new words are added.</span>';
+      $("flashCount").textContent = "Card 0 of 0"; $("flashKnownBtn").disabled = true; return;
+    }
+    var w = flashDeck[flashIdx];
+    var learned = !!vocabLearned[w[0]];
+    $("flashKnownBtn").disabled = false;
+    $("flashKnownBtn").textContent = learned ? "\u2713 Learned: tap to unmark" : "Mark this word learned";
+    $("flashKnownBtn").setAttribute("aria-pressed", learned ? "true" : "false");
+    $("flashCount").textContent = "Card " + (flashIdx + 1) + " of " + flashDeck.length;
+    $("flashPrev").disabled = flashIdx === 0;
+    $("flashNext").disabled = flashIdx === flashDeck.length - 1;
+    if (!flashFlipped) {
+      card.innerHTML = '<span class="flash-kicker">English word: tap to flip</span><b class="flash-word">' + esc(w[0]) + '</b><span class="flash-pos">' + esc(w[1]) + '</span><span class="flash-hint">What is its Hindi meaning?</span>';
+    } else {
+      card.innerHTML = '<span class="flash-kicker">Hindi meaning: tap to flip back</span><b class="flash-word flash-hi">' + esc(w[5] || "") + '</b><span class="flash-hint">&ldquo;' + esc(w[6] || "") + '&rdquo;</span><span class="flash-en">English: ' + esc(w[2]) + '. Synonym: ' + esc(w[4]) + "</span>";
+    }
+  }
+  $("flashCard").addEventListener("click", function () { flashFlipped = !flashFlipped; renderFlashCard(); });
+  $("flashFlip").addEventListener("click", function () { flashFlipped = !flashFlipped; renderFlashCard(); });
+  $("flashPrev").addEventListener("click", function () { if (flashIdx > 0) { flashIdx--; flashFlipped = false; renderFlashCard(); } });
+  $("flashNext").addEventListener("click", function () { if (flashIdx < flashDeck.length - 1) { flashIdx++; flashFlipped = false; renderFlashCard(); } });
+  $("flashShuffle").addEventListener("click", function () { buildFlashDeck(); toast("Deck shuffled"); });
+  $("flashKnownBtn").addEventListener("click", function () {
+    if (!flashDeck.length) return;
+    var word = flashDeck[flashIdx][0];
+    if (vocabLearned[word]) { delete vocabLearned[word]; } else { vocabLearned[word] = true; toast("Word learned: " + word); }
+    saveLearned(); renderVocab(); buildFlashDeck();
+  });
+
+  /* ---- Run 26 (scrapling lens): Word of the day, live ----
+     The word is picked deterministically from the date (day-of-year
+     modulo the bank size), so everyone sees the same word all day and
+     it changes at midnight. Definitions come live from the Free
+     Dictionary API (dictionaryapi.dev — public, CORS-enabled, no key),
+     parsed defensively: every field is optional and a missing or empty
+     piece is simply left out. If the fetch fails, returns no entry, or
+     has no usable definitions, we fall back honestly to the local word
+     bank entry for the same word — and if even that is missing, we say
+     so instead of inventing a definition. Never writes to the bank. */
+  function loadWordOfDay() {
+    var body = $("wotdBody");
+    var now = new Date();
+    var yearStart = new Date(now.getFullYear(), 0, 0);
+    var doy = Math.floor((now - yearStart) / 86400000);
+    var idx = VOCAB_BANK.length ? (doy % VOCAB_BANK.length) : 0;
+    var entry = VOCAB_BANK[idx] || null;
+    var word = entry ? entry[0] : "learn";
+    $("wotdDate").textContent = now.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    function renderFromBank() {
+      if (!entry) {
+        body.innerHTML = '<p class="wotd-fail">Today&rsquo;s word could not be fetched &mdash; try the search below.</p>';
+        return;
+      }
+      body.innerHTML = '<p class="wotd-word">' + esc(entry[0]) + '</p>'
+        + '<p class="wotd-pos">' + esc(entry[1] || "") + '</p>'
+        + '<p class="w-meaning-hi">' + esc(entry[5] || "") + '</p>'
+        + '<p class="w-meaning">English: ' + esc(entry[2] || "") + '</p>'
+        + '<p class="w-example">English: &ldquo;' + esc(entry[3] || "") + '&rdquo;</p>'
+        + '<p class="wotd-src">From your word bank on this page &mdash; the live dictionary could not be reached, so here is the bank entry for today&rsquo;s word.</p>';
+    }
+    function renderFromApi(data) {
+      var first = (Array.isArray(data) && data.length) ? data[0] : null;
+      if (!first || !first.word) { renderFromBank(); return; }
+      var meanings = Array.isArray(first.meanings) ? first.meanings : [];
+      var m0 = meanings[0] || null;
+      var defs = (m0 && Array.isArray(m0.definitions)) ? m0.definitions.slice(0, 2) : [];
+      if (!defs.length) { renderFromBank(); return; }
+      var phon = first.phonetic || "";
+      var audio = "";
+      if (Array.isArray(first.phonetics)) {
+        for (var i = 0; i < first.phonetics.length; i++) {
+          var p = first.phonetics[i];
+          if (!phon && p && p.text) phon = p.text;
+          if (!audio && p && p.audio) audio = p.audio;
+        }
+      }
+      var html = '<p class="wotd-word">' + esc(first.word) + '</p>'
+        + (phon ? '<p class="wotd-phon">' + esc(phon) + '</p>' : '')
+        + ((m0 && m0.partOfSpeech) ? '<p class="wotd-pos">' + esc(m0.partOfSpeech) + '</p>' : '')
+        + '<ol class="wotd-defs">' + defs.map(function (d) {
+            return '<li>' + esc(d.definition || "") + (d.example ? '<span class="wotd-ex">&ldquo;' + esc(d.example) + '&rdquo;</span>' : '') + '</li>';
+          }).join("") + '</ol>'
+        + (audio ? '<p><a class="wotd-listen" href="' + esc(audio) + '" target="_blank" rel="noopener">Listen to the pronunciation</a></p>' : '')
+        + '<p class="wotd-links"><a href="https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(word) + '" target="_blank" rel="noopener">Hear it / Look it up in the Free Dictionary</a></p>'
+        + '<p class="wotd-src">Live from the Free Dictionary API (dictionaryapi.dev), fetched just now.' + (entry && entry[5] ? ' Hindi meaning from your word bank: <b>' + esc(entry[5]) + '</b>.' : '') + '</p>';
+      body.innerHTML = html;
+    }
+    if (typeof fetch !== "function") { renderFromBank(); return; }
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 8000);
+    fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(word), { signal: ctrl.signal })
+      .then(function (r) { clearTimeout(timer); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(renderFromApi)
+      .catch(function () { clearTimeout(timer); renderFromBank(); });
+  }
+  loadWordOfDay();
+
+  renderVocab();
+  buildFlashDeck();
+})();
+</script>
+</body>
+</html>

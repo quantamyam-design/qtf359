@@ -1,0 +1,263 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Money and Credit — Class 10 Social Science notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Money and Credit — Class 10 Social Science — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-10/index.html">Class 10</a><span aria-hidden="true">/</span>
+    <span>Social Science</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 10 &middot; Social Science &middot; Understanding Economic Development</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 3: Money and Credit</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 18 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Money is a medium of exchange that solves the problem of double coincidence of wants in barter. Banks accept deposits and lend money, earning interest. Credit can help development, but it can also push borrowers into a debt trap if the terms are bad. Formal credit (banks, cooperatives) is cheaper than informal credit (moneylenders, traders), so it must be expanded — and Self Help Groups (SHGs) help the poor, especially women, get cheap credit.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Barter and double coincidence of wants: in a barter system, a person must find someone who wants what they have and has what they want — this is the 'double coi</li>
+        <li>Money: a medium of exchange, a store of value and a measure of value.</li>
+        <li>Modern forms of money: currency (notes and coins) and deposits in banks, which can be paid by cheque, demand draft, and now by digital means (UPI, debit/credit</li>
+        <li>Banks: people deposit their surplus money in banks (savings deposits, earning interest).</li>
+        <li>Credit (loan): an agreement where a lender gives money/goods to a borrower, who repays it later with interest.</li>
+        <li>Collateral: an asset (land, house, vehicle, gold, livestock) that the borrower owns and pledges as a guarantee; the lender can sell it if the borrower fails to</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (18)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>In situations with high risks, credit might create further problems for the borrower. Explain.</summary>
+<p class="nw-a"><b>Ans:</b> In high-risk situations (e.g. crop failure, business loss), the borrower cannot repay the loan. Interest keeps mounting, the borrower must borrow more to repay, and may lose collateral (land, house) — falling into a debt trap. So credit can make the borrower worse off.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>How does money solve the problem of double coincidence of wants? Explain with an example of your own.</summary>
+<p class="nw-a"><b>Ans:</b> In barter, a shoe-maker who wants wheat must find a wheat farmer who wants shoes. With money, the shoe-maker sells shoes for money and uses the money to buy wheat from anyone — money acts as a medium of exchange, so no double coincidence is needed.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>How do banks mediate between those who have surplus money and those who need money?</summary>
+<p class="nw-a"><b>Ans:</b> People deposit surplus money in banks and earn interest; banks keep a small part as cash and lend the rest to borrowers (farmers, businesses) at a higher interest rate. The difference between the two rates is the bank's income. So banks link depositors and borrowers.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Look at a 10 rupee note. What is written on top? Can you explain this statement?</summary>
+<p class="nw-a"><b>Ans:</b> On top it says &quot;I promise to pay the bearer the sum of ten rupees&quot; — signed by the Governor of the Reserve Bank of India. It means the note is a promise by the RBI (on behalf of the government) to pay the bearer; the note itself has no value except that everyone accepts it because the RBI guarantees it.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Why do we need to expand formal sources of credit in India?</summary>
+<p class="nw-a"><b>Ans:</b> Because most poor households (especially small farmers) depend on informal sources like moneylenders who charge very high interest and push them into debt traps. Formal sources (banks, cooperatives) give cheaper credit with fair terms, so they must reach more people.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>What is the basic idea behind the SHGs for the poor? Explain in your own words.</summary>
+<p class="nw-a"><b>Ans:</b> The basic idea is that poor people, especially women, can organise into small groups, save regularly, and lend to each other without collateral. After saving for a year or two, the group can take a bank loan, which it lends to members. This gives the poor access to cheap credit and empowers them.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>What are the reasons why the banks might not be willing to lend to certain borrowers?</summary>
+<p class="nw-a"><b>Ans:</b> Banks may not lend if the borrower has no collateral, no documents, an irregular income, or a poor repayment record — the bank fears the loan will not be repaid.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>In what ways does the Reserve Bank of India supervise the functioning of banks? Why is this necessary?</summary>
+<p class="nw-a"><b>Ans:</b> The RBI supervises banks by monitoring how much they lend, to whom and at what interest rate, and by ensuring they keep a minimum cash balance. This is necessary to protect depositors' money, keep the banking system stable, and ensure banks lend to small borrowers and farmers, not only to big businesses.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Analyse the role of credit for development.</summary>
+<p class="nw-a"><b>Ans:</b> Credit helps development: farmers buy seeds, fertilisers and equipment; businesses expand and create jobs; the poor can start small enterprises. But credit can also harm: if the borrower fails to repay (crop failure, business loss), high interest can push them into a debt trap. So credit must be cheap, timely and fairly given.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Manav needs a loan to set up a small business. On what basis will Manav decide whether to borrow from the bank or the moneylender? Discuss.</summary>
+<p class="nw-a"><b>Ans:</b> Manav will compare: interest rate (bank is lower), collateral required (moneylender may not ask for documents, but charges more), terms of repayment, and the risk of a debt trap. A bank loan is cheaper and safer, but the bank may ask for collateral and documents, which Manav may not have — so he may be forced to borrow from the moneylender at high interest.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>In India, about 80 per cent of farmers are small farmers, who need credit for cultivation. (a) Why might banks be unwilling to lend to small farmers? (b) What are the other sources from which the small farmers can borrow? (c) Explain with an example how the terms of credit can be unfavourable for the small farmer. (d) Suggest some ways by which small farmers can get cheap credit.</summary>
+<p class="nw-a"><b>Ans:</b> (a) Banks are unwilling because small farmers have little or no collateral, irregular income and no documents. (b) Other sources: moneylenders, traders, relatives, friends, and cooperatives. (c) Example: a farmer borrows ₹10,000 from a moneylender at 3% per month; if the crop fails, he cannot repay, the interest mounts, and he must sell his land or borrow more — a debt trap.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Fill in the blanks: (i) Majority of the credit needs of the _________________ households are met from informal sources. (ii) ___________________ costs of borrowing increase the debt-burden. (iii) __________________ issues currency notes on behalf of the Central Government. (iv) Banks charge a higher interest rate on loans than what they offer on __________.</summary>
+<p class="nw-a"><b>Ans:</b> (i) poor (ii) High (iii) Reserve Bank of India (iv) deposits (v) Collateral.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Choose the most appropriate answer. (i) In a SHG most of the decisions regarding savings and loan activities are taken by (a) Bank. (b) Members. (c) Non-government organisation. (ii) Formal sources of credit does not include (a) Banks. (b) Cooperatives. (c) Employers.</summary>
+<p class="nw-a"><b>Ans:</b> (i) (b) Members. (ii) (c) Employers — employers are an informal source of credit.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Who issues currency notes in India?</summary>
+<p class="nw-a"><b>Ans:</b> The Reserve Bank of India (RBI).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>What is collateral? Give an example.</summary>
+<p class="nw-a"><b>Ans:</b> An asset pledged as security for a loan, e.g. land, a house or gold.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Name two formal and two informal sources of credit.</summary>
+<p class="nw-a"><b>Ans:</b> Formal: banks, cooperatives. Informal: moneylenders, traders.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>What is an SHG?</summary>
+<p class="nw-a"><b>Ans:</b> A Self Help Group — a small group (usually 15–20 members, mostly women) that saves regularly and lends to its members.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>What is a debt trap?</summary>
+<p class="nw-a"><b>Ans:</b> A situation in which a borrower cannot repay a loan because interest keeps mounting, and must borrow more to repay the old loan.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="10|Social Science|Understanding Economic Development|3" data-title="Money and Credit">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"In situations with high risks, credit might create further problems for the borrower. Explain.","a":"In high-risk situations (e.g. crop failure, business loss), the borrower cannot repay the loan. Interest keeps mounting, the borrower must borrow more to repay, and may lose collateral (land, house) — falling into a debt trap. So credit can make the borrower worse off."},{"q":"How does money solve the problem of double coincidence of wants? Explain with an example of your own.","a":"In barter, a shoe-maker who wants wheat must find a wheat farmer who wants shoes. With money, the shoe-maker sells shoes for money and uses the money to buy wheat from anyone — money acts as a medium of exchange, so no double coincidence is needed."},{"q":"How do banks mediate between those who have surplus money and those who need money?","a":"People deposit surplus money in banks and earn interest; banks keep a small part as cash and lend the rest to borrowers (farmers, businesses) at a higher interest rate. The difference between the two rates is the bank's income. So banks link depositors and borrowers."},{"q":"Look at a 10 rupee note. What is written on top? Can you explain this statement?","a":"On top it says \"I promise to pay the bearer the sum of ten rupees\" — signed by the Governor of the Reserve Bank of India. It means the note is a promise by the RBI (on behalf of the government) to pay the bearer; the note itself has no value except that everyone accepts it because the RBI guarantees it."},{"q":"Why do we need to expand formal sources of credit in India?","a":"Because most poor households (especially small farmers) depend on informal sources like moneylenders who charge very high interest and push them into debt traps. Formal sources (banks, cooperatives) give cheaper credit with fair terms, so they must reach more people."},{"q":"What is the basic idea behind the SHGs for the poor? Explain in your own words.","a":"The basic idea is that poor people, especially women, can organise into small groups, save regularly, and lend to each other without collateral. After saving for a year or two, the group can take a bank loan, which it lends to members. This gives the poor access to cheap credit and empowers them."},{"q":"What are the reasons why the banks might not be willing to lend to certain borrowers?","a":"Banks may not lend if the borrower has no collateral, no documents, an irregular income, or a poor repayment record — the bank fears the loan will not be repaid."},{"q":"In what ways does the Reserve Bank of India supervise the functioning of banks? Why is this necessary?","a":"The RBI supervises banks by monitoring how much they lend, to whom and at what interest rate, and by ensuring they keep a minimum cash balance. This is necessary to protect depositors' money, keep the banking system stable, and ensure banks lend to small borrowers and farmers, not only to big businesses."},{"q":"Analyse the role of credit for development.","a":"Credit helps development: farmers buy seeds, fertilisers and equipment; businesses expand and create jobs; the poor can start small enterprises. But credit can also harm: if the borrower fails to repay (crop failure, business loss), high interest can push them into a debt trap. So credit must be cheap, timely and fairly given."},{"q":"Manav needs a loan to set up a small business. On what basis will Manav decide whether to borrow from the bank or the moneylender? Discuss.","a":"Manav will compare: interest rate (bank is lower), collateral required (moneylender may not ask for documents, but charges more), terms of repayment, and the risk of a debt trap. A bank loan is cheaper and safer, but the bank may ask for collateral and documents, which Manav may not have — so he may be forced to borrow from the moneylender at high interest."},{"q":"In India, about 80 per cent of farmers are small farmers, who need credit for cultivation. (a) Why might banks be unwilling to lend to small farmers? (b) What are the other sources from which the small farmers can borrow? (c) Explain with an example how the terms of credit can be unfavourable for the small farmer. (d) Suggest some ways by which small farmers can get cheap credit.","a":"(a) Banks are unwilling because small farmers have little or no collateral, irregular income and no documents. (b) Other sources: moneylenders, traders, relatives, friends, and cooperatives. (c) Example: a farmer borrows ₹10,000 from a moneylender at 3% per month; if the crop fails, he cannot repay, the interest mounts, and he must sell his land or borrow more — a debt trap."},{"q":"Fill in the blanks: (i) Majority of the credit needs of the _________________ households are met from informal sources. (ii) ___________________ costs of borrowing increase the debt-burden. (iii) __________________ issues currency notes on behalf of the Central Government. (iv) Banks charge a higher interest rate on loans than what they offer on __________.","a":"(i) poor (ii) High (iii) Reserve Bank of India (iv) deposits (v) Collateral."},{"q":"Choose the most appropriate answer. (i) In a SHG most of the decisions regarding savings and loan activities are taken by (a) Bank. (b) Members. (c) Non-government organisation. (ii) Formal sources of credit does not include (a) Banks. (b) Cooperatives. (c) Employers.","a":"(i) (b) Members. (ii) (c) Employers — employers are an informal source of credit."},{"q":"Who issues currency notes in India?","a":"The Reserve Bank of India (RBI)."},{"q":"What is collateral? Give an example.","a":"An asset pledged as security for a loan, e.g. land, a house or gold."},{"q":"Name two formal and two informal sources of credit.","a":"Formal: banks, cooperatives. Informal: moneylenders, traders."},{"q":"What is an SHG?","a":"A Self Help Group — a small group (usually 15–20 members, mostly women) that saves regularly and lends to its members."},{"q":"What is a debt trap?","a":"A situation in which a borrower cannot repay a loan because interest keeps mounting, and must borrow more to repay the old loan."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">12 of 22 chapters &middot; Social Science</span><span class="chapter-pos-bar" role="img" aria-label="12 of 22 chapters in Social Science"><i style="width:55%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="the-making-of-a-global-world.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 3</span><span class="pager-title">The Making of a Global World</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="agriculture.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 4</span><span class="pager-title">Agriculture</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-10/index.html">Back to Class 10 &middot; Social Science</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

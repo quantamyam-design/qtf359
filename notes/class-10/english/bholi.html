@@ -1,0 +1,263 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Bholi — Class 10 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Bholi — Class 10 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-10/index.html">Class 10</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 10 &middot; English &middot; Footprints Without Feet</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 8: Bholi</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 18 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Bholi's real name is Sulekha, but since childhood everyone has called her Bholi, &quot;the simpleton&quot;. She is the fourth daughter of Numberdar Ramlal of the village. When she was ten months old she fell off the cot on her head, damaging her brain; at two she had smallpox, which left pock-marks all over her face; and she stammers when she speaks. Her family neglects her — her sisters are healthy and pretty, but Bholi is considered ugly and dull, and no one cares for her. One day the Tehsildar comes to the village and asks Ramlal to send his daughters to the new primary school. Ramlal worries about Bholi — who will marry her?</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Bholi / Sulekha: the fourth daughter of Numberdar Ramlal; fell from her cot at ten months (brain damage), had smallpox at two (pock-marks), and stammers.</li>
+        <li>Neglect at home: her family considers her ugly and dull; she is sent to school only because the Tehsildar orders it and because she is thought unmarriageable.</li>
+        <li>The teacher: the turning point of Bholi's life — she is kind, gentle and encouraging, unlike everyone at home; she gives Bholi a book and hope.</li>
+        <li>Education transforms Bholi: she learns to read, to speak without stammering, and gains confidence and self-respect.</li>
+        <li>Bishamber Nath: a rich, lame, middle-aged groom who demands 5,000 rupees dowry; on the wedding day he demands more when he sees Bholi's face.</li>
+        <li>Bholi's refusal: she speaks clearly for the first time, refuses the unequal match, throws the garland into the fire, and decides to teach in the village school.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (18)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Why is Bholi's father worried about her?</summary>
+<p class="nw-a"><b>Ans:</b> Because Bholi is ugly (pock-marked) and dull, and he fears no one will marry her; he worries about her future.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>For what unusual reasons is Bholi sent to school?</summary>
+<p class="nw-a"><b>Ans:</b> She is sent to school not because her parents value education, but because the Tehsildar has ordered that girls be sent to school, and because her parents think she is unlikely to marry — school will keep her out of the way.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Does Bholi enjoy her first day at school?</summary>
+<p class="nw-a"><b>Ans:</b> Yes — at first she is frightened, but her teacher is so kind and gentle that Bholi begins to enjoy school; she is given a book with pictures and is told to come every day.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Does she find her teacher different from the people at home?</summary>
+<p class="nw-a"><b>Ans:</b> Yes — her teacher speaks to her softly and kindly, unlike her family, who neglect and scold her. The teacher's love and encouragement make Bholi feel valued for the first time.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Why do Bholi's parents accept Bishamber's marriage proposal?</summary>
+<p class="nw-a"><b>Ans:</b> Because Bishamber is rich and they fear no one else will marry Bholi — he is a well-to-do groom, and they are willing to pay 5,000 rupees dowry to get her married.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Bholi had many apprehensions about going to school. What made her feel that she was going to a better place than her home?</summary>
+<p class="nw-a"><b>Ans:</b> Her teacher's kindness made her feel so: the teacher spoke gently, gave her a book, and treated her with love — unlike her family, who ignored her. Bholi felt she was going to a place where she mattered.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>How did Bholi's teacher play an important role in changing the course of her life?</summary>
+<p class="nw-a"><b>Ans:</b> The teacher gave Bholi love, encouragement and education. She taught her to read and speak, built her confidence, and showed her that she was not a simpleton. Without the teacher, Bholi would have remained a neglected, stammering girl; with her, she became a confident woman who could refuse an unjust marriage.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Why did Bholi at first agree to an unequal match? Why did she later reject the marriage? What does this tell us about her?</summary>
+<p class="nw-a"><b>Ans:</b> At first she agreed because she did not want to disappoint her father, and because she thought a poor, ugly girl had no right to choose. She later rejected the marriage because Bishamber's greed and insults — demanding more dowry when he saw her face — opened her eyes: she realised she was not a thing to be bought. This shows her transformation — education gave her self-respect and the courage to say no.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Bholi's real name is Sulekha. We are told this right at the beginning. But only in the last but one paragraph of the story is Bholi called Sulekha again. Why do you think she is called Sulekha at that point in the story?</summary>
+<p class="nw-a"><b>Ans:</b> Because at that point she has become her true self — no longer &quot;Bholi the simpleton&quot;, but Sulekha, a confident, educated, self-respecting woman. The name returns when her dignity returns.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Bholi's story must have moved you. Do you think girl children are not treated at par with boys? You are aware that the government has introduced a scheme to save the girl child as the sex ratio is declining. The scheme is called Beti Bachao Beti Padhao, Save the Girl Child. Read about the scheme and design a poster in groups of four.</summary>
+<p class="nw-a"><b>Ans:</b> (Activity/discussion.) Girl children are often treated less well than boys in some families — as Bholi's story shows. The Beti Bachao Beti Padhao scheme aims to save the girl child, educate her and protect her rights.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Bholi's teacher helped her overcome social barriers by encouraging and motivating her. How do you think you can contribute towards changing the social attitudes illustrated in this story?</summary>
+<p class="nw-a"><b>Ans:</b> (Personal answer.) By treating girls equally, encouraging girls' education, opposing dowry, and speaking up against discrimination.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Should girls be aware of their rights, and assert them? Should girls and boys have the same rights, duties and privileges? What are some of the ways in which society treats them differently?</summary>
+<p class="nw-a"><b>Ans:</b> Yes — girls should know their rights and assert them, and girls and boys should have the same rights, duties and privileges. Society often treats them differently — girls get less food, less education, and are married off early, while boys are given more freedom.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Do you think the characters in the story were speaking to each other in English? If not, in which language were they speaking?</summary>
+<p class="nw-a"><b>Ans:</b> No — the story is set in a North Indian village; the characters would have spoken Hindi (or a local dialect). The story is written in English, but the people speak in their own language.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Why was Bholi called &quot;Bholi&quot;?</summary>
+<p class="nw-a"><b>Ans:</b> Because she was considered a simpleton — she was slow, she stammered, and her face was pock-marked; everyone thought her dull.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>What happened to Bholi in her childhood?</summary>
+<p class="nw-a"><b>Ans:</b> At ten months she fell off the cot and damaged her brain; at two she had smallpox, which left pock-marks on her face; and she stammered when she spoke.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>How much dowry did Bishamber demand?</summary>
+<p class="nw-a"><b>Ans:</b> Five thousand rupees — and on the wedding day he demanded more.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>What did Bholi do at the wedding?</summary>
+<p class="nw-a"><b>Ans:</b> She spoke clearly for the first time, refused to marry the greedy Bishamber, threw the garland into the fire, and declared she would serve her father and teach in the village school.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>What is the message of the story?</summary>
+<p class="nw-a"><b>Ans:</b> That education empowers girls: an educated girl can overcome neglect, refuse dowry and an unequal marriage, and live with dignity.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="10|English|Footprints Without Feet|8" data-title="Bholi">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Why is Bholi's father worried about her?","a":"Because Bholi is ugly (pock-marked) and dull, and he fears no one will marry her; he worries about her future."},{"q":"For what unusual reasons is Bholi sent to school?","a":"She is sent to school not because her parents value education, but because the Tehsildar has ordered that girls be sent to school, and because her parents think she is unlikely to marry — school will keep her out of the way."},{"q":"Does Bholi enjoy her first day at school?","a":"Yes — at first she is frightened, but her teacher is so kind and gentle that Bholi begins to enjoy school; she is given a book with pictures and is told to come every day."},{"q":"Does she find her teacher different from the people at home?","a":"Yes — her teacher speaks to her softly and kindly, unlike her family, who neglect and scold her. The teacher's love and encouragement make Bholi feel valued for the first time."},{"q":"Why do Bholi's parents accept Bishamber's marriage proposal?","a":"Because Bishamber is rich and they fear no one else will marry Bholi — he is a well-to-do groom, and they are willing to pay 5,000 rupees dowry to get her married."},{"q":"Bholi had many apprehensions about going to school. What made her feel that she was going to a better place than her home?","a":"Her teacher's kindness made her feel so: the teacher spoke gently, gave her a book, and treated her with love — unlike her family, who ignored her. Bholi felt she was going to a place where she mattered."},{"q":"How did Bholi's teacher play an important role in changing the course of her life?","a":"The teacher gave Bholi love, encouragement and education. She taught her to read and speak, built her confidence, and showed her that she was not a simpleton. Without the teacher, Bholi would have remained a neglected, stammering girl; with her, she became a confident woman who could refuse an unjust marriage."},{"q":"Why did Bholi at first agree to an unequal match? Why did she later reject the marriage? What does this tell us about her?","a":"At first she agreed because she did not want to disappoint her father, and because she thought a poor, ugly girl had no right to choose. She later rejected the marriage because Bishamber's greed and insults — demanding more dowry when he saw her face — opened her eyes: she realised she was not a thing to be bought. This shows her transformation — education gave her self-respect and the courage to say no."},{"q":"Bholi's real name is Sulekha. We are told this right at the beginning. But only in the last but one paragraph of the story is Bholi called Sulekha again. Why do you think she is called Sulekha at that point in the story?","a":"Because at that point she has become her true self — no longer \"Bholi the simpleton\", but Sulekha, a confident, educated, self-respecting woman. The name returns when her dignity returns."},{"q":"Bholi's story must have moved you. Do you think girl children are not treated at par with boys? You are aware that the government has introduced a scheme to save the girl child as the sex ratio is declining. The scheme is called Beti Bachao Beti Padhao, Save the Girl Child. Read about the scheme and design a poster in groups of four.","a":"(Activity/discussion.) Girl children are often treated less well than boys in some families — as Bholi's story shows. The Beti Bachao Beti Padhao scheme aims to save the girl child, educate her and protect her rights."},{"q":"Bholi's teacher helped her overcome social barriers by encouraging and motivating her. How do you think you can contribute towards changing the social attitudes illustrated in this story?","a":"(Personal answer.) By treating girls equally, encouraging girls' education, opposing dowry, and speaking up against discrimination."},{"q":"Should girls be aware of their rights, and assert them? Should girls and boys have the same rights, duties and privileges? What are some of the ways in which society treats them differently?","a":"Yes — girls should know their rights and assert them, and girls and boys should have the same rights, duties and privileges. Society often treats them differently — girls get less food, less education, and are married off early, while boys are given more freedom."},{"q":"Do you think the characters in the story were speaking to each other in English? If not, in which language were they speaking?","a":"No — the story is set in a North Indian village; the characters would have spoken Hindi (or a local dialect). The story is written in English, but the people speak in their own language."},{"q":"Why was Bholi called \"Bholi\"?","a":"Because she was considered a simpleton — she was slow, she stammered, and her face was pock-marked; everyone thought her dull."},{"q":"What happened to Bholi in her childhood?","a":"At ten months she fell off the cot and damaged her brain; at two she had smallpox, which left pock-marks on her face; and she stammered when she spoke."},{"q":"How much dowry did Bishamber demand?","a":"Five thousand rupees — and on the wedding day he demanded more."},{"q":"What did Bholi do at the wedding?","a":"She spoke clearly for the first time, refused to marry the greedy Bishamber, threw the garland into the fire, and declared she would serve her father and teach in the village school."},{"q":"What is the message of the story?","a":"That education empowers girls: an educated girl can overcome neglect, refuse dowry and an unequal marriage, and live with dignity."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">23 of 27 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="23 of 27 chapters in English"><i style="width:85%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="the-sermon-at-benares.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 8</span><span class="pager-title">The Sermon at Benares</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="the-sermon-at-benares-words-and-expressions-2.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 8</span><span class="pager-title">The Sermon at Benares</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-10/index.html">Back to Class 10 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

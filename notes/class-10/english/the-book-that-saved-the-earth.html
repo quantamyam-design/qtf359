@@ -1,0 +1,251 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="The Book That Saved the Earth — Class 10 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>The Book That Saved the Earth — Class 10 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-10/index.html">Class 10</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 10 &middot; English &middot; Footprints Without Feet</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 9: The Book That Saved the Earth</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 14 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">The play is set in the twenty-fifth century, in the Museum of Ancient History, Department of the Twentieth Century, on Earth. A Historian tells the audience how a book saved the Earth from a Martian invasion in the twenty-first century. The twentieth century was called the &quot;Era of the Book&quot; — books were everywhere, in houses, schools, libraries. The scene shifts to Mars, where the Great and Mighty Think-Tank, the ruler of Mars, plans to invade the Earth. His apprentice Noodle and his officers Captain Omega, Lieutenant Iota and Sergeant Oop are sent to Earth to learn about its people. They find a book — Mother Goose, a book of nursery rhymes — and take it back to Mars.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Setting: the 25th century, the Museum of Ancient History on Earth; the story is told by a Historian.</li>
+        <li>The twentieth century: called the &quot;Era of the Book&quot; — books were the main source of knowledge then.</li>
+        <li>Think-Tank: the Great and Mighty ruler of Mars; vain, foolish, and afraid of being outwitted; he calls himself &quot;Great and Mighty&quot; but understands nothing.</li>
+        <li>Noodle: his apprentice; polite, clever, and tactful — he corrects Think-Tank's mistakes without offending him.</li>
+        <li>The book: Mother Goose, a book of nursery rhymes — the book that saved the Earth.</li>
+        <li>The misunderstandings: &quot;Mistress Mary, quite contrary&quot; is read as a threat; Humpty Dumpty is thought to be Think-Tank himself, about to fall from a wall; &quot;Hey d</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (14)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Why was the twentieth century called the 'Era of the Book'?</summary>
+<p class="nw-a"><b>Ans:</b> Because in the twentieth century, books were everywhere — in houses, schools, libraries and offices — and they were the main source of knowledge and entertainment for people.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Who tried to invade the earth in the twenty-first century?</summary>
+<p class="nw-a"><b>Ans:</b> The Martians, led by the Great and Mighty Think-Tank, the ruler of Mars, tried to invade the Earth in the twenty-first century.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>What did the Martians find in the library?</summary>
+<p class="nw-a"><b>Ans:</b> They found a book — Mother Goose, a book of nursery rhymes — which they took back to Mars for Think-Tank to examine.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Noodle avoids offending Think-Tank but at the same time he corrects his mistakes. How does he manage to do that?</summary>
+<p class="nw-a"><b>Ans:</b> Noodle is polite and tactful: he agrees with Think-Tank first (&quot;Yes, sir&quot;, &quot;Great and Mighty Think-Tank&quot;), and then gently adds the correct information as if it were Think-Tank's own idea. He never contradicts him directly — he corrects him by praising him.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>If you were in Noodle's place, how would you handle Think-Tank's mistakes?</summary>
+<p class="nw-a"><b>Ans:</b> (Personal answer.) Politely and gently, as Noodle does — by agreeing first and then suggesting the right answer, so that the boss does not feel insulted.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Do you think books are being replaced by the electronic media? Can we do away with books altogether?</summary>
+<p class="nw-a"><b>Ans:</b> (Discussion.) Books are being partly replaced by electronic media — phones, tablets and the internet — but we cannot do away with books altogether: books are reliable, need no power, and are a pleasure to read; they remain a man's best companion.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Why are books referred to as a man's best companion? Which is your favourite book and why? Write a paragraph about that book.</summary>
+<p class="nw-a"><b>Ans:</b> Books are called man's best companion because they are always there, they teach, entertain and comfort, and they never betray. (Favourite book: personal answer — e.g. a storybook, the NCERT textbook, or a biography — with reasons.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>In what ways does Think-Tank misinterpret innocent nursery rhymes as threats to the Martians? Can you think of any incidents where you misinterpreted a word or an action? How did you resolve the misunderstanding?</summary>
+<p class="nw-a"><b>Ans:</b> Think-Tank reads &quot;Mistress Mary, quite contrary&quot; as a warning about Earth's weapons; he thinks Humpty Dumpty is a picture of himself about to fall; and he thinks the cow jumping over the moon means Earth people can make animals fly. (Personal answer for the second part.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>The aliens in this play speak English. Do you think this is their language? What could be the language of the aliens?</summary>
+<p class="nw-a"><b>Ans:</b> No — the play is written in English, but the Martians would speak their own Martian language. The English is only for the audience to understand.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>What book saved the Earth?</summary>
+<p class="nw-a"><b>Ans:</b> Mother Goose, a book of nursery rhymes.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>How did Think-Tank misunderstand &quot;Humpty Dumpty&quot;?</summary>
+<p class="nw-a"><b>Ans:</b> He thought the rhyme was a picture of himself — that he would fall from a wall and break, like Humpty Dumpty — so he was frightened.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Why did Think-Tank order the invasion to stop?</summary>
+<p class="nw-a"><b>Ans:</b> Because he believed, from the nursery rhymes, that the people of Earth were far more powerful than the Martians — they could make cows jump over the moon — and he was afraid they would attack Mars.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Where did Think-Tank flee to?</summary>
+<p class="nw-a"><b>Ans:</b> To Alpha Centauri, a star system far from Mars.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>What is the message of the play?</summary>
+<p class="nw-a"><b>Ans:</b> That books are powerful — even a simple book of children's rhymes can save the world — and that pride and ignorance make even the mighty look foolish.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="10|English|Footprints Without Feet|9" data-title="The Book That Saved the Earth">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Why was the twentieth century called the 'Era of the Book'?","a":"Because in the twentieth century, books were everywhere — in houses, schools, libraries and offices — and they were the main source of knowledge and entertainment for people."},{"q":"Who tried to invade the earth in the twenty-first century?","a":"The Martians, led by the Great and Mighty Think-Tank, the ruler of Mars, tried to invade the Earth in the twenty-first century."},{"q":"What did the Martians find in the library?","a":"They found a book — Mother Goose, a book of nursery rhymes — which they took back to Mars for Think-Tank to examine."},{"q":"Noodle avoids offending Think-Tank but at the same time he corrects his mistakes. How does he manage to do that?","a":"Noodle is polite and tactful: he agrees with Think-Tank first (\"Yes, sir\", \"Great and Mighty Think-Tank\"), and then gently adds the correct information as if it were Think-Tank's own idea. He never contradicts him directly — he corrects him by praising him."},{"q":"If you were in Noodle's place, how would you handle Think-Tank's mistakes?","a":"(Personal answer.) Politely and gently, as Noodle does — by agreeing first and then suggesting the right answer, so that the boss does not feel insulted."},{"q":"Do you think books are being replaced by the electronic media? Can we do away with books altogether?","a":"(Discussion.) Books are being partly replaced by electronic media — phones, tablets and the internet — but we cannot do away with books altogether: books are reliable, need no power, and are a pleasure to read; they remain a man's best companion."},{"q":"Why are books referred to as a man's best companion? Which is your favourite book and why? Write a paragraph about that book.","a":"Books are called man's best companion because they are always there, they teach, entertain and comfort, and they never betray. (Favourite book: personal answer — e.g. a storybook, the NCERT textbook, or a biography — with reasons.)"},{"q":"In what ways does Think-Tank misinterpret innocent nursery rhymes as threats to the Martians? Can you think of any incidents where you misinterpreted a word or an action? How did you resolve the misunderstanding?","a":"Think-Tank reads \"Mistress Mary, quite contrary\" as a warning about Earth's weapons; he thinks Humpty Dumpty is a picture of himself about to fall; and he thinks the cow jumping over the moon means Earth people can make animals fly. (Personal answer for the second part.)"},{"q":"The aliens in this play speak English. Do you think this is their language? What could be the language of the aliens?","a":"No — the play is written in English, but the Martians would speak their own Martian language. The English is only for the audience to understand."},{"q":"What book saved the Earth?","a":"Mother Goose, a book of nursery rhymes."},{"q":"How did Think-Tank misunderstand \"Humpty Dumpty\"?","a":"He thought the rhyme was a picture of himself — that he would fall from a wall and break, like Humpty Dumpty — so he was frightened."},{"q":"Why did Think-Tank order the invasion to stop?","a":"Because he believed, from the nursery rhymes, that the people of Earth were far more powerful than the Martians — they could make cows jump over the moon — and he was afraid they would attack Mars."},{"q":"Where did Think-Tank flee to?","a":"To Alpha Centauri, a star system far from Mars."},{"q":"What is the message of the play?","a":"That books are powerful — even a simple book of children's rhymes can save the world — and that pride and ignorance make even the mighty look foolish."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">26 of 27 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="26 of 27 chapters in English"><i style="width:96%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="the-proposal.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 9</span><span class="pager-title">The Proposal</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="the-proposal-words-and-expressions-2.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 9</span><span class="pager-title">The Proposal</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-10/index.html">Back to Class 10 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Footprints without Feet — Class 10 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Footprints without Feet — Class 10 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-10/index.html">Class 10</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 10 &middot; English &middot; Footprints Without Feet</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 5: Footprints without Feet</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 14 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Two boys in London are surprised to see fresh muddy footprints of bare feet on the steps of a house — but no man. The footprints belong to Griffin, a scientist who has discovered how to make himself invisible. Griffin is a brilliant but lawless scientist: he has made himself invisible by taking a drug, and now he wanders the streets of London, naked, cold and hungry, because he cannot wear clothes without being seen. He takes shelter in a store, steals clothes and food, and then goes to the village of Iping, where he books two rooms at the local inn.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Griffin: a brilliant scientist who discovers how to make a human body transparent (invisible) by taking a drug; he becomes invisible but cannot be seen only whe</li>
+        <li>The first appearance: two boys see muddy footprints of bare feet appearing from nowhere on the steps of a house in London.</li>
+        <li>Iping: the village where Griffin books two rooms at the inn; Mrs Hall is the landlord's wife.</li>
+        <li>Mrs Hall finds him eccentric: he wears bandages, dark glasses and a false nose, never removes his clothes, and is rude and secretive.</li>
+        <li>The curious episodes at the inn: the furniture moves by itself, Mrs Hall is attacked, and Griffin's bandages and clothes come off to reveal nothing.</li>
+        <li>The arrest attempt: Constable Jaffers tries to arrest him, but Griffin becomes invisible, knocks Jaffers unconscious and escapes.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (14)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>How did the invisible man first become visible?</summary>
+<p class="nw-a"><b>Ans:</b> The invisible man first became visible through his muddy footprints: two boys saw fresh footprints of bare feet appearing on the steps of a house in London, though no man could be seen.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Why was he wandering the streets?</summary>
+<p class="nw-a"><b>Ans:</b> He was wandering the streets because he was naked, cold and hungry: he had made himself invisible, but he could not wear clothes without being seen, and he had no money or shelter.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Why does Mrs Hall find the scientist eccentric?</summary>
+<p class="nw-a"><b>Ans:</b> Because he is strange in every way: he wears bandages over his face, dark glasses and a false nose; he never takes off his clothes or shows his face; he is rude, secretive, and pays in advance for his rooms — all very unusual for a guest.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>What curious episode occurs in the study?</summary>
+<p class="nw-a"><b>Ans:</b> In the study, Mrs Hall and her husband find the furniture moving by itself — the chair is pushed, the bedclothes are thrown, and a figure that cannot be seen attacks them; the invisible Griffin is in the room.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>What other extraordinary things happen at the inn?</summary>
+<p class="nw-a"><b>Ans:</b> The landlord's wife is attacked by an unseen person; Griffin's bandages and clothes come off, revealing nothing underneath; and when the constable tries to arrest him, Griffin becomes invisible and escapes after knocking Jaffers unconscious.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>How would you assess Griffin as a scientist?</summary>
+<p class="nw-a"><b>Ans:</b> (Open answer.) As a scientist, Griffin is brilliant — he made a great discovery, the secret of invisibility. But as a man he is a failure: he is selfish, lawless and cruel, and he uses his discovery for theft and violence. A good scientist should use knowledge for the good of humanity, not for personal gain.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Would you like to become invisible? What advantages and disadvantages do you foresee, if you did?</summary>
+<p class="nw-a"><b>Ans:</b> (Personal answer.) Advantages: one could go anywhere unseen, help people secretly, or escape danger. Disadvantages: one would be cold and naked, unable to wear clothes; people would be frightened; and the power could tempt one to steal or harm others, as it did Griffin.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Are there forces around us that are invisible, for example, magnetism? Are there aspects of matter that are 'invisible' or not visible to the naked eye? What would the world be like if you could see such forces or such aspects of matter?</summary>
+<p class="nw-a"><b>Ans:</b> (Discussion.) Yes — magnetism, gravity, air, germs and atoms are invisible to the naked eye. If we could see them, the world would look very different — full of forces and tiny particles everywhere.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>What makes glass or water transparent? Do you think it would be scientifically possible for a man to become invisible, or transparent?</summary>
+<p class="nw-a"><b>Ans:</b> (Discussion.) Glass and water are transparent because light passes through them instead of being absorbed. A man cannot become invisible in real life, because the human body absorbs and reflects light; science fiction often imagines it, but it is not possible with present science.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Who was Griffin, and what had he discovered?</summary>
+<p class="nw-a"><b>Ans:</b> Griffin was a scientist who had discovered how to make a human body invisible by taking a drug — he made himself transparent.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Why did Griffin go to Iping?</summary>
+<p class="nw-a"><b>Ans:</b> To get away from crowded London, where he was cold, hungry and hunted; he wanted a quiet place to work on his experiments.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>How did Griffin escape arrest?</summary>
+<p class="nw-a"><b>Ans:</b> When Constable Jaffers tried to arrest him, Griffin took off his clothes and became invisible, knocked Jaffers unconscious and escaped.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>How did Griffin misuse his discovery?</summary>
+<p class="nw-a"><b>Ans:</b> He stole money and clothes, attacked Mrs Hall and the constable, and used invisibility to threaten and harm people instead of helping them.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>What is the message of the story?</summary>
+<p class="nw-a"><b>Ans:</b> That scientific power without morality is dangerous — a great discovery becomes a curse when it is used selfishly and cruelly.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="10|English|Footprints Without Feet|5" data-title="Footprints without Feet">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"How did the invisible man first become visible?","a":"The invisible man first became visible through his muddy footprints: two boys saw fresh footprints of bare feet appearing on the steps of a house in London, though no man could be seen."},{"q":"Why was he wandering the streets?","a":"He was wandering the streets because he was naked, cold and hungry: he had made himself invisible, but he could not wear clothes without being seen, and he had no money or shelter."},{"q":"Why does Mrs Hall find the scientist eccentric?","a":"Because he is strange in every way: he wears bandages over his face, dark glasses and a false nose; he never takes off his clothes or shows his face; he is rude, secretive, and pays in advance for his rooms — all very unusual for a guest."},{"q":"What curious episode occurs in the study?","a":"In the study, Mrs Hall and her husband find the furniture moving by itself — the chair is pushed, the bedclothes are thrown, and a figure that cannot be seen attacks them; the invisible Griffin is in the room."},{"q":"What other extraordinary things happen at the inn?","a":"The landlord's wife is attacked by an unseen person; Griffin's bandages and clothes come off, revealing nothing underneath; and when the constable tries to arrest him, Griffin becomes invisible and escapes after knocking Jaffers unconscious."},{"q":"How would you assess Griffin as a scientist?","a":"(Open answer.) As a scientist, Griffin is brilliant — he made a great discovery, the secret of invisibility. But as a man he is a failure: he is selfish, lawless and cruel, and he uses his discovery for theft and violence. A good scientist should use knowledge for the good of humanity, not for personal gain."},{"q":"Would you like to become invisible? What advantages and disadvantages do you foresee, if you did?","a":"(Personal answer.) Advantages: one could go anywhere unseen, help people secretly, or escape danger. Disadvantages: one would be cold and naked, unable to wear clothes; people would be frightened; and the power could tempt one to steal or harm others, as it did Griffin."},{"q":"Are there forces around us that are invisible, for example, magnetism? Are there aspects of matter that are 'invisible' or not visible to the naked eye? What would the world be like if you could see such forces or such aspects of matter?","a":"(Discussion.) Yes — magnetism, gravity, air, germs and atoms are invisible to the naked eye. If we could see them, the world would look very different — full of forces and tiny particles everywhere."},{"q":"What makes glass or water transparent? Do you think it would be scientifically possible for a man to become invisible, or transparent?","a":"(Discussion.) Glass and water are transparent because light passes through them instead of being absorbed. A man cannot become invisible in real life, because the human body absorbs and reflects light; science fiction often imagines it, but it is not possible with present science."},{"q":"Who was Griffin, and what had he discovered?","a":"Griffin was a scientist who had discovered how to make a human body invisible by taking a drug — he made himself transparent."},{"q":"Why did Griffin go to Iping?","a":"To get away from crowded London, where he was cold, hungry and hunted; he wanted a quiet place to work on his experiments."},{"q":"How did Griffin escape arrest?","a":"When Constable Jaffers tried to arrest him, Griffin took off his clothes and became invisible, knocked Jaffers unconscious and escaped."},{"q":"How did Griffin misuse his discovery?","a":"He stole money and clothes, attacked Mrs Hall and the constable, and used invisibility to threaten and harm people instead of helping them."},{"q":"What is the message of the story?","a":"That scientific power without morality is dangerous — a great discovery becomes a curse when it is used selfishly and cruelly."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">14 of 27 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="14 of 27 chapters in English"><i style="width:52%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="glimpses-of-india.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 5</span><span class="pager-title">Glimpses of India</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="glimpses-of-india-words-and-expressions-2.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 5</span><span class="pager-title">Glimpses of India</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-10/index.html">Back to Class 10 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

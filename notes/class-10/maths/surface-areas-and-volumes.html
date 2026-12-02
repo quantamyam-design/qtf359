@@ -1,0 +1,275 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Surface Areas and Volumes — Class 10 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Surface Areas and Volumes — Class 10 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-10/index.html">Class 10</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 10 &middot; Maths &middot; Mathematics</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 12: Surface Areas and Volumes</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 22 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">When solids are joined, surface areas do not simply add (the joined faces disappear from the surface), but volumes do add. This chapter finds the surface area and volume of combinations: cuboid + hemisphere, cylinder + cone, cone + hemisphere, cylinder + hemispheres, and solids with parts scooped out.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Surface area of a combination: add the exposed curved/total surface areas of the parts; do not count the faces that are joined or covered.</li>
+        <li>Volume of a combination: add the volumes of the parts. For a cavity scooped out, subtract its volume.</li>
+        <li>Cuboid: TSA = 2(lb + bh + hl), volume = lbh. Cube: TSA = 6a², volume = a³.</li>
+        <li>Cylinder: CSA = 2πrh, TSA = 2πr(r + h), volume = πr²h.</li>
+        <li>Cone: CSA = πrl (l = √(r² + h²)), volume = (1/3)πr²h.</li>
+        <li>Sphere: surface area = 4πr², volume = (4/3)πr³. Hemisphere: CSA = 2πr², TSA = 3πr², volume = (2/3)πr³.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (22)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>2 cubes each of volume 64 cm³ are joined end to end. Find the surface area of the resulting cuboid.</summary>
+<p class="nw-a"><b>Ans:</b> Each cube has side 4 cm. The cuboid is 8 cm × 4 cm × 4 cm. TSA = 2(8×4 + 4×4 + 4×8) = 2 × 80 = 160 cm².</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>A vessel is in the form of a hollow hemisphere mounted by a hollow cylinder. The diameter of the hemisphere is 14 cm and the total height of the vessel is 13 cm. Find the inner surface area of the vessel.</summary>
+<p class="nw-a"><b>Ans:</b> Radius = 7 cm; cylinder height = 13 − 7 = 6 cm. Inner SA = CSA of cylinder + CSA of hemisphere = 2π × 7 × 6 + 2π × 49 = 84π + 98π = 182π = 572 cm².</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>A toy is in the form of a cone of radius 3.5 cm mounted on a hemisphere of same radius. The total height of the toy is 15.5 cm. Find the total surface area of the toy.</summary>
+<p class="nw-a"><b>Ans:</b> Cone height = 15.5 − 3.5 = 12 cm; slant height l = √(12² + 3.5²) = 12.5 cm. TSA = CSA of cone + CSA of hemisphere = π × 3.5 × 12.5 + 2π × 3.5² = 43.75π + 24.5π = 68.25π = 214.5 cm².</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>A cubical block of side 7 cm is surmounted by a hemisphere. What is the greatest diameter the hemisphere can have? Find the surface area of the solid.</summary>
+<p class="nw-a"><b>Ans:</b> Greatest diameter = 7 cm (the side of the cube). SA = 6 × 49 − π × 3.5² + 2π × 3.5² = 294 + π × 12.25 = 294 + 38.5 = 332.5 cm².</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>A hemispherical depression is cut out from one face of a cubical wooden block such that the diameter l of the hemisphere is equal to the edge of the cube. Determine the surface area of the remaining solid.</summary>
+<p class="nw-a"><b>Ans:</b> SA = 6l² − π(l/2)² + 2π(l/2)² = 6l² + πl²/4 = (l²/4)(24 + π).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>A medicine capsule is in the shape of a cylinder with two hemispheres stuck to each of its ends (see Fig. 12.10). The length of the entire capsule is 14 mm and the diameter of the capsule is 5 mm. Find its surface area.</summary>
+<p class="nw-a"><b>Ans:</b> Radius = 2.5 mm; cylinder length = 14 − 5 = 9 mm. SA = 2π × 2.5 × 9 + 4π × 2.5² = 45π + 25π = 70π = 220 mm².</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>A tent is in the shape of a cylinder surmounted by a conical top. If the height and diameter of the cylindrical part are 2.1 m and 4 m respectively, and the slant height of the top is 2.8 m, find the area of the canvas used for making the tent. Also, find the cost of the canvas of the tent at the rate of ₹500 per m². (Note that the base of the tent will not be covered with canvas.)</summary>
+<p class="nw-a"><b>Ans:</b> Canvas area = CSA of cylinder + CSA of cone = 2π × 2 × 2.1 + π × 2 × 2.8 = 26.4 + 17.6 = 44 m². Cost = 44 × 500 = ₹22000.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>From a solid cylinder whose height is 2.4 cm and diameter 1.4 cm, a conical cavity of the same height and same diameter is hollowed out. Find the total surface area of the remaining solid to the nearest cm².</summary>
+<p class="nw-a"><b>Ans:</b> Radius = 0.7 cm; cone slant height = √(2.4² + 0.7²) = 2.5 cm. TSA = CSA of cylinder + area of base + CSA of cone = 2π × 0.7 × 2.4 + π × 0.7² + π × 0.7 × 2.5 = 5.6π = 17.6 cm² ≈ 18 cm².</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>A wooden article was made by scooping out a hemisphere from each end of a solid cylinder, as shown in Fig. 12.11. If the height of the cylinder is 10 cm, and its base is of radius 3.5 cm, find the total surface area of the article.</summary>
+<p class="nw-a"><b>Ans:</b> TSA = CSA of cylinder + 2 × CSA of hemisphere = 2π × 3.5 × 10 + 2 × 2π × 3.5² = 70π + 49π = 119π = 374 cm².</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>A solid is in the shape of a cone standing on a hemisphere with both their radii being equal to 1 cm and the height of the cone is equal to its radius. Find the volume of the solid in terms of π.</summary>
+<p class="nw-a"><b>Ans:</b> Volume = (1/3)π × 1² × 1 + (2/3)π × 1³ = π cm³.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Rachel, an engineering student, was asked to make a model shaped like a cylinder with two cones attached at its two ends by using a thin aluminium sheet. The diameter of the model is 3 cm and its length is 12 cm. If each cone has a height of 2 cm, find the volume of air contained in the model that Rachel made. (Assume the outer and inner dimensions of the model to be nearly the same.)</summary>
+<p class="nw-a"><b>Ans:</b> Radius = 1.5 cm; cylinder height = 12 − 4 = 8 cm. Volume = π × 1.5² × 8 + 2 × (1/3)π × 1.5² × 2 = 18π + 3π = 21π = 66 cm³.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>A gulab jamun, contains sugar syrup up to about 30% of its volume. Find approximately how much syrup would be found in 45 gulab jamuns, each shaped like a cylinder with two hemispherical ends with length 5 cm and diameter 2.8 cm (see Fig. 12.15).</summary>
+<p class="nw-a"><b>Ans:</b> Radius = 1.4 cm; cylinder length = 5 − 2.8 = 2.2 cm. Volume of one = π × 1.4² × 2.2 + (4/3)π × 1.4³ ≈ 25.05 cm³. For 45: ≈ 1127 cm³. Syrup ≈ 30% of 1127 ≈ 338 cm³.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>A pen stand made of wood is in the shape of a cuboid with four conical depressions to hold pens. The dimensions of the cuboid are 15 cm by 10 cm by 3.5 cm. The radius of each of the depressions is 0.5 cm and the depth is 1.4 cm. Find the volume of wood in the entire stand (see Fig. 12.16).</summary>
+<p class="nw-a"><b>Ans:</b> Volume of cuboid = 525 cm³. Volume of 4 cones = 4 × (1/3) × (22/7) × 0.25 × 1.4 = 1.47 cm³. Volume of wood = 525 − 1.47 = 523.53 cm³.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>A vessel is in the form of an inverted cone. Its height is 8 cm and the radius of its top, which is open, is 5 cm. It is filled with water up to the brim. When lead shots, each of which is a sphere of radius 0.5 cm are dropped into the vessel, one-fourth of the water flows out. Find the number of lead shots dropped in the vessel.</summary>
+<p class="nw-a"><b>Ans:</b> Volume of cone = (1/3)π × 25 × 8 = 200π/3 cm³. Water out = 50π/3 cm³. Volume of one shot = (4/3)π × 0.125 = π/6 cm³. Number of shots = (50π/3)/(π/6) = 100.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>A solid iron pole consists of a cylinder of height 220 cm and base diameter 24 cm, which is surmounted by another cylinder of height 60 cm and radius 8 cm. Find the mass of the pole, given that 1 cm³ of iron has approximately 8 g mass. (Use π = 3.14)</summary>
+<p class="nw-a"><b>Ans:</b> Volume = 3.14 × 12² × 220 + 3.14 × 8² × 60 = 99475.2 + 12057.6 = 111532.8 cm³. Mass = 111532.8 × 8 = 892262.4 g ≈ 892.26 kg.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>A solid consisting of a right circular cone of height 120 cm and radius 60 cm standing on a hemisphere of radius 60 cm is placed upright in a right circular cylinder full of water such that it touches the bottom. Find the volume of water left in the cylinder, if the radius of the cylinder is 60 cm and its height is 180 cm.</summary>
+<p class="nw-a"><b>Ans:</b> Volume of cylinder = π × 60² × 180 = 648000π cm³. Volume of solid = (1/3)π × 60² × 120 + (2/3)π × 60³ = 144000π + 144000π = 288000π cm³. Water left = 360000π ≈ 1130976 cm³ ≈ 1.131 m³.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>A spherical glass vessel has a cylindrical neck 8 cm long, 2 cm in diameter; the diameter of the spherical part is 8.5 cm. By measuring the amount of water it holds, a child finds its volume to be 345 cm³. Check whether she is correct, taking the above as the inside measurements, and π = 3.14.</summary>
+<p class="nw-a"><b>Ans:</b> Volume = (4/3) × 3.14 × 4.25³ + 3.14 × 1² × 8 = 321.56 + 25.12 = 346.68 cm³. This is very close to 345 cm³, so the child is correct (approximately).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Find the volume of a cylinder of radius 7 cm and height 10 cm.</summary>
+<p class="nw-a"><b>Ans:</b> π × 49 × 10 = 1540 cm³.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Find the total surface area of a hemisphere of radius 7 cm.</summary>
+<p class="nw-a"><b>Ans:</b> 3π × 49 = 462 cm².</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>A cone has radius 6 cm and height 8 cm. Find its slant height and curved surface area.</summary>
+<p class="nw-a"><b>Ans:</b> l = 10 cm; CSA = π × 6 × 10 = 60π ≈ 188.6 cm².</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>How many cubes of side 2 cm fit in a cuboid 8 cm × 4 cm × 2 cm?</summary>
+<p class="nw-a"><b>Ans:</b> Cuboid volume 64 cm³; cube volume 8 cm³ → 8 cubes.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>A sphere of radius 3 cm is melted and recast into a wire of radius 0.3 cm. Find the length of the wire.</summary>
+<p class="nw-a"><b>Ans:</b> (4/3)π × 27 = π × 0.09 × L → L = 400 cm = 4 m.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="10|Maths|Mathematics|12" data-title="Surface Areas and Volumes">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"2 cubes each of volume 64 cm³ are joined end to end. Find the surface area of the resulting cuboid.","a":"Each cube has side 4 cm. The cuboid is 8 cm × 4 cm × 4 cm. TSA = 2(8×4 + 4×4 + 4×8) = 2 × 80 = 160 cm²."},{"q":"A vessel is in the form of a hollow hemisphere mounted by a hollow cylinder. The diameter of the hemisphere is 14 cm and the total height of the vessel is 13 cm. Find the inner surface area of the vessel.","a":"Radius = 7 cm; cylinder height = 13 − 7 = 6 cm. Inner SA = CSA of cylinder + CSA of hemisphere = 2π × 7 × 6 + 2π × 49 = 84π + 98π = 182π = 572 cm²."},{"q":"A toy is in the form of a cone of radius 3.5 cm mounted on a hemisphere of same radius. The total height of the toy is 15.5 cm. Find the total surface area of the toy.","a":"Cone height = 15.5 − 3.5 = 12 cm; slant height l = √(12² + 3.5²) = 12.5 cm. TSA = CSA of cone + CSA of hemisphere = π × 3.5 × 12.5 + 2π × 3.5² = 43.75π + 24.5π = 68.25π = 214.5 cm²."},{"q":"A cubical block of side 7 cm is surmounted by a hemisphere. What is the greatest diameter the hemisphere can have? Find the surface area of the solid.","a":"Greatest diameter = 7 cm (the side of the cube). SA = 6 × 49 − π × 3.5² + 2π × 3.5² = 294 + π × 12.25 = 294 + 38.5 = 332.5 cm²."},{"q":"A hemispherical depression is cut out from one face of a cubical wooden block such that the diameter l of the hemisphere is equal to the edge of the cube. Determine the surface area of the remaining solid.","a":"SA = 6l² − π(l/2)² + 2π(l/2)² = 6l² + πl²/4 = (l²/4)(24 + π)."},{"q":"A medicine capsule is in the shape of a cylinder with two hemispheres stuck to each of its ends (see Fig. 12.10). The length of the entire capsule is 14 mm and the diameter of the capsule is 5 mm. Find its surface area.","a":"Radius = 2.5 mm; cylinder length = 14 − 5 = 9 mm. SA = 2π × 2.5 × 9 + 4π × 2.5² = 45π + 25π = 70π = 220 mm²."},{"q":"A tent is in the shape of a cylinder surmounted by a conical top. If the height and diameter of the cylindrical part are 2.1 m and 4 m respectively, and the slant height of the top is 2.8 m, find the area of the canvas used for making the tent. Also, find the cost of the canvas of the tent at the rate of ₹500 per m². (Note that the base of the tent will not be covered with canvas.)","a":"Canvas area = CSA of cylinder + CSA of cone = 2π × 2 × 2.1 + π × 2 × 2.8 = 26.4 + 17.6 = 44 m². Cost = 44 × 500 = ₹22000."},{"q":"From a solid cylinder whose height is 2.4 cm and diameter 1.4 cm, a conical cavity of the same height and same diameter is hollowed out. Find the total surface area of the remaining solid to the nearest cm².","a":"Radius = 0.7 cm; cone slant height = √(2.4² + 0.7²) = 2.5 cm. TSA = CSA of cylinder + area of base + CSA of cone = 2π × 0.7 × 2.4 + π × 0.7² + π × 0.7 × 2.5 = 5.6π = 17.6 cm² ≈ 18 cm²."},{"q":"A wooden article was made by scooping out a hemisphere from each end of a solid cylinder, as shown in Fig. 12.11. If the height of the cylinder is 10 cm, and its base is of radius 3.5 cm, find the total surface area of the article.","a":"TSA = CSA of cylinder + 2 × CSA of hemisphere = 2π × 3.5 × 10 + 2 × 2π × 3.5² = 70π + 49π = 119π = 374 cm²."},{"q":"A solid is in the shape of a cone standing on a hemisphere with both their radii being equal to 1 cm and the height of the cone is equal to its radius. Find the volume of the solid in terms of π.","a":"Volume = (1/3)π × 1² × 1 + (2/3)π × 1³ = π cm³."},{"q":"Rachel, an engineering student, was asked to make a model shaped like a cylinder with two cones attached at its two ends by using a thin aluminium sheet. The diameter of the model is 3 cm and its length is 12 cm. If each cone has a height of 2 cm, find the volume of air contained in the model that Rachel made. (Assume the outer and inner dimensions of the model to be nearly the same.)","a":"Radius = 1.5 cm; cylinder height = 12 − 4 = 8 cm. Volume = π × 1.5² × 8 + 2 × (1/3)π × 1.5² × 2 = 18π + 3π = 21π = 66 cm³."},{"q":"A gulab jamun, contains sugar syrup up to about 30% of its volume. Find approximately how much syrup would be found in 45 gulab jamuns, each shaped like a cylinder with two hemispherical ends with length 5 cm and diameter 2.8 cm (see Fig. 12.15).","a":"Radius = 1.4 cm; cylinder length = 5 − 2.8 = 2.2 cm. Volume of one = π × 1.4² × 2.2 + (4/3)π × 1.4³ ≈ 25.05 cm³. For 45: ≈ 1127 cm³. Syrup ≈ 30% of 1127 ≈ 338 cm³."},{"q":"A pen stand made of wood is in the shape of a cuboid with four conical depressions to hold pens. The dimensions of the cuboid are 15 cm by 10 cm by 3.5 cm. The radius of each of the depressions is 0.5 cm and the depth is 1.4 cm. Find the volume of wood in the entire stand (see Fig. 12.16).","a":"Volume of cuboid = 525 cm³. Volume of 4 cones = 4 × (1/3) × (22/7) × 0.25 × 1.4 = 1.47 cm³. Volume of wood = 525 − 1.47 = 523.53 cm³."},{"q":"A vessel is in the form of an inverted cone. Its height is 8 cm and the radius of its top, which is open, is 5 cm. It is filled with water up to the brim. When lead shots, each of which is a sphere of radius 0.5 cm are dropped into the vessel, one-fourth of the water flows out. Find the number of lead shots dropped in the vessel.","a":"Volume of cone = (1/3)π × 25 × 8 = 200π/3 cm³. Water out = 50π/3 cm³. Volume of one shot = (4/3)π × 0.125 = π/6 cm³. Number of shots = (50π/3)/(π/6) = 100."},{"q":"A solid iron pole consists of a cylinder of height 220 cm and base diameter 24 cm, which is surmounted by another cylinder of height 60 cm and radius 8 cm. Find the mass of the pole, given that 1 cm³ of iron has approximately 8 g mass. (Use π = 3.14)","a":"Volume = 3.14 × 12² × 220 + 3.14 × 8² × 60 = 99475.2 + 12057.6 = 111532.8 cm³. Mass = 111532.8 × 8 = 892262.4 g ≈ 892.26 kg."},{"q":"A solid consisting of a right circular cone of height 120 cm and radius 60 cm standing on a hemisphere of radius 60 cm is placed upright in a right circular cylinder full of water such that it touches the bottom. Find the volume of water left in the cylinder, if the radius of the cylinder is 60 cm and its height is 180 cm.","a":"Volume of cylinder = π × 60² × 180 = 648000π cm³. Volume of solid = (1/3)π × 60² × 120 + (2/3)π × 60³ = 144000π + 144000π = 288000π cm³. Water left = 360000π ≈ 1130976 cm³ ≈ 1.131 m³."},{"q":"A spherical glass vessel has a cylindrical neck 8 cm long, 2 cm in diameter; the diameter of the spherical part is 8.5 cm. By measuring the amount of water it holds, a child finds its volume to be 345 cm³. Check whether she is correct, taking the above as the inside measurements, and π = 3.14.","a":"Volume = (4/3) × 3.14 × 4.25³ + 3.14 × 1² × 8 = 321.56 + 25.12 = 346.68 cm³. This is very close to 345 cm³, so the child is correct (approximately)."},{"q":"Find the volume of a cylinder of radius 7 cm and height 10 cm.","a":"π × 49 × 10 = 1540 cm³."},{"q":"Find the total surface area of a hemisphere of radius 7 cm.","a":"3π × 49 = 462 cm²."},{"q":"A cone has radius 6 cm and height 8 cm. Find its slant height and curved surface area.","a":"l = 10 cm; CSA = π × 6 × 10 = 60π ≈ 188.6 cm²."},{"q":"How many cubes of side 2 cm fit in a cuboid 8 cm × 4 cm × 2 cm?","a":"Cuboid volume 64 cm³; cube volume 8 cm³ → 8 cubes."},{"q":"A sphere of radius 3 cm is melted and recast into a wire of radius 0.3 cm. Find the length of the wire.","a":"(4/3)π × 27 = π × 0.09 × L → L = 400 cm = 4 m."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">12 of 14 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="12 of 14 chapters in Maths"><i style="width:86%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="areas-related-to-circles.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 11</span><span class="pager-title">Areas Related to Circles</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="statistics.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 13</span><span class="pager-title">Statistics</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-10/index.html">Back to Class 10 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>
