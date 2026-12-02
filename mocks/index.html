@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#FFFDF5">
 <meta name="color-scheme" content="light">
 <meta name="description" content="Timed mock test — Navodaya style. 10 questions, 15 minutes. QTF359.">
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>Q</text></svg>">
 <title>Timed mock test — QTF359</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -135,6 +135,7 @@
   "use strict";
   var $ = QTF359.$;
   var esc = QTF359.esc;
+  var toast = QTF359.toast;
   var shuffledCopy = QTF359.shuffle;
   var reduceMotion = window.QTF359 ? window.QTF359.reduceMotion : false;
 
@@ -162,6 +163,7 @@
     mockAns = [];
     for (var i = 0; i < mockSet.length; i++) mockAns.push(-1);
     mockIdx = 0; mockLeft = MOCK_TIME;
+    mockSubmitReset();
     $("mockIntro").style.display = "none";
     $("mockResult").style.display = "none";
     $("mockRun").style.display = "";
@@ -186,7 +188,7 @@
   }
   function renderMockQ() {
     var q = mockSet[mockIdx];
-    $("mockCount").textContent = "Question " + (mockIdx + 1) + " of " + mockSet.length + ", " + q.s;
+    $("mockCount").textContent = "Question " + (mockIdx + 1) + " of " + mockSet.length + ", " + q.s + (mockIdx === 0 ? " · First question" : mockIdx === mockSet.length - 1 ? " · Last question" : "");
     var dots = "";
     for (var i = 0; i < mockSet.length; i++) {
       dots += '<button type="button" class="mock-dot' + (i === mockIdx ? " current" : "") + (mockAns[i] >= 0 ? " done" : "") + '" data-mockdot="' + i + '" aria-label="Question ' + (i + 1) + (mockAns[i] >= 0 ? ", answered" : "") + '">' + (i + 1) + "</button>";
@@ -252,7 +254,29 @@
   $("mockStart").addEventListener("click", startMock);
   $("mockPrev").addEventListener("click", function () { if (mockIdx > 0) { mockIdx--; renderMockQ(); } });
   $("mockNext").addEventListener("click", function () { if (mockIdx < mockSet.length - 1) { mockIdx++; renderMockQ(); } });
-  $("mockSubmit").addEventListener("click", function () { finishMock(false); });
+  /* Pre-submit warning: unanswered questions count as wrong, so the
+     first tap with unanswered questions arms the button instead of
+     finishing — tap again within 4 seconds to submit anyway. The
+     timer path (finishMock(true)) never warns; time is up. */
+  var mockSubmitArmed = false, mockSubmitTimer = null;
+  function mockSubmitReset() {
+    mockSubmitArmed = false;
+    if (mockSubmitTimer) { clearTimeout(mockSubmitTimer); mockSubmitTimer = null; }
+    $("mockSubmit").textContent = "Finish and see my score";
+  }
+  $("mockSubmit").addEventListener("click", function () {
+    var unanswered = 0, i;
+    for (i = 0; i < mockAns.length; i++) if (mockAns[i] < 0) unanswered++;
+    if (unanswered > 0 && !mockSubmitArmed) {
+      mockSubmitArmed = true;
+      $("mockSubmit").textContent = unanswered + (unanswered === 1 ? " question" : " questions") + " unanswered — tap again to finish";
+      toast(unanswered + (unanswered === 1 ? " question" : " questions") + " unanswered. They count as wrong. Tap Finish again to submit anyway.");
+      mockSubmitTimer = setTimeout(mockSubmitReset, 4000);
+      return;
+    }
+    mockSubmitReset();
+    finishMock(false);
+  });
   $("mockAgain").addEventListener("click", function () {
     $("mockResult").style.display = "none";
     $("mockIntro").style.display = "";
