@@ -1,0 +1,320 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Fractions — Class 5 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Fractions — Class 5 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-5/index.html">Class 5</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 5 &middot; Maths &middot; Maths Mela</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 2: Fractions</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 37 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Tamanna says 1/3 of one chocolate is bigger than 1/2 of another chocolate — and she can be right, because the chocolates are different sizes. To compare two fractions of two wholes, the wholes must be the same. The chapter then builds fractions with grids and a fraction kit: shading 1/8, 1/6 and 1/12 of grids, and seeing that 1/3 = 2/6 — these are equivalent fractions, the same part of a whole with different names. Breaking a 1/2 piece into 2 equal parts gives 1/4 pieces, so 1/2 = 2/4 = 3/6 = 4/8, and so on. Multiplying the numerator and denominator by the same number gives an equivalent fraction.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>A fraction is a part of a whole: in 3/4, 3 is the numerator (parts taken) and 4 is the denominator (equal parts the whole is divided into).</li>
+        <li>Fractions of different wholes cannot be compared directly — the wholes must be the same size.</li>
+        <li>Equivalent fractions show the same part with different names: 1/3 = 2/6 = 3/9 = 4/12; 1/2 = 2/4 = 3/6 = 4/8 = 5/10.</li>
+        <li>To make an equivalent fraction, multiply (or divide) the numerator and denominator by the same number.</li>
+        <li>Same denominator: compare numerators — bigger numerator means bigger fraction (2/3 &gt; 1/3).</li>
+        <li>Same numerator: compare denominators — smaller denominator means bigger pieces, so bigger fraction (4/5 &gt; 4/6).</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (37)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Tamanna says 1/3 of one of her chocolates is bigger than 1/2 of the other chocolate. Is that correct? Explain why.</summary>
+<p class="nw-a"><b>Ans:</b> Yes, it can be correct. The two chocolates are of different sizes — the whole from which 1/3 is taken is bigger than the whole from which 1/2 is taken. To compare two fractions, the wholes must be the same. (If the chocolates were the same size, 1/2 would always be bigger than 1/3.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Shade 1/8 of Grid A in red, 1/6 of Grid B in blue and 1/12 of Grid C in yellow. Do you see 1/3 in any of the grids? Mark it.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in your textbook — the grids are pictures.) Shading 1/8, 1/6 and 1/12 of the three grids shows that the shaded parts are different sizes. 1/3 of a grid is the same as 2/6 or 4/12 of it, so 1/3 can be seen in the grids as an equal part: for example, 2 out of 6 equal parts is 1/3.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Is 1/3 equal to 2/6?</summary>
+<p class="nw-a"><b>Ans:</b> Yes. The pictures show the same shaded part written in two ways: 1/3 = 2/6. These are called equivalent fractions.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Gurpreet's fraction kit: one piece of 1/2 and two pieces of 1/4 make a whole. What is the relation between 1/2 and 1/4? What else is equivalent to 1/2?</summary>
+<p class="nw-a"><b>Ans:</b> 1/2 = 2/4 — when a 1/2 piece is broken into 2 equal parts, each part is 1/4, so 2 pieces of 1/4 equal 1/2. Other fractions equivalent to 1/2: 1/2 = 2/4 = 3/6 = 4/8 = 5/10 (multiply numerator and denominator by the same number).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Find different ways of making a whole with different fraction pieces from your kit. Write the equivalent fractions: (a) 1/3 = ___ = ___ (b) 1/4 = ___ = ___ (c) 1/5 = ___ = ___ (d) 1/6 = ___ = ___</summary>
+<p class="nw-a"><b>Ans:</b> (Sample answers — many are correct.) (a) 1/3 = 2/6 = 3/9. (b) 1/4 = 2/8 = 3/12. (c) 1/5 = 2/10 = 3/15. (d) 1/6 = 2/12 = 3/18. Rule: multiply the numerator and denominator by the same number (2, then 3).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>(A) How many 1/6 pieces make 1/3? (B) How many 1/8 pieces make (a) 1/4 (b) 1/2? (C) How many 1/12 pieces make (a) 1/2 (b) 1/3 (c) 1/4 (d) 1/6?</summary>
+<p class="nw-a"><b>Ans:</b> (A) 2 pieces of 1/6 make 1/3 (because 1/3 = 2/6). (B) (a) 2 pieces of 1/8 make 1/4; (b) 4 pieces of 1/8 make 1/2. (C) (a) 6 pieces of 1/12 make 1/2; (b) 4 make 1/3; (c) 3 make 1/4; (d) 2 make 1/6.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Make a whole using only 1/6 and 1/12 pieces; using 1/12, 1/4 and 1/2 pieces; using any five pieces of the same size; using any seven pieces.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this with your fraction kit in your textbook — many answers are correct.) Examples: 1/6 + 1/6 + 1/6 + 1/6 + 1/6 + 1/6 = 1 whole (six 1/6 pieces); 1/2 + 1/4 + 1/12 + 1/12 + 1/12 = 1 whole; five pieces of 1/5 make a whole; seven pieces of 1/7 make a whole.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Sameer shades 1/3 and divides the shapes into more equal parts: 1/3, 2/6, 3/9, 4/12. Divide the wholes in the book into more equal parts and find fractions equivalent to 1/3. What pattern do you see?</summary>
+<p class="nw-a"><b>Ans:</b> (Do the shading in your textbook.) 1/3 = 2/6 = 3/9 = 4/12 = 5/15 = 6/18 = 7/21 = 8/24 = … = 12/36. Pattern: the numerator and denominator are both multiplied by the same number (2, 3, 4, …).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>The pictures show 2/5 of a whole. Find the different fractions equivalent to 2/5.</summary>
+<p class="nw-a"><b>Ans:</b> 2/5 = 4/10 = 6/15 = 8/20 = … = 25/50 = 50/100. (Multiply numerator and denominator by 2, 3, 4, …, 25, 50.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Fill in the blanks with equivalent fractions. (There may be more than one answer.)</summary>
+<p class="nw-a"><b>Ans:</b> (Sample answers.) (a) 1/7 = 2/14. (b) 2/3 = 4/6. (c) 3/4 = 6/8. (d) 3/5 = 6/10.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Put a tick against the fractions that are equivalent.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 2/3 and 3/4 — not equivalent. (b) 3/5 and 6/10 — equivalent (3/5 = 6/10). (c) 4/12 and 2/6 — equivalent (both equal 1/3). (d) 6/9 and 1/3 — not equivalent (6/9 = 2/3).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Fill in the boxes such that the fractions become equivalent.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 2/5 = 4/10. (b) 3/4 = 12/16. (c) 4/7 = 8/14. (d) 5/9 = 25/45.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Sevi ate 1/3 of a piece of chikki and Shami ate the rest, that is, 2/3. Who ate more?</summary>
+<p class="nw-a"><b>Ans:</b> Shami ate more. 2 pieces of 1/3 are more than 1 piece of 1/3, so 2/3 &gt; 1/3.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>(Let Us Do) Compare using &lt; and &gt; signs: (a) 1/4 ___ 3/4 (b) 3/5 ___ 4/5 (c) 5/7 ___ 2/7 (d) 7/8 ___ 3/8 (e) 5/10 ___ 6/10 (f) 2/6 ___ 1/6.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 1/4 &lt; 3/4. (b) 3/5 &lt; 4/5. (c) 5/7 &gt; 2/7. (d) 7/8 &gt; 3/8. (e) 5/10 &lt; 6/10. (f) 2/6 &gt; 1/6. (Same denominator — the bigger numerator is the bigger fraction.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Sevi ate 4/6 paratha and Shami ate 4/5 paratha. Who ate more?</summary>
+<p class="nw-a"><b>Ans:</b> Shami ate more. 1/5 piece is bigger than 1/6 piece, so 4 pieces of 1/5 are more than 4 pieces of 1/6: 4/5 &gt; 4/6.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>(Let Us Do) Compare using &lt; and &gt; signs: (a) 3/8 ___ 3/7 (b) 4/9 ___ 4/10 (c) 2/7 ___ 2/5 (d) 5/7 ___ 5/6 (e) 6/9 ___ 6/10 (f) 7/9 ___ 7/11.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 3/8 &lt; 3/7. (b) 4/9 &gt; 4/10. (c) 2/7 &lt; 2/5. (d) 5/7 &lt; 5/6. (e) 6/9 &gt; 6/10. (f) 7/9 &gt; 7/11. (Same numerator — the smaller denominator gives the bigger fraction.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Maa took 5 pieces of 1/2 paratha. How many parathas did she eat?</summary>
+<p class="nw-a"><b>Ans:</b> 5 pieces of 1/2 = 5/2 = 2½ parathas (2 wholes and a half).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Radhika took 6 pieces of 1/2 paratha. How many did she eat? Dadiji had 7 pieces of 1/2. How many did she eat?</summary>
+<p class="nw-a"><b>Ans:</b> Radhika: 6/2 = 3 parathas. Dadiji: 7/2 = 3½ parathas.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Raman ate 6 pieces of 1/2, Dadaji 7 pieces of 1/2 and Baba 5 pieces of 1/2 paratha. How many parathas did each eat? How many parathas were made on this day?</summary>
+<p class="nw-a"><b>Ans:</b> Raman: 6/2 = 3 parathas. Dadaji: 7/2 = 3½ parathas. Baba: 5/2 = 2½ parathas. Total made that day = 3 + 3½ + 2½ = 9 parathas.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Another day the parathas were cut in 1/4. Dadaji took 9 pieces of 1/4. How many parathas did he eat?</summary>
+<p class="nw-a"><b>Ans:</b> 9/4 = 2¼ parathas (2 wholes and a quarter).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Raman ate 7 pieces of 1/4, Radhika 6, Maa 8, Dadiji 10 and Baba 12 pieces of 1/4 paratha. How many parathas did each eat? How many were made?</summary>
+<p class="nw-a"><b>Ans:</b> Raman: 7/4 = 1¾. Radhika: 6/4 = 1½. Maa: 8/4 = 2. Dadiji: 10/4 = 2½. Baba: 12/4 = 3. Total = 1¾ + 1½ + 2 + 2½ + 3 = 10¾ parathas — so 11 parathas were made (the last one partly left over).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>The family ordered 2 pizzas, each cut into 3 equal slices. Dadiji and Dadaji gave their slices to Raman, and Maa and Baba gave theirs to Radhika. How much pizza does each have? Raman then gave 1 slice to Radhika. How much does Radhika have now?</summary>
+<p class="nw-a"><b>Ans:</b> Each member first had 1/3 pizza. Raman: 1/3 (own) + 1/3 (Dadiji) + 1/3 (Dadaji) = 3/3 = 1 whole pizza. Radhika: 1/3 (own) + 1/3 (Maa) + 1/3 (Baba) = 3/3 = 1 whole pizza. After Raman gave 1 slice to Radhika: Raman has 2/3 pizza and Radhika has 1 + 1/3 = 1⅓ pizzas.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Use parathas and number lines to show (a) 2/3 and 5/3 (b) 3/4 and 5/4 (c) 4/8 and 9/8 in your notebook.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in your notebook — draw the number lines.) (a) 2/3 is between 0 and 1; 5/3 = 1⅔, between 1 and 2. (b) 3/4 is between 0 and 1; 5/4 = 1¼, between 1 and 2. (c) 4/8 = 1/2; 9/8 = 1⅛, just past 1.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>Circle the fractions that are greater than one (a whole). How do you know?</summary>
+<p class="nw-a"><b>Ans:</b> A fraction is greater than 1 when its numerator is bigger than its denominator. From the box in the book, the fractions greater than 1 are the ones like 9/4, 5/4 and 13/12 (numerator &gt; denominator); fractions like 7/9, 3/9 and 2/5 are less than 1. (Circle them in your textbook.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>Sevi ate 7/8 paratha and Shami ate 8/6 paratha. Who ate less?</summary>
+<p class="nw-a"><b>Ans:</b> Sevi ate less. 7/8 is less than 1 (7 &lt; 8) and 8/6 is more than 1 (8 &gt; 6), so 7/8 &lt; 8/6.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>(Let Us Do) Compare using 1 as a reference: (a) 8/7 ___ 9/15 (b) 13/20 ___ 17/15 (c) 7/6 ___ 8/8 (d) 6/6 ___ 19/12 (e) 12/9 ___ 4/5 (f) 15/5 ___ 16/4.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 8/7 &gt; 9/15 (8/7 &gt; 1, 9/15 &lt; 1). (b) 13/20 &lt; 17/15 (13/20 &lt; 1, 17/15 &gt; 1). (c) 7/6 &gt; 8/8 (7/6 &gt; 1, 8/8 = 1). (d) 6/6 &lt; 19/12 (6/6 = 1, 19/12 &gt; 1). (e) 12/9 &gt; 4/5 (12/9 &gt; 1, 4/5 &lt; 1). (f) 15/5 &lt; 16/4 (15/5 = 3, 16/4 = 4).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>Circle the fractions below that are equal to 1/2.</summary>
+<p class="nw-a"><b>Ans:</b> 2/4, 5/10, 7/14, 8/16, 6/12, 10/20 are all equal to 1/2 (numerator is half the denominator). 3/5, 5/9 and 8/9 are not.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>Circle the fractions that are less than half. How do you know?</summary>
+<p class="nw-a"><b>Ans:</b> A fraction is less than 1/2 when its numerator is less than half its denominator. From the box: 2/9, 1/3, 3/15 (= 1/5), 6/18 (= 1/3) and 12/31 are less than 1/2. 4/8 is exactly 1/2, and 7/11, 11/16, 11/15, 8/12 and 3/4 are more than 1/2.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>Sevi ate 5/8 paratha and Shami ate 3/6 paratha. Who ate more?</summary>
+<p class="nw-a"><b>Ans:</b> Sevi ate more. 5/8 is more than 1/2 (5 &gt; 4) and 3/6 is exactly 1/2, so 5/8 &gt; 3/6.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>(Let Us Do) Compare the fractions, using 1/2 where possible: (a) 2/9 and 4/7 (b) 11/14 and 7/20 (c) 5/7 and 3/9 (d) 6/7 and 4/10 (e) 9/17 and 3/15 (f) 7/12 and 3/11 (g) 1/3 and 5/9 (h) 3/9 and 4/7.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 2/9 &lt; 4/7 (2/9 &lt; 1/2 &lt; 4/7). (b) 11/14 &gt; 7/20 (11/14 &gt; 1/2 &gt; 7/20). (c) 5/7 &gt; 3/9 (5/7 &gt; 1/2 &gt; 3/9). (d) 6/7 &gt; 4/10 (6/7 &gt; 1/2 &gt; 4/10). (e) 9/17 &gt; 3/15 (9/17 &gt; 1/2 &gt; 3/15). (f) 7/12 &gt; 3/11 (7/12 &gt; 1/2 &gt; 3/11). (g) 1/3 &lt; 5/9 (1/3 &lt; 1/2 &lt; 5/9). (h) 3/9 &lt; 4/7 (3/9 &lt; 1/2 &lt; 4/7).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>If the length of an ant is 1/4 cm, what is the total length of 16 such ants walking in a line?</summary>
+<p class="nw-a"><b>Ans:</b> 16 × 1/4 = 16/4 = 4 cm.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>If the only brother of your father's sister had a child, what would be the child's relationship with you?</summary>
+<p class="nw-a"><b>Ans:</b> Your father's sister is your aunt (bua); her only brother is your father. So the child is you yourself, or your brother or sister.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>Write two fractions equivalent to 5/6.</summary>
+<p class="nw-a"><b>Ans:</b> 10/12 and 15/18 (multiply numerator and denominator by 2 and by 3).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q34</span>Compare 7/10 and 7/12 using &lt; or &gt;.</summary>
+<p class="nw-a"><b>Ans:</b> 7/10 &gt; 7/12 — same numerator, smaller denominator (10) gives bigger pieces.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q35</span>Which is bigger: 3/4 or 5/6? Use 1 as a reference — or another way.</summary>
+<p class="nw-a"><b>Ans:</b> Both are less than 1. 3/4 = 9/12 and 5/6 = 10/12, so 5/6 is bigger. (With the same denominator 12, 10 &gt; 9.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q36</span>Write 11/4 as a mixed number.</summary>
+<p class="nw-a"><b>Ans:</b> 11/4 = 2¾ (11 ÷ 4 = 2, remainder 3).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q37</span>Is 9/20 more than or less than half? How do you know?</summary>
+<p class="nw-a"><b>Ans:</b> Less than half — half of 20 is 10, and 9 &lt; 10.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="5|Maths|Maths Mela|2" data-title="Fractions">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Tamanna says 1/3 of one of her chocolates is bigger than 1/2 of the other chocolate. Is that correct? Explain why.","a":"Yes, it can be correct. The two chocolates are of different sizes — the whole from which 1/3 is taken is bigger than the whole from which 1/2 is taken. To compare two fractions, the wholes must be the same. (If the chocolates were the same size, 1/2 would always be bigger than 1/3.)"},{"q":"Shade 1/8 of Grid A in red, 1/6 of Grid B in blue and 1/12 of Grid C in yellow. Do you see 1/3 in any of the grids? Mark it.","a":"(Do this in your textbook — the grids are pictures.) Shading 1/8, 1/6 and 1/12 of the three grids shows that the shaded parts are different sizes. 1/3 of a grid is the same as 2/6 or 4/12 of it, so 1/3 can be seen in the grids as an equal part: for example, 2 out of 6 equal parts is 1/3."},{"q":"Is 1/3 equal to 2/6?","a":"Yes. The pictures show the same shaded part written in two ways: 1/3 = 2/6. These are called equivalent fractions."},{"q":"Gurpreet's fraction kit: one piece of 1/2 and two pieces of 1/4 make a whole. What is the relation between 1/2 and 1/4? What else is equivalent to 1/2?","a":"1/2 = 2/4 — when a 1/2 piece is broken into 2 equal parts, each part is 1/4, so 2 pieces of 1/4 equal 1/2. Other fractions equivalent to 1/2: 1/2 = 2/4 = 3/6 = 4/8 = 5/10 (multiply numerator and denominator by the same number)."},{"q":"Find different ways of making a whole with different fraction pieces from your kit. Write the equivalent fractions: (a) 1/3 = ___ = ___ (b) 1/4 = ___ = ___ (c) 1/5 = ___ = ___ (d) 1/6 = ___ = ___","a":"(Sample answers — many are correct.) (a) 1/3 = 2/6 = 3/9. (b) 1/4 = 2/8 = 3/12. (c) 1/5 = 2/10 = 3/15. (d) 1/6 = 2/12 = 3/18. Rule: multiply the numerator and denominator by the same number (2, then 3)."},{"q":"(A) How many 1/6 pieces make 1/3? (B) How many 1/8 pieces make (a) 1/4 (b) 1/2? (C) How many 1/12 pieces make (a) 1/2 (b) 1/3 (c) 1/4 (d) 1/6?","a":"(A) 2 pieces of 1/6 make 1/3 (because 1/3 = 2/6). (B) (a) 2 pieces of 1/8 make 1/4; (b) 4 pieces of 1/8 make 1/2. (C) (a) 6 pieces of 1/12 make 1/2; (b) 4 make 1/3; (c) 3 make 1/4; (d) 2 make 1/6."},{"q":"Make a whole using only 1/6 and 1/12 pieces; using 1/12, 1/4 and 1/2 pieces; using any five pieces of the same size; using any seven pieces.","a":"(Do this with your fraction kit in your textbook — many answers are correct.) Examples: 1/6 + 1/6 + 1/6 + 1/6 + 1/6 + 1/6 = 1 whole (six 1/6 pieces); 1/2 + 1/4 + 1/12 + 1/12 + 1/12 = 1 whole; five pieces of 1/5 make a whole; seven pieces of 1/7 make a whole."},{"q":"Sameer shades 1/3 and divides the shapes into more equal parts: 1/3, 2/6, 3/9, 4/12. Divide the wholes in the book into more equal parts and find fractions equivalent to 1/3. What pattern do you see?","a":"(Do the shading in your textbook.) 1/3 = 2/6 = 3/9 = 4/12 = 5/15 = 6/18 = 7/21 = 8/24 = … = 12/36. Pattern: the numerator and denominator are both multiplied by the same number (2, 3, 4, …)."},{"q":"The pictures show 2/5 of a whole. Find the different fractions equivalent to 2/5.","a":"2/5 = 4/10 = 6/15 = 8/20 = … = 25/50 = 50/100. (Multiply numerator and denominator by 2, 3, 4, …, 25, 50.)"},{"q":"Fill in the blanks with equivalent fractions. (There may be more than one answer.)","a":"(Sample answers.) (a) 1/7 = 2/14. (b) 2/3 = 4/6. (c) 3/4 = 6/8. (d) 3/5 = 6/10."},{"q":"Put a tick against the fractions that are equivalent.","a":"(a) 2/3 and 3/4 — not equivalent. (b) 3/5 and 6/10 — equivalent (3/5 = 6/10). (c) 4/12 and 2/6 — equivalent (both equal 1/3). (d) 6/9 and 1/3 — not equivalent (6/9 = 2/3)."},{"q":"Fill in the boxes such that the fractions become equivalent.","a":"(a) 2/5 = 4/10. (b) 3/4 = 12/16. (c) 4/7 = 8/14. (d) 5/9 = 25/45."},{"q":"Sevi ate 1/3 of a piece of chikki and Shami ate the rest, that is, 2/3. Who ate more?","a":"Shami ate more. 2 pieces of 1/3 are more than 1 piece of 1/3, so 2/3 > 1/3."},{"q":"(Let Us Do) Compare using \u003c and > signs: (a) 1/4 ___ 3/4 (b) 3/5 ___ 4/5 (c) 5/7 ___ 2/7 (d) 7/8 ___ 3/8 (e) 5/10 ___ 6/10 (f) 2/6 ___ 1/6.","a":"(a) 1/4 \u003c 3/4. (b) 3/5 \u003c 4/5. (c) 5/7 > 2/7. (d) 7/8 > 3/8. (e) 5/10 \u003c 6/10. (f) 2/6 > 1/6. (Same denominator — the bigger numerator is the bigger fraction.)"},{"q":"Sevi ate 4/6 paratha and Shami ate 4/5 paratha. Who ate more?","a":"Shami ate more. 1/5 piece is bigger than 1/6 piece, so 4 pieces of 1/5 are more than 4 pieces of 1/6: 4/5 > 4/6."},{"q":"(Let Us Do) Compare using \u003c and > signs: (a) 3/8 ___ 3/7 (b) 4/9 ___ 4/10 (c) 2/7 ___ 2/5 (d) 5/7 ___ 5/6 (e) 6/9 ___ 6/10 (f) 7/9 ___ 7/11.","a":"(a) 3/8 \u003c 3/7. (b) 4/9 > 4/10. (c) 2/7 \u003c 2/5. (d) 5/7 \u003c 5/6. (e) 6/9 > 6/10. (f) 7/9 > 7/11. (Same numerator — the smaller denominator gives the bigger fraction.)"},{"q":"Maa took 5 pieces of 1/2 paratha. How many parathas did she eat?","a":"5 pieces of 1/2 = 5/2 = 2½ parathas (2 wholes and a half)."},{"q":"Radhika took 6 pieces of 1/2 paratha. How many did she eat? Dadiji had 7 pieces of 1/2. How many did she eat?","a":"Radhika: 6/2 = 3 parathas. Dadiji: 7/2 = 3½ parathas."},{"q":"Raman ate 6 pieces of 1/2, Dadaji 7 pieces of 1/2 and Baba 5 pieces of 1/2 paratha. How many parathas did each eat? How many parathas were made on this day?","a":"Raman: 6/2 = 3 parathas. Dadaji: 7/2 = 3½ parathas. Baba: 5/2 = 2½ parathas. Total made that day = 3 + 3½ + 2½ = 9 parathas."},{"q":"Another day the parathas were cut in 1/4. Dadaji took 9 pieces of 1/4. How many parathas did he eat?","a":"9/4 = 2¼ parathas (2 wholes and a quarter)."},{"q":"Raman ate 7 pieces of 1/4, Radhika 6, Maa 8, Dadiji 10 and Baba 12 pieces of 1/4 paratha. How many parathas did each eat? How many were made?","a":"Raman: 7/4 = 1¾. Radhika: 6/4 = 1½. Maa: 8/4 = 2. Dadiji: 10/4 = 2½. Baba: 12/4 = 3. Total = 1¾ + 1½ + 2 + 2½ + 3 = 10¾ parathas — so 11 parathas were made (the last one partly left over)."},{"q":"The family ordered 2 pizzas, each cut into 3 equal slices. Dadiji and Dadaji gave their slices to Raman, and Maa and Baba gave theirs to Radhika. How much pizza does each have? Raman then gave 1 slice to Radhika. How much does Radhika have now?","a":"Each member first had 1/3 pizza. Raman: 1/3 (own) + 1/3 (Dadiji) + 1/3 (Dadaji) = 3/3 = 1 whole pizza. Radhika: 1/3 (own) + 1/3 (Maa) + 1/3 (Baba) = 3/3 = 1 whole pizza. After Raman gave 1 slice to Radhika: Raman has 2/3 pizza and Radhika has 1 + 1/3 = 1⅓ pizzas."},{"q":"Use parathas and number lines to show (a) 2/3 and 5/3 (b) 3/4 and 5/4 (c) 4/8 and 9/8 in your notebook.","a":"(Do this in your notebook — draw the number lines.) (a) 2/3 is between 0 and 1; 5/3 = 1⅔, between 1 and 2. (b) 3/4 is between 0 and 1; 5/4 = 1¼, between 1 and 2. (c) 4/8 = 1/2; 9/8 = 1⅛, just past 1."},{"q":"Circle the fractions that are greater than one (a whole). How do you know?","a":"A fraction is greater than 1 when its numerator is bigger than its denominator. From the box in the book, the fractions greater than 1 are the ones like 9/4, 5/4 and 13/12 (numerator > denominator); fractions like 7/9, 3/9 and 2/5 are less than 1. (Circle them in your textbook.)"},{"q":"Sevi ate 7/8 paratha and Shami ate 8/6 paratha. Who ate less?","a":"Sevi ate less. 7/8 is less than 1 (7 \u003c 8) and 8/6 is more than 1 (8 > 6), so 7/8 \u003c 8/6."},{"q":"(Let Us Do) Compare using 1 as a reference: (a) 8/7 ___ 9/15 (b) 13/20 ___ 17/15 (c) 7/6 ___ 8/8 (d) 6/6 ___ 19/12 (e) 12/9 ___ 4/5 (f) 15/5 ___ 16/4.","a":"(a) 8/7 > 9/15 (8/7 > 1, 9/15 \u003c 1). (b) 13/20 \u003c 17/15 (13/20 \u003c 1, 17/15 > 1). (c) 7/6 > 8/8 (7/6 > 1, 8/8 = 1). (d) 6/6 \u003c 19/12 (6/6 = 1, 19/12 > 1). (e) 12/9 > 4/5 (12/9 > 1, 4/5 \u003c 1). (f) 15/5 \u003c 16/4 (15/5 = 3, 16/4 = 4)."},{"q":"Circle the fractions below that are equal to 1/2.","a":"2/4, 5/10, 7/14, 8/16, 6/12, 10/20 are all equal to 1/2 (numerator is half the denominator). 3/5, 5/9 and 8/9 are not."},{"q":"Circle the fractions that are less than half. How do you know?","a":"A fraction is less than 1/2 when its numerator is less than half its denominator. From the box: 2/9, 1/3, 3/15 (= 1/5), 6/18 (= 1/3) and 12/31 are less than 1/2. 4/8 is exactly 1/2, and 7/11, 11/16, 11/15, 8/12 and 3/4 are more than 1/2."},{"q":"Sevi ate 5/8 paratha and Shami ate 3/6 paratha. Who ate more?","a":"Sevi ate more. 5/8 is more than 1/2 (5 > 4) and 3/6 is exactly 1/2, so 5/8 > 3/6."},{"q":"(Let Us Do) Compare the fractions, using 1/2 where possible: (a) 2/9 and 4/7 (b) 11/14 and 7/20 (c) 5/7 and 3/9 (d) 6/7 and 4/10 (e) 9/17 and 3/15 (f) 7/12 and 3/11 (g) 1/3 and 5/9 (h) 3/9 and 4/7.","a":"(a) 2/9 \u003c 4/7 (2/9 \u003c 1/2 \u003c 4/7). (b) 11/14 > 7/20 (11/14 > 1/2 > 7/20). (c) 5/7 > 3/9 (5/7 > 1/2 > 3/9). (d) 6/7 > 4/10 (6/7 > 1/2 > 4/10). (e) 9/17 > 3/15 (9/17 > 1/2 > 3/15). (f) 7/12 > 3/11 (7/12 > 1/2 > 3/11). (g) 1/3 \u003c 5/9 (1/3 \u003c 1/2 \u003c 5/9). (h) 3/9 \u003c 4/7 (3/9 \u003c 1/2 \u003c 4/7)."},{"q":"If the length of an ant is 1/4 cm, what is the total length of 16 such ants walking in a line?","a":"16 × 1/4 = 16/4 = 4 cm."},{"q":"If the only brother of your father's sister had a child, what would be the child's relationship with you?","a":"Your father's sister is your aunt (bua); her only brother is your father. So the child is you yourself, or your brother or sister."},{"q":"Write two fractions equivalent to 5/6.","a":"10/12 and 15/18 (multiply numerator and denominator by 2 and by 3)."},{"q":"Compare 7/10 and 7/12 using \u003c or >.","a":"7/10 > 7/12 — same numerator, smaller denominator (10) gives bigger pieces."},{"q":"Which is bigger: 3/4 or 5/6? Use 1 as a reference — or another way.","a":"Both are less than 1. 3/4 = 9/12 and 5/6 = 10/12, so 5/6 is bigger. (With the same denominator 12, 10 > 9.)"},{"q":"Write 11/4 as a mixed number.","a":"11/4 = 2¾ (11 ÷ 4 = 2, remainder 3)."},{"q":"Is 9/20 more than or less than half? How do you know?","a":"Less than half — half of 20 is 10, and 9 \u003c 10."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">2 of 15 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="2 of 15 chapters in Maths"><i style="width:13%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="we-the-travellers-i.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 1</span><span class="pager-title">We the Travellers — I</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="angles-as-turns.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 3</span><span class="pager-title">Angles as Turns</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-5/index.html">Back to Class 5 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

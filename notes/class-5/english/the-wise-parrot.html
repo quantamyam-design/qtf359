@@ -1,0 +1,284 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="The Wise Parrot — Class 5 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>The Wise Parrot — Class 5 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-5/index.html">Class 5</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 5 &middot; English &middot; Santoor</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 4: The Wise Parrot</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 25 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">In a quiet village, a rich merchant kept a bright and talkative parrot in a cage of gold. The parrot had a sharp mind and often entertained the merchant with stories and songs. But deep inside, the bird longed for the open skies and green trees. One day the merchant was about to travel far away for business and asked the parrot what he could bring for it. The parrot said it had tasted all the tender fruits and chillies, and wanted only one thing — the joy of flying in the sky. The merchant refused: the parrot was too dear to him, and he could not bear to let it go. So the parrot asked him to at least carry its greetings to its friends in the jungle.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>A rich merchant keeps a bright, talkative parrot in a golden cage. The parrot longs for freedom — the open sky and green trees.</li>
+        <li>The merchant will not free it, so the parrot sends greetings to its friends in the jungle through him.</li>
+        <li>In the forest, one wild parrot hears the message and falls to the ground as if dead.</li>
+        <li>The merchant tells his pet parrot what happened — and the pet parrot does the same thing: it falls from its perch as if dead.</li>
+        <li>The merchant takes the &quot;dead&quot; bird out and puts it on the windowsill. The parrot flies away free.</li>
+        <li>Moral: Intelligence (a clever plan) is more useful than strength — the parrot won its freedom with wisdom, not force.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (25)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Why did the merchant keep the parrot in a cage of gold?</summary>
+<p class="nw-a"><b>Ans:</b> The merchant was rich, and the parrot was his dear pet — he kept it in a cage of gold because he loved it and wanted to keep it safe and close to him. (The book says he kept &quot;a bright and talkative parrot in a cage of gold&quot;.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>What made the parrot a favourite pet of the merchant?</summary>
+<p class="nw-a"><b>Ans:</b> The parrot was bright and talkative, had a sharp mind, and often entertained the merchant with stories and songs.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>What message did the parrot ask the merchant to convey to its friends?</summary>
+<p class="nw-a"><b>Ans:</b> The parrot asked the merchant to tell its friends in the jungle that it sends them greetings from its cage.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>What happened after the merchant gave the message to the parrots?</summary>
+<p class="nw-a"><b>Ans:</b> One parrot dropped like a stone from the tree and fell on the ground, as if it had died. The merchant was distressed and hurried away.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>How did the parrot escape from the cage?</summary>
+<p class="nw-a"><b>Ans:</b> When the merchant told his pet parrot what had happened, the pet parrot fell from its perch to the floor of the cage, pretending to be dead. The merchant thought it had died, took it out of the cage and placed it on the windowsill — and the parrot at once stirred, stretched its wings and flew off into the open sky.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>If you were the merchant, how would you respond to the parrot's request for freedom?</summary>
+<p class="nw-a"><b>Ans:</b> (Sample answer) I would let the parrot go free, because a bird is happiest in the open sky. Or I would keep it in a big open aviary where it could fly, and let it come and go as it pleased.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Can you think of a real-life situation where intelligence is more useful than strength?</summary>
+<p class="nw-a"><b>Ans:</b> (Sample answer) Yes — in this story, the small parrot used a clever trick to escape, though it was much weaker than the merchant. In real life, solving a puzzle, winning a chess game, or finding a smart way to finish a difficult task also need intelligence more than strength.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Which parrot from the chapter was actually 'wise' according to you? Give reasons for your answer.</summary>
+<p class="nw-a"><b>Ans:</b> (Sample answer) Both were wise, but the wild parrot in the forest was the wisest — it understood the message at once and showed the pet parrot the trick by pretending to die. The pet parrot was also wise, because it understood the trick and used it to escape.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Complete the paragraph.</summary>
+<p class="nw-a"><b>Ans:</b> &quot;One winter morning, as I stepped out of my home, I saw that the snow was all over the place. While walking uphill towards my shop, I came across a small puppy. Its leg was injured and it was about to collapse. Being in pain it was unable to stand upright. So, I decided to take it home and look after it. With good care, all its pain went away.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>A … of parrots came to the forest. (given)</summary>
+<p class="nw-a"><b>Ans:</b> A flight of parrots.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>I saw a … of sheep in the fields.</summary>
+<p class="nw-a"><b>Ans:</b> A flock of sheep.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>A … of wolves was howling loudly.</summary>
+<p class="nw-a"><b>Ans:</b> A pack of wolves.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>We gave a … of flowers to the chief guest.</summary>
+<p class="nw-a"><b>Ans:</b> A bouquet of flowers.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>A … of bees hovered around the flowers.</summary>
+<p class="nw-a"><b>Ans:</b> A swarm of bees.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>An … of ants is moving towards the anthill.</summary>
+<p class="nw-a"><b>Ans:</b> An army of ants.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>I helped my mother find a … of keys.</summary>
+<p class="nw-a"><b>Ans:</b> A bunch of keys.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>I … (visit) Delhi many times. It is a city with many historical sites.</summary>
+<p class="nw-a"><b>Ans:</b> I have visited Delhi many times.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>My friend Onshangla is an artist. She … (draw) pictures of ten monuments.</summary>
+<p class="nw-a"><b>Ans:</b> She has drawn pictures of ten monuments.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Mr. Joon … (buy) a new car.</summary>
+<p class="nw-a"><b>Ans:</b> Mr. Joon has bought a new car.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>I … (complete) my homework and my brother … (revise) for his test.</summary>
+<p class="nw-a"><b>Ans:</b> I have completed my homework and my brother has revised for his test.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>They … (write) letters to their friends.</summary>
+<p class="nw-a"><b>Ans:</b> They have written letters to their friends.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>How many bird sanctuaries are there in India?</summary>
+<p class="nw-a"><b>Ans:</b> More than 70 bird sanctuaries.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Which is the oldest bird sanctuary in India, and where is it?</summary>
+<p class="nw-a"><b>Ans:</b> The Vedanthangal Bird Sanctuary, located in Tamil Nadu.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>Which is the largest bird sanctuary in India, and where is it?</summary>
+<p class="nw-a"><b>Ans:</b> The Bharatpur Bird Sanctuary, located in Rajasthan.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>(a) Listen and repeat the 'ai'/'oi' word pairs. (b) Look at the two birds in the picture — which bird would you want to be and why? (c) Complete the parrot's story: &quot;After escaping from the golden cage, the parrot decided to fly away …&quot; (d) Make a bird feeder. (e) Choose any two birds from the pictures and find out interesting facts about them.</summary>
+<p class="nw-a"><b>Ans:</b> (a) and (b) are speaking activities — do them in class; the two birds are shown in a picture in the book. (c) Model ending (write your own in your notebook): &quot;After escaping from the golden cage, the parrot decided to fly away to the forest to meet its friends. It flew over the green trees and the river, singing happily. It thanked its wise friend for showing it the trick, and from that day it lived free in the open sky, visiting the merchant's garden sometimes to sing him a song — but never goi</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="5|English|Santoor|4" data-title="The Wise Parrot">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Why did the merchant keep the parrot in a cage of gold?","a":"The merchant was rich, and the parrot was his dear pet — he kept it in a cage of gold because he loved it and wanted to keep it safe and close to him. (The book says he kept \"a bright and talkative parrot in a cage of gold\".)"},{"q":"What made the parrot a favourite pet of the merchant?","a":"The parrot was bright and talkative, had a sharp mind, and often entertained the merchant with stories and songs."},{"q":"What message did the parrot ask the merchant to convey to its friends?","a":"The parrot asked the merchant to tell its friends in the jungle that it sends them greetings from its cage."},{"q":"What happened after the merchant gave the message to the parrots?","a":"One parrot dropped like a stone from the tree and fell on the ground, as if it had died. The merchant was distressed and hurried away."},{"q":"How did the parrot escape from the cage?","a":"When the merchant told his pet parrot what had happened, the pet parrot fell from its perch to the floor of the cage, pretending to be dead. The merchant thought it had died, took it out of the cage and placed it on the windowsill — and the parrot at once stirred, stretched its wings and flew off into the open sky."},{"q":"If you were the merchant, how would you respond to the parrot's request for freedom?","a":"(Sample answer) I would let the parrot go free, because a bird is happiest in the open sky. Or I would keep it in a big open aviary where it could fly, and let it come and go as it pleased."},{"q":"Can you think of a real-life situation where intelligence is more useful than strength?","a":"(Sample answer) Yes — in this story, the small parrot used a clever trick to escape, though it was much weaker than the merchant. In real life, solving a puzzle, winning a chess game, or finding a smart way to finish a difficult task also need intelligence more than strength."},{"q":"Which parrot from the chapter was actually 'wise' according to you? Give reasons for your answer.","a":"(Sample answer) Both were wise, but the wild parrot in the forest was the wisest — it understood the message at once and showed the pet parrot the trick by pretending to die. The pet parrot was also wise, because it understood the trick and used it to escape."},{"q":"Complete the paragraph.","a":"\"One winter morning, as I stepped out of my home, I saw that the snow was all over the place. While walking uphill towards my shop, I came across a small puppy. Its leg was injured and it was about to collapse. Being in pain it was unable to stand upright. So, I decided to take it home and look after it. With good care, all its pain went away.\""},{"q":"A … of parrots came to the forest. (given)","a":"A flight of parrots."},{"q":"I saw a … of sheep in the fields.","a":"A flock of sheep."},{"q":"A … of wolves was howling loudly.","a":"A pack of wolves."},{"q":"We gave a … of flowers to the chief guest.","a":"A bouquet of flowers."},{"q":"A … of bees hovered around the flowers.","a":"A swarm of bees."},{"q":"An … of ants is moving towards the anthill.","a":"An army of ants."},{"q":"I helped my mother find a … of keys.","a":"A bunch of keys."},{"q":"I … (visit) Delhi many times. It is a city with many historical sites.","a":"I have visited Delhi many times."},{"q":"My friend Onshangla is an artist. She … (draw) pictures of ten monuments.","a":"She has drawn pictures of ten monuments."},{"q":"Mr. Joon … (buy) a new car.","a":"Mr. Joon has bought a new car."},{"q":"I … (complete) my homework and my brother … (revise) for his test.","a":"I have completed my homework and my brother has revised for his test."},{"q":"They … (write) letters to their friends.","a":"They have written letters to their friends."},{"q":"How many bird sanctuaries are there in India?","a":"More than 70 bird sanctuaries."},{"q":"Which is the oldest bird sanctuary in India, and where is it?","a":"The Vedanthangal Bird Sanctuary, located in Tamil Nadu."},{"q":"Which is the largest bird sanctuary in India, and where is it?","a":"The Bharatpur Bird Sanctuary, located in Rajasthan."},{"q":"(a) Listen and repeat the 'ai'/'oi' word pairs. (b) Look at the two birds in the picture — which bird would you want to be and why? (c) Complete the parrot's story: \"After escaping from the golden cage, the parrot decided to fly away …\" (d) Make a bird feeder. (e) Choose any two birds from the pictures and find out interesting facts about them.","a":"(a) and (b) are speaking activities — do them in class; the two birds are shown in a picture in the book. (c) Model ending (write your own in your notebook): \"After escaping from the golden cage, the parrot decided to fly away to the forest to meet its friends. It flew over the green trees and the river, singing happily. It thanked its wise friend for showing it the trick, and from that day it lived free in the open sky, visiting the merchant's garden sometimes to sing him a song — but never goi"}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">8 of 20 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="8 of 20 chapters in English"><i style="width:40%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="crying-my-elder-brother.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 4</span><span class="pager-title">Crying • My Elder Brother</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="the-lazy-frog-rip-van-winkle.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 5</span><span class="pager-title">The Lazy Frog • Rip Van Winkle</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-5/index.html">Back to Class 5 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

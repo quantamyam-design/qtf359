@@ -1,0 +1,287 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="My Shadow • Robinson Crusoe Discovers a Footprint — Class 5 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>My Shadow • Robinson Crusoe Discovers a Footprint — Class 5 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-5/index.html">Class 5</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 5 &middot; English &middot; Marigold</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 3: My Shadow • Robinson Crusoe Discovers a Footprint</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 26 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">The poet has a little shadow that goes in and out with him. It is very, very like him from the heels up to the head, and it jumps before him when he jumps into bed. The funniest thing about the shadow is the way it likes to grow — not slowly like proper children, but sometimes shooting up taller like an India-rubber ball, and sometimes getting so little that there is none of it at all. One morning, very early, before the sun was up, the poet rose and found the shining dew on every buttercup — but his lazy little shadow, like an arrant sleepyhead, had stayed at home behind him, fast asleep in bed. Robinson Crusoe's ship had been destroyed by the sea.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>A shadow is formed when light is blocked; it looks exactly like us, from heels to head.</li>
+        <li>A shadow grows long in the morning and evening (when the sun is low) and becomes very small at noon (when the sun is overhead).</li>
+        <li>In the early morning, before sunrise, there is no shadow — the poet's shadow &quot;had stayed at home behind him, fast asleep in bed&quot;.</li>
+        <li>Robinson Crusoe had lived alone on the island for many years after his ship was destroyed by the sea.</li>
+        <li>He investigated the footprint like a scientist: he looked for other footprints, compared it with his own foot, and reasoned that it could not be his because he</li>
+        <li>The footprint had toes, heel and every part of a foot — proof that it was a real man's footprint, not imagination.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (26)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Who do you think your shadow looks like?</summary>
+<p class="nw-a"><b>Ans:</b> My shadow looks like me — it is very, very like me from the heels up to the head.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Why do you think your shadow jumps into bed before you can?</summary>
+<p class="nw-a"><b>Ans:</b> Because the shadow is always just ahead of me — it jumps before me when I jump into my bed; the shadow follows my movements and seems to get there first.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>What time of the day do you think it is when your shadow is the tallest? Why? (Morning / Afternoon / Night)</summary>
+<p class="nw-a"><b>Ans:</b> Morning (and evening). The shadow is tallest when the sun is low in the sky, early in the morning (or late in the evening), because the low sun casts a long shadow. At noon, when the sun is overhead, the shadow is shortest. At night there is no shadow at all because there is no sunlight.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Read the lines and answer: &quot;He is very very like me. / From the heels up to the head!&quot; (i) Who does &quot;he&quot; refer to? — The shadow (the poet's little shadow). (ii) Who does &quot;me&quot; refer to? — The poet (the child speaker in the poem). (iii) Why are &quot;he&quot; and &quot;me&quot; alike? — Because the shadow is an exact copy of the poet's shape, from the heels up to the head.</summary>
+<p class="nw-a nc-a-empty">Discuss this with your teacher. It is a personal-response question.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Shine a torch behind your hand and see its shadow on the wall. Move the torch away — do you find a difference in the size of the hand on the wall?</summary>
+<p class="nw-a"><b>Ans:</b> (Activity.) Yes — when the torch is close to the hand, the shadow is bigger; when the torch moves away, the shadow becomes smaller.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Work in groups of five. Make a large hand on a plain sheet; mark the names of fingers, thumb and palm. Do the actions (point at a door, bounce a ball, scratch your chin, twist your ear, comb your hair, draw with a pencil, touch a flower) and observe which part of the hand is used.</summary>
+<p class="nw-a"><b>Ans:</b> (Activity.) Fingers: fore (index) finger, middle finger, ring finger, small (little) finger, and the thumb; the palm is the middle of the hand.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Fill in the blanks using one of the words given in brackets (who/whose/which/that/whom).</summary>
+<p class="nw-a"><b>Ans:</b> (i) Where is the child whose parents have come to school? (ii) I saw many houses which were quite spacious. (iii) Mathematics, which is my favourite subject, is so interesting. (iv) The poem which/that you read out is so lovely. (v) I know the street that he lives on. (vi) I like reading books that have pictures in them. (vii) The old lady whom/that I met in your house is my neighbour.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Complete the description (name of the dog, why called that, colour, friendly?, what it likes to eat) and write a few lines on Mithoo and his little dog named Shadow.</summary>
+<p class="nw-a"><b>Ans:</b> (Writing activity — sample.) Shadow is Mithoo's little black dog. She is called Shadow because she follows Mithoo everywhere, just like a shadow. She is very friendly and likes to eat biscuits and milk.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>What made Robinson Crusoe think that the print on the ground was a footprint?</summary>
+<p class="nw-a"><b>Ans:</b> There was exactly the print of a foot — toes, heel, every part of a foot — so he knew it was a real footprint and not his imagination.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Why was Robinson afraid when he looked at the bushes and trees?</summary>
+<p class="nw-a"><b>Ans:</b> Because he was very frightened and mistook every bush and tree to be a man — he feared someone was hiding there, watching him.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Why did Robinson pray when he saw the footprint?</summary>
+<p class="nw-a"><b>Ans:</b> He prayed for protection — he feared the man who made the footprint would return with others to kill and eat him, and praying comforted him.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Choose the correct answer. (i) Robinson ran back to his home, as fast as he could because he — (b) was afraid. (ii) He could not sleep because — (b) he thought savages had come from the mainland. (iii) Why was Robinson Crusoe sure that it was not his footprint? — (c) He had not come to this part of the beach in a long time.</summary>
+<p class="nw-a nc-a-empty">Discuss this with your teacher. It is a personal-response question.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>How would you feel if you saw unknown footprints outside your front door?</summary>
+<p class="nw-a"><b>Ans:</b> (Discussion — sample.) I would feel afraid and curious, like Robinson Crusoe, and I would tell my parents and look carefully to find out who made them.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>If you were alone at home and suddenly someone knocked at your door, what would you do?</summary>
+<p class="nw-a"><b>Ans:</b> (Discussion — sample.) I would not open the door at once; I would ask who it is, look through the peephole or window, and call my parents or a neighbour.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>The words in the sentences are jumbled. Write them in order.</summary>
+<p class="nw-a"><b>Ans:</b> (i) alone was not Robinson an island on → Robinson was not alone on an island. (This is the example as printed in the book; note that it contradicts the story — Robinson was alone on the island. The book prints this as the worked example.) (ii) was island the inhabited → The island was inhabited. (iii) footprint to someone this belonged → This footprint belonged to someone. (iv) I around me looked → I looked around me. (v) I went the towards footprint large → I went towards the large footprint.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Fill in the blanks with the correct word: and / but / because / so.</summary>
+<p class="nw-a"><b>Ans:</b> (i) I was frightened and curious. (ii) I decided to go to the beach and I went along the water's edge. (iii) I ran as fast as I could because I was frightened. (iv) I was very tired and confused.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Write a story on strange footprints. (Where did you see them? What sort of a day was it? Did you see them at night? What happened when you followed them? What did you see? What happened then?)</summary>
+<p class="nw-a"><b>Ans:</b> (Story-writing activity — sample opening.) One winter morning I saw strange footprints in the mud outside our house. They were big and led towards the garden…</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Use the joining words (or, and, so, but, because) to join the sentences in Column A and B.</summary>
+<p class="nw-a"><b>Ans:</b> (i) I can sing well but I can't dance at all. (ii) She wore a raincoat because it was raining. (iii) We may go to Shimla or we may go to Darjeeling. (iv) He wanted a book for his birthday but he wanted a football for his birthday. (v) He missed the school bus so he was late to school. (vi) I wrote the letter but I forgot to post it. (Example given in the book.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Look at the footprint shown here. Hint: This is the footprint of the first man on the moon. His name was ______.</summary>
+<p class="nw-a"><b>Ans:</b> Neil Armstrong.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Let's create a pyramid! (i) A two-letter word beginning with B. (ii) A three-letter word beginning with C. (iii) A four-letter word beginning with D. (iv) A five-letter word beginning with E. (v) A six-letter word beginning with F.</summary>
+<p class="nw-a"><b>Ans:</b> (Word game — sample answers.) (i) Be (ii) Cat (iii) Door (iv) Eagle (v) Flower. (Any correct words fitting the clues are acceptable.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Let's Work in Pairs — conversation between two hunters based on the picture of footprints in the mud.</summary>
+<p class="nw-a"><b>Ans:</b> (Role-play activity — sample.) Hunter 1: &quot;Look at the footprints in the mud!&quot; Hunter 2: &quot;They are big footprints — some animal passed this way. Let us follow them quietly.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Who wrote the poem &quot;My Shadow&quot;?</summary>
+<p class="nw-a"><b>Ans:</b> Robert Louis Stevenson.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Why does the poet call his shadow a &quot;lazy little shadow&quot; and an &quot;arrant sleepyhead&quot;?</summary>
+<p class="nw-a"><b>Ans:</b> Because one morning, very early, before the sun was up, the poet rose — but his shadow had stayed at home behind him, fast asleep in bed. Without sunlight there was no shadow to follow him.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>How did Robinson Crusoe prove to himself that the footprint was not his own?</summary>
+<p class="nw-a"><b>Ans:</b> In two ways: he had not come to that part of the beach for a long time, and when he placed his foot alongside the print, it seemed larger than his own foot.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>What did Robinson call his cave, and what did he call the hole in the rock?</summary>
+<p class="nw-a"><b>Ans:</b> He called his cave his castle, and the hole in the rock he called the door.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>Why is this unit about &quot;overcoming fears by scientific analysis&quot;?</summary>
+<p class="nw-a"><b>Ans:</b> Robinson was afraid, but instead of only fearing, he investigated: he looked for more footprints, compared the print with his own foot, and reasoned from evidence — that is how fear is overcome by careful thinking.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="5|English|Marigold|3" data-title="My Shadow • Robinson Crusoe Discovers a Footprint">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Who do you think your shadow looks like?","a":"My shadow looks like me — it is very, very like me from the heels up to the head."},{"q":"Why do you think your shadow jumps into bed before you can?","a":"Because the shadow is always just ahead of me — it jumps before me when I jump into my bed; the shadow follows my movements and seems to get there first."},{"q":"What time of the day do you think it is when your shadow is the tallest? Why? (Morning / Afternoon / Night)","a":"Morning (and evening). The shadow is tallest when the sun is low in the sky, early in the morning (or late in the evening), because the low sun casts a long shadow. At noon, when the sun is overhead, the shadow is shortest. At night there is no shadow at all because there is no sunlight."},{"q":"Read the lines and answer: \"He is very very like me. / From the heels up to the head!\" (i) Who does \"he\" refer to? — The shadow (the poet's little shadow). (ii) Who does \"me\" refer to? — The poet (the child speaker in the poem). (iii) Why are \"he\" and \"me\" alike? — Because the shadow is an exact copy of the poet's shape, from the heels up to the head.","a":""},{"q":"Shine a torch behind your hand and see its shadow on the wall. Move the torch away — do you find a difference in the size of the hand on the wall?","a":"(Activity.) Yes — when the torch is close to the hand, the shadow is bigger; when the torch moves away, the shadow becomes smaller."},{"q":"Work in groups of five. Make a large hand on a plain sheet; mark the names of fingers, thumb and palm. Do the actions (point at a door, bounce a ball, scratch your chin, twist your ear, comb your hair, draw with a pencil, touch a flower) and observe which part of the hand is used.","a":"(Activity.) Fingers: fore (index) finger, middle finger, ring finger, small (little) finger, and the thumb; the palm is the middle of the hand."},{"q":"Fill in the blanks using one of the words given in brackets (who/whose/which/that/whom).","a":"(i) Where is the child whose parents have come to school? (ii) I saw many houses which were quite spacious. (iii) Mathematics, which is my favourite subject, is so interesting. (iv) The poem which/that you read out is so lovely. (v) I know the street that he lives on. (vi) I like reading books that have pictures in them. (vii) The old lady whom/that I met in your house is my neighbour."},{"q":"Complete the description (name of the dog, why called that, colour, friendly?, what it likes to eat) and write a few lines on Mithoo and his little dog named Shadow.","a":"(Writing activity — sample.) Shadow is Mithoo's little black dog. She is called Shadow because she follows Mithoo everywhere, just like a shadow. She is very friendly and likes to eat biscuits and milk."},{"q":"What made Robinson Crusoe think that the print on the ground was a footprint?","a":"There was exactly the print of a foot — toes, heel, every part of a foot — so he knew it was a real footprint and not his imagination."},{"q":"Why was Robinson afraid when he looked at the bushes and trees?","a":"Because he was very frightened and mistook every bush and tree to be a man — he feared someone was hiding there, watching him."},{"q":"Why did Robinson pray when he saw the footprint?","a":"He prayed for protection — he feared the man who made the footprint would return with others to kill and eat him, and praying comforted him."},{"q":"Choose the correct answer. (i) Robinson ran back to his home, as fast as he could because he — (b) was afraid. (ii) He could not sleep because — (b) he thought savages had come from the mainland. (iii) Why was Robinson Crusoe sure that it was not his footprint? — (c) He had not come to this part of the beach in a long time.","a":""},{"q":"How would you feel if you saw unknown footprints outside your front door?","a":"(Discussion — sample.) I would feel afraid and curious, like Robinson Crusoe, and I would tell my parents and look carefully to find out who made them."},{"q":"If you were alone at home and suddenly someone knocked at your door, what would you do?","a":"(Discussion — sample.) I would not open the door at once; I would ask who it is, look through the peephole or window, and call my parents or a neighbour."},{"q":"The words in the sentences are jumbled. Write them in order.","a":"(i) alone was not Robinson an island on → Robinson was not alone on an island. (This is the example as printed in the book; note that it contradicts the story — Robinson was alone on the island. The book prints this as the worked example.) (ii) was island the inhabited → The island was inhabited. (iii) footprint to someone this belonged → This footprint belonged to someone. (iv) I around me looked → I looked around me. (v) I went the towards footprint large → I went towards the large footprint."},{"q":"Fill in the blanks with the correct word: and / but / because / so.","a":"(i) I was frightened and curious. (ii) I decided to go to the beach and I went along the water's edge. (iii) I ran as fast as I could because I was frightened. (iv) I was very tired and confused."},{"q":"Write a story on strange footprints. (Where did you see them? What sort of a day was it? Did you see them at night? What happened when you followed them? What did you see? What happened then?)","a":"(Story-writing activity — sample opening.) One winter morning I saw strange footprints in the mud outside our house. They were big and led towards the garden…"},{"q":"Use the joining words (or, and, so, but, because) to join the sentences in Column A and B.","a":"(i) I can sing well but I can't dance at all. (ii) She wore a raincoat because it was raining. (iii) We may go to Shimla or we may go to Darjeeling. (iv) He wanted a book for his birthday but he wanted a football for his birthday. (v) He missed the school bus so he was late to school. (vi) I wrote the letter but I forgot to post it. (Example given in the book.)"},{"q":"Look at the footprint shown here. Hint: This is the footprint of the first man on the moon. His name was ______.","a":"Neil Armstrong."},{"q":"Let's create a pyramid! (i) A two-letter word beginning with B. (ii) A three-letter word beginning with C. (iii) A four-letter word beginning with D. (iv) A five-letter word beginning with E. (v) A six-letter word beginning with F.","a":"(Word game — sample answers.) (i) Be (ii) Cat (iii) Door (iv) Eagle (v) Flower. (Any correct words fitting the clues are acceptable.)"},{"q":"Let's Work in Pairs — conversation between two hunters based on the picture of footprints in the mud.","a":"(Role-play activity — sample.) Hunter 1: \"Look at the footprints in the mud!\" Hunter 2: \"They are big footprints — some animal passed this way. Let us follow them quietly.\""},{"q":"Who wrote the poem \"My Shadow\"?","a":"Robert Louis Stevenson."},{"q":"Why does the poet call his shadow a \"lazy little shadow\" and an \"arrant sleepyhead\"?","a":"Because one morning, very early, before the sun was up, the poet rose — but his shadow had stayed at home behind him, fast asleep in bed. Without sunlight there was no shadow to follow him."},{"q":"How did Robinson Crusoe prove to himself that the footprint was not his own?","a":"In two ways: he had not come to that part of the beach for a long time, and when he placed his foot alongside the print, it seemed larger than his own foot."},{"q":"What did Robinson call his cave, and what did he call the hole in the rock?","a":"He called his cave his castle, and the hole in the rock he called the door."},{"q":"Why is this unit about \"overcoming fears by scientific analysis\"?","a":"Robinson was afraid, but instead of only fearing, he investigated: he looked for more footprints, compared the print with his own foot, and reasoned from evidence — that is how fear is overcome by careful thinking."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">5 of 20 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="5 of 20 chapters in English"><i style="width:25%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="gone-with-the-scooter.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 2</span><span class="pager-title">Gone with the Scooter</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="the-rainbow.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 3</span><span class="pager-title">The Rainbow</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-5/index.html">Back to Class 5 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

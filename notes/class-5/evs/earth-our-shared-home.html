@@ -1,0 +1,302 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Earth: Our Shared Home — Class 5 EVS notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Earth: Our Shared Home — Class 5 EVS — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-5/index.html">Class 5</a><span aria-hidden="true">/</span>
+    <span>EVS</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 5 &middot; EVS &middot; Our Wondrous World</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 10: Earth: Our Shared Home</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 31 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">From space, the Earth looks completely one — no borders, no states, no countries are visible. Group Captain Shubhanshu Shukla, the first Indian to reach the International Space Station, said: &quot;We all are part of humanity and the Earth is our one home.&quot; Nature has no boundaries: air, water, clouds, seeds and animals move freely across the world. Six stories show how connected we are. Rosy starlings fly thousands of kilometres from Russia and Mongolia to India every winter and eat locusts and grasshoppers, helping farmers. Yoga, practised in India for more than 3,000 years, is now practised in almost every country — 21 June is the International Day of Yoga.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>The Blue Planet: from space, the Earth looks tiny and completely one — no borders are visible; we only see the broad shapes of land masses and the sea.</li>
+        <li>Group Captain Shubhanshu Shukla was the first Indian to reach the International Space Station.</li>
+        <li>DIGIPIN is like a digital version of your address: it gives every small place in India its own special 10-character digital code, helping the postman, ambulance</li>
+        <li>All the oceans on Earth are connected with each other — they form one world ocean.</li>
+        <li>Nature has no boundaries: air, water, clouds, seeds and animals move freely across the world.</li>
+        <li>Story 1 — The Travelling Birds: rosy starlings (pink and black birds) fly in big groups every winter, thousands of kilometres from southern Russia, Mongolia and</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (31)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>What did Group Captain Shubhanshu Shukla say after seeing the Earth from space? Who was the first Indian to see the Earth from space, and what did he say about India?</summary>
+<p class="nw-a"><b>Ans:</b> Shubhanshu Shukla — the first Indian to reach the International Space Station — said the Earth looks completely one, with no border visible from outside: &quot;We all are part of humanity and the Earth is our one home.&quot; Wing Commander Rakesh Sharma was the first Indian to see the Earth from space; asked how India looked, he replied &quot;Saare Jahaan Se Achcha&quot;.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>(Activity 1) Fill up your address: name, house number, street, village/town/city, district, state/Union Territory, country, planet.</summary>
+<p class="nw-a"><b>Ans:</b> (Fill in your own address.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Use a globe and find out: (a) Are all the oceans on Earth connected with each other? (b) Where is India on the globe?</summary>
+<p class="nw-a"><b>Ans:</b> (a) Yes — all the oceans are connected into one world ocean. (b) India is in South Asia, with the Indian Ocean to its south.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>What is DIGIPIN?</summary>
+<p class="nw-a"><b>Ans:</b> DIGIPIN is a digital version of your address — it gives every small place in India its own special 10-character digital code, like a name tag for your home or school, helping the postman, ambulance or delivery person find you faster.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>What does it mean when we say &quot;nature has no boundaries&quot;?</summary>
+<p class="nw-a"><b>Ans:</b> Nature has no borders or lines between countries — air, water, clouds, seeds and animals move freely across the world. People are also connected by the things we share: the clothes we wear, the food we eat and the toys we play with may have come from different parts of the world, and ideas, food, music, stories and inventions are shared too.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Which birds fly to India every winter? From where do they come, and how do they help farmers?</summary>
+<p class="nw-a"><b>Ans:</b> Rosy starlings — pink and black birds that fly in big groups. Every winter they fly thousands of kilometres from southern Russia, Mongolia and nearby countries to India. They enjoy the warm weather and feed on locusts and grasshoppers, helping farmers by eating the pests on the crops.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>(Write) Does the rosy starling visit your area? What is it called locally? What does this story tell us about nature?</summary>
+<p class="nw-a"><b>Ans:</b> (Answer from your area.) The story tells us that nature is connected across the globe — animals move freely and safely across the world.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>(Activity 2) Make a poster of 5 birds that visit your place in winter and find out where they come from. Trace the rosy starlings' journey (Russia/Mongolia → India) on a globe with a string. Imagine you are a bird travelling the world and write a short postcard about what you see and what helps you on your journey.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this yourself.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>How old is yoga? How did it spread around the world?</summary>
+<p class="nw-a"><b>Ans:</b> Yoga has been practised in India for more than 3,000 years to keep the body healthy and the mind peaceful. Travellers, scholars and teachers from India shared it with the world, and today it is practised in almost every country. In 2014, the United Nations declared 21 June as the International Day of Yoga.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>(Discuss) Why do you think yoga became popular in so many countries? (Write) Can you name a yoga pose you have tried or seen? What does it help with?</summary>
+<p class="nw-a"><b>Ans:</b> (Discuss and answer yourself — yoga keeps the body healthy and the mind peaceful, and anyone can practise it.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Where did chillies come from? How did they reach India? What did Indians use before chillies?</summary>
+<p class="nw-a"><b>Ans:</b> Chilli plants were found only in South America. 400–500 years ago, travellers from Portugal brought chillies from South America to India. Before chillies, Indians used black pepper to spice up food.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>(Write) What would happen if chillies disappeared from our kitchens for a week? Ask your parents and write the name of a recipe in which they used black pepper and not red chillies.</summary>
+<p class="nw-a"><b>Ans:</b> (Answer yourself — food would be much less spicy, and we would use black pepper instead, as people did before chillies came.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>(Activity 3) Trace the journey of chillies from South America to India on the globe with a coloured string. Potatoes, tomatoes, peanuts and cashews have similar stories — find out and write the story of any one of them.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this yourself.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>How did sugar travel from India to the world?</summary>
+<p class="nw-a"><b>Ans:</b> Long ago people used honey and other naturally sweet things. In India, the method of making jaggery from sugarcane juice was first discovered; over time, jaggery was made into sugar, and this knowledge spread to other parts of the world through trade and travel. Rice, mangoes and bananas from India also found their way to other lands.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>(Discuss) If you could choose one Indian food to share with the world, what would it be? What kind of new food items do you think will travel in the future?</summary>
+<p class="nw-a"><b>Ans:</b> (Discuss and answer yourself.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Where is the marigold from? How did it become a part of Indian celebrations?</summary>
+<p class="nw-a"><b>Ans:</b> The marigold is from Mexico, where it is special in festivals. It travelled across the world to India, where its bright orange and yellow colours reminded people of warmth, celebration and spirituality. Today marigolds are seen everywhere in India — in temples, homes, weddings and festivals like Diwali.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>(Write) Why do both Indian and Mexican cultures use marigolds during festivals? Why do people in different countries include flowers in their celebrations?</summary>
+<p class="nw-a"><b>Ans:</b> Because marigolds are bright, beautiful and full of warmth and celebration. People include flowers in celebrations for their beauty, fragrance, joy and tradition.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Which Indian cow breeds went to Brazil? How important are they there today?</summary>
+<p class="nw-a"><b>Ans:</b> Long ago, Portuguese traders took Indian cows to Brazil. Today, more than three-fourths of Brazil's milk comes from three Indian breeds — Gir, Kankrej and Ongole — and their pictures are found even on stamps and coins.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>(Write) What does this story tell us about animals moving from one place to another?</summary>
+<p class="nw-a"><b>Ans:</b> Animals can travel to new lands, adjust to the weather there, and become very important to the people of that place.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>(Activity 4) Find out the names of at least 5 different breeds of cows. Make a list of things in your house or school that may have come from another part of the world and find out where they originally came from (for example, clothing — jeans — America).</summary>
+<p class="nw-a"><b>Ans:</b> (Do this with your teacher or an elder — cow breeds include Gir, Kankrej, Ongole, Sahiwal and Tharparkar.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>What is the &quot;web of life&quot;?</summary>
+<p class="nw-a"><b>Ans:</b> Earth is a living web of life where people, animals, plants and ideas travel, mix and grow together — whether it is a bird flying across continents, a seed growing in a new land, or yoga reaching every corner of the globe, we are all connected.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>(Activity 5) Interview a grandparent or neighbour about a food item, song or custom that was not there in their childhood but is common today. List the things that came to India from other countries and those that travelled from India to the world, and trace their journeys on a map with two different coloured strings.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this yourself — see the table in the Study Notes above.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>What does &quot;Vasudhaiva Kutumbakam&quot; mean? What does it teach us?</summary>
+<p class="nw-a"><b>Ans:</b> It means &quot;the world is one family&quot;. It teaches us to live with respect, care and love for one another and for the Earth that supports us all. All people, animals, trees, rivers, and even the air and sky belong to this family — we live together, depend on each other and share the same home, our Earth. Earth is the only planet we know that has life, and it is a gift we must protect.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>How can we live like one big family, even when we are different?</summary>
+<p class="nw-a"><b>Ans:</b> (Answer in your own words — by respecting differences, helping each other, sharing, and caring for the Earth together.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>(Let Us Reflect) Pick one idea and write a short story about how it travelled from one place to another long ago. Write one way you can care for the Earth. Identify an item that can travel from India to other parts of the world and write about it.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this yourself.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>How do you keep a Seasons' Journal?</summary>
+<p class="nw-a"><b>Ans:</b> Make four entries during the year, once every term, observing the same place and recording five themes: plant life; birds and animals; air, heat and light; water and water bodies; human activities — for April–June, July–September, October–December and January–March. Write simple notes, draw, or paste things you found.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>Who was the first Indian to reach the International Space Station?</summary>
+<p class="nw-a"><b>Ans:</b> Group Captain Shubhanshu Shukla.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>What did Rakesh Sharma say when asked how India looked from space?</summary>
+<p class="nw-a"><b>Ans:</b> &quot;Saare Jahaan Se Achcha&quot; (the best in the entire world).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>Name one thing that travelled from India to the world and one that travelled to India.</summary>
+<p class="nw-a"><b>Ans:</b> From India: yoga (or sugar, or Indian cows). To India: chillies (or potatoes, tomatoes, marigold, paper).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>What does &quot;Vasudhaiva Kutumbakam&quot; mean?</summary>
+<p class="nw-a"><b>Ans:</b> &quot;The world is one family.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>Which three Indian cow breeds give more than three-fourths of Brazil's milk?</summary>
+<p class="nw-a"><b>Ans:</b> Gir, Kankrej and Ongole.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="5|EVS|Our Wondrous World|10" data-title="Earth: Our Shared Home">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"What did Group Captain Shubhanshu Shukla say after seeing the Earth from space? Who was the first Indian to see the Earth from space, and what did he say about India?","a":"Shubhanshu Shukla — the first Indian to reach the International Space Station — said the Earth looks completely one, with no border visible from outside: \"We all are part of humanity and the Earth is our one home.\" Wing Commander Rakesh Sharma was the first Indian to see the Earth from space; asked how India looked, he replied \"Saare Jahaan Se Achcha\"."},{"q":"(Activity 1) Fill up your address: name, house number, street, village/town/city, district, state/Union Territory, country, planet.","a":"(Fill in your own address.)"},{"q":"Use a globe and find out: (a) Are all the oceans on Earth connected with each other? (b) Where is India on the globe?","a":"(a) Yes — all the oceans are connected into one world ocean. (b) India is in South Asia, with the Indian Ocean to its south."},{"q":"What is DIGIPIN?","a":"DIGIPIN is a digital version of your address — it gives every small place in India its own special 10-character digital code, like a name tag for your home or school, helping the postman, ambulance or delivery person find you faster."},{"q":"What does it mean when we say \"nature has no boundaries\"?","a":"Nature has no borders or lines between countries — air, water, clouds, seeds and animals move freely across the world. People are also connected by the things we share: the clothes we wear, the food we eat and the toys we play with may have come from different parts of the world, and ideas, food, music, stories and inventions are shared too."},{"q":"Which birds fly to India every winter? From where do they come, and how do they help farmers?","a":"Rosy starlings — pink and black birds that fly in big groups. Every winter they fly thousands of kilometres from southern Russia, Mongolia and nearby countries to India. They enjoy the warm weather and feed on locusts and grasshoppers, helping farmers by eating the pests on the crops."},{"q":"(Write) Does the rosy starling visit your area? What is it called locally? What does this story tell us about nature?","a":"(Answer from your area.) The story tells us that nature is connected across the globe — animals move freely and safely across the world."},{"q":"(Activity 2) Make a poster of 5 birds that visit your place in winter and find out where they come from. Trace the rosy starlings' journey (Russia/Mongolia → India) on a globe with a string. Imagine you are a bird travelling the world and write a short postcard about what you see and what helps you on your journey.","a":"(Do this yourself.)"},{"q":"How old is yoga? How did it spread around the world?","a":"Yoga has been practised in India for more than 3,000 years to keep the body healthy and the mind peaceful. Travellers, scholars and teachers from India shared it with the world, and today it is practised in almost every country. In 2014, the United Nations declared 21 June as the International Day of Yoga."},{"q":"(Discuss) Why do you think yoga became popular in so many countries? (Write) Can you name a yoga pose you have tried or seen? What does it help with?","a":"(Discuss and answer yourself — yoga keeps the body healthy and the mind peaceful, and anyone can practise it.)"},{"q":"Where did chillies come from? How did they reach India? What did Indians use before chillies?","a":"Chilli plants were found only in South America. 400–500 years ago, travellers from Portugal brought chillies from South America to India. Before chillies, Indians used black pepper to spice up food."},{"q":"(Write) What would happen if chillies disappeared from our kitchens for a week? Ask your parents and write the name of a recipe in which they used black pepper and not red chillies.","a":"(Answer yourself — food would be much less spicy, and we would use black pepper instead, as people did before chillies came.)"},{"q":"(Activity 3) Trace the journey of chillies from South America to India on the globe with a coloured string. Potatoes, tomatoes, peanuts and cashews have similar stories — find out and write the story of any one of them.","a":"(Do this yourself.)"},{"q":"How did sugar travel from India to the world?","a":"Long ago people used honey and other naturally sweet things. In India, the method of making jaggery from sugarcane juice was first discovered; over time, jaggery was made into sugar, and this knowledge spread to other parts of the world through trade and travel. Rice, mangoes and bananas from India also found their way to other lands."},{"q":"(Discuss) If you could choose one Indian food to share with the world, what would it be? What kind of new food items do you think will travel in the future?","a":"(Discuss and answer yourself.)"},{"q":"Where is the marigold from? How did it become a part of Indian celebrations?","a":"The marigold is from Mexico, where it is special in festivals. It travelled across the world to India, where its bright orange and yellow colours reminded people of warmth, celebration and spirituality. Today marigolds are seen everywhere in India — in temples, homes, weddings and festivals like Diwali."},{"q":"(Write) Why do both Indian and Mexican cultures use marigolds during festivals? Why do people in different countries include flowers in their celebrations?","a":"Because marigolds are bright, beautiful and full of warmth and celebration. People include flowers in celebrations for their beauty, fragrance, joy and tradition."},{"q":"Which Indian cow breeds went to Brazil? How important are they there today?","a":"Long ago, Portuguese traders took Indian cows to Brazil. Today, more than three-fourths of Brazil's milk comes from three Indian breeds — Gir, Kankrej and Ongole — and their pictures are found even on stamps and coins."},{"q":"(Write) What does this story tell us about animals moving from one place to another?","a":"Animals can travel to new lands, adjust to the weather there, and become very important to the people of that place."},{"q":"(Activity 4) Find out the names of at least 5 different breeds of cows. Make a list of things in your house or school that may have come from another part of the world and find out where they originally came from (for example, clothing — jeans — America).","a":"(Do this with your teacher or an elder — cow breeds include Gir, Kankrej, Ongole, Sahiwal and Tharparkar.)"},{"q":"What is the \"web of life\"?","a":"Earth is a living web of life where people, animals, plants and ideas travel, mix and grow together — whether it is a bird flying across continents, a seed growing in a new land, or yoga reaching every corner of the globe, we are all connected."},{"q":"(Activity 5) Interview a grandparent or neighbour about a food item, song or custom that was not there in their childhood but is common today. List the things that came to India from other countries and those that travelled from India to the world, and trace their journeys on a map with two different coloured strings.","a":"(Do this yourself — see the table in the Study Notes above.)"},{"q":"What does \"Vasudhaiva Kutumbakam\" mean? What does it teach us?","a":"It means \"the world is one family\". It teaches us to live with respect, care and love for one another and for the Earth that supports us all. All people, animals, trees, rivers, and even the air and sky belong to this family — we live together, depend on each other and share the same home, our Earth. Earth is the only planet we know that has life, and it is a gift we must protect."},{"q":"How can we live like one big family, even when we are different?","a":"(Answer in your own words — by respecting differences, helping each other, sharing, and caring for the Earth together.)"},{"q":"(Let Us Reflect) Pick one idea and write a short story about how it travelled from one place to another long ago. Write one way you can care for the Earth. Identify an item that can travel from India to other parts of the world and write about it.","a":"(Do this yourself.)"},{"q":"How do you keep a Seasons' Journal?","a":"Make four entries during the year, once every term, observing the same place and recording five themes: plant life; birds and animals; air, heat and light; water and water bodies; human activities — for April–June, July–September, October–December and January–March. Write simple notes, draw, or paste things you found."},{"q":"Who was the first Indian to reach the International Space Station?","a":"Group Captain Shubhanshu Shukla."},{"q":"What did Rakesh Sharma say when asked how India looked from space?","a":"\"Saare Jahaan Se Achcha\" (the best in the entire world)."},{"q":"Name one thing that travelled from India to the world and one that travelled to India.","a":"From India: yoga (or sugar, or Indian cows). To India: chillies (or potatoes, tomatoes, marigold, paper)."},{"q":"What does \"Vasudhaiva Kutumbakam\" mean?","a":"\"The world is one family.\""},{"q":"Which three Indian cow breeds give more than three-fourths of Brazil's milk?","a":"Gir, Kankrej and Ongole."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">10 of 10 chapters &middot; EVS</span><span class="chapter-pos-bar" role="img" aria-label="10 of 10 chapters in EVS"><i style="width:100%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="rhythms-of-nature.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 9</span><span class="pager-title">Rhythms of Nature</span></a>
+          <span class="pager-card pager-card--off" style="--i:1" aria-disabled="true"><span class="pager-dir">Next &rarr;</span><span class="pager-title">End of EVS — this is the last chapter</span></span>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-5/index.html">Back to Class 5 &middot; EVS</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

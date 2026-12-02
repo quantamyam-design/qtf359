@@ -1,0 +1,269 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Maps and Locations — Class 5 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Maps and Locations — Class 5 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-5/index.html">Class 5</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 5 &middot; Maths &middot; Maths Mela</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 14: Maps and Locations</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 20 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Siberian cranes fly all the way from Siberia to Bharatpur Bird Sanctuary in Rajasthan — birds find their way, and humans find directions by facing the rising Sun (east). The four cardinal directions are North, South, East and West: facing east, your left hand points north and your right hand points south. At a bird-watching camp we colour tents using direction clues (west of the road, north of the green tent…). A street map shows a bus route from the parking area to Stop 1 and Stop 2, with roads named Hospital Road, Park Road and Market Road.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Cardinal directions: North, South, East, West. The Sun rises in the east and sets in the west.</li>
+        <li>Facing the rising Sun (east): your left hand points north, your right hand points south, and west is behind you.</li>
+        <li>A compass also shows directions; a map usually has a direction arrow (N at the top).</li>
+        <li>On a street map, roads and landmarks are named; a dotted line can show a route.</li>
+        <li>On a metro map, each coloured line is a different route (line); stations where two lines meet are interchange stations where you change trains.</li>
+        <li>On a grid, a place is located by two numbers (column, row): the first number is the steps moved horizontally (east) from 0, the second is the steps moved vertic</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (20)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Manu is facing the rising Sun. That direction is ___. His left hand is pointing in the ___ direction. His right hand is pointing in the ___ direction. Which way is west?</summary>
+<p class="nw-a"><b>Ans:</b> The rising Sun is in the east. His left hand points north. His right hand points south. West is behind him (opposite the rising Sun).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>How do birds find their path when they migrate? How do human beings keep track of directions?</summary>
+<p class="nw-a"><b>Ans:</b> (Discuss in class — birds use the Sun, stars, the Earth's magnetic field and landmarks. Humans use the rising Sun, a compass, maps and landmarks.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Children are at a bird-watching camp. Read the clues and colour the tents: the tent west of the road is blue; the tent closest to the lake is green; the tent north of the green tent is purple; the tent south of the lake is yellow. Now draw a tent to the east of the lake.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in your textbook — the tents, road and lake are shown on the camp map. Colour each tent by its clue, then draw a new tent east of the lake.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Write the directions of the following in relation to the girl: window, bed, cupboard, bedside table.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in your textbook — the room map shows where each thing is in relation to the girl; use the direction arrow on the map.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Make a drawing of your room and locate the directions of different things in relation to you standing at the centre of the room. Make the direction arrow for your room. Write the names of things placed in the east, west, north and south.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this yourself — draw your room, mark the direction arrow, and list the things in each direction.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>The bus starts from the parking area. It will go north and then take a right turn onto ___ Road, driving in the ___ direction to reach Stop 1 (S1). To reach Stop 2 (S2), it will turn ___ (right/left) onto ___ Road, driving in the ___ direction.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in your textbook — follow the dotted bus route on the street map. The roads are Hospital Road, Park Road and Market Road. A right turn from north means driving east; a left turn from north means driving west.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>(a) Whose houses are situated to the east of Jaideep's house? (b) Mark the route from Ravi's house to the children's park. (c) Which stop is closer to Lali's house? (d) Golu is running late — trace the route to help him reach the nearest bus stop. (e) In which direction would Prem have to move to reach Stop 2?</summary>
+<p class="nw-a"><b>Ans:</b> (a) Prem's house and Raju's house are to the east of Jaideep's house. (b)–(e) (Do these in your textbook — trace the routes on the street map and compare the distances to the two stops.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>The children get off the bus at Qutb Minar metro station and need to reach the zoo via the Supreme Court metro station. What do the different coloured lines represent? Mark Qutb Minar on the Yellow Line and Supreme Court on the Blue Line.</summary>
+<p class="nw-a"><b>Ans:</b> Each coloured line is a different metro route (line). Qutb Minar is on the Yellow Line and Supreme Court is on the Blue Line. (Mark them on the metro map in your textbook.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>(a) Trace different routes from Qutb Minar to Supreme Court. (b) Lali says: &quot;We can take the Yellow Line and change at Hauz Khas to the Magenta Line.&quot; If the children follow her suggestion, at which station(s) do they need to change again to reach Supreme Court? (c) Which route has the least number of stations between Qutb Minar and Supreme Court?</summary>
+<p class="nw-a"><b>Ans:</b> (a) Two main routes: (1) Yellow Line to Rajiv Chowk, change to the Blue Line; (2) Yellow Line to Hauz Khas, Magenta Line to Kalkaji Mandir, Violet Line to Mandi House, Blue Line to Supreme Court. (b) Following Lali's suggestion, they must change again at Kalkaji Mandir (Magenta → Violet Line) and at Mandi House (Violet → Blue Line). (c) The Rajiv Chowk route has the fewest stations — about 16 stations with only one change, against about 18 stations and three changes via Hauz Khas.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>(Let Us Do) Make a map of the different places in your school. Make a key for the symbols used. Hide some objects, mark their positions with red dots or flags, and challenge your friends to find them by reading the map.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this yourself — draw your school map with a key, hide objects and mark them.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>The ant crawls only along the dotted lines on the grid. (a) To get to the laddoos, the ant crawls 2 cm towards the east. (b) To get to the sugar, the ant crawls ___ cm in the ___ direction. (c) To get to the bread, the ant crawls ___ cm in the ___ direction, then ___ cm in the ___ direction.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 2 cm towards the east (given in the book). (b)–(d) (Do this in your textbook — follow the dotted lines on the grid, count the centimetres and note each direction.) The shortest route to the apple is the one with the fewest total centimetres.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>To reach the panda, start from zero: move 1 step east to the first column, then 1 step north to the first row. The panda is at (1,1). To reach the tortoise, move ___ steps east to the ___ column, then move ___ step(s) ___ to the first ___. The tortoise is at (4,1). What is at (1,4)?</summary>
+<p class="nw-a"><b>Ans:</b> To reach the tortoise, move 4 steps east to the fourth column, then move 1 step north to the first row. (What is at (1,4) — do this in your textbook; find the animal at column 1, row 4 on the zoo map.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>(Q1) Locate the animal at: (a) (11,11) (b) (2,6) (c) (6,4) (d) (3,10) (e) (11,3) (f) (10,9).</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in your textbook — for each pair, go to that column and that row on the zoo map and read the animal's name.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>(Q2) Write the position of: (a) Lion (b) Elephant (c) Tortoise (d) Deer (e) Panda (f) Crocodile.</summary>
+<p class="nw-a"><b>Ans:</b> Tortoise is at (4,1) and Panda at (1,1) (given in the book). The others — (do this in your textbook; find each animal on the zoo map and read its column and row.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>(Q3) Place dots of different colours on: (a) (8,3) red (b) (2,9) green (c) (7,3) blue (d) (3,8) orange (e) (8,6) black (f) (6,6) pink.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in your textbook — place each coloured dot at its (column, row) on the zoo map.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>You are facing north. Which direction is on your right hand?</summary>
+<p class="nw-a"><b>Ans:</b> East.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>The Sun sets in the west. If you face the setting Sun, which direction is on your left hand?</summary>
+<p class="nw-a"><b>Ans:</b> South (facing west, left = south, right = north).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>What is the position of a place that is 3 columns east and 5 rows north on a grid?</summary>
+<p class="nw-a"><b>Ans:</b> (3, 5).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>A shop is at (2, 7) and a school is at (2, 3) on a grid. How many units apart are they?</summary>
+<p class="nw-a"><b>Ans:</b> 7 − 3 = 4 units (they are in the same column, so only the rows differ).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Why does a map need a key?</summary>
+<p class="nw-a"><b>Ans:</b> A key explains what each symbol on the map means, so anyone can read the map correctly.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="5|Maths|Maths Mela|14" data-title="Maps and Locations">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Manu is facing the rising Sun. That direction is ___. His left hand is pointing in the ___ direction. His right hand is pointing in the ___ direction. Which way is west?","a":"The rising Sun is in the east. His left hand points north. His right hand points south. West is behind him (opposite the rising Sun)."},{"q":"How do birds find their path when they migrate? How do human beings keep track of directions?","a":"(Discuss in class — birds use the Sun, stars, the Earth's magnetic field and landmarks. Humans use the rising Sun, a compass, maps and landmarks.)"},{"q":"Children are at a bird-watching camp. Read the clues and colour the tents: the tent west of the road is blue; the tent closest to the lake is green; the tent north of the green tent is purple; the tent south of the lake is yellow. Now draw a tent to the east of the lake.","a":"(Do this in your textbook — the tents, road and lake are shown on the camp map. Colour each tent by its clue, then draw a new tent east of the lake.)"},{"q":"Write the directions of the following in relation to the girl: window, bed, cupboard, bedside table.","a":"(Do this in your textbook — the room map shows where each thing is in relation to the girl; use the direction arrow on the map.)"},{"q":"Make a drawing of your room and locate the directions of different things in relation to you standing at the centre of the room. Make the direction arrow for your room. Write the names of things placed in the east, west, north and south.","a":"(Do this yourself — draw your room, mark the direction arrow, and list the things in each direction.)"},{"q":"The bus starts from the parking area. It will go north and then take a right turn onto ___ Road, driving in the ___ direction to reach Stop 1 (S1). To reach Stop 2 (S2), it will turn ___ (right/left) onto ___ Road, driving in the ___ direction.","a":"(Do this in your textbook — follow the dotted bus route on the street map. The roads are Hospital Road, Park Road and Market Road. A right turn from north means driving east; a left turn from north means driving west.)"},{"q":"(a) Whose houses are situated to the east of Jaideep's house? (b) Mark the route from Ravi's house to the children's park. (c) Which stop is closer to Lali's house? (d) Golu is running late — trace the route to help him reach the nearest bus stop. (e) In which direction would Prem have to move to reach Stop 2?","a":"(a) Prem's house and Raju's house are to the east of Jaideep's house. (b)–(e) (Do these in your textbook — trace the routes on the street map and compare the distances to the two stops.)"},{"q":"The children get off the bus at Qutb Minar metro station and need to reach the zoo via the Supreme Court metro station. What do the different coloured lines represent? Mark Qutb Minar on the Yellow Line and Supreme Court on the Blue Line.","a":"Each coloured line is a different metro route (line). Qutb Minar is on the Yellow Line and Supreme Court is on the Blue Line. (Mark them on the metro map in your textbook.)"},{"q":"(a) Trace different routes from Qutb Minar to Supreme Court. (b) Lali says: \"We can take the Yellow Line and change at Hauz Khas to the Magenta Line.\" If the children follow her suggestion, at which station(s) do they need to change again to reach Supreme Court? (c) Which route has the least number of stations between Qutb Minar and Supreme Court?","a":"(a) Two main routes: (1) Yellow Line to Rajiv Chowk, change to the Blue Line; (2) Yellow Line to Hauz Khas, Magenta Line to Kalkaji Mandir, Violet Line to Mandi House, Blue Line to Supreme Court. (b) Following Lali's suggestion, they must change again at Kalkaji Mandir (Magenta → Violet Line) and at Mandi House (Violet → Blue Line). (c) The Rajiv Chowk route has the fewest stations — about 16 stations with only one change, against about 18 stations and three changes via Hauz Khas."},{"q":"(Let Us Do) Make a map of the different places in your school. Make a key for the symbols used. Hide some objects, mark their positions with red dots or flags, and challenge your friends to find them by reading the map.","a":"(Do this yourself — draw your school map with a key, hide objects and mark them.)"},{"q":"The ant crawls only along the dotted lines on the grid. (a) To get to the laddoos, the ant crawls 2 cm towards the east. (b) To get to the sugar, the ant crawls ___ cm in the ___ direction. (c) To get to the bread, the ant crawls ___ cm in the ___ direction, then ___ cm in the ___ direction.","a":"(a) 2 cm towards the east (given in the book). (b)–(d) (Do this in your textbook — follow the dotted lines on the grid, count the centimetres and note each direction.) The shortest route to the apple is the one with the fewest total centimetres."},{"q":"To reach the panda, start from zero: move 1 step east to the first column, then 1 step north to the first row. The panda is at (1,1). To reach the tortoise, move ___ steps east to the ___ column, then move ___ step(s) ___ to the first ___. The tortoise is at (4,1). What is at (1,4)?","a":"To reach the tortoise, move 4 steps east to the fourth column, then move 1 step north to the first row. (What is at (1,4) — do this in your textbook; find the animal at column 1, row 4 on the zoo map.)"},{"q":"(Q1) Locate the animal at: (a) (11,11) (b) (2,6) (c) (6,4) (d) (3,10) (e) (11,3) (f) (10,9).","a":"(Do this in your textbook — for each pair, go to that column and that row on the zoo map and read the animal's name.)"},{"q":"(Q2) Write the position of: (a) Lion (b) Elephant (c) Tortoise (d) Deer (e) Panda (f) Crocodile.","a":"Tortoise is at (4,1) and Panda at (1,1) (given in the book). The others — (do this in your textbook; find each animal on the zoo map and read its column and row.)"},{"q":"(Q3) Place dots of different colours on: (a) (8,3) red (b) (2,9) green (c) (7,3) blue (d) (3,8) orange (e) (8,6) black (f) (6,6) pink.","a":"(Do this in your textbook — place each coloured dot at its (column, row) on the zoo map.)"},{"q":"You are facing north. Which direction is on your right hand?","a":"East."},{"q":"The Sun sets in the west. If you face the setting Sun, which direction is on your left hand?","a":"South (facing west, left = south, right = north)."},{"q":"What is the position of a place that is 3 columns east and 5 rows north on a grid?","a":"(3, 5)."},{"q":"A shop is at (2, 7) and a school is at (2, 3) on a grid. How many units apart are they?","a":"7 − 3 = 4 units (they are in the same column, so only the rows differ)."},{"q":"Why does a map need a key?","a":"A key explains what each symbol on the map means, so anyone can read the map correctly."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">14 of 15 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="14 of 15 chapters in Maths"><i style="width:93%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="animal-jumps.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 13</span><span class="pager-title">Animal Jumps</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="data-through-pictures.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 15</span><span class="pager-title">Data Through Pictures</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-5/index.html">Back to Class 5 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

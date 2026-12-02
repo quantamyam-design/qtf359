@@ -1,0 +1,302 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="We the Travellers — I — Class 5 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>We the Travellers — I — Class 5 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-5/index.html">Class 5</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 5 &middot; Maths &middot; Maths Mela</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 1: We the Travellers — I</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 31 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">People have always travelled. Thousands of years ago they travelled on foot or on animals, and boats were probably the first form of transport — invented even before bullock carts. About a hundred years ago there were animal-drawn carts, cars and trains. Today we travel by bicycle, motorbike, car, bus, train, ship and aeroplane; submarines go deep under water and spacecraft travel to outer space. The chapter uses travel to revise large numbers. We learn the ten-thousands place (TTh): 10 thousands = 1 ten thousand = 10,000. In the Indian place value system we read numbers with commas, for example 1,380 = 1 Thousand + 3 Hundreds + 8 Tens + 0 Ones, and 9,123 = 9 Thousands + 1 Hundred + 2 Tens +</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>10 Ones = 1 Ten; 10 Tens = 1 Hundred; 10 Hundreds = 1 Thousand; 10 Thousands = 1 Ten Thousand = 10,000.</li>
+        <li>In the Indian system, large numbers are read with commas: 45,867 is &quot;forty-five thousand eight hundred sixty-seven&quot;.</li>
+        <li>To compare two numbers, first compare the number of digits — a 5-digit number is always bigger than a 4-digit number.</li>
+        <li>Nearest ten / hundred / thousand: look at the digit to the right of the place.</li>
+        <li>Distance = speed × time. A cyclist at 15 km per hour covers 15 × 4 = 60 km in 4 hours.</li>
+        <li>Speeds in one hour: on foot 3–5 km; on horseback 10–15 km; by cycle 12–20 km; by motorbike 40–60 km; by train 40–160 km; by ship 25–45 km; by aircraft 750–920 k</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (31)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Fill in the blanks by continuing the pattern in each sequence.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 456, 567, 678, 789 (each step +111). (b) 1,050, 2,100, 3,150, 4,200 (each step +1,050). (c) 5,501, 6,401, 7,301, 8,201 (each step +900). (d) 10,100, 10,200, 10,300, 10,400, 10,500, 10,600, 10,700, 10,800, 10,900 (each step +100). (e) 10,105, 10,125, 10,145, 10,165 (each step +20). (f) 10,992, 10,993, 10,994, 10,995 (each step +1). (g) 10,794, 10,796, 10,798, 10,800, 10,802 (each step +2). (h) 73,005, 72,505, 72,004 (steps of −500, then −501). (i) 81,350, 82,350, 83,350 (each step +1,000).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Fill in the blanks appropriately. Use commas as required.</summary>
+<p class="nw-a"><b>Ans:</b> 8,045 — Eight thousand forty-five (given). 7,209 — Seven thousand two hundred nine. 10,599 — Ten thousand five hundred ninety-nine. 10,743 — Ten thousand seven hundred forty-three (given). 20,869 — Twenty thousand eight hundred sixty-nine (given). 13,579 — Thirteen thousand five hundred seventy-nine. 10,010 — Ten thousand ten (given). 56,491 — Fifty-six thousand four hundred ninety-one (given). 45,045 — Forty-five thousand forty-five. 39,593 — Thirty-nine thousand five hundred ninety-three.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Arrange the numbers in increasing order: 40,347; 34,407; 40,473; 34,740; 73,404; 74,430; 47,340; 18,926.</summary>
+<p class="nw-a"><b>Ans:</b> 18,926, 34,407, 34,740, 40,347, 40,473, 47,340, 73,404, 74,430.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>A student said 9,990 is greater than 49,014 because 9 is greater than 4. Is the student correct? Why or why not?</summary>
+<p class="nw-a"><b>Ans:</b> No, the student is wrong. 49,014 is a 5-digit number and 9,990 is a 4-digit number, so 49,014 is greater. We cannot compare numbers by looking only at the first digit; we must first look at the number of digits, then compare digit by digit from the left. On the number line, 9,990 lies before 10,000 while 49,014 lies close to 50,000.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>(a) In 1,478, interchange any two digits to make a number larger than 5,500.</summary>
+<p class="nw-a"><b>Ans:</b> (a) Swap 1 and 7 to get 7,148 (or swap 1 and 8 to get 8,471). Both are larger than 5,500. (b) (i) Interchange two digits of 10,593 to make a number between 11,000 and 15,000: swap 0 and 3 to get 13,590. (ii) More than 35,000: swap 1 and 9 to get 90,513 (or swap 1 and 5 to get 50,193). (c) Interchange two digits of 48,247: (i) as small as possible — swap 4 and 2 to get 28,447. (ii) As big as possible — swap 4 and 8 to get 84,247.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>The rabbit is at 2,346. Its food is kept at its neighbouring tens / hundreds / thousands. Which should it go to, and how many jumps?</summary>
+<p class="nw-a"><b>Ans:</b> Nearest ten of 2,346 is 2,350 — it needs 4 jumps. Nearest hundred is 2,300 — it needs 46 jumps. Nearest thousand is 2,000 — it needs 346 jumps. (In each case it goes to the nearer of the two neighbours.) Fill in the boxes: A. | Number | Nearest ten | Nearest hundred | Nearest thousand |</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Vijay rounded a number to the nearest hundred. Suma rounded the same number to the nearest thousand. Both got the same result. Circle the numbers they might have used: 7,126; 7,835; 7,030; 6,999.</summary>
+<p class="nw-a"><b>Ans:</b> 7,030 (nearest hundred 7,000; nearest thousand 7,000) and 6,999 (nearest hundred 7,000; nearest thousand 7,000). 7,126 rounds to 7,100 and 7,000, and 7,835 rounds to 7,800 and 8,000, so they do not match.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Think and write two numbers that have the same (a) nearest ten (b) nearest hundred (c) nearest thousand.</summary>
+<p class="nw-a"><b>Ans:</b> (Sample answers.) (a) 19 and 21 — both have nearest ten 20. (b) 240 and 249 — both have nearest hundred 200. (c) 5,100 and 5,400 — both have nearest thousand 5,000.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Think and write the numbers that have the same (a) nearest ten and nearest hundred (b) nearest hundred and nearest thousand (c) nearest ten, hundred and thousand.</summary>
+<p class="nw-a"><b>Ans:</b> (Sample answers.) (a) 152 and 153 — nearest ten 150 and nearest hundred 200 for both. (b) 1,480 and 1,490 — nearest hundred 1,500 and nearest thousand 1,000 for both. (c) 5,002 and 5,003 — nearest ten, hundred and thousand are all 5,000 for both.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>A cyclist can cover 15 km in one hour. How much distance will she cover in 4 hours, if she maintains the same speed?</summary>
+<p class="nw-a"><b>Ans:</b> 15 × 4 = 60 km.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>A school has 461 girls and 439 boys. How many vehicles are needed for all of them to go on a trip?</summary>
+<p class="nw-a"><b>Ans:</b> Total children = 461 + 439 = 900. Vehicles needed: Bicycle (2) — 450; Autorickshaw (3) — 300; Car (4) — 225; Big car (6) — 150; Tempo traveller (10) — 90; Boat (20) — 45; Minibus (25) — 36; Aeroplane (180) — 5.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>The river-crossing puzzle: a boatman must take a lion, a sheep and a bundle of grass across a river, one at a time. The sheep eats the grass if left alone with it, and the lion eats the sheep if left alone with it. How can he take all three across safely, in the minimum number of trips?</summary>
+<p class="nw-a"><b>Ans:</b> 1. Take the sheep across. 2. Come back alone. 3. Take the lion across. 4. Bring the sheep back. 5. Take the grass across. 6. Come back alone. 7. Take the sheep across. All three are now across safely, in 7 crossings.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>The pile of pebbles game: two piles of 7 pebbles each; each player may pick as many pebbles as they want from either pile; the player who picks the last pebble wins. How do you play so that you win?</summary>
+<p class="nw-a"><b>Ans:</b> Play second and always copy your opponent's move in the other pile — keep the two piles equal. Whatever your opponent takes from one pile, take the same number from the other pile. Then you will always pick the last pebble. (Try it first with 1, 2 or 3 pebbles in each pile to see the pattern.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Mira's digit puzzle: take any two different digits, make the two 2-digit numbers, subtract the smaller from the bigger, and repeat with the digits of the difference until you get a 1-digit number. Mira says you will always get 9 in the end. How did she know?</summary>
+<p class="nw-a"><b>Ans:</b> Every difference is a multiple of 9. The difference of the two numbers is 9 times the difference of the digits: 73 − 37 = 36 = 9 × 4; 91 − 19 = 72 = 9 × 8; 82 − 28 = 54 = 9 × 6; 54 − 45 = 9 = 9 × 1. So the differences go 36, 27, 45, 9 … and the only 1-digit multiple of 9 is 9 itself. (1) The differences have in common that all are multiples of 9. (2) Trying any other pair of digits gives the same — all differences are multiples of 9 and the end is always 9.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Write 5 numbers between 23,568 and 24,234.</summary>
+<p class="nw-a"><b>Ans:</b> (Sample answers.) 23,600, 23,750, 23,900, 24,000, 24,100.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Write 5 numbers that are more than 38,125 but less than 38,600.</summary>
+<p class="nw-a"><b>Ans:</b> (Sample answers.) 38,200, 38,300, 38,400, 38,450, 38,550.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Ravi's car has been driven for 56,987 km till now. Sheetal's car has been driven 67,543 km. Whose car has been driven more?</summary>
+<p class="nw-a"><b>Ans:</b> Sheetal's car — 67,543 km is more than 56,987 km.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Arrange the prices of electric bikes in ascending order: ₹90,000; ₹89,999; ₹94,983; ₹49,900; ₹93,743; ₹39,999.</summary>
+<p class="nw-a"><b>Ans:</b> ₹39,999, ₹49,900, ₹89,999, ₹90,000, ₹93,743, ₹94,983.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Arrange the towns in descending order of population: Town 1 — 65,232; Town 2 — 53,231; Town 3 — 56,380; Town 4 — 51,336; Town 5 — 45,858; Town 6 — 66,540.</summary>
+<p class="nw-a"><b>Ans:</b> Town 6 (66,540), Town 1 (65,232), Town 3 (56,380), Town 2 (53,231), Town 4 (51,336), Town 5 (45,858).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Find numbers between 42,750 and 53,500 such that the ones, tens, and hundreds digits are all 0.</summary>
+<p class="nw-a"><b>Ans:</b> 43,000, 44,000, 45,000, 46,000, 47,000, 48,000, 49,000, 50,000, 51,000, 52,000, 53,000.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Write the following numbers in expanded form.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 783 = 700 + 80 + 3 (given). (b) 8,062 = 8,000 + 60 + 2. (c) 9,980 = 9,000 + 900 + 80 + 0. (d) 10,304 = 10,000 + 300 + 4. (e) 23,004 = 20,000 + 3,000 + 4. (f) 70,405 = 70,000 + 400 + 5.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Fill in the blanks.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 983 = 90 Tens + 83 Ones (given). (b) 68 = 5 Tens + 18 Ones. (c) 607 = 4 Hundreds + 207 Ones. (d) 5,621 = 4 Thousand + 16 Hundreds + 2 Tens + 1 Ones. (e) 7,069 = 5 Thousand + 20 Hundreds + 69 Ones. (f) 37,608 = 2 Ten Thousand + 17 Thousand + 6 Hundreds + 8 Ones. (g) 43,001 = 3 Ten Thousand + 13 Thousand + 0 Hundreds + 1 Ones.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>(a) How many notes of ₹10 are there in ₹7,934? (b) How many notes of ₹100 are there in ₹7,934? (c) How many thousands are there in 7,934? (d) How many ₹500 notes are there in ₹7,934? (e)–(h) The same for ₹65,342.</summary>
+<p class="nw-a"><b>Ans:</b> For ₹7,934: (a) 793 notes of ₹10 (given). (b) 79 notes of ₹100. (c) 7 thousands. (d) 15 notes of ₹500 (7,934 ÷ 500 = 15, remainder 434). For ₹65,342: (e) 6,534 notes of ₹10. (f) 653 notes of ₹100. (g) 65 thousands. (h) 130 notes of ₹500 (65,342 ÷ 500 = 130, remainder 342).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>The king counted 5 horses along each side of the square stable and thought there were 20 horses. But one horse had been stolen, so were there really 20 horses? What was the mistake in the caretaker's explanation?</summary>
+<p class="nw-a"><b>Ans:</b> No — there were only 19 horses. The mistake is that a horse standing at a corner is counted twice — once for each of the two sides that meet at that corner. Counting &quot;5 per side × 4 sides = 20&quot; counts the corner horses twice. The caretaker arranged the 19 horses with only one horse at a corner and the rest along the sides, so the double-counting added just 1, and 19 horses looked like 20. (Count the dots in the picture in your textbook one by one to check.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>The thief stole another horse. Now only 18 horses remain. The caretaker again arranged them so that there were 5 horses on each side. How?</summary>
+<p class="nw-a"><b>Ans:</b> Put one horse at each of two opposite corners and four horses along the middle of each side. Then each side has 1 (corner) + 4 (middle) = 5 horses, or 0 + 1 + 4 = 5 on the other sides — and the total is 2 + (4 × 4) = 18 horses. (Draw this square in your textbook and count.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>How many more horses can the thief steal before the king notices something is wrong?</summary>
+<p class="nw-a"><b>Ans:</b> The king only checks that each side shows 5 horses. The fewest horses that can still show 5 on each side is 10 — put 2 horses at two opposite corners and 3 at the other two corners (2 + 3 = 5 on every side) and none in the middle. So the thief can steal 10 more horses (from 20 down to 10) before the king notices.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>Write 12,345 in words and in expanded form.</summary>
+<p class="nw-a"><b>Ans:</b> Twelve thousand three hundred forty-five; 12,000 + 300 + 40 + 5.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>What is the nearest thousand of 7,499 and of 7,500?</summary>
+<p class="nw-a"><b>Ans:</b> Nearest thousand of 7,499 is 7,000; of 7,500 is 8,000 (7,500 is exactly halfway, and we round up).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>Arrange in descending order: 9,876; 10,234; 9,999; 10,023.</summary>
+<p class="nw-a"><b>Ans:</b> 10,234, 10,023, 9,999, 9,876.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>A bus covers 55 km in one hour. How far will it go in 6 hours at the same speed?</summary>
+<p class="nw-a"><b>Ans:</b> 55 × 6 = 330 km.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>Interchange two digits of 63,418 to make the smallest possible number.</summary>
+<p class="nw-a"><b>Ans:</b> Swap 6 and 1 to get 13,648. (Putting the smallest digit, 1, in the ten-thousands place gives the smallest number.)</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="5|Maths|Maths Mela|1" data-title="We the Travellers — I">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Fill in the blanks by continuing the pattern in each sequence.","a":"(a) 456, 567, 678, 789 (each step +111). (b) 1,050, 2,100, 3,150, 4,200 (each step +1,050). (c) 5,501, 6,401, 7,301, 8,201 (each step +900). (d) 10,100, 10,200, 10,300, 10,400, 10,500, 10,600, 10,700, 10,800, 10,900 (each step +100). (e) 10,105, 10,125, 10,145, 10,165 (each step +20). (f) 10,992, 10,993, 10,994, 10,995 (each step +1). (g) 10,794, 10,796, 10,798, 10,800, 10,802 (each step +2). (h) 73,005, 72,505, 72,004 (steps of −500, then −501). (i) 81,350, 82,350, 83,350 (each step +1,000)."},{"q":"Fill in the blanks appropriately. Use commas as required.","a":"8,045 — Eight thousand forty-five (given). 7,209 — Seven thousand two hundred nine. 10,599 — Ten thousand five hundred ninety-nine. 10,743 — Ten thousand seven hundred forty-three (given). 20,869 — Twenty thousand eight hundred sixty-nine (given). 13,579 — Thirteen thousand five hundred seventy-nine. 10,010 — Ten thousand ten (given). 56,491 — Fifty-six thousand four hundred ninety-one (given). 45,045 — Forty-five thousand forty-five. 39,593 — Thirty-nine thousand five hundred ninety-three."},{"q":"Arrange the numbers in increasing order: 40,347; 34,407; 40,473; 34,740; 73,404; 74,430; 47,340; 18,926.","a":"18,926, 34,407, 34,740, 40,347, 40,473, 47,340, 73,404, 74,430."},{"q":"A student said 9,990 is greater than 49,014 because 9 is greater than 4. Is the student correct? Why or why not?","a":"No, the student is wrong. 49,014 is a 5-digit number and 9,990 is a 4-digit number, so 49,014 is greater. We cannot compare numbers by looking only at the first digit; we must first look at the number of digits, then compare digit by digit from the left. On the number line, 9,990 lies before 10,000 while 49,014 lies close to 50,000."},{"q":"(a) In 1,478, interchange any two digits to make a number larger than 5,500.","a":"(a) Swap 1 and 7 to get 7,148 (or swap 1 and 8 to get 8,471). Both are larger than 5,500. (b) (i) Interchange two digits of 10,593 to make a number between 11,000 and 15,000: swap 0 and 3 to get 13,590. (ii) More than 35,000: swap 1 and 9 to get 90,513 (or swap 1 and 5 to get 50,193). (c) Interchange two digits of 48,247: (i) as small as possible — swap 4 and 2 to get 28,447. (ii) As big as possible — swap 4 and 8 to get 84,247."},{"q":"The rabbit is at 2,346. Its food is kept at its neighbouring tens / hundreds / thousands. Which should it go to, and how many jumps?","a":"Nearest ten of 2,346 is 2,350 — it needs 4 jumps. Nearest hundred is 2,300 — it needs 46 jumps. Nearest thousand is 2,000 — it needs 346 jumps. (In each case it goes to the nearer of the two neighbours.) Fill in the boxes: A. | Number | Nearest ten | Nearest hundred | Nearest thousand |"},{"q":"Vijay rounded a number to the nearest hundred. Suma rounded the same number to the nearest thousand. Both got the same result. Circle the numbers they might have used: 7,126; 7,835; 7,030; 6,999.","a":"7,030 (nearest hundred 7,000; nearest thousand 7,000) and 6,999 (nearest hundred 7,000; nearest thousand 7,000). 7,126 rounds to 7,100 and 7,000, and 7,835 rounds to 7,800 and 8,000, so they do not match."},{"q":"Think and write two numbers that have the same (a) nearest ten (b) nearest hundred (c) nearest thousand.","a":"(Sample answers.) (a) 19 and 21 — both have nearest ten 20. (b) 240 and 249 — both have nearest hundred 200. (c) 5,100 and 5,400 — both have nearest thousand 5,000."},{"q":"Think and write the numbers that have the same (a) nearest ten and nearest hundred (b) nearest hundred and nearest thousand (c) nearest ten, hundred and thousand.","a":"(Sample answers.) (a) 152 and 153 — nearest ten 150 and nearest hundred 200 for both. (b) 1,480 and 1,490 — nearest hundred 1,500 and nearest thousand 1,000 for both. (c) 5,002 and 5,003 — nearest ten, hundred and thousand are all 5,000 for both."},{"q":"A cyclist can cover 15 km in one hour. How much distance will she cover in 4 hours, if she maintains the same speed?","a":"15 × 4 = 60 km."},{"q":"A school has 461 girls and 439 boys. How many vehicles are needed for all of them to go on a trip?","a":"Total children = 461 + 439 = 900. Vehicles needed: Bicycle (2) — 450; Autorickshaw (3) — 300; Car (4) — 225; Big car (6) — 150; Tempo traveller (10) — 90; Boat (20) — 45; Minibus (25) — 36; Aeroplane (180) — 5."},{"q":"The river-crossing puzzle: a boatman must take a lion, a sheep and a bundle of grass across a river, one at a time. The sheep eats the grass if left alone with it, and the lion eats the sheep if left alone with it. How can he take all three across safely, in the minimum number of trips?","a":"1. Take the sheep across. 2. Come back alone. 3. Take the lion across. 4. Bring the sheep back. 5. Take the grass across. 6. Come back alone. 7. Take the sheep across. All three are now across safely, in 7 crossings."},{"q":"The pile of pebbles game: two piles of 7 pebbles each; each player may pick as many pebbles as they want from either pile; the player who picks the last pebble wins. How do you play so that you win?","a":"Play second and always copy your opponent's move in the other pile — keep the two piles equal. Whatever your opponent takes from one pile, take the same number from the other pile. Then you will always pick the last pebble. (Try it first with 1, 2 or 3 pebbles in each pile to see the pattern.)"},{"q":"Mira's digit puzzle: take any two different digits, make the two 2-digit numbers, subtract the smaller from the bigger, and repeat with the digits of the difference until you get a 1-digit number. Mira says you will always get 9 in the end. How did she know?","a":"Every difference is a multiple of 9. The difference of the two numbers is 9 times the difference of the digits: 73 − 37 = 36 = 9 × 4; 91 − 19 = 72 = 9 × 8; 82 − 28 = 54 = 9 × 6; 54 − 45 = 9 = 9 × 1. So the differences go 36, 27, 45, 9 … and the only 1-digit multiple of 9 is 9 itself. (1) The differences have in common that all are multiples of 9. (2) Trying any other pair of digits gives the same — all differences are multiples of 9 and the end is always 9."},{"q":"Write 5 numbers between 23,568 and 24,234.","a":"(Sample answers.) 23,600, 23,750, 23,900, 24,000, 24,100."},{"q":"Write 5 numbers that are more than 38,125 but less than 38,600.","a":"(Sample answers.) 38,200, 38,300, 38,400, 38,450, 38,550."},{"q":"Ravi's car has been driven for 56,987 km till now. Sheetal's car has been driven 67,543 km. Whose car has been driven more?","a":"Sheetal's car — 67,543 km is more than 56,987 km."},{"q":"Arrange the prices of electric bikes in ascending order: ₹90,000; ₹89,999; ₹94,983; ₹49,900; ₹93,743; ₹39,999.","a":"₹39,999, ₹49,900, ₹89,999, ₹90,000, ₹93,743, ₹94,983."},{"q":"Arrange the towns in descending order of population: Town 1 — 65,232; Town 2 — 53,231; Town 3 — 56,380; Town 4 — 51,336; Town 5 — 45,858; Town 6 — 66,540.","a":"Town 6 (66,540), Town 1 (65,232), Town 3 (56,380), Town 2 (53,231), Town 4 (51,336), Town 5 (45,858)."},{"q":"Find numbers between 42,750 and 53,500 such that the ones, tens, and hundreds digits are all 0.","a":"43,000, 44,000, 45,000, 46,000, 47,000, 48,000, 49,000, 50,000, 51,000, 52,000, 53,000."},{"q":"Write the following numbers in expanded form.","a":"(a) 783 = 700 + 80 + 3 (given). (b) 8,062 = 8,000 + 60 + 2. (c) 9,980 = 9,000 + 900 + 80 + 0. (d) 10,304 = 10,000 + 300 + 4. (e) 23,004 = 20,000 + 3,000 + 4. (f) 70,405 = 70,000 + 400 + 5."},{"q":"Fill in the blanks.","a":"(a) 983 = 90 Tens + 83 Ones (given). (b) 68 = 5 Tens + 18 Ones. (c) 607 = 4 Hundreds + 207 Ones. (d) 5,621 = 4 Thousand + 16 Hundreds + 2 Tens + 1 Ones. (e) 7,069 = 5 Thousand + 20 Hundreds + 69 Ones. (f) 37,608 = 2 Ten Thousand + 17 Thousand + 6 Hundreds + 8 Ones. (g) 43,001 = 3 Ten Thousand + 13 Thousand + 0 Hundreds + 1 Ones."},{"q":"(a) How many notes of ₹10 are there in ₹7,934? (b) How many notes of ₹100 are there in ₹7,934? (c) How many thousands are there in 7,934? (d) How many ₹500 notes are there in ₹7,934? (e)–(h) The same for ₹65,342.","a":"For ₹7,934: (a) 793 notes of ₹10 (given). (b) 79 notes of ₹100. (c) 7 thousands. (d) 15 notes of ₹500 (7,934 ÷ 500 = 15, remainder 434). For ₹65,342: (e) 6,534 notes of ₹10. (f) 653 notes of ₹100. (g) 65 thousands. (h) 130 notes of ₹500 (65,342 ÷ 500 = 130, remainder 342)."},{"q":"The king counted 5 horses along each side of the square stable and thought there were 20 horses. But one horse had been stolen, so were there really 20 horses? What was the mistake in the caretaker's explanation?","a":"No — there were only 19 horses. The mistake is that a horse standing at a corner is counted twice — once for each of the two sides that meet at that corner. Counting \"5 per side × 4 sides = 20\" counts the corner horses twice. The caretaker arranged the 19 horses with only one horse at a corner and the rest along the sides, so the double-counting added just 1, and 19 horses looked like 20. (Count the dots in the picture in your textbook one by one to check.)"},{"q":"The thief stole another horse. Now only 18 horses remain. The caretaker again arranged them so that there were 5 horses on each side. How?","a":"Put one horse at each of two opposite corners and four horses along the middle of each side. Then each side has 1 (corner) + 4 (middle) = 5 horses, or 0 + 1 + 4 = 5 on the other sides — and the total is 2 + (4 × 4) = 18 horses. (Draw this square in your textbook and count.)"},{"q":"How many more horses can the thief steal before the king notices something is wrong?","a":"The king only checks that each side shows 5 horses. The fewest horses that can still show 5 on each side is 10 — put 2 horses at two opposite corners and 3 at the other two corners (2 + 3 = 5 on every side) and none in the middle. So the thief can steal 10 more horses (from 20 down to 10) before the king notices."},{"q":"Write 12,345 in words and in expanded form.","a":"Twelve thousand three hundred forty-five; 12,000 + 300 + 40 + 5."},{"q":"What is the nearest thousand of 7,499 and of 7,500?","a":"Nearest thousand of 7,499 is 7,000; of 7,500 is 8,000 (7,500 is exactly halfway, and we round up)."},{"q":"Arrange in descending order: 9,876; 10,234; 9,999; 10,023.","a":"10,234, 10,023, 9,999, 9,876."},{"q":"A bus covers 55 km in one hour. How far will it go in 6 hours at the same speed?","a":"55 × 6 = 330 km."},{"q":"Interchange two digits of 63,418 to make the smallest possible number.","a":"Swap 6 and 1 to get 13,648. (Putting the smallest digit, 1, in the ten-thousands place gives the smallest number.)"}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">1 of 15 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="1 of 15 chapters in Maths"><i style="width:7%"></i></span></p>
+        <div class="chapter-pager-links">
+          <span class="pager-card pager-card--off" style="--i:0" aria-disabled="true"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Start of Maths — this is the first chapter</span></span>
+          <a class="pager-card pager-card--next" style="--i:1" href="fractions.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 2</span><span class="pager-title">Fractions</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-5/index.html">Back to Class 5 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

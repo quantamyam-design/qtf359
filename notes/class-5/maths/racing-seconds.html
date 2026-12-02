@@ -1,0 +1,308 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Racing Seconds — Class 5 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Racing Seconds — Class 5 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-5/index.html">Class 5</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 5 &middot; Maths &middot; Maths Mela</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 12: Racing Seconds</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 33 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Raghav practises yoga in the morning — reading the clocks tells us when he started, when he finished and how long he practised. Time can be written in the 12-hour format (with a.m./p.m.) or the 24-hour format (05:30 hours, 14:30 hours). In a 200 m walking race, Akira, Sunita and Mary each took about 1 minute — but the stopwatch shows seconds (01:55, 01:56, 01:57), and 1 minute = 60 seconds, so seconds help us see small differences: the child who took the least time wins. We estimate whether activities take seconds or minutes, count how many things we can do in a minute, and read seconds on clocks. Then we convert: 1 hour = 60 minutes and 1 minute = 60 seconds, using double number lines.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>12-hour format: uses a.m. (midnight to noon) and p.m. (noon to midnight). 24-hour format: hours run 00:00 to 23:59; after 12 noon, add 12 (02:30 p.m.</li>
+        <li>1 hour = 60 minutes. 1 minute = 60 seconds. Seconds add precision when measuring short durations, like a race.</li>
+        <li>In a race the winner is the one who took the least time.</li>
+        <li>To find elapsed time, subtract the start time from the finish time (or count forward in hours, then minutes).</li>
+        <li>To add a duration to a time, add the minutes first (carrying 60 minutes = 1 hour), then the hours.</li>
+        <li>Each small mark on a clock's seconds hand = 1 second; each big number = 5 seconds (the 4 means 20 seconds, the 6 means 30 seconds, the 8 means 40 seconds, the 1</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (33)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>At what time did Raghav start practising yoga?</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in your textbook — the start time is shown on a clock picture.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>At what time did he finish?</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in your textbook — the finish time is shown on a clock picture.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>How much time did he spend practising yoga?</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in your textbook — finish time minus start time.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Find the time elapsed between: (a) 01:15 p.m. to 01:42 p.m. (b) 03:18 p.m. to 08:18 p.m. (c) 09:15 a.m. to 11:30 a.m.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 27 minutes (01:42 − 01:15). (b) 5 hours (08:18 − 03:18). (c) 2 hours 15 minutes (09:15 → 11:15 is 2 hours, plus 15 minutes to 11:30).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Three children painted a picture: Raghav 1 hour 20 minutes, Rani 2 hours 10 minutes, Ritu 1 hour 35 minutes. (a) Who took the longest time? (b) Who took the least time?</summary>
+<p class="nw-a"><b>Ans:</b> (a) Rani (2 hours 10 minutes — the longest). (b) Raghav (1 hour 20 minutes — the least).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Fill in the blanks — 12-hour and 24-hour formats.</summary>
+<p class="nw-a"><b>Ans:</b> 05:30 a.m. = 05:30 hours; 08:35 a.m. = 08:35 hours; 11:55 a.m. = 11:55 hours; 02:30 p.m. = 14:30 hours; 05:30 p.m. = 17:30 hours; 09:35 p.m. = 21:35 hours.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Match: 06:30 a.m., 08:45 p.m., 11:45 p.m., 04:30 a.m., 07:30 p.m., 01:30 a.m. with 01:30, 23:45, 06:30, 20:45, 04:30, 19:30 hours.</summary>
+<p class="nw-a"><b>Ans:</b> 06:30 a.m. = 06:30 hours; 08:45 p.m. = 20:45 hours; 11:45 p.m. = 23:45 hours; 04:30 a.m. = 04:30 hours; 07:30 p.m. = 19:30 hours; 01:30 a.m. = 01:30 hours.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Akira, Sunita and Mary walk 200 m. Each took 1 minute but how much more? Who won the race? How much time did the winner take?</summary>
+<p class="nw-a"><b>Ans:</b> The stopwatches show 01:55, 01:56 and 01:57 (minutes : seconds). The winner is the child who took the least time — 1 minute 55 seconds. (Do this in your textbook — the stopwatch pictures show which child took which time.) 1 minute = 60 seconds, so seconds let us compare the small differences.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>(Let Us Do) Estimate whether you would take seconds or minutes: blinking of eyes; switching lights on and off; counting from 1–20; filling a glass from the tap; melting of an ice-cube; making a phone call; sitting down on the floor; drinking a glass of water; snapping fingers; washing hands.</summary>
+<p class="nw-a"><b>Ans:</b> Seconds: blinking of eyes; switching lights on and off; counting from 1–20; filling a glass from the tap; sitting down on the floor; drinking a glass of water; snapping fingers; washing hands (about 20–30 seconds). Minutes: melting of an ice-cube; making a phone call. (Estimates may vary — check by timing yourself.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>List other events that happen in less than a minute or in a few seconds. Estimate and verify how many of these you can do in a minute: balloons blown, push-ups, breaths, hops on one leg.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this yourself — examples: clapping, jumping, tying a shoelace, writing your name. Count your estimate first, then actually do it for one minute and compare.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Find the number of times you can skip the rope in 10 seconds.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this yourself with a stopwatch.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>How long does it take you to write the word FRIEND?</summary>
+<p class="nw-a"><b>Ans:</b> (Time yourself with a stopwatch — a few seconds.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>How long does it take you to run 100 m?</summary>
+<p class="nw-a"><b>Ans:</b> (Time yourself on the ground — a few tens of seconds.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Rani took ___ sec. to get out of her bed. Raghav took ___ sec. to move from his room to the kitchen. Ritu took ___ sec. to pick up a piece of paper from the floor. Raghu took ___ sec. to wash his spoon and plate.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in your textbook — read the seconds hand on each clock picture: each big number is 5 seconds, so the hand on 4 means 20 seconds, on 6 means 30 seconds, and so on.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Draw the missing seconds hand: Raghu took 20 sec. to read a sentence; Rani took 30 sec. to colour a rectangle; Raghav took 60 sec. to move from his home to the garden; Ritu took 40 sec. to wash a plate.</summary>
+<p class="nw-a"><b>Ans:</b> (Draw on the clocks in your textbook.) The seconds hand points to: 20 seconds → the 4; 30 seconds → the 6; 60 seconds → the 12 (a full minute); 40 seconds → the 8.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>(Let Us Do 1a) Complete the double number line: 1 hr = 60 min; 2 hr = 120 min; 4 hr = ?; 7 hr = ?; ? hr = 480 min; 9 hr = ?; ? hr = 660 min; ? hr = 720 min.</summary>
+<p class="nw-a"><b>Ans:</b> 2 hr = 120 min; 4 hr = 240 min; 7 hr = 420 min; 8 hr = 480 min; 9 hr = 540 min; 11 hr = 660 min; 12 hr = 720 min.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>(1b) Convert: (i) 1 hour 10 minutes (ii) 2 hours 45 minutes (iii) 3 hours 15 minutes (iv) 4 hours 20 minutes into minutes; (v) 75 minutes (vi) 150 minutes (vii) 220 minutes (viii) 390 minutes into hours and minutes.</summary>
+<p class="nw-a"><b>Ans:</b> (i) 70 minutes (60 + 10). (ii) 165 minutes (120 + 45). (iii) 195 minutes (180 + 15). (iv) 260 minutes (240 + 20). (v) 1 hour 15 minutes. (vi) 2 hours 30 minutes. (vii) 3 hours 40 minutes. (viii) 6 hours 30 minutes.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>(1c) Complete the minutes–seconds double number line: 1 min = 60 sec; 2 min = 120 sec; 5 min = ?; 10 min = ?; 15 min = ?; 20 min = 1,200 sec; 25 min = 1,500 sec.</summary>
+<p class="nw-a"><b>Ans:</b> 5 min = 300 sec; 10 min = 600 sec; 15 min = 900 sec; 20 min = 1,200 sec; 25 min = 1,500 sec (and 2 min = 120 sec).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>(1c i–vii) Convert: (i) 320 sec (ii) 225 sec (iii) 700 sec (iv) 1,000 sec into minutes and seconds; (v) 10 min 13 sec (vi) 4 min 8 sec (vii) 15 min 40 sec into seconds.</summary>
+<p class="nw-a"><b>Ans:</b> (i) 5 min 20 sec (300 + 20). (ii) 3 min 45 sec (180 + 45). (iii) 11 min 40 sec (660 + 40). (iv) 16 min 40 sec (960 + 40). (v) 613 sec (600 + 13). (vi) 248 sec (240 + 8). (vii) 940 sec (900 + 40).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>(Q2) Raghav studies Maths, English, Hindi and The World Around Us, taking 50 minutes for each subject. Find the total time in hours and minutes.</summary>
+<p class="nw-a"><b>Ans:</b> 4 × 50 = 200 minutes = 3 hours 20 minutes.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>(Q3) Raghu left his house at 08:00 hours and arrived at his Nana ji's house at 09:05 hours. How long did he take?</summary>
+<p class="nw-a"><b>Ans:</b> 09:05 − 08:00 = 1 hour 5 minutes (08:00 to 09:00 is 1 hour, plus 5 minutes).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>(Q4) Jyoti went to play at 06:15 PM. She came back after 1 hour 45 minutes. At what time did she reach home?</summary>
+<p class="nw-a"><b>Ans:</b> 06:15 + 1:45 = 08:00 PM.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>(Q5) Ragini took 1 hour 10 minutes to do her homework. She finished at 09:40 PM. What time did she start?</summary>
+<p class="nw-a"><b>Ans:</b> 09:40 − 1:10 = 08:30 PM.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>(Q6) A group of children left for a picnic at 08:30 AM. They returned after 4 hours and 10 minutes. At what time did they return?</summary>
+<p class="nw-a"><b>Ans:</b> 08:30 + 4:10 = 12:40 PM.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>(Q7) Raji started her homework at 06:00 PM and finished in 1 hour 30 minutes. At what time did she finish?</summary>
+<p class="nw-a"><b>Ans:</b> 06:00 + 1:30 = 07:30 PM.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>(Q8) Alya goes out to play at 05:30 PM and comes back after 1 hour 10 minutes. At what time does she come back?</summary>
+<p class="nw-a"><b>Ans:</b> 05:30 + 1:10 = 06:40 PM.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>(Q9) If the lunch break starts at 12:30 PM and ends in 35 minutes, what time will lunch end?</summary>
+<p class="nw-a"><b>Ans:</b> 12:30 + 0:35 = 01:05 PM.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>(Q10) It is 08:35 PM right now. What time will it be after 8 hours and 25 minutes?</summary>
+<p class="nw-a"><b>Ans:</b> 08:35 PM + 8:25 = 05:00 AM the next day.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>Convert 3 hours 25 minutes into minutes.</summary>
+<p class="nw-a"><b>Ans:</b> 3 × 60 + 25 = 205 minutes.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>Convert 450 seconds into minutes and seconds.</summary>
+<p class="nw-a"><b>Ans:</b> 450 ÷ 60 = 7 minutes 30 seconds.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>A train leaves at 10:15 AM and reaches at 01:45 PM. How long is the journey?</summary>
+<p class="nw-a"><b>Ans:</b> 10:15 AM to 12:15 PM is 2 hours; to 01:45 PM is 1 hour 30 minutes more — total 3 hours 30 minutes.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>Write 07:45 PM in the 24-hour format.</summary>
+<p class="nw-a"><b>Ans:</b> 19:45 hours.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>A race was won in 1 minute 48 seconds. How many seconds is that?</summary>
+<p class="nw-a"><b>Ans:</b> 60 + 48 = 108 seconds.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="5|Maths|Maths Mela|12" data-title="Racing Seconds">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"At what time did Raghav start practising yoga?","a":"(Do this in your textbook — the start time is shown on a clock picture.)"},{"q":"At what time did he finish?","a":"(Do this in your textbook — the finish time is shown on a clock picture.)"},{"q":"How much time did he spend practising yoga?","a":"(Do this in your textbook — finish time minus start time.)"},{"q":"Find the time elapsed between: (a) 01:15 p.m. to 01:42 p.m. (b) 03:18 p.m. to 08:18 p.m. (c) 09:15 a.m. to 11:30 a.m.","a":"(a) 27 minutes (01:42 − 01:15). (b) 5 hours (08:18 − 03:18). (c) 2 hours 15 minutes (09:15 → 11:15 is 2 hours, plus 15 minutes to 11:30)."},{"q":"Three children painted a picture: Raghav 1 hour 20 minutes, Rani 2 hours 10 minutes, Ritu 1 hour 35 minutes. (a) Who took the longest time? (b) Who took the least time?","a":"(a) Rani (2 hours 10 minutes — the longest). (b) Raghav (1 hour 20 minutes — the least)."},{"q":"Fill in the blanks — 12-hour and 24-hour formats.","a":"05:30 a.m. = 05:30 hours; 08:35 a.m. = 08:35 hours; 11:55 a.m. = 11:55 hours; 02:30 p.m. = 14:30 hours; 05:30 p.m. = 17:30 hours; 09:35 p.m. = 21:35 hours."},{"q":"Match: 06:30 a.m., 08:45 p.m., 11:45 p.m., 04:30 a.m., 07:30 p.m., 01:30 a.m. with 01:30, 23:45, 06:30, 20:45, 04:30, 19:30 hours.","a":"06:30 a.m. = 06:30 hours; 08:45 p.m. = 20:45 hours; 11:45 p.m. = 23:45 hours; 04:30 a.m. = 04:30 hours; 07:30 p.m. = 19:30 hours; 01:30 a.m. = 01:30 hours."},{"q":"Akira, Sunita and Mary walk 200 m. Each took 1 minute but how much more? Who won the race? How much time did the winner take?","a":"The stopwatches show 01:55, 01:56 and 01:57 (minutes : seconds). The winner is the child who took the least time — 1 minute 55 seconds. (Do this in your textbook — the stopwatch pictures show which child took which time.) 1 minute = 60 seconds, so seconds let us compare the small differences."},{"q":"(Let Us Do) Estimate whether you would take seconds or minutes: blinking of eyes; switching lights on and off; counting from 1–20; filling a glass from the tap; melting of an ice-cube; making a phone call; sitting down on the floor; drinking a glass of water; snapping fingers; washing hands.","a":"Seconds: blinking of eyes; switching lights on and off; counting from 1–20; filling a glass from the tap; sitting down on the floor; drinking a glass of water; snapping fingers; washing hands (about 20–30 seconds). Minutes: melting of an ice-cube; making a phone call. (Estimates may vary — check by timing yourself.)"},{"q":"List other events that happen in less than a minute or in a few seconds. Estimate and verify how many of these you can do in a minute: balloons blown, push-ups, breaths, hops on one leg.","a":"(Do this yourself — examples: clapping, jumping, tying a shoelace, writing your name. Count your estimate first, then actually do it for one minute and compare.)"},{"q":"Find the number of times you can skip the rope in 10 seconds.","a":"(Do this yourself with a stopwatch.)"},{"q":"How long does it take you to write the word FRIEND?","a":"(Time yourself with a stopwatch — a few seconds.)"},{"q":"How long does it take you to run 100 m?","a":"(Time yourself on the ground — a few tens of seconds.)"},{"q":"Rani took ___ sec. to get out of her bed. Raghav took ___ sec. to move from his room to the kitchen. Ritu took ___ sec. to pick up a piece of paper from the floor. Raghu took ___ sec. to wash his spoon and plate.","a":"(Do this in your textbook — read the seconds hand on each clock picture: each big number is 5 seconds, so the hand on 4 means 20 seconds, on 6 means 30 seconds, and so on.)"},{"q":"Draw the missing seconds hand: Raghu took 20 sec. to read a sentence; Rani took 30 sec. to colour a rectangle; Raghav took 60 sec. to move from his home to the garden; Ritu took 40 sec. to wash a plate.","a":"(Draw on the clocks in your textbook.) The seconds hand points to: 20 seconds → the 4; 30 seconds → the 6; 60 seconds → the 12 (a full minute); 40 seconds → the 8."},{"q":"(Let Us Do 1a) Complete the double number line: 1 hr = 60 min; 2 hr = 120 min; 4 hr = ?; 7 hr = ?; ? hr = 480 min; 9 hr = ?; ? hr = 660 min; ? hr = 720 min.","a":"2 hr = 120 min; 4 hr = 240 min; 7 hr = 420 min; 8 hr = 480 min; 9 hr = 540 min; 11 hr = 660 min; 12 hr = 720 min."},{"q":"(1b) Convert: (i) 1 hour 10 minutes (ii) 2 hours 45 minutes (iii) 3 hours 15 minutes (iv) 4 hours 20 minutes into minutes; (v) 75 minutes (vi) 150 minutes (vii) 220 minutes (viii) 390 minutes into hours and minutes.","a":"(i) 70 minutes (60 + 10). (ii) 165 minutes (120 + 45). (iii) 195 minutes (180 + 15). (iv) 260 minutes (240 + 20). (v) 1 hour 15 minutes. (vi) 2 hours 30 minutes. (vii) 3 hours 40 minutes. (viii) 6 hours 30 minutes."},{"q":"(1c) Complete the minutes–seconds double number line: 1 min = 60 sec; 2 min = 120 sec; 5 min = ?; 10 min = ?; 15 min = ?; 20 min = 1,200 sec; 25 min = 1,500 sec.","a":"5 min = 300 sec; 10 min = 600 sec; 15 min = 900 sec; 20 min = 1,200 sec; 25 min = 1,500 sec (and 2 min = 120 sec)."},{"q":"(1c i–vii) Convert: (i) 320 sec (ii) 225 sec (iii) 700 sec (iv) 1,000 sec into minutes and seconds; (v) 10 min 13 sec (vi) 4 min 8 sec (vii) 15 min 40 sec into seconds.","a":"(i) 5 min 20 sec (300 + 20). (ii) 3 min 45 sec (180 + 45). (iii) 11 min 40 sec (660 + 40). (iv) 16 min 40 sec (960 + 40). (v) 613 sec (600 + 13). (vi) 248 sec (240 + 8). (vii) 940 sec (900 + 40)."},{"q":"(Q2) Raghav studies Maths, English, Hindi and The World Around Us, taking 50 minutes for each subject. Find the total time in hours and minutes.","a":"4 × 50 = 200 minutes = 3 hours 20 minutes."},{"q":"(Q3) Raghu left his house at 08:00 hours and arrived at his Nana ji's house at 09:05 hours. How long did he take?","a":"09:05 − 08:00 = 1 hour 5 minutes (08:00 to 09:00 is 1 hour, plus 5 minutes)."},{"q":"(Q4) Jyoti went to play at 06:15 PM. She came back after 1 hour 45 minutes. At what time did she reach home?","a":"06:15 + 1:45 = 08:00 PM."},{"q":"(Q5) Ragini took 1 hour 10 minutes to do her homework. She finished at 09:40 PM. What time did she start?","a":"09:40 − 1:10 = 08:30 PM."},{"q":"(Q6) A group of children left for a picnic at 08:30 AM. They returned after 4 hours and 10 minutes. At what time did they return?","a":"08:30 + 4:10 = 12:40 PM."},{"q":"(Q7) Raji started her homework at 06:00 PM and finished in 1 hour 30 minutes. At what time did she finish?","a":"06:00 + 1:30 = 07:30 PM."},{"q":"(Q8) Alya goes out to play at 05:30 PM and comes back after 1 hour 10 minutes. At what time does she come back?","a":"05:30 + 1:10 = 06:40 PM."},{"q":"(Q9) If the lunch break starts at 12:30 PM and ends in 35 minutes, what time will lunch end?","a":"12:30 + 0:35 = 01:05 PM."},{"q":"(Q10) It is 08:35 PM right now. What time will it be after 8 hours and 25 minutes?","a":"08:35 PM + 8:25 = 05:00 AM the next day."},{"q":"Convert 3 hours 25 minutes into minutes.","a":"3 × 60 + 25 = 205 minutes."},{"q":"Convert 450 seconds into minutes and seconds.","a":"450 ÷ 60 = 7 minutes 30 seconds."},{"q":"A train leaves at 10:15 AM and reaches at 01:45 PM. How long is the journey?","a":"10:15 AM to 12:15 PM is 2 hours; to 01:45 PM is 1 hour 30 minutes more — total 3 hours 30 minutes."},{"q":"Write 07:45 PM in the 24-hour format.","a":"19:45 hours."},{"q":"A race was won in 1 minute 48 seconds. How many seconds is that?","a":"60 + 48 = 108 seconds."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">12 of 15 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="12 of 15 chapters in Maths"><i style="width:80%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="grandmother-s-quilt.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 11</span><span class="pager-title">Grandmother's Quilt</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="animal-jumps.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 13</span><span class="pager-title">Animal Jumps</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-5/index.html">Back to Class 5 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

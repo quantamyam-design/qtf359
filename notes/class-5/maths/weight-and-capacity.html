@@ -1,0 +1,368 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Weight and Capacity — Class 5 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Weight and Capacity — Class 5 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-5/index.html">Class 5</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 5 &middot; Maths &middot; Maths Mela</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 8: Weight and Capacity</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 53 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">We weigh things in milligrams (mg), grams (g), kilograms (kg), quintals and tonnes: 1,000 mg = 1 g, 1,000 g = 1 kg, 100 kg = 1 quintal, 10 quintals = 1 tonne. An iron almirah weighs about 40 kg (not 40 g!) and a refrigerator about 50 kg. We convert units with double number lines (5 kg = 5,000 g) and learn that 5 kg 50 g = 5,050 g — not 5,500 g. Very light things like ants (1–5 mg) and gold ornaments are weighed in milligrams. The king donates wheat equal to 10 times his weight — 800 kg means he weighs 80 kg. We add and subtract weights (2 kg 500 g + 1 kg 750 g = 4 kg 250 g of rice), multiply and divide them (4 sacks of 10 kg 500 g = 42 kg), and work out costs by weight (12 kg 500 g of rice a</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Choose the right unit: mg for very light things (ants, medicines, gold), g for small things (a water bottle, 650 g), kg for heavy things (a bed, 60 kg), quintal</li>
+        <li>1,000 mg = 1 g; 1,000 g = 1 kg; 100 kg = 1 quintal; 10 quintals = 1 tonne.</li>
+        <li>1,000 ml = 1 l. Capacity is how much a container can hold.</li>
+        <li>To compare weights or capacities, convert to the same unit first: 5 kg 50 g = 5,050 g (not 5,500 g — 50 g is only 50 g); 1 l 400 ml = 1,400 ml (not 1,040 ml).</li>
+        <li>Add/subtract weights and capacities like numbers: add like units and regroup (1,000 g = 1 kg; 1,000 ml = 1 l), or convert everything to the smaller unit first.</li>
+        <li>Multiply/divide: multiply/divide the kg and g (or l and ml) separately and regroup: 4 × 10 kg 500 g = 40 kg + 2,000 g = 42 kg; 4 kg 800 g ÷ 4 = 1 kg 200 g.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (53)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Anu recorded these weights. Tick the correct ones: (1) Iron almirah — 40 g (2) Bed — 60 kg (3) Rice bag — 5 kg (4) Sofa — 30 g (5) Bucket — 1 kg 800 g (6) Water bottle — 650 g (7) Refrigerator — 50 g.</summary>
+<p class="nw-a"><b>Ans:</b> Correct (✓): (2) Bed — 60 kg; (3) Rice bag — 5 kg; (5) Bucket — 1 kg 800 g; (6) Water bottle — 650 g. Wrong (✗): (1) Iron almirah — 40 g (should be about 40 kg); (4) Sofa — 30 g (should be about 30 kg); (7) Refrigerator — 50 g (should be about 50 kg).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Read the scales (a)–(f) and write the correct weight.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in your textbook — the needle positions are shown in the pictures of the scales. Remember: on each scale, work out what one small mark stands for, and read from 0.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Match the bags with the same weights. Balance 1 shows kg; Balance 2 shows g: 5 kg, 10 kg, 3 kg, 6 kg, 25 kg, 30 kg and 3,000 g, 6,000 g, 10,000 g, 30,000 g, 5,000 g, 25,000 g.</summary>
+<p class="nw-a"><b>Ans:</b> 5 kg = 5,000 g; 10 kg = 10,000 g; 3 kg = 3,000 g; 6 kg = 6,000 g; 25 kg = 25,000 g; 30 kg = 30,000 g. Double number line: 1 kg = 1,000 g; 3 kg = 3,000 g; 8 kg = 8,000 g; 15 kg = 15,000 g; 20 kg = 20,000 g; 25 kg = 25,000 g; 30 kg = 30,000 g.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Shrenu needs 3 kg 500 g flour; her scale measures only in grams. What should it show? What would 2 kg 250 g be in grams?</summary>
+<p class="nw-a"><b>Ans:</b> 3 kg 500 g = 3,500 g. 2 kg 250 g = 2,250 g.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Shamim and Rehan saw sugar weighing 5 kg 50 g. One says 5,050 g, the other says 5,500 g. Who is right and why?</summary>
+<p class="nw-a"><b>Ans:</b> 5,050 g is right. 5 kg = 5,000 g and 50 g more makes 5,050 g. 5,500 g would be 5 kg 500 g.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Complete the conversions: (a) 7 kg 67 g (b) 3 kg 300 g (c) 8 kg 69 g (d) 10,760 g (e) 4,080 g (f) 12,042 g.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 7 kg 67 g = 7,067 g. (b) 3 kg 300 g = 3,300 g. (c) 8 kg 69 g = 8,069 g. (d) 10,760 g = 10 kg 760 g. (e) 4,080 g = 4 kg 80 g. (f) 12,042 g = 12 kg 42 g.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Fruits for a picnic: Watermelon — 3 kg; Pineapple — 1 kg 750 g; Apples — 1 kg 250 g; Mangoes — 2 kg. (a) Highest weight? (b) Least weight? (c) Arrange in descending order.</summary>
+<p class="nw-a"><b>Ans:</b> (a) Watermelon (3 kg). (b) Apples (1 kg 250 g). (c) Watermelon (3 kg), Mangoes (2 kg), Pineapple (1 kg 750 g), Apples (1 kg 250 g).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Compare using &lt;, = or &gt;: (a) 1 kg 600 g ___ 1,700 g (b) 1 kg 600 g ___ 1 kg 60 g (c) 10 kg 35 g ___ 10,035 g (d) 1 kg 600 g ___ 2 kg 500 g (e) 5 kg 50 g ___ 4 kg 500 g (f) 900 g + 7,000 g ___ 7 kg + 900 g.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 1 kg 600 g &lt; 1,700 g (1,600 g &lt; 1,700 g). (b) 1 kg 600 g &gt; 1 kg 60 g. (c) 10 kg 35 g = 10,035 g. (d) 1 kg 600 g &lt; 2 kg 500 g. (e) 5 kg 50 g &gt; 4 kg 500 g (5,050 g &gt; 4,500 g). (f) 900 g + 7,000 g = 7 kg + 900 g (both 7,900 g).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>If a sugar sachet weighs 5 g, how much is it in milligrams?</summary>
+<p class="nw-a"><b>Ans:</b> 5 g = 5,000 mg.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Complete the double number line: 1,000 mg, ___, 12,000 mg, 20,000 mg, ___, 31,000 mg and 1 g, 5 g, 12 g, ___, 25 g, ___ g.</summary>
+<p class="nw-a"><b>Ans:</b> 1,000 mg = 1 g; 5,000 mg = 5 g; 12,000 mg = 12 g; 20,000 mg = 20 g; 25,000 mg = 25 g; 31,000 mg = 31 g.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>An ornament weighs 4 g 100 mg. What is its weight in milligrams?</summary>
+<p class="nw-a"><b>Ans:</b> 4 g 100 mg = 4,100 mg.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>A goldsmith made an ornament weighing 10 g 500 mg. What is its weight in milligrams?</summary>
+<p class="nw-a"><b>Ans:</b> 10 g 500 mg = 10,500 mg.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Compare using &lt;, = or &gt;: (a) 20 g ___ 200 mg (b) 16 g 50 mg ___ 50 g 16 mg (c) 2,010 mg ___ 2 g 100 mg (d) 9,000 mg ___ 90 g (e) 5,000 g ___ 7,500 g (f) 800 mg + 88 mg ___ 880 mg + 8 mg.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 20 g &gt; 200 mg (20,000 mg &gt; 200 mg). (b) 16 g 50 mg &lt; 50 g 16 mg (16,050 mg &lt; 50,016 mg). (c) 2,010 mg &lt; 2 g 100 mg (2,010 mg &lt; 2,100 mg). (d) 9,000 mg &lt; 90 g (9 g &lt; 90 g). (e) 5,000 g &lt; 7,500 g. (f) 800 mg + 88 mg = 880 mg + 8 mg (both 888 mg).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>(From the pictures) 5,000 kg × 40 = ? kg.</summary>
+<p class="nw-a"><b>Ans:</b> 5,000 × 40 = 2,00,000 kg. (Do this in your textbook — the picture shows the multiplication.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>(a) 5,000 kg = ___ quintals = ___ tonne (b) 9,000 kg = ___ quintals (c) ___ kg = 8 tonnes.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 5,000 kg = 50 quintals = 5 tonnes. (b) 9,000 kg = 90 quintals. (c) 8,000 kg = 8 tonnes.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>(King's Weight) The king donates wheat equal to 10 times his weight on his birthday. (a) If he donates 800 kg this birthday, what is his current weight? (b) If he donated 780 kg last birthday, what was his weight last year? (c) How much weight did he gain in a year?</summary>
+<p class="nw-a"><b>Ans:</b> (a) 800 ÷ 10 = 80 kg. (b) 780 ÷ 10 = 78 kg. (c) 80 − 78 = 2 kg.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Rathna bought 2 kg 500 g rice for daily use and 1 kg 750 g more for Pongal. How much total rice? How much extra rice did she buy for household use than for Pongal?</summary>
+<p class="nw-a"><b>Ans:</b> Total = 2 kg 500 g + 1 kg 750 g = 4 kg 250 g. Extra for household use = 2,500 g − 1,750 g = 750 g more.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>(Let Us Do 1) A restaurant uses 5 kg 200 g, 8 kg 900 g and 12 kg 600 g of onions over 3 days. What is the total weight?</summary>
+<p class="nw-a"><b>Ans:</b> 5 kg 200 g + 8 kg 900 g + 12 kg 600 g = 26 kg 700 g.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>(Let Us Do 2) Aarav lifts two baskets of apples weighing 2 kg 100 g and 3 kg 950 g. What is the total weight?</summary>
+<p class="nw-a"><b>Ans:</b> 2 kg 100 g + 3 kg 950 g = 6 kg 50 g.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>(Let Us Do 3) 4 kg 500 g of sand is used from a sack weighing 10 kg. How much sand is left?</summary>
+<p class="nw-a"><b>Ans:</b> 10 kg − 4 kg 500 g = 5 kg 500 g.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>(Let Us Do 4) A rice sack weighs 9 kg 750 g. After some rice is used, it weighs 3 kg 700 g. How much rice was used?</summary>
+<p class="nw-a"><b>Ans:</b> 9 kg 750 g − 3 kg 700 g = 6 kg 50 g.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>(Let Us Do 5) A delivery truck delivered 17 kg 900 g of supplies in the morning and 12 kg 700 g in the afternoon. How much in total?</summary>
+<p class="nw-a"><b>Ans:</b> 17 kg 900 g + 12 kg 700 g = 30 kg 600 g.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>(Let Us Do 6) A box of books weighs 14 kg 750 g. After removing some books it weighs 10 kg 500 g. What is the weight of the books removed?</summary>
+<p class="nw-a"><b>Ans:</b> 14 kg 750 g − 10 kg 500 g = 4 kg 250 g.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>(Let Us Do 7) A Gurdwara kitchen bought 65 kg flour; 42 kg 275 g was used for langar. Next day 52 kg 500 g more flour was bought. What is the total flour now available?</summary>
+<p class="nw-a"><b>Ans:</b> 65 kg − 42 kg 275 g = 22 kg 725 g left; 22 kg 725 g + 52 kg 500 g = 75 kg 225 g.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>A farmer's potato sack weighs 10 kg 500 g. What is the total weight of 4 such sacks?</summary>
+<p class="nw-a"><b>Ans:</b> 4 × 10 kg 500 g = 40 kg + 2,000 g = 42 kg.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>A box of nuts weighing 4 kg 800 g is equally distributed into 4 smaller boxes. What is the weight of each small box in grams?</summary>
+<p class="nw-a"><b>Ans:</b> 4 kg 800 g ÷ 4 = 1 kg 200 g = 1,200 g.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>(Let Us Do 1) Find the total cost of each item: Rice 12 kg 500 g at ₹60/kg; Flour 7 kg 250 g at ₹40/kg; Sugar 5 kg at ₹45/kg; Chana dal 3 kg 600 g at ₹70/kg; Besan 4 kg at ₹60/kg; Jaggery 1 kg 400 g at ₹50/kg.</summary>
+<p class="nw-a"><b>Ans:</b> Rice: 12.5 × 60 = ₹750. Flour: 7.25 × 40 = ₹290. Sugar: 5 × 45 = ₹225. Chana dal: 3.6 × 70 = ₹252. Besan: 4 × 60 = ₹240. Jaggery: 1.4 × 50 = ₹70.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>(Let Us Do 2) 4 people need 500 g rice for a meal. How much rice for 8 people?</summary>
+<p class="nw-a"><b>Ans:</b> 8 people is double 4 people, so double the rice: 1,000 g (1 kg).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>(Let Us Do 3) 5 kg of tomatoes cost ₹73. How much will 10 kg cost?</summary>
+<p class="nw-a"><b>Ans:</b> 10 kg is double 5 kg, so double the cost: ₹146.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>(Let Us Do 4) Nitesh is a scrap dealer. How much would he pay for (a) 16 kg old newspaper at ₹8 per kg (b) 20 kg iron at ₹200 per 10 kg (c) 10 kg plastic at ₹30 per 5 kg?</summary>
+<p class="nw-a"><b>Ans:</b> (a) 16 × 8 = ₹128. (b) 20 kg is 2 × 10 kg, so 2 × 200 = ₹400. (c) 10 kg is 2 × 5 kg, so 2 × 30 = ₹60.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>How much water and milk do we need to make 2 cups of tea? Do we need 1 l of water? Is 500 ml enough?</summary>
+<p class="nw-a"><b>Ans:</b> About 500 ml of water is enough for 2 cups of tea; 1 litre is too much.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>A bucket can hold a maximum of 20 ml of water. Is this statement correct? Which unit should be used?</summary>
+<p class="nw-a"><b>Ans:</b> No, it is wrong. A bucket holds much more — about 20 litres. The unit should be litres, not millilitres.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>Ramiz brings a 500 ml water bottle to school and drinks two bottles. How much water does he drink?</summary>
+<p class="nw-a"><b>Ans:</b> 500 ml + 500 ml = 1,000 ml = 1 l.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q34</span>Muskaan drinks 3 l of water in a day. How many times would she need to refill a 500 ml bottle? How many ml does she drink in a day?</summary>
+<p class="nw-a"><b>Ans:</b> 3 l = 3,000 ml; 3,000 ÷ 500 = 6 refills. She drinks 3,000 ml in a day.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q35</span>Write the total capacity of the containers shown (in l and ml).</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in your textbook — add the marked levels in each jug picture.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q36</span>Bhalerao's family orders 2 l of milk every day; their vessel is marked in ml only. What mark will 2 l show? Complete the double number line: 1 l, 2 l, 6 l, 8 l, ___, 14 l, ___, ___ and 1,000 ml, 2,000 ml, ___, ___, 12,000 ml, ___, 20,000 ml, 25,000 ml.</summary>
+<p class="nw-a"><b>Ans:</b> 2 l = 2,000 ml. The number line: 1 l = 1,000 ml; 2 l = 2,000 ml; 6 l = 6,000 ml; 8 l = 8,000 ml; 12 l = 12,000 ml; 14 l = 14,000 ml; 20 l = 20,000 ml; 25 l = 25,000 ml.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q37</span>Khayal chacha delivers each week: Arora's 8 l; Nair's 14 l; Shrivastava's 12,000 ml; Das's 20,000 ml; Rao's 25,000 ml. Fill in the missing quantities in l and ml.</summary>
+<p class="nw-a"><b>Ans:</b> Arora's: 8 l = 8,000 ml. Nair's: 14 l = 14,000 ml. Shrivastava's: 12,000 ml = 12 l. Das's: 20,000 ml = 20 l. Rao's: 25,000 ml = 25 l.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q38</span>Dev's family needs 1 l milk every day. On Sunday they need 500 ml more. How much milk do they need on Sunday?</summary>
+<p class="nw-a"><b>Ans:</b> 1 l + 500 ml = 1,000 ml + 500 ml = 1,500 ml.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q39</span>Mary and Daisy filled their bottle with 1 l 400 ml of water. One says it is 1,400 ml, the other says 1,040 ml. Who is correct and why?</summary>
+<p class="nw-a"><b>Ans:</b> 1,400 ml is correct. 1 l = 1,000 ml, plus 400 ml = 1,400 ml. 1,040 ml would be 1 l 40 ml.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q40</span>Convert: (a) 3 l 8 ml (b) 9 l 90 ml (c) 14,075 ml (d) 8 l 86 ml (e) 12,200 ml (f) 18,350 ml.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 3 l 8 ml = 3,008 ml. (b) 9 l 90 ml = 9,090 ml. (c) 14,075 ml = 14 l 75 ml. (d) 8 l 86 ml = 8,086 ml. (e) 12,200 ml = 12 l 200 ml. (f) 18,350 ml = 18 l 350 ml.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q41</span>Kiran's petrol pump sales in a day: Truck — 3 vehicles × 500 l; Bus — 6 × 300 l; Car — 10 × 50 l; Auto Rickshaw — 12 × 8 l; Two-wheeler — 25 × 5 l. (a) How much more fuel is bought for buses than for trucks? (b) What is the total quantity of fuel filled that day?</summary>
+<p class="nw-a"><b>Ans:</b> Truck: 3 × 500 = 1,500 l. Bus: 6 × 300 = 1,800 l. Car: 10 × 50 = 500 l. Auto: 12 × 8 = 96 l. Two-wheeler: 25 × 5 = 125 l. (a) 1,800 − 1,500 = 300 l more for buses. (b) Total = 1,500 + 1,800 + 500 + 96 + 125 = 4,021 l.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q42</span>Compare using &lt;, = or &gt;: (a) 5 l 600 ml ___ 5,400 ml (b) 10 l 100 ml ___ 1 l 600 ml (c) 190 ml + 800 ml ___ 800 ml + 109 ml (d) 3 l 600 ml ___ 3,600 ml (e) 4 l 50 ml ___ 4 l 500 ml.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 5 l 600 ml &gt; 5,400 ml (5,600 ml &gt; 5,400 ml). (b) 10 l 100 ml &gt; 1 l 600 ml. (c) 190 ml + 800 ml &gt; 800 ml + 109 ml (990 ml &gt; 909 ml). (d) 3 l 600 ml = 3,600 ml. (e) 4 l 50 ml &lt; 4 l 500 ml.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q43</span>Tina bought 2 l 500 ml of petrol. Sam bought 2 l 800 ml more petrol than Tina. How much petrol did Sam buy? After refuelling, Sam's fuel gauge reads 9 l. How much fuel did his bike have before refuelling?</summary>
+<p class="nw-a"><b>Ans:</b> Sam bought 2 l 500 ml + 2 l 800 ml = 5 l 300 ml (2,500 ml + 2,800 ml = 5,300 ml). Before refuelling his bike had 9 l − 5 l 300 ml = 3 l 700 ml.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q44</span>Riya fills one 2 l bottle and four 500 ml bottles. Aarav fills three 750 ml bottles. Who filled more water, and how much more?</summary>
+<p class="nw-a"><b>Ans:</b> Riya: 2,000 ml + 4 × 500 ml = 4,000 ml = 4 l. Aarav: 3 × 750 ml = 2,250 ml. Riya filled more — by 4,000 − 2,250 = 1,750 ml (1 l 750 ml).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q45</span>A bottle of milk is poured equally into 8 glasses, leaving 120 ml in the bottle. (a) If each glass holds 360 ml, what is the total capacity of 8 glasses? (b) How much milk was in the bottle initially? (c) If 1 l of milk costs ₹40, how much will 3 l cost?</summary>
+<p class="nw-a"><b>Ans:</b> (a) 8 × 360 = 2,880 ml. (b) 2,880 + 120 = 3,000 ml (3 l). (c) 3 × 40 = ₹120.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q46</span>A juice vendor has a 5 l container of orange juice; each glass holds 250 ml. (a) How many full glasses can he serve? (b) If he has served 10 glasses, how much juice is left? (c) If 250 ml of juice sells at ₹25, how much will he earn by selling 5 l of juice?</summary>
+<p class="nw-a"><b>Ans:</b> (a) 5,000 ÷ 250 = 20 glasses. (b) 10 glasses = 2,500 ml served; left = 5,000 − 2,500 = 2,500 ml (2 l 500 ml). (c) 20 glasses × ₹25 = ₹500.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q47</span>In a factory, 8 l 400 ml of oil is equally poured into 7 containers. How much oil will each container hold?</summary>
+<p class="nw-a"><b>Ans:</b> 8 l 400 ml = 8,400 ml; 8,400 ÷ 7 = 1,200 ml (1 l 200 ml) per container.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q48</span>If one container holds 1 l 75 ml of buttermilk, how much buttermilk will be in 8 such containers?</summary>
+<p class="nw-a"><b>Ans:</b> 8 × 1 l 75 ml = 8 l + 600 ml = 8 l 600 ml.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q49</span>Convert 6 kg 250 g into grams.</summary>
+<p class="nw-a"><b>Ans:</b> 6,250 g.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q50</span>Which is heavier: 3 kg 400 g or 3,040 g?</summary>
+<p class="nw-a"><b>Ans:</b> 3 kg 400 g = 3,400 g, so 3 kg 400 g is heavier.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q51</span>A shopkeeper has 25 kg of sugar. He sells 12 kg 750 g. How much is left?</summary>
+<p class="nw-a"><b>Ans:</b> 25,000 − 12,750 = 12,250 g = 12 kg 250 g.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q52</span>How many 250 ml glasses can be filled from a 2 l bottle?</summary>
+<p class="nw-a"><b>Ans:</b> 2,000 ÷ 250 = 8 glasses.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q53</span>Convert 7,500 kg into tonnes.</summary>
+<p class="nw-a"><b>Ans:</b> 7,500 ÷ 1,000 = 7.5 tonnes (7 tonnes 500 kg).</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="5|Maths|Maths Mela|8" data-title="Weight and Capacity">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Anu recorded these weights. Tick the correct ones: (1) Iron almirah — 40 g (2) Bed — 60 kg (3) Rice bag — 5 kg (4) Sofa — 30 g (5) Bucket — 1 kg 800 g (6) Water bottle — 650 g (7) Refrigerator — 50 g.","a":"Correct (✓): (2) Bed — 60 kg; (3) Rice bag — 5 kg; (5) Bucket — 1 kg 800 g; (6) Water bottle — 650 g. Wrong (✗): (1) Iron almirah — 40 g (should be about 40 kg); (4) Sofa — 30 g (should be about 30 kg); (7) Refrigerator — 50 g (should be about 50 kg)."},{"q":"Read the scales (a)–(f) and write the correct weight.","a":"(Do this in your textbook — the needle positions are shown in the pictures of the scales. Remember: on each scale, work out what one small mark stands for, and read from 0.)"},{"q":"Match the bags with the same weights. Balance 1 shows kg; Balance 2 shows g: 5 kg, 10 kg, 3 kg, 6 kg, 25 kg, 30 kg and 3,000 g, 6,000 g, 10,000 g, 30,000 g, 5,000 g, 25,000 g.","a":"5 kg = 5,000 g; 10 kg = 10,000 g; 3 kg = 3,000 g; 6 kg = 6,000 g; 25 kg = 25,000 g; 30 kg = 30,000 g. Double number line: 1 kg = 1,000 g; 3 kg = 3,000 g; 8 kg = 8,000 g; 15 kg = 15,000 g; 20 kg = 20,000 g; 25 kg = 25,000 g; 30 kg = 30,000 g."},{"q":"Shrenu needs 3 kg 500 g flour; her scale measures only in grams. What should it show? What would 2 kg 250 g be in grams?","a":"3 kg 500 g = 3,500 g. 2 kg 250 g = 2,250 g."},{"q":"Shamim and Rehan saw sugar weighing 5 kg 50 g. One says 5,050 g, the other says 5,500 g. Who is right and why?","a":"5,050 g is right. 5 kg = 5,000 g and 50 g more makes 5,050 g. 5,500 g would be 5 kg 500 g."},{"q":"Complete the conversions: (a) 7 kg 67 g (b) 3 kg 300 g (c) 8 kg 69 g (d) 10,760 g (e) 4,080 g (f) 12,042 g.","a":"(a) 7 kg 67 g = 7,067 g. (b) 3 kg 300 g = 3,300 g. (c) 8 kg 69 g = 8,069 g. (d) 10,760 g = 10 kg 760 g. (e) 4,080 g = 4 kg 80 g. (f) 12,042 g = 12 kg 42 g."},{"q":"Fruits for a picnic: Watermelon — 3 kg; Pineapple — 1 kg 750 g; Apples — 1 kg 250 g; Mangoes — 2 kg. (a) Highest weight? (b) Least weight? (c) Arrange in descending order.","a":"(a) Watermelon (3 kg). (b) Apples (1 kg 250 g). (c) Watermelon (3 kg), Mangoes (2 kg), Pineapple (1 kg 750 g), Apples (1 kg 250 g)."},{"q":"Compare using \u003c, = or >: (a) 1 kg 600 g ___ 1,700 g (b) 1 kg 600 g ___ 1 kg 60 g (c) 10 kg 35 g ___ 10,035 g (d) 1 kg 600 g ___ 2 kg 500 g (e) 5 kg 50 g ___ 4 kg 500 g (f) 900 g + 7,000 g ___ 7 kg + 900 g.","a":"(a) 1 kg 600 g \u003c 1,700 g (1,600 g \u003c 1,700 g). (b) 1 kg 600 g > 1 kg 60 g. (c) 10 kg 35 g = 10,035 g. (d) 1 kg 600 g \u003c 2 kg 500 g. (e) 5 kg 50 g > 4 kg 500 g (5,050 g > 4,500 g). (f) 900 g + 7,000 g = 7 kg + 900 g (both 7,900 g)."},{"q":"If a sugar sachet weighs 5 g, how much is it in milligrams?","a":"5 g = 5,000 mg."},{"q":"Complete the double number line: 1,000 mg, ___, 12,000 mg, 20,000 mg, ___, 31,000 mg and 1 g, 5 g, 12 g, ___, 25 g, ___ g.","a":"1,000 mg = 1 g; 5,000 mg = 5 g; 12,000 mg = 12 g; 20,000 mg = 20 g; 25,000 mg = 25 g; 31,000 mg = 31 g."},{"q":"An ornament weighs 4 g 100 mg. What is its weight in milligrams?","a":"4 g 100 mg = 4,100 mg."},{"q":"A goldsmith made an ornament weighing 10 g 500 mg. What is its weight in milligrams?","a":"10 g 500 mg = 10,500 mg."},{"q":"Compare using \u003c, = or >: (a) 20 g ___ 200 mg (b) 16 g 50 mg ___ 50 g 16 mg (c) 2,010 mg ___ 2 g 100 mg (d) 9,000 mg ___ 90 g (e) 5,000 g ___ 7,500 g (f) 800 mg + 88 mg ___ 880 mg + 8 mg.","a":"(a) 20 g > 200 mg (20,000 mg > 200 mg). (b) 16 g 50 mg \u003c 50 g 16 mg (16,050 mg \u003c 50,016 mg). (c) 2,010 mg \u003c 2 g 100 mg (2,010 mg \u003c 2,100 mg). (d) 9,000 mg \u003c 90 g (9 g \u003c 90 g). (e) 5,000 g \u003c 7,500 g. (f) 800 mg + 88 mg = 880 mg + 8 mg (both 888 mg)."},{"q":"(From the pictures) 5,000 kg × 40 = ? kg.","a":"5,000 × 40 = 2,00,000 kg. (Do this in your textbook — the picture shows the multiplication.)"},{"q":"(a) 5,000 kg = ___ quintals = ___ tonne (b) 9,000 kg = ___ quintals (c) ___ kg = 8 tonnes.","a":"(a) 5,000 kg = 50 quintals = 5 tonnes. (b) 9,000 kg = 90 quintals. (c) 8,000 kg = 8 tonnes."},{"q":"(King's Weight) The king donates wheat equal to 10 times his weight on his birthday. (a) If he donates 800 kg this birthday, what is his current weight? (b) If he donated 780 kg last birthday, what was his weight last year? (c) How much weight did he gain in a year?","a":"(a) 800 ÷ 10 = 80 kg. (b) 780 ÷ 10 = 78 kg. (c) 80 − 78 = 2 kg."},{"q":"Rathna bought 2 kg 500 g rice for daily use and 1 kg 750 g more for Pongal. How much total rice? How much extra rice did she buy for household use than for Pongal?","a":"Total = 2 kg 500 g + 1 kg 750 g = 4 kg 250 g. Extra for household use = 2,500 g − 1,750 g = 750 g more."},{"q":"(Let Us Do 1) A restaurant uses 5 kg 200 g, 8 kg 900 g and 12 kg 600 g of onions over 3 days. What is the total weight?","a":"5 kg 200 g + 8 kg 900 g + 12 kg 600 g = 26 kg 700 g."},{"q":"(Let Us Do 2) Aarav lifts two baskets of apples weighing 2 kg 100 g and 3 kg 950 g. What is the total weight?","a":"2 kg 100 g + 3 kg 950 g = 6 kg 50 g."},{"q":"(Let Us Do 3) 4 kg 500 g of sand is used from a sack weighing 10 kg. How much sand is left?","a":"10 kg − 4 kg 500 g = 5 kg 500 g."},{"q":"(Let Us Do 4) A rice sack weighs 9 kg 750 g. After some rice is used, it weighs 3 kg 700 g. How much rice was used?","a":"9 kg 750 g − 3 kg 700 g = 6 kg 50 g."},{"q":"(Let Us Do 5) A delivery truck delivered 17 kg 900 g of supplies in the morning and 12 kg 700 g in the afternoon. How much in total?","a":"17 kg 900 g + 12 kg 700 g = 30 kg 600 g."},{"q":"(Let Us Do 6) A box of books weighs 14 kg 750 g. After removing some books it weighs 10 kg 500 g. What is the weight of the books removed?","a":"14 kg 750 g − 10 kg 500 g = 4 kg 250 g."},{"q":"(Let Us Do 7) A Gurdwara kitchen bought 65 kg flour; 42 kg 275 g was used for langar. Next day 52 kg 500 g more flour was bought. What is the total flour now available?","a":"65 kg − 42 kg 275 g = 22 kg 725 g left; 22 kg 725 g + 52 kg 500 g = 75 kg 225 g."},{"q":"A farmer's potato sack weighs 10 kg 500 g. What is the total weight of 4 such sacks?","a":"4 × 10 kg 500 g = 40 kg + 2,000 g = 42 kg."},{"q":"A box of nuts weighing 4 kg 800 g is equally distributed into 4 smaller boxes. What is the weight of each small box in grams?","a":"4 kg 800 g ÷ 4 = 1 kg 200 g = 1,200 g."},{"q":"(Let Us Do 1) Find the total cost of each item: Rice 12 kg 500 g at ₹60/kg; Flour 7 kg 250 g at ₹40/kg; Sugar 5 kg at ₹45/kg; Chana dal 3 kg 600 g at ₹70/kg; Besan 4 kg at ₹60/kg; Jaggery 1 kg 400 g at ₹50/kg.","a":"Rice: 12.5 × 60 = ₹750. Flour: 7.25 × 40 = ₹290. Sugar: 5 × 45 = ₹225. Chana dal: 3.6 × 70 = ₹252. Besan: 4 × 60 = ₹240. Jaggery: 1.4 × 50 = ₹70."},{"q":"(Let Us Do 2) 4 people need 500 g rice for a meal. How much rice for 8 people?","a":"8 people is double 4 people, so double the rice: 1,000 g (1 kg)."},{"q":"(Let Us Do 3) 5 kg of tomatoes cost ₹73. How much will 10 kg cost?","a":"10 kg is double 5 kg, so double the cost: ₹146."},{"q":"(Let Us Do 4) Nitesh is a scrap dealer. How much would he pay for (a) 16 kg old newspaper at ₹8 per kg (b) 20 kg iron at ₹200 per 10 kg (c) 10 kg plastic at ₹30 per 5 kg?","a":"(a) 16 × 8 = ₹128. (b) 20 kg is 2 × 10 kg, so 2 × 200 = ₹400. (c) 10 kg is 2 × 5 kg, so 2 × 30 = ₹60."},{"q":"How much water and milk do we need to make 2 cups of tea? Do we need 1 l of water? Is 500 ml enough?","a":"About 500 ml of water is enough for 2 cups of tea; 1 litre is too much."},{"q":"A bucket can hold a maximum of 20 ml of water. Is this statement correct? Which unit should be used?","a":"No, it is wrong. A bucket holds much more — about 20 litres. The unit should be litres, not millilitres."},{"q":"Ramiz brings a 500 ml water bottle to school and drinks two bottles. How much water does he drink?","a":"500 ml + 500 ml = 1,000 ml = 1 l."},{"q":"Muskaan drinks 3 l of water in a day. How many times would she need to refill a 500 ml bottle? How many ml does she drink in a day?","a":"3 l = 3,000 ml; 3,000 ÷ 500 = 6 refills. She drinks 3,000 ml in a day."},{"q":"Write the total capacity of the containers shown (in l and ml).","a":"(Do this in your textbook — add the marked levels in each jug picture.)"},{"q":"Bhalerao's family orders 2 l of milk every day; their vessel is marked in ml only. What mark will 2 l show? Complete the double number line: 1 l, 2 l, 6 l, 8 l, ___, 14 l, ___, ___ and 1,000 ml, 2,000 ml, ___, ___, 12,000 ml, ___, 20,000 ml, 25,000 ml.","a":"2 l = 2,000 ml. The number line: 1 l = 1,000 ml; 2 l = 2,000 ml; 6 l = 6,000 ml; 8 l = 8,000 ml; 12 l = 12,000 ml; 14 l = 14,000 ml; 20 l = 20,000 ml; 25 l = 25,000 ml."},{"q":"Khayal chacha delivers each week: Arora's 8 l; Nair's 14 l; Shrivastava's 12,000 ml; Das's 20,000 ml; Rao's 25,000 ml. Fill in the missing quantities in l and ml.","a":"Arora's: 8 l = 8,000 ml. Nair's: 14 l = 14,000 ml. Shrivastava's: 12,000 ml = 12 l. Das's: 20,000 ml = 20 l. Rao's: 25,000 ml = 25 l."},{"q":"Dev's family needs 1 l milk every day. On Sunday they need 500 ml more. How much milk do they need on Sunday?","a":"1 l + 500 ml = 1,000 ml + 500 ml = 1,500 ml."},{"q":"Mary and Daisy filled their bottle with 1 l 400 ml of water. One says it is 1,400 ml, the other says 1,040 ml. Who is correct and why?","a":"1,400 ml is correct. 1 l = 1,000 ml, plus 400 ml = 1,400 ml. 1,040 ml would be 1 l 40 ml."},{"q":"Convert: (a) 3 l 8 ml (b) 9 l 90 ml (c) 14,075 ml (d) 8 l 86 ml (e) 12,200 ml (f) 18,350 ml.","a":"(a) 3 l 8 ml = 3,008 ml. (b) 9 l 90 ml = 9,090 ml. (c) 14,075 ml = 14 l 75 ml. (d) 8 l 86 ml = 8,086 ml. (e) 12,200 ml = 12 l 200 ml. (f) 18,350 ml = 18 l 350 ml."},{"q":"Kiran's petrol pump sales in a day: Truck — 3 vehicles × 500 l; Bus — 6 × 300 l; Car — 10 × 50 l; Auto Rickshaw — 12 × 8 l; Two-wheeler — 25 × 5 l. (a) How much more fuel is bought for buses than for trucks? (b) What is the total quantity of fuel filled that day?","a":"Truck: 3 × 500 = 1,500 l. Bus: 6 × 300 = 1,800 l. Car: 10 × 50 = 500 l. Auto: 12 × 8 = 96 l. Two-wheeler: 25 × 5 = 125 l. (a) 1,800 − 1,500 = 300 l more for buses. (b) Total = 1,500 + 1,800 + 500 + 96 + 125 = 4,021 l."},{"q":"Compare using \u003c, = or >: (a) 5 l 600 ml ___ 5,400 ml (b) 10 l 100 ml ___ 1 l 600 ml (c) 190 ml + 800 ml ___ 800 ml + 109 ml (d) 3 l 600 ml ___ 3,600 ml (e) 4 l 50 ml ___ 4 l 500 ml.","a":"(a) 5 l 600 ml > 5,400 ml (5,600 ml > 5,400 ml). (b) 10 l 100 ml > 1 l 600 ml. (c) 190 ml + 800 ml > 800 ml + 109 ml (990 ml > 909 ml). (d) 3 l 600 ml = 3,600 ml. (e) 4 l 50 ml \u003c 4 l 500 ml."},{"q":"Tina bought 2 l 500 ml of petrol. Sam bought 2 l 800 ml more petrol than Tina. How much petrol did Sam buy? After refuelling, Sam's fuel gauge reads 9 l. How much fuel did his bike have before refuelling?","a":"Sam bought 2 l 500 ml + 2 l 800 ml = 5 l 300 ml (2,500 ml + 2,800 ml = 5,300 ml). Before refuelling his bike had 9 l − 5 l 300 ml = 3 l 700 ml."},{"q":"Riya fills one 2 l bottle and four 500 ml bottles. Aarav fills three 750 ml bottles. Who filled more water, and how much more?","a":"Riya: 2,000 ml + 4 × 500 ml = 4,000 ml = 4 l. Aarav: 3 × 750 ml = 2,250 ml. Riya filled more — by 4,000 − 2,250 = 1,750 ml (1 l 750 ml)."},{"q":"A bottle of milk is poured equally into 8 glasses, leaving 120 ml in the bottle. (a) If each glass holds 360 ml, what is the total capacity of 8 glasses? (b) How much milk was in the bottle initially? (c) If 1 l of milk costs ₹40, how much will 3 l cost?","a":"(a) 8 × 360 = 2,880 ml. (b) 2,880 + 120 = 3,000 ml (3 l). (c) 3 × 40 = ₹120."},{"q":"A juice vendor has a 5 l container of orange juice; each glass holds 250 ml. (a) How many full glasses can he serve? (b) If he has served 10 glasses, how much juice is left? (c) If 250 ml of juice sells at ₹25, how much will he earn by selling 5 l of juice?","a":"(a) 5,000 ÷ 250 = 20 glasses. (b) 10 glasses = 2,500 ml served; left = 5,000 − 2,500 = 2,500 ml (2 l 500 ml). (c) 20 glasses × ₹25 = ₹500."},{"q":"In a factory, 8 l 400 ml of oil is equally poured into 7 containers. How much oil will each container hold?","a":"8 l 400 ml = 8,400 ml; 8,400 ÷ 7 = 1,200 ml (1 l 200 ml) per container."},{"q":"If one container holds 1 l 75 ml of buttermilk, how much buttermilk will be in 8 such containers?","a":"8 × 1 l 75 ml = 8 l + 600 ml = 8 l 600 ml."},{"q":"Convert 6 kg 250 g into grams.","a":"6,250 g."},{"q":"Which is heavier: 3 kg 400 g or 3,040 g?","a":"3 kg 400 g = 3,400 g, so 3 kg 400 g is heavier."},{"q":"A shopkeeper has 25 kg of sugar. He sells 12 kg 750 g. How much is left?","a":"25,000 − 12,750 = 12,250 g = 12 kg 250 g."},{"q":"How many 250 ml glasses can be filled from a 2 l bottle?","a":"2,000 ÷ 250 = 8 glasses."},{"q":"Convert 7,500 kg into tonnes.","a":"7,500 ÷ 1,000 = 7.5 tonnes (7 tonnes 500 kg)."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">8 of 15 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="8 of 15 chapters in Maths"><i style="width:53%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="shapes-and-patterns.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 7</span><span class="pager-title">Shapes and Patterns</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="coconut-farm.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 9</span><span class="pager-title">Coconut Farm</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-5/index.html">Back to Class 5 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

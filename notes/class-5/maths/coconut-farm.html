@@ -1,0 +1,362 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Coconut Farm — Class 5 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Coconut Farm — Class 5 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-5/index.html">Class 5</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 5 &middot; Maths &middot; Maths Mela</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 9: Coconut Farm</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 51 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Division is the opposite of multiplication. From 5 × 7 = 35 we get two division facts: 35 ÷ 7 = 5 and 35 ÷ 5 = 7. The number being divided is the dividend (N), the number we divide by is the divisor (D), the answer is the quotient (Q), and what is left over is the remainder (R): N = D × Q + R. We learn division patterns with 10s and 100s (1,000 ÷ 10 = 100; 3,300 ÷ 300 = 11) and mental strategies — splitting the dividend into convenient parts (1,248 ÷ 6 = 200 + 8 = 208), subtracting (1,992 ÷ 4 = 500 − 2 = 498) and halving twice to divide by 4 (128 ÷ 4 = 32).</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Every multiplication fact gives two division facts: 5 × 7 = 35 gives 35 ÷ 5 = 7 and 35 ÷ 7 = 5.</li>
+        <li>Dividend (N) = Divisor (D) × Quotient (Q) + Remainder (R). The remainder is always smaller than the divisor.</li>
+        <li>Division patterns: dividing by 10 removes one zero; dividing by 100 removes two zeros (1,000 ÷ 10 = 100; 1,000 ÷ 100 = 10; 3,300 ÷ 300 = 11).</li>
+        <li>Mental strategies: split the dividend into parts that divide easily (1,248 ÷ 6 = 1,200 ÷ 6 + 48 ÷ 6 = 208); use a nearby round number (1,992 ÷ 4 = 2,000 ÷ 4 − 8</li>
+        <li>If the divisor doubles, the quotient halves (same dividend). If the dividend doubles, the quotient doubles (same divisor).</li>
+        <li>In place-value division, divide hundreds, then tens, then ones, regrouping when a place cannot be divided (324 ÷ 3 = 108 — the 0 in the tens place matters).</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (51)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Observe the array of coconuts. Write two division facts using the multiplication fact 5 × 7 = 35. Also find 35 ÷ 1.</summary>
+<p class="nw-a"><b>Ans:</b> 35 ÷ 7 = 5 (35 split into 7 groups has 5 in each group). 35 ÷ 5 = 7 (35 split into 5 groups has 7 in each group). 35 ÷ 1 = 35.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Write the multiplication fact for the second array and the two division facts that follow.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in your textbook — the array is a picture. Count the rows and columns: rows × columns = total, then write total ÷ rows = columns and total ÷ columns = rows.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Identify the numbers that can fill the circles such that the numbers in the squares are the products or quotients of the numbers in the circles.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in your textbook — the circles and squares are in a figure. Use multiplication tables: for a product square, the two circles must multiply to it; for a quotient square, one circle divided by the other must give it.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Solve and write two division statements in each case: 30 × 30; 15 × 60; 400 × 8; 200 × 16.</summary>
+<p class="nw-a"><b>Ans:</b> 30 × 30 = 900; 900 ÷ 30 = 30; 900 ÷ 30 = 30. 15 × 60 = 900; 900 ÷ 15 = 60; 900 ÷ 60 = 15. 400 × 8 = 3,200; 3,200 ÷ 400 = 8; 3,200 ÷ 8 = 400. 200 × 16 = 3,200; 3,200 ÷ 200 = 16; 3,200 ÷ 16 = 200.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Solve: 150 ÷ 3; 80 ÷ 4; 500 ÷ 5; 100 ÷ 10; 300 ÷ 100; 500 ÷ 50; 200 ÷ 20; 440 ÷ 44; 630 ÷ 63.</summary>
+<p class="nw-a"><b>Ans:</b> 150 ÷ 3 = 50 (50 × 3 = 150). 80 ÷ 4 = 20. 500 ÷ 5 = 100 (5 × 100 = 500). 100 ÷ 10 = 10. 300 ÷ 100 = 3. 500 ÷ 50 = 10. 200 ÷ 20 = 10. 440 ÷ 44 = 10 (44 × 10 = 440). 630 ÷ 63 = 10.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Fill in: 1,000 ÷ 10; 1,000 ÷ 100; 1,600 ÷ 4; 2,000 ÷ 2; 2,000 ÷ 20; 3,700 ÷ 37; 3,300 ÷ 3; 3,300 ÷ 300; 4,000 ÷ 40.</summary>
+<p class="nw-a"><b>Ans:</b> 1,000 ÷ 10 = 100 (10 × 100 = 1,000). 1,000 ÷ 100 = 10. 1,600 ÷ 4 = 400. 2,000 ÷ 2 = 1,000. 2,000 ÷ 20 = 100. 3,700 ÷ 37 = 100 (37 × 100 = 3,700). 3,300 ÷ 3 = 1,100. 3,300 ÷ 300 = 11. 4,000 ÷ 40 = 100.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Fill the place value chart: 40 ÷ 10; 400 ÷ 10; 4,000 ÷ 10; 700 ÷ 70; 1,400 ÷ 100; 220 ÷ 20; 2,200 ÷ 20; and 110 ÷ 11; 860 ÷ 86; 7,500 ÷ 750; 8,800 ÷ 88; 2,400 ÷ 24; 440 ÷ 22.</summary>
+<p class="nw-a"><b>Ans:</b> 40 ÷ 10 = 4; 400 ÷ 10 = 40; 4,000 ÷ 10 = 400; 700 ÷ 70 = 10; 1,400 ÷ 100 = 14; 220 ÷ 20 = 11; 2,200 ÷ 20 = 110. Second table: 110 ÷ 11 = 10; 860 ÷ 86 = 10; 7,500 ÷ 750 = 10; 8,800 ÷ 88 = 100; 2,400 ÷ 24 = 100; 440 ÷ 22 = 20. Pattern: when the dividend and divisor both grow by the same multiple of 10, the quotient stays the same; when only the dividend grows by 10, the quotient grows by 10.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Sabina cycles 160 km in 20 days, the same distance each day. How many km each day?</summary>
+<p class="nw-a"><b>Ans:</b> 160 ÷ 20 = 8 km per day.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>How many ₹100 notes does Seema need to buy coconuts worth ₹4,200?</summary>
+<p class="nw-a"><b>Ans:</b> 4,200 ÷ 100 = 42 notes.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>An electric store owner distributes ₹5,500 equally among 5 employees as Diwali gift. How much does each get? What if he distributes the same amount among 10 employees — more or less? How much would he have to distribute if everyone must get the same amount as earlier?</summary>
+<p class="nw-a"><b>Ans:</b> 5,500 ÷ 5 = ₹1,100 each. Among 10 employees: 5,500 ÷ 10 = ₹550 each — less. To give ₹1,100 to 10 employees he would need 10 × 1,100 = ₹11,000.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Place the numbers 1 to 8 in the boxes so that all four operations — division, multiplication, addition and subtraction — are correct. No number repeated.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in your textbook — the boxes are arranged in a figure. Use the multiplication tables and try the division first: the division fact fixes three of the numbers.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Fill in the blanks: (a) ___ ÷ 18 = 100 (b) ___ ÷ 10 = 610 (c) ___ ÷ 100 = 72 (d) ___ ÷ 100 = 10 (e) 870 ÷ ___ = 87 (f) ___ ÷ 100 = 70 (g) 200 ÷ ___ = 2 (h) 130 ÷ ___ = 13.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 1,800 ÷ 18 = 100. (b) 6,100 ÷ 10 = 610. (c) 7,200 ÷ 100 = 72. (d) 1,000 ÷ 100 = 10. (e) 870 ÷ 10 = 87. (f) 7,000 ÷ 100 = 70. (g) 200 ÷ 100 = 2. (h) 130 ÷ 10 = 13.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Divide by splitting: 1,248 ÷ 6; 1,992 ÷ 4; 128 ÷ 4 (halve twice).</summary>
+<p class="nw-a"><b>Ans:</b> 1,248 ÷ 6 = 1,200 ÷ 6 + 48 ÷ 6 = 200 + 8 = 208. 1,992 ÷ 4 = 2,000 ÷ 4 − 8 ÷ 4 = 500 − 2 = 498. 128 ÷ 4: half of 128 is 64, half of 64 is 32.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>(Try It!) 1. 64 ÷ 4 2. 265 ÷ 5 3. 1,560 ÷ 8 4. 4,824 ÷ 24 5. 168 ÷ 8 (halve…) 6. 144 ÷ 4 (halve…).</summary>
+<p class="nw-a"><b>Ans:</b> (1) 64 ÷ 4 = 40 ÷ 4 + 24 ÷ 4 = 10 + 6 = 16. (2) 265 ÷ 5 = 250 ÷ 5 + 15 ÷ 5 = 50 + 3 = 53. (3) 1,560 ÷ 8 = 1,600 ÷ 8 − 40 ÷ 8 = 200 − 5 = 195. (4) 4,824 ÷ 24 = 4,800 ÷ 24 + 24 ÷ 24 = 200 + 1 = 201. (5) 168 ÷ 8: halve 168 → 84, halve 84 → 42, halve 42 → 21. (6) 144 ÷ 4: halve 144 → 72, halve 72 → 36.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Give 5 examples where you can split the number conveniently to divide.</summary>
+<p class="nw-a"><b>Ans:</b> (Sample answers.) 1,464 ÷ 6 = 1,200 ÷ 6 + 264 ÷ 6 = 200 + 44 = 244; 2,408 ÷ 8 = 2,400 ÷ 8 + 8 ÷ 8 = 300 + 1 = 301; 975 ÷ 5 = 1,000 ÷ 5 − 25 ÷ 5 = 200 − 5 = 195; 3,636 ÷ 9 = 3,600 ÷ 9 + 36 ÷ 9 = 400 + 4 = 404; 1,008 ÷ 7 = 700 ÷ 7 + 308 ÷ 7 = 100 + 44 = 144.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>(a) 256 ÷ 4 (b) 545 ÷ 5 (c) 147 ÷ 7 (d) 1,212 ÷ 6 (e) 648 ÷ 12 (f) 9,648 ÷ 48 (g) 775 ÷ 25 (h) 796 ÷ 4.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 64. (b) 109. (c) 21. (d) 202. (e) 54. (f) 201. (g) 31. (h) 199.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Susie and Sunitha harvested 1,117 coconuts in April. They sold 582 coconuts equally to 6 regular customers. How many coconuts did each customer get? Each bag holds 25 coconuts — how many bags would be needed to pack 97 coconuts?</summary>
+<p class="nw-a"><b>Ans:</b> 582 ÷ 6 = 97 coconuts each. (Sunitha's method — taking away 90 sixes at once — is quicker than Susie's repeated 20s.) 97 coconuts need 97 ÷ 25 = 3 full bags + 1 more for the remaining 22, so 4 bags.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>They pack the remaining coconuts for drying. How many bags are needed?</summary>
+<p class="nw-a"><b>Ans:</b> Remaining coconuts = 1,117 − 582 = 535. 535 ÷ 25 = 21 remainder 10, so they need 21 full bags + 1 more = 22 bags.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Divide by partial quotients: 726 ÷ 4 and 902 ÷ 16. Is 726 = 4 × 181? Is 902 = 16 × 56? Complete: 726 = 4 × 181 + ___; 902 = 16 × 56 + ___.</summary>
+<p class="nw-a"><b>Ans:</b> 726 ÷ 4 = 181 remainder 2 (4 × 181 = 724). So 726 = 4 × 181 + 2. 902 ÷ 16 = 56 remainder 6 (16 × 56 = 896). So 902 = 16 × 56 + 6. This is N = D × Q + R.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Rani expects 250 guests and serves one samosa each. Samosas come in packs of 6 or 8. Which pack should she buy?</summary>
+<p class="nw-a"><b>Ans:</b> Packs of 6: 250 ÷ 6 = 41 remainder 4 → 42 packs (252 samosas, 2 extra). Packs of 8: 250 ÷ 8 = 31 remainder 2 → 32 packs (256 samosas, 6 extra). Buy the packs of 6 — fewer packs wasted (only 2 samosas extra).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>342 students are going on a trip; each bus carries a maximum of 41 students. How many buses are needed?</summary>
+<p class="nw-a"><b>Ans:</b> 342 ÷ 41 = 8 remainder 14 → 9 buses (8 full buses and 1 more for the remaining 14 students).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Sofia has only ₹50 and ₹20 notes and needs to pay ₹520. How many of each note? Find all combinations.</summary>
+<p class="nw-a"><b>Ans:</b> 50a + 20b = 520, so 5a + 2b = 52 with a even: 10 × ₹50 + 1 × ₹20; 8 × ₹50 + 6 × ₹20; 6 × ₹50 + 11 × ₹20; 4 × ₹50 + 16 × ₹20; 2 × ₹50 + 21 × ₹20; 0 × ₹50 + 26 × ₹20.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Three friends split picnic costs equally: snacks and sweets ₹157, juice and fruits ₹124, pulav and paratha ₹136. How much should each pay?</summary>
+<p class="nw-a"><b>Ans:</b> Total = 157 + 124 + 136 = ₹417; 417 ÷ 3 = ₹139 each.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>Identify the remainder, if any. Check N = D × Q + R: (a) 887 ÷ 3 (b) 283 ÷ 8 (c) 745 ÷ 5 (d) 767 ÷ 26 (e) 530 ÷ 41 (f) 888 ÷ 67.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 887 ÷ 3: Q = 295, R = 2 (3 × 295 + 2 = 887). (b) 283 ÷ 8: Q = 35, R = 3 (8 × 35 + 3 = 283). (c) 745 ÷ 5: Q = 149, R = 0. (d) 767 ÷ 26: Q = 29, R = 13 (26 × 29 + 13 = 767). (e) 530 ÷ 41: Q = 12, R = 38 (41 × 12 + 38 = 530). (f) 888 ÷ 67: Q = 13, R = 17 (67 × 13 + 17 = 888).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>In a year, Susie and Sunitha used 4,376 coconuts for oil; 1 litre of oil comes from 8 coconuts. How much oil did they extract? If they sell the oil at ₹175 per litre, how much will they earn?</summary>
+<p class="nw-a"><b>Ans:</b> 4,376 ÷ 8 = 547 litres of oil. Earnings = 547 × 175 = ₹95,725.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>Coconut husk sells at ₹23 per kg. They earned ₹9,913 from husk in May. What quantity of husk did they sell?</summary>
+<p class="nw-a"><b>Ans:</b> 9,913 ÷ 23 = 431 kg.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>Tender coconuts sell for ₹35 each. Ibrahim earns ₹8,890 in a week. How many tender coconuts did he sell? He bought them for ₹20 each — how much extra money did he earn?</summary>
+<p class="nw-a"><b>Ans:</b> 8,890 ÷ 35 = 254 tender coconuts. Cost = 254 × 20 = ₹5,080. Extra earned = 8,890 − 5,080 = ₹3,810.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>Divide using place value: 62 ÷ 5; 75 ÷ 8; 324 ÷ 3; 136 ÷ 6.</summary>
+<p class="nw-a"><b>Ans:</b> 62 ÷ 5 = 12 remainder 2 (1 ten each, then 12 ones shared by 5 = 2 each, 2 left). 75 ÷ 8 = 9 remainder 3 (75 ones shared by 8 = 9 each, 3 left). 324 ÷ 3 = 108 (3 hundreds ÷ 3 = 1 hundred; 2 tens cannot be divided by 3, so 0 tens; 24 ones ÷ 3 = 8 ones). 136 ÷ 6 = 22 remainder 4 (1 hundred regrouped into 10 tens + 3 tens = 13 tens ÷ 6 = 2 tens each, 1 ten left → 16 ones ÷ 6 = 2 each, 4 left).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>Can you tell just by looking at the divisor and dividend how many digits the quotient will have?</summary>
+<p class="nw-a"><b>Ans:</b> Yes — compare the divisor with the first digit(s) of the dividend. If the divisor is bigger than the first digit, the quotient starts from the next digit and has one digit fewer. Example: in 324 ÷ 3, 3 fits into 3, so the quotient has 3 digits (108); in 136 ÷ 6, 6 does not fit into 1, so the quotient has 2 digits (22).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>Divide by partial quotients and by place value: (a) 7,032 ÷ 6 (b) 3,005 ÷ 5 (c) 2,874 ÷ 14 (d) 9,805 ÷ 32.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 7,032 ÷ 6 = 1,172 (6 × 1,172 = 7,032). (b) 3,005 ÷ 5 = 601 (5 × 601 = 3,005; note the 0 in the tens place of the quotient). (c) 2,874 ÷ 14 = 205 remainder 4 (14 × 205 = 2,870). (d) 9,805 ÷ 32 = 306 remainder 13 (32 × 306 = 9,792).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>(Let Us Do, p. 131) Find the missing numbers such that there is no remainder. (Long-division layouts in the book.)</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in your textbook — the division layouts are figures. Fill each missing digit so that every step divides exactly, with remainder 0.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>I am a 3-digit number. If you divide me by 5, you get 42. If you multiply me by 2, you get 420. What number am I?</summary>
+<p class="nw-a"><b>Ans:</b> 42 × 5 = 210; 210 × 2 = 420. The number is 210.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>A theatre accommodates 45 people per show. 475 people bought tickets for a puppet show. (a) How many shows are needed? (b) There are 2 shows a day — how many days are needed?</summary>
+<p class="nw-a"><b>Ans:</b> (a) 475 ÷ 45 = 10 remainder 25 → 11 shows. (b) 11 shows at 2 per day = 5½ days → 6 days.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q34</span>Naina bought 5 kg of ice cream for her 23 friends; 400 g was left after everyone had an equal share. How much ice cream did each friend eat?</summary>
+<p class="nw-a"><b>Ans:</b> 5 kg = 5,000 g; 5,000 − 400 = 4,600 g shared; 4,600 ÷ 23 = 200 g each.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q35</span>Megha packs 15 packets of ragi-oats biscuits for a 4-day trip; each packet has 8 biscuits; there are 6 people. If distributed evenly, how many biscuits can one person have each day?</summary>
+<p class="nw-a"><b>Ans:</b> Total biscuits = 15 × 8 = 120. Person-days = 6 × 4 = 24. 120 ÷ 24 = 5 biscuits per person per day.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q36</span>Solve and identify the remainder. Check N = D × Q + R: (a) 9,045 ÷ 5 (b) 1,034 ÷ 4 (c) 2,504 ÷ 7 (d) 8,900 ÷ 15 (e) 9,876 ÷ 32 (f) 7,506 ÷ 24.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 9,045 ÷ 5: Q = 1,809, R = 0. (b) 1,034 ÷ 4: Q = 258, R = 2. (c) 2,504 ÷ 7: Q = 357, R = 5. (d) 8,900 ÷ 15: Q = 593, R = 5. (e) 9,876 ÷ 32: Q = 308, R = 20. (f) 7,506 ÷ 24: Q = 312, R = 18.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q37</span>(A) 340 ÷ 34 = 10. Use the relations to find: (a) 340 ÷ 17 (b) 680 ÷ 17 (c) 680 ÷ 34 (d) 170 ÷ 17 (e) 680 ÷ 68. (B) 192 ÷ 4 = 48. Find: (a) 192 ÷ 8 (b) 384 ÷ 8 (c) 384 ÷ 4 (d) 384 ÷ 8 (e) 86 ÷ 2. (C) 352 ÷ 11 = 32. Find: (a) 704 ÷ 22 (b) 704 ÷ 11 (c) 352 ÷ 22 (d) 1,408 ÷ 44.</summary>
+<p class="nw-a"><b>Ans:</b> A: (a) 340 ÷ 17 = 20 (divisor halved → quotient doubled). (b) 680 ÷ 17 = 40. (c) 680 ÷ 34 = 20. (d) 170 ÷ 17 = 10. (e) 680 ÷ 68 = 10. B: (a) 192 ÷ 8 = 24. (b) 384 ÷ 8 = 48. (c) 384 ÷ 4 = 96. (d) 384 ÷ 8 = 48. (e) 86 ÷ 2 = 43. C: (a) 704 ÷ 22 = 32. (b) 704 ÷ 11 = 64. (c) 352 ÷ 22 = 16. (d) 1,408 ÷ 44 = 32.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q38</span>A company organises cycle rallies from Mumbai to Panjim (Goa), 576 km in 12 days. (a) How much distance should they cycle every day to cover it evenly? (b) After reaching Ratnagiri, they rest for 1 day. How much should they cycle each day to reach Goa in 4 days?</summary>
+<p class="nw-a"><b>Ans:</b> (a) 576 ÷ 12 = 48 km per day. (b) This needs the distance from Ratnagiri to Goa, which is on the route map in the book — divide that remaining distance by 4 days. (Do this in your textbook with the map.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q39</span>Some problems need additional information. Identify the missing information: (a) A fruit vendor sells 6 baskets of mangoes; each basket has 12 mangoes. How much did he earn? (b) A school has 8 classrooms with an equal number of desks. How many desks are there in each classroom? (c) Rahul buys 5 cricket bats; the total bill is ₹3,500. How much does one bat cost?</summary>
+<p class="nw-a"><b>Ans:</b> (a) Missing: the price of one mango (or one basket). (b) Missing: the total number of desks in the school. (c) Nothing missing: 3,500 ÷ 5 = ₹700 per bat. (d) Missing: the price of one plate of idlis (or the price of one idli).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q40</span>To make one bookshelf, a carpenter needs 4 long panels, 8 short panels, 16 small clips, 4 large clips and 32 screws. He has 264 long panels, 306 short panels, 2,400 small clips, 120 large clips and 2,800 screws. How many bookshelves can he make?</summary>
+<p class="nw-a"><b>Ans:</b> Long panels: 264 ÷ 4 = 66. Short panels: 306 ÷ 8 = 38 (remainder 2). Small clips: 2,400 ÷ 16 = 150. Large clips: 120 ÷ 4 = 30. Screws: 2,800 ÷ 32 = 87 (remainder 16). The large clips run out first — he can make 30 bookshelves.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q41</span>Complete Munshi Lal's record book: (1) Radish ₹26/kg, 78 kg — total? (2) Potato ₹20/kg — total ₹2,240 — quantity? (3) Cabbage ₹32/kg, 56 kg — total? (4) Green peas — ₹3,125 for 125 kg — rate? What is the total money earned?</summary>
+<p class="nw-a"><b>Ans:</b> (1) Radish: 78 × 26 = ₹2,028. (2) Potato: 2,240 ÷ 20 = 112 kg. (3) Cabbage: 56 × 32 = ₹1,792. (4) Green peas: 3,125 ÷ 125 = ₹25 per kg. Total earned = 2,028 + 2,240 + 1,792 + 3,125 = ₹9,185.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q42</span>Divide and identify the remainder; check N = D × Q + R: (1) 506 ÷ 5 (2) 918 ÷ 8 (3) 8,126 ÷ 7 (4) 9,324 ÷ 4 (5) 876 ÷ 6 (6) 7,008 ÷ 3 (7) 934 ÷ 12 (8) 829 ÷ 23 (9) 705 ÷ 18 (10) 8,704 ÷ 32 (11) 6,790 ÷ 45 (12) 5,074 ÷ 21.</summary>
+<p class="nw-a"><b>Ans:</b> (1) 506 ÷ 5: Q = 101, R = 1. (2) 918 ÷ 8: Q = 114, R = 6. (3) 8,126 ÷ 7: Q = 1,160, R = 6. (4) 9,324 ÷ 4: Q = 2,331, R = 0. (5) 876 ÷ 6: Q = 146, R = 0. (6) 7,008 ÷ 3: Q = 2,336, R = 0. (7) 934 ÷ 12: Q = 77, R = 10. (8) 829 ÷ 23: Q = 36, R = 1. (9) 705 ÷ 18: Q = 39, R = 3. (10) 8,704 ÷ 32: Q = 272, R = 0. (11) 6,790 ÷ 45: Q = 150, R = 40. (12) 5,074 ÷ 21: Q = 241, R = 13.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q43</span>True or False: (a) 8 × 9 = 70 + 2 (b) 20 − 6 = 7 × 3 (c) 48 ÷ 3 = 4 × 4 (d) 89 − 9 = 90 + 0 (e) 25 + 10 = 45 − 10.</summary>
+<p class="nw-a"><b>Ans:</b> (a) True (72 = 72). (b) False (14 ≠ 21). (c) True (16 = 16). (d) False (80 ≠ 90). (e) True (35 = 35).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q44</span>Complete so the statements are true: (a) 7 × 6 = ___ + 17 (b) 87 + 6 = ___ × 31 (c) 63 + ___ = 74 − 4 (d) ___ ÷ 9 = 16 ÷ 2.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 7 × 6 = 42 = 25 + 17. (b) 87 + 6 = 93 = 3 × 31. (c) 63 + 7 = 74 − 4 (= 70). (d) 72 ÷ 9 = 16 ÷ 2 (= 8).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q45</span>(a) &quot;When two odd numbers are added, the sum is even.&quot; Give 5 examples. Can you find a counterexample? (b) &quot;Multiplying a number by 2 can give an odd number.&quot; Give an example — can you find any? (c) &quot;Halving a number always leads to an even number.&quot; Give 3 examples. Can you find 3 examples when this is not true?</summary>
+<p class="nw-a"><b>Ans:</b> (a) Always true. Examples: 3 + 5 = 8; 7 + 9 = 16; 11 + 13 = 24; 15 + 17 = 32; 21 + 25 = 46. No counterexample exists. (b) Never true. Multiplying by 2 always gives an even number — no example exists. (c) Sometimes true. Halving 12 gives 6 (even); halving 20 gives 10 (even); halving 16 gives 8 (even). But halving 10 gives 5 (odd); halving 14 gives 7 (odd); halving 18 gives 9 (odd).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q46</span>Tick Always / Sometimes / Never True: (i) Adding 10 to a number gives a multiple of ten. (ii) Changing the order of the numbers in subtraction makes no difference. (iii) In multiplication, doubling one number and halving the other keeps the product the same. (iv) Multiplication by an odd number gives an even number. (v) Multiplying a number by 5 leads to numbers which have '0' in the Ones place.</summary>
+<p class="nw-a"><b>Ans:</b> (i) Sometimes true (only when the number is already a multiple of 10). (ii) Never true (except when the two numbers are equal). (iii) Always true. (iv) Sometimes true (even × odd = even; odd × odd = odd). (v) Sometimes true (even × 5 ends in 0; odd × 5 ends in 5).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q47</span>From 9 × 6 = 54, write two division facts.</summary>
+<p class="nw-a"><b>Ans:</b> 54 ÷ 9 = 6 and 54 ÷ 6 = 9.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q48</span>Divide 1,236 by 6 by splitting into convenient parts.</summary>
+<p class="nw-a"><b>Ans:</b> 1,236 = 1,200 + 36; 1,200 ÷ 6 = 200, 36 ÷ 6 = 6, so 1,236 ÷ 6 = 206.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q49</span>A farmer packs 850 mangoes equally into 25 boxes. How many mangoes per box?</summary>
+<p class="nw-a"><b>Ans:</b> 850 ÷ 25 = 34 mangoes per box.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q50</span>Find the remainder when 1,000 is divided by 7, and check with N = D × Q + R.</summary>
+<p class="nw-a"><b>Ans:</b> 1,000 ÷ 7 = 142 remainder 6 (7 × 142 = 994; 994 + 6 = 1,000).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q51</span>480 students are divided equally into 12 classes. How many students per class?</summary>
+<p class="nw-a"><b>Ans:</b> 480 ÷ 12 = 40 students per class.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="5|Maths|Maths Mela|9" data-title="Coconut Farm">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Observe the array of coconuts. Write two division facts using the multiplication fact 5 × 7 = 35. Also find 35 ÷ 1.","a":"35 ÷ 7 = 5 (35 split into 7 groups has 5 in each group). 35 ÷ 5 = 7 (35 split into 5 groups has 7 in each group). 35 ÷ 1 = 35."},{"q":"Write the multiplication fact for the second array and the two division facts that follow.","a":"(Do this in your textbook — the array is a picture. Count the rows and columns: rows × columns = total, then write total ÷ rows = columns and total ÷ columns = rows.)"},{"q":"Identify the numbers that can fill the circles such that the numbers in the squares are the products or quotients of the numbers in the circles.","a":"(Do this in your textbook — the circles and squares are in a figure. Use multiplication tables: for a product square, the two circles must multiply to it; for a quotient square, one circle divided by the other must give it.)"},{"q":"Solve and write two division statements in each case: 30 × 30; 15 × 60; 400 × 8; 200 × 16.","a":"30 × 30 = 900; 900 ÷ 30 = 30; 900 ÷ 30 = 30. 15 × 60 = 900; 900 ÷ 15 = 60; 900 ÷ 60 = 15. 400 × 8 = 3,200; 3,200 ÷ 400 = 8; 3,200 ÷ 8 = 400. 200 × 16 = 3,200; 3,200 ÷ 200 = 16; 3,200 ÷ 16 = 200."},{"q":"Solve: 150 ÷ 3; 80 ÷ 4; 500 ÷ 5; 100 ÷ 10; 300 ÷ 100; 500 ÷ 50; 200 ÷ 20; 440 ÷ 44; 630 ÷ 63.","a":"150 ÷ 3 = 50 (50 × 3 = 150). 80 ÷ 4 = 20. 500 ÷ 5 = 100 (5 × 100 = 500). 100 ÷ 10 = 10. 300 ÷ 100 = 3. 500 ÷ 50 = 10. 200 ÷ 20 = 10. 440 ÷ 44 = 10 (44 × 10 = 440). 630 ÷ 63 = 10."},{"q":"Fill in: 1,000 ÷ 10; 1,000 ÷ 100; 1,600 ÷ 4; 2,000 ÷ 2; 2,000 ÷ 20; 3,700 ÷ 37; 3,300 ÷ 3; 3,300 ÷ 300; 4,000 ÷ 40.","a":"1,000 ÷ 10 = 100 (10 × 100 = 1,000). 1,000 ÷ 100 = 10. 1,600 ÷ 4 = 400. 2,000 ÷ 2 = 1,000. 2,000 ÷ 20 = 100. 3,700 ÷ 37 = 100 (37 × 100 = 3,700). 3,300 ÷ 3 = 1,100. 3,300 ÷ 300 = 11. 4,000 ÷ 40 = 100."},{"q":"Fill the place value chart: 40 ÷ 10; 400 ÷ 10; 4,000 ÷ 10; 700 ÷ 70; 1,400 ÷ 100; 220 ÷ 20; 2,200 ÷ 20; and 110 ÷ 11; 860 ÷ 86; 7,500 ÷ 750; 8,800 ÷ 88; 2,400 ÷ 24; 440 ÷ 22.","a":"40 ÷ 10 = 4; 400 ÷ 10 = 40; 4,000 ÷ 10 = 400; 700 ÷ 70 = 10; 1,400 ÷ 100 = 14; 220 ÷ 20 = 11; 2,200 ÷ 20 = 110. Second table: 110 ÷ 11 = 10; 860 ÷ 86 = 10; 7,500 ÷ 750 = 10; 8,800 ÷ 88 = 100; 2,400 ÷ 24 = 100; 440 ÷ 22 = 20. Pattern: when the dividend and divisor both grow by the same multiple of 10, the quotient stays the same; when only the dividend grows by 10, the quotient grows by 10."},{"q":"Sabina cycles 160 km in 20 days, the same distance each day. How many km each day?","a":"160 ÷ 20 = 8 km per day."},{"q":"How many ₹100 notes does Seema need to buy coconuts worth ₹4,200?","a":"4,200 ÷ 100 = 42 notes."},{"q":"An electric store owner distributes ₹5,500 equally among 5 employees as Diwali gift. How much does each get? What if he distributes the same amount among 10 employees — more or less? How much would he have to distribute if everyone must get the same amount as earlier?","a":"5,500 ÷ 5 = ₹1,100 each. Among 10 employees: 5,500 ÷ 10 = ₹550 each — less. To give ₹1,100 to 10 employees he would need 10 × 1,100 = ₹11,000."},{"q":"Place the numbers 1 to 8 in the boxes so that all four operations — division, multiplication, addition and subtraction — are correct. No number repeated.","a":"(Do this in your textbook — the boxes are arranged in a figure. Use the multiplication tables and try the division first: the division fact fixes three of the numbers.)"},{"q":"Fill in the blanks: (a) ___ ÷ 18 = 100 (b) ___ ÷ 10 = 610 (c) ___ ÷ 100 = 72 (d) ___ ÷ 100 = 10 (e) 870 ÷ ___ = 87 (f) ___ ÷ 100 = 70 (g) 200 ÷ ___ = 2 (h) 130 ÷ ___ = 13.","a":"(a) 1,800 ÷ 18 = 100. (b) 6,100 ÷ 10 = 610. (c) 7,200 ÷ 100 = 72. (d) 1,000 ÷ 100 = 10. (e) 870 ÷ 10 = 87. (f) 7,000 ÷ 100 = 70. (g) 200 ÷ 100 = 2. (h) 130 ÷ 10 = 13."},{"q":"Divide by splitting: 1,248 ÷ 6; 1,992 ÷ 4; 128 ÷ 4 (halve twice).","a":"1,248 ÷ 6 = 1,200 ÷ 6 + 48 ÷ 6 = 200 + 8 = 208. 1,992 ÷ 4 = 2,000 ÷ 4 − 8 ÷ 4 = 500 − 2 = 498. 128 ÷ 4: half of 128 is 64, half of 64 is 32."},{"q":"(Try It!) 1. 64 ÷ 4 2. 265 ÷ 5 3. 1,560 ÷ 8 4. 4,824 ÷ 24 5. 168 ÷ 8 (halve…) 6. 144 ÷ 4 (halve…).","a":"(1) 64 ÷ 4 = 40 ÷ 4 + 24 ÷ 4 = 10 + 6 = 16. (2) 265 ÷ 5 = 250 ÷ 5 + 15 ÷ 5 = 50 + 3 = 53. (3) 1,560 ÷ 8 = 1,600 ÷ 8 − 40 ÷ 8 = 200 − 5 = 195. (4) 4,824 ÷ 24 = 4,800 ÷ 24 + 24 ÷ 24 = 200 + 1 = 201. (5) 168 ÷ 8: halve 168 → 84, halve 84 → 42, halve 42 → 21. (6) 144 ÷ 4: halve 144 → 72, halve 72 → 36."},{"q":"Give 5 examples where you can split the number conveniently to divide.","a":"(Sample answers.) 1,464 ÷ 6 = 1,200 ÷ 6 + 264 ÷ 6 = 200 + 44 = 244; 2,408 ÷ 8 = 2,400 ÷ 8 + 8 ÷ 8 = 300 + 1 = 301; 975 ÷ 5 = 1,000 ÷ 5 − 25 ÷ 5 = 200 − 5 = 195; 3,636 ÷ 9 = 3,600 ÷ 9 + 36 ÷ 9 = 400 + 4 = 404; 1,008 ÷ 7 = 700 ÷ 7 + 308 ÷ 7 = 100 + 44 = 144."},{"q":"(a) 256 ÷ 4 (b) 545 ÷ 5 (c) 147 ÷ 7 (d) 1,212 ÷ 6 (e) 648 ÷ 12 (f) 9,648 ÷ 48 (g) 775 ÷ 25 (h) 796 ÷ 4.","a":"(a) 64. (b) 109. (c) 21. (d) 202. (e) 54. (f) 201. (g) 31. (h) 199."},{"q":"Susie and Sunitha harvested 1,117 coconuts in April. They sold 582 coconuts equally to 6 regular customers. How many coconuts did each customer get? Each bag holds 25 coconuts — how many bags would be needed to pack 97 coconuts?","a":"582 ÷ 6 = 97 coconuts each. (Sunitha's method — taking away 90 sixes at once — is quicker than Susie's repeated 20s.) 97 coconuts need 97 ÷ 25 = 3 full bags + 1 more for the remaining 22, so 4 bags."},{"q":"They pack the remaining coconuts for drying. How many bags are needed?","a":"Remaining coconuts = 1,117 − 582 = 535. 535 ÷ 25 = 21 remainder 10, so they need 21 full bags + 1 more = 22 bags."},{"q":"Divide by partial quotients: 726 ÷ 4 and 902 ÷ 16. Is 726 = 4 × 181? Is 902 = 16 × 56? Complete: 726 = 4 × 181 + ___; 902 = 16 × 56 + ___.","a":"726 ÷ 4 = 181 remainder 2 (4 × 181 = 724). So 726 = 4 × 181 + 2. 902 ÷ 16 = 56 remainder 6 (16 × 56 = 896). So 902 = 16 × 56 + 6. This is N = D × Q + R."},{"q":"Rani expects 250 guests and serves one samosa each. Samosas come in packs of 6 or 8. Which pack should she buy?","a":"Packs of 6: 250 ÷ 6 = 41 remainder 4 → 42 packs (252 samosas, 2 extra). Packs of 8: 250 ÷ 8 = 31 remainder 2 → 32 packs (256 samosas, 6 extra). Buy the packs of 6 — fewer packs wasted (only 2 samosas extra)."},{"q":"342 students are going on a trip; each bus carries a maximum of 41 students. How many buses are needed?","a":"342 ÷ 41 = 8 remainder 14 → 9 buses (8 full buses and 1 more for the remaining 14 students)."},{"q":"Sofia has only ₹50 and ₹20 notes and needs to pay ₹520. How many of each note? Find all combinations.","a":"50a + 20b = 520, so 5a + 2b = 52 with a even: 10 × ₹50 + 1 × ₹20; 8 × ₹50 + 6 × ₹20; 6 × ₹50 + 11 × ₹20; 4 × ₹50 + 16 × ₹20; 2 × ₹50 + 21 × ₹20; 0 × ₹50 + 26 × ₹20."},{"q":"Three friends split picnic costs equally: snacks and sweets ₹157, juice and fruits ₹124, pulav and paratha ₹136. How much should each pay?","a":"Total = 157 + 124 + 136 = ₹417; 417 ÷ 3 = ₹139 each."},{"q":"Identify the remainder, if any. Check N = D × Q + R: (a) 887 ÷ 3 (b) 283 ÷ 8 (c) 745 ÷ 5 (d) 767 ÷ 26 (e) 530 ÷ 41 (f) 888 ÷ 67.","a":"(a) 887 ÷ 3: Q = 295, R = 2 (3 × 295 + 2 = 887). (b) 283 ÷ 8: Q = 35, R = 3 (8 × 35 + 3 = 283). (c) 745 ÷ 5: Q = 149, R = 0. (d) 767 ÷ 26: Q = 29, R = 13 (26 × 29 + 13 = 767). (e) 530 ÷ 41: Q = 12, R = 38 (41 × 12 + 38 = 530). (f) 888 ÷ 67: Q = 13, R = 17 (67 × 13 + 17 = 888)."},{"q":"In a year, Susie and Sunitha used 4,376 coconuts for oil; 1 litre of oil comes from 8 coconuts. How much oil did they extract? If they sell the oil at ₹175 per litre, how much will they earn?","a":"4,376 ÷ 8 = 547 litres of oil. Earnings = 547 × 175 = ₹95,725."},{"q":"Coconut husk sells at ₹23 per kg. They earned ₹9,913 from husk in May. What quantity of husk did they sell?","a":"9,913 ÷ 23 = 431 kg."},{"q":"Tender coconuts sell for ₹35 each. Ibrahim earns ₹8,890 in a week. How many tender coconuts did he sell? He bought them for ₹20 each — how much extra money did he earn?","a":"8,890 ÷ 35 = 254 tender coconuts. Cost = 254 × 20 = ₹5,080. Extra earned = 8,890 − 5,080 = ₹3,810."},{"q":"Divide using place value: 62 ÷ 5; 75 ÷ 8; 324 ÷ 3; 136 ÷ 6.","a":"62 ÷ 5 = 12 remainder 2 (1 ten each, then 12 ones shared by 5 = 2 each, 2 left). 75 ÷ 8 = 9 remainder 3 (75 ones shared by 8 = 9 each, 3 left). 324 ÷ 3 = 108 (3 hundreds ÷ 3 = 1 hundred; 2 tens cannot be divided by 3, so 0 tens; 24 ones ÷ 3 = 8 ones). 136 ÷ 6 = 22 remainder 4 (1 hundred regrouped into 10 tens + 3 tens = 13 tens ÷ 6 = 2 tens each, 1 ten left → 16 ones ÷ 6 = 2 each, 4 left)."},{"q":"Can you tell just by looking at the divisor and dividend how many digits the quotient will have?","a":"Yes — compare the divisor with the first digit(s) of the dividend. If the divisor is bigger than the first digit, the quotient starts from the next digit and has one digit fewer. Example: in 324 ÷ 3, 3 fits into 3, so the quotient has 3 digits (108); in 136 ÷ 6, 6 does not fit into 1, so the quotient has 2 digits (22)."},{"q":"Divide by partial quotients and by place value: (a) 7,032 ÷ 6 (b) 3,005 ÷ 5 (c) 2,874 ÷ 14 (d) 9,805 ÷ 32.","a":"(a) 7,032 ÷ 6 = 1,172 (6 × 1,172 = 7,032). (b) 3,005 ÷ 5 = 601 (5 × 601 = 3,005; note the 0 in the tens place of the quotient). (c) 2,874 ÷ 14 = 205 remainder 4 (14 × 205 = 2,870). (d) 9,805 ÷ 32 = 306 remainder 13 (32 × 306 = 9,792)."},{"q":"(Let Us Do, p. 131) Find the missing numbers such that there is no remainder. (Long-division layouts in the book.)","a":"(Do this in your textbook — the division layouts are figures. Fill each missing digit so that every step divides exactly, with remainder 0.)"},{"q":"I am a 3-digit number. If you divide me by 5, you get 42. If you multiply me by 2, you get 420. What number am I?","a":"42 × 5 = 210; 210 × 2 = 420. The number is 210."},{"q":"A theatre accommodates 45 people per show. 475 people bought tickets for a puppet show. (a) How many shows are needed? (b) There are 2 shows a day — how many days are needed?","a":"(a) 475 ÷ 45 = 10 remainder 25 → 11 shows. (b) 11 shows at 2 per day = 5½ days → 6 days."},{"q":"Naina bought 5 kg of ice cream for her 23 friends; 400 g was left after everyone had an equal share. How much ice cream did each friend eat?","a":"5 kg = 5,000 g; 5,000 − 400 = 4,600 g shared; 4,600 ÷ 23 = 200 g each."},{"q":"Megha packs 15 packets of ragi-oats biscuits for a 4-day trip; each packet has 8 biscuits; there are 6 people. If distributed evenly, how many biscuits can one person have each day?","a":"Total biscuits = 15 × 8 = 120. Person-days = 6 × 4 = 24. 120 ÷ 24 = 5 biscuits per person per day."},{"q":"Solve and identify the remainder. Check N = D × Q + R: (a) 9,045 ÷ 5 (b) 1,034 ÷ 4 (c) 2,504 ÷ 7 (d) 8,900 ÷ 15 (e) 9,876 ÷ 32 (f) 7,506 ÷ 24.","a":"(a) 9,045 ÷ 5: Q = 1,809, R = 0. (b) 1,034 ÷ 4: Q = 258, R = 2. (c) 2,504 ÷ 7: Q = 357, R = 5. (d) 8,900 ÷ 15: Q = 593, R = 5. (e) 9,876 ÷ 32: Q = 308, R = 20. (f) 7,506 ÷ 24: Q = 312, R = 18."},{"q":"(A) 340 ÷ 34 = 10. Use the relations to find: (a) 340 ÷ 17 (b) 680 ÷ 17 (c) 680 ÷ 34 (d) 170 ÷ 17 (e) 680 ÷ 68. (B) 192 ÷ 4 = 48. Find: (a) 192 ÷ 8 (b) 384 ÷ 8 (c) 384 ÷ 4 (d) 384 ÷ 8 (e) 86 ÷ 2. (C) 352 ÷ 11 = 32. Find: (a) 704 ÷ 22 (b) 704 ÷ 11 (c) 352 ÷ 22 (d) 1,408 ÷ 44.","a":"A: (a) 340 ÷ 17 = 20 (divisor halved → quotient doubled). (b) 680 ÷ 17 = 40. (c) 680 ÷ 34 = 20. (d) 170 ÷ 17 = 10. (e) 680 ÷ 68 = 10. B: (a) 192 ÷ 8 = 24. (b) 384 ÷ 8 = 48. (c) 384 ÷ 4 = 96. (d) 384 ÷ 8 = 48. (e) 86 ÷ 2 = 43. C: (a) 704 ÷ 22 = 32. (b) 704 ÷ 11 = 64. (c) 352 ÷ 22 = 16. (d) 1,408 ÷ 44 = 32."},{"q":"A company organises cycle rallies from Mumbai to Panjim (Goa), 576 km in 12 days. (a) How much distance should they cycle every day to cover it evenly? (b) After reaching Ratnagiri, they rest for 1 day. How much should they cycle each day to reach Goa in 4 days?","a":"(a) 576 ÷ 12 = 48 km per day. (b) This needs the distance from Ratnagiri to Goa, which is on the route map in the book — divide that remaining distance by 4 days. (Do this in your textbook with the map.)"},{"q":"Some problems need additional information. Identify the missing information: (a) A fruit vendor sells 6 baskets of mangoes; each basket has 12 mangoes. How much did he earn? (b) A school has 8 classrooms with an equal number of desks. How many desks are there in each classroom? (c) Rahul buys 5 cricket bats; the total bill is ₹3,500. How much does one bat cost?","a":"(a) Missing: the price of one mango (or one basket). (b) Missing: the total number of desks in the school. (c) Nothing missing: 3,500 ÷ 5 = ₹700 per bat. (d) Missing: the price of one plate of idlis (or the price of one idli)."},{"q":"To make one bookshelf, a carpenter needs 4 long panels, 8 short panels, 16 small clips, 4 large clips and 32 screws. He has 264 long panels, 306 short panels, 2,400 small clips, 120 large clips and 2,800 screws. How many bookshelves can he make?","a":"Long panels: 264 ÷ 4 = 66. Short panels: 306 ÷ 8 = 38 (remainder 2). Small clips: 2,400 ÷ 16 = 150. Large clips: 120 ÷ 4 = 30. Screws: 2,800 ÷ 32 = 87 (remainder 16). The large clips run out first — he can make 30 bookshelves."},{"q":"Complete Munshi Lal's record book: (1) Radish ₹26/kg, 78 kg — total? (2) Potato ₹20/kg — total ₹2,240 — quantity? (3) Cabbage ₹32/kg, 56 kg — total? (4) Green peas — ₹3,125 for 125 kg — rate? What is the total money earned?","a":"(1) Radish: 78 × 26 = ₹2,028. (2) Potato: 2,240 ÷ 20 = 112 kg. (3) Cabbage: 56 × 32 = ₹1,792. (4) Green peas: 3,125 ÷ 125 = ₹25 per kg. Total earned = 2,028 + 2,240 + 1,792 + 3,125 = ₹9,185."},{"q":"Divide and identify the remainder; check N = D × Q + R: (1) 506 ÷ 5 (2) 918 ÷ 8 (3) 8,126 ÷ 7 (4) 9,324 ÷ 4 (5) 876 ÷ 6 (6) 7,008 ÷ 3 (7) 934 ÷ 12 (8) 829 ÷ 23 (9) 705 ÷ 18 (10) 8,704 ÷ 32 (11) 6,790 ÷ 45 (12) 5,074 ÷ 21.","a":"(1) 506 ÷ 5: Q = 101, R = 1. (2) 918 ÷ 8: Q = 114, R = 6. (3) 8,126 ÷ 7: Q = 1,160, R = 6. (4) 9,324 ÷ 4: Q = 2,331, R = 0. (5) 876 ÷ 6: Q = 146, R = 0. (6) 7,008 ÷ 3: Q = 2,336, R = 0. (7) 934 ÷ 12: Q = 77, R = 10. (8) 829 ÷ 23: Q = 36, R = 1. (9) 705 ÷ 18: Q = 39, R = 3. (10) 8,704 ÷ 32: Q = 272, R = 0. (11) 6,790 ÷ 45: Q = 150, R = 40. (12) 5,074 ÷ 21: Q = 241, R = 13."},{"q":"True or False: (a) 8 × 9 = 70 + 2 (b) 20 − 6 = 7 × 3 (c) 48 ÷ 3 = 4 × 4 (d) 89 − 9 = 90 + 0 (e) 25 + 10 = 45 − 10.","a":"(a) True (72 = 72). (b) False (14 ≠ 21). (c) True (16 = 16). (d) False (80 ≠ 90). (e) True (35 = 35)."},{"q":"Complete so the statements are true: (a) 7 × 6 = ___ + 17 (b) 87 + 6 = ___ × 31 (c) 63 + ___ = 74 − 4 (d) ___ ÷ 9 = 16 ÷ 2.","a":"(a) 7 × 6 = 42 = 25 + 17. (b) 87 + 6 = 93 = 3 × 31. (c) 63 + 7 = 74 − 4 (= 70). (d) 72 ÷ 9 = 16 ÷ 2 (= 8)."},{"q":"(a) \"When two odd numbers are added, the sum is even.\" Give 5 examples. Can you find a counterexample? (b) \"Multiplying a number by 2 can give an odd number.\" Give an example — can you find any? (c) \"Halving a number always leads to an even number.\" Give 3 examples. Can you find 3 examples when this is not true?","a":"(a) Always true. Examples: 3 + 5 = 8; 7 + 9 = 16; 11 + 13 = 24; 15 + 17 = 32; 21 + 25 = 46. No counterexample exists. (b) Never true. Multiplying by 2 always gives an even number — no example exists. (c) Sometimes true. Halving 12 gives 6 (even); halving 20 gives 10 (even); halving 16 gives 8 (even). But halving 10 gives 5 (odd); halving 14 gives 7 (odd); halving 18 gives 9 (odd)."},{"q":"Tick Always / Sometimes / Never True: (i) Adding 10 to a number gives a multiple of ten. (ii) Changing the order of the numbers in subtraction makes no difference. (iii) In multiplication, doubling one number and halving the other keeps the product the same. (iv) Multiplication by an odd number gives an even number. (v) Multiplying a number by 5 leads to numbers which have '0' in the Ones place.","a":"(i) Sometimes true (only when the number is already a multiple of 10). (ii) Never true (except when the two numbers are equal). (iii) Always true. (iv) Sometimes true (even × odd = even; odd × odd = odd). (v) Sometimes true (even × 5 ends in 0; odd × 5 ends in 5)."},{"q":"From 9 × 6 = 54, write two division facts.","a":"54 ÷ 9 = 6 and 54 ÷ 6 = 9."},{"q":"Divide 1,236 by 6 by splitting into convenient parts.","a":"1,236 = 1,200 + 36; 1,200 ÷ 6 = 200, 36 ÷ 6 = 6, so 1,236 ÷ 6 = 206."},{"q":"A farmer packs 850 mangoes equally into 25 boxes. How many mangoes per box?","a":"850 ÷ 25 = 34 mangoes per box."},{"q":"Find the remainder when 1,000 is divided by 7, and check with N = D × Q + R.","a":"1,000 ÷ 7 = 142 remainder 6 (7 × 142 = 994; 994 + 6 = 1,000)."},{"q":"480 students are divided equally into 12 classes. How many students per class?","a":"480 ÷ 12 = 40 students per class."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">9 of 15 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="9 of 15 chapters in Maths"><i style="width:60%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="weight-and-capacity.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 8</span><span class="pager-title">Weight and Capacity</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="symmetrical-designs.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 10</span><span class="pager-title">Symmetrical Designs</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-5/index.html">Back to Class 5 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

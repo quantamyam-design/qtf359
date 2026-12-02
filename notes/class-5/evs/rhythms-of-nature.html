@@ -1,0 +1,281 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Rhythms of Nature — Class 5 EVS notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Rhythms of Nature — Class 5 EVS — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-5/index.html">Class 5</a><span aria-hidden="true">/</span>
+    <span>EVS</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 5 &middot; EVS &middot; Our Wondrous World</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 9: Rhythms of Nature</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 24 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Saba and Aparna meet after a long time — Aparna is taller, her hair is short, Saba has started learning the guitar. Changes are happening to us and to the world around us all the time: some take years, some happen in days or minutes. You grow taller each year, leaves fall off trees and grow again, flowers bloom, dry up and bloom again, the sky changes colour, and the Sun appears to rise and set every day. Day and night happen because the Earth rotates — the Sun stays in one place; the side of the Earth facing the Sun has day and the other side has night, as a torch and a globe show. Over a year, nature follows a repeating pattern — the seasons.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Change is constant: some changes take years (a tree growing), some take a few years (a child growing taller), some repeat every year (seasons, festivals, birds</li>
+        <li>Day and night: the Sun seems to rise in the east and set in the west, but the Sun is not moving — the Earth rotates.</li>
+        <li>A globe is a model of the Earth, shaped like a ball. The blue part is the seas and oceans, covering about three-fourths of the Earth.</li>
+        <li>When it is daytime in India, countries on the opposite side of the globe (for example, the Americas) have night.</li>
+        <li>Seasons are the repeating pattern of change in nature over a year.</li>
+        <li>Seasons differ from place to place: winter in Kerala is different from winter in Kashmir, and monsoon in Assam is different from monsoon in Rajasthan — because</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (24)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Think back to Grades 3 and 4. What changes have you noticed in yourself and your friends, in your school, and in your environment?</summary>
+<p class="nw-a"><b>Ans:</b> (Write it yourself — for example, you have grown taller, your friends have changed, new trees were planted near the school gate.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Can you think of something that takes a really long time to change, maybe over years? Something that changes within a few years? Changes that happen every year, again and again? Something that changes in just a few minutes or even seconds?</summary>
+<p class="nw-a"><b>Ans:</b> (Sample answers.) Over years: a tree growing big, a mountain changing shape. Within a few years: a child growing taller, a new building being built. Every year, again and again: the seasons, festivals, birds migrating, leaves falling and growing again. In minutes or seconds: clouds moving, the colour of the sky, a flower opening, day turning into night.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>What causes day and night? Is the Sun moving?</summary>
+<p class="nw-a"><b>Ans:</b> The Sun seems to rise in the east and set in the west, but the Sun is not moving — the Earth rotates. The side of the Earth facing the Sun has day; the side away from the Sun has night.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>(Activity 1) Play the Sun-and-Earth game, then do the torch-and-globe demonstration. What do you observe?</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in class.) When the torch (Sun) shines on one side of the globe, that side has day and the other side has night. As the globe rotates, different parts face the light — just as the Earth rotates and brings day and night to different places.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>What does a globe show? What covers three-fourths of the Earth?</summary>
+<p class="nw-a"><b>Ans:</b> A globe is a model of the Earth, shaped like a ball. The blue part — the seas and oceans — covers about three-fourths of the Earth. Seas are smaller than oceans and partly enclosed by land; oceans are vast, open water bodies. The rest is land, with all the countries.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>(Find out) When it is daytime in India, which countries will have night?</summary>
+<p class="nw-a"><b>Ans:</b> (Study the globe.) Countries on the opposite side of the Earth from India — for example, the Americas (USA, Canada, Brazil) — have night when India has day.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>(Seasons' Journal / Classroom Activity) Make a large chart with time periods April–June, July–September, October–December and January–March in columns, and the themes plant life, birds and animals, air/heat/light, water and water bodies, and human activities in rows. Fill it from your journals, then study the patterns by theme and by time period.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in class — Step 1: make the chart. Step 2: fill each box from your journals. Step 3: five groups study one theme each and make a poster. Step 4: four groups study one time period each and create a short story linking nature with people's lives.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Do the same changes happen every year? What is a season?</summary>
+<p class="nw-a"><b>Ans:</b> Yes — these changes follow a pattern, a natural rhythm that repeats itself every year. This repeating pattern in nature is what we call seasons.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>How many seasons do we have in India? Name them. What are the seasons called in your region?</summary>
+<p class="nw-a"><b>Ans:</b> Six seasons: Vasanta (Spring), Grishma (Summer), Varsha (Monsoon), Sharad (Autumn), Hemant (Pre-winter), Shishir (Winter). (Fill in the months and the local names of the seasons for your region.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>(Write) How do you feel when the season changes? Would you prefer one season to continue throughout the year? Give reasons.</summary>
+<p class="nw-a"><b>Ans:</b> (Answer yourself — every season brings something special; one season all year would mean no variety of crops, festivals or weather.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>(Discuss) Winter in Kerala is different from winter in Kashmir; monsoon in Assam is different from monsoon in Rajasthan. Why?</summary>
+<p class="nw-a"><b>Ans:</b> Because places differ in location, height above sea level, distance from the sea and nearby mountains — Kashmir is high and cold in winter, Kerala is near the sea and warm; Assam gets heavy monsoon rain, Rajasthan is dry.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Name the crops that grow in summer and winter in your region. Do you know any songs associated with seasons?</summary>
+<p class="nw-a"><b>Ans:</b> (Ask your teacher and elders — farmers grow different crops in different seasons: some grow best in winter, some in summer heat, and some are planted in the rainy season because they need more water.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Match the festivals to the season they are celebrated in: (1) Pongal, Makar Sankranti (2) Holi (3) Diwali (4) Baisakhi, Gudi Padwa, Vishu, Rongali Bihu — with (a) Spring, when flowers bloom (b) Autumn, after crops are harvested (c) New year and harvest festival (d) Winter.</summary>
+<p class="nw-a"><b>Ans:</b> (1) Pongal, Makar Sankranti — (d) Winter (celebrated in January). (2) Holi — (a) Spring, when flowers bloom. (3) Diwali — (b) Autumn, after crops are harvested. (4) Baisakhi, Gudi Padwa, Vishu, Rongali Bihu — (c) New year and harvest festival.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Narrate your experiences about the season changes.</summary>
+<p class="nw-a"><b>Ans:</b> (Answer yourself.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Ask your family members and write about seasons. Do you find any major differences in the patterns or changing seasons? What could be the possible reasons?</summary>
+<p class="nw-a"><b>Ans:</b> (Ask your family — for example, elders may remember rains coming earlier or winters being colder; possible reasons include changes in climate and in the local environment.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Find out what the seasons are called in your region and your local language: spring, summer, monsoon, autumn, pre-winter, winter.</summary>
+<p class="nw-a"><b>Ans:</b> (Answer from your region and language.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Fill the table: for each season (spring, summer, monsoon, autumn, pre-winter, winter), write the food you eat, the clothes you wear, the festivals you celebrate and the nature around you.</summary>
+<p class="nw-a"><b>Ans:</b> (Fill it from your own observations and experiences.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Share your experience of seasons' journaling.</summary>
+<p class="nw-a"><b>Ans:</b> (Share with the class.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Make a comparative drawing of the three major seasons — summer, monsoon and winter.</summary>
+<p class="nw-a"><b>Ans:</b> (Draw it yourself.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>What causes day and night?</summary>
+<p class="nw-a"><b>Ans:</b> The rotation of the Earth — the side facing the Sun has day, the other side has night.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Name the six seasons of India.</summary>
+<p class="nw-a"><b>Ans:</b> Vasanta (spring), Grishma (summer), Varsha (monsoon), Sharad (autumn), Hemant (pre-winter), Shishir (winter).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>How much of the Earth's surface is covered by seas and oceans?</summary>
+<p class="nw-a"><b>Ans:</b> About three-fourths.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Match: Pongal — winter; Holi — spring; Diwali — autumn; Baisakhi — new year and harvest festival. (True or False?)</summary>
+<p class="nw-a"><b>Ans:</b> True — all four matches are correct.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>Which is India's &quot;First Village of the Sunrise&quot;?</summary>
+<p class="nw-a"><b>Ans:</b> Dong in Arunachal Pradesh.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="5|EVS|Our Wondrous World|9" data-title="Rhythms of Nature">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Think back to Grades 3 and 4. What changes have you noticed in yourself and your friends, in your school, and in your environment?","a":"(Write it yourself — for example, you have grown taller, your friends have changed, new trees were planted near the school gate.)"},{"q":"Can you think of something that takes a really long time to change, maybe over years? Something that changes within a few years? Changes that happen every year, again and again? Something that changes in just a few minutes or even seconds?","a":"(Sample answers.) Over years: a tree growing big, a mountain changing shape. Within a few years: a child growing taller, a new building being built. Every year, again and again: the seasons, festivals, birds migrating, leaves falling and growing again. In minutes or seconds: clouds moving, the colour of the sky, a flower opening, day turning into night."},{"q":"What causes day and night? Is the Sun moving?","a":"The Sun seems to rise in the east and set in the west, but the Sun is not moving — the Earth rotates. The side of the Earth facing the Sun has day; the side away from the Sun has night."},{"q":"(Activity 1) Play the Sun-and-Earth game, then do the torch-and-globe demonstration. What do you observe?","a":"(Do this in class.) When the torch (Sun) shines on one side of the globe, that side has day and the other side has night. As the globe rotates, different parts face the light — just as the Earth rotates and brings day and night to different places."},{"q":"What does a globe show? What covers three-fourths of the Earth?","a":"A globe is a model of the Earth, shaped like a ball. The blue part — the seas and oceans — covers about three-fourths of the Earth. Seas are smaller than oceans and partly enclosed by land; oceans are vast, open water bodies. The rest is land, with all the countries."},{"q":"(Find out) When it is daytime in India, which countries will have night?","a":"(Study the globe.) Countries on the opposite side of the Earth from India — for example, the Americas (USA, Canada, Brazil) — have night when India has day."},{"q":"(Seasons' Journal / Classroom Activity) Make a large chart with time periods April–June, July–September, October–December and January–March in columns, and the themes plant life, birds and animals, air/heat/light, water and water bodies, and human activities in rows. Fill it from your journals, then study the patterns by theme and by time period.","a":"(Do this in class — Step 1: make the chart. Step 2: fill each box from your journals. Step 3: five groups study one theme each and make a poster. Step 4: four groups study one time period each and create a short story linking nature with people's lives.)"},{"q":"Do the same changes happen every year? What is a season?","a":"Yes — these changes follow a pattern, a natural rhythm that repeats itself every year. This repeating pattern in nature is what we call seasons."},{"q":"How many seasons do we have in India? Name them. What are the seasons called in your region?","a":"Six seasons: Vasanta (Spring), Grishma (Summer), Varsha (Monsoon), Sharad (Autumn), Hemant (Pre-winter), Shishir (Winter). (Fill in the months and the local names of the seasons for your region.)"},{"q":"(Write) How do you feel when the season changes? Would you prefer one season to continue throughout the year? Give reasons.","a":"(Answer yourself — every season brings something special; one season all year would mean no variety of crops, festivals or weather.)"},{"q":"(Discuss) Winter in Kerala is different from winter in Kashmir; monsoon in Assam is different from monsoon in Rajasthan. Why?","a":"Because places differ in location, height above sea level, distance from the sea and nearby mountains — Kashmir is high and cold in winter, Kerala is near the sea and warm; Assam gets heavy monsoon rain, Rajasthan is dry."},{"q":"Name the crops that grow in summer and winter in your region. Do you know any songs associated with seasons?","a":"(Ask your teacher and elders — farmers grow different crops in different seasons: some grow best in winter, some in summer heat, and some are planted in the rainy season because they need more water.)"},{"q":"Match the festivals to the season they are celebrated in: (1) Pongal, Makar Sankranti (2) Holi (3) Diwali (4) Baisakhi, Gudi Padwa, Vishu, Rongali Bihu — with (a) Spring, when flowers bloom (b) Autumn, after crops are harvested (c) New year and harvest festival (d) Winter.","a":"(1) Pongal, Makar Sankranti — (d) Winter (celebrated in January). (2) Holi — (a) Spring, when flowers bloom. (3) Diwali — (b) Autumn, after crops are harvested. (4) Baisakhi, Gudi Padwa, Vishu, Rongali Bihu — (c) New year and harvest festival."},{"q":"Narrate your experiences about the season changes.","a":"(Answer yourself.)"},{"q":"Ask your family members and write about seasons. Do you find any major differences in the patterns or changing seasons? What could be the possible reasons?","a":"(Ask your family — for example, elders may remember rains coming earlier or winters being colder; possible reasons include changes in climate and in the local environment.)"},{"q":"Find out what the seasons are called in your region and your local language: spring, summer, monsoon, autumn, pre-winter, winter.","a":"(Answer from your region and language.)"},{"q":"Fill the table: for each season (spring, summer, monsoon, autumn, pre-winter, winter), write the food you eat, the clothes you wear, the festivals you celebrate and the nature around you.","a":"(Fill it from your own observations and experiences.)"},{"q":"Share your experience of seasons' journaling.","a":"(Share with the class.)"},{"q":"Make a comparative drawing of the three major seasons — summer, monsoon and winter.","a":"(Draw it yourself.)"},{"q":"What causes day and night?","a":"The rotation of the Earth — the side facing the Sun has day, the other side has night."},{"q":"Name the six seasons of India.","a":"Vasanta (spring), Grishma (summer), Varsha (monsoon), Sharad (autumn), Hemant (pre-winter), Shishir (winter)."},{"q":"How much of the Earth's surface is covered by seas and oceans?","a":"About three-fourths."},{"q":"Match: Pongal — winter; Holi — spring; Diwali — autumn; Baisakhi — new year and harvest festival. (True or False?)","a":"True — all four matches are correct."},{"q":"Which is India's \"First Village of the Sunrise\"?","a":"Dong in Arunachal Pradesh."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">9 of 10 chapters &middot; EVS</span><span class="chapter-pos-bar" role="img" aria-label="9 of 10 chapters in EVS"><i style="width:90%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="clothes-how-things-are-made.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 8</span><span class="pager-title">Clothes: How Things are Made</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="earth-our-shared-home.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 10</span><span class="pager-title">Earth: Our Shared Home</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-5/index.html">Back to Class 5 &middot; EVS</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

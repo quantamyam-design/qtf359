@@ -1,0 +1,308 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Far and Near — Class 5 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Far and Near — Class 5 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-5/index.html">Class 5</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 5 &middot; Maths &middot; Maths Mela</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 5: Far and Near</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 33 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">We measure length in millimetres (mm), centimetres (cm), metres (m) and kilometres (km): 10 mm = 1 cm, 100 cm = 1 m, 1,000 m = 1 km. Small things are measured in mm (1 cm is divided into 10 equal parts, each 1 mm); long distances in km (&quot;kilo&quot; means thousand). We choose the right unit: the India Gate is 42 m high, a handkerchief 40 cm long, a mobile phone 13 cm long. Lengths in different units can be the same: 204 cm = 2 m 4 cm, 540 cm = 5 m 40 cm. We compare lengths (456 cm &lt; 5 m), study the world's tallest statues (the Statue of Unity, 182 m, is the tallest), and measure long distances with a long tape, a rodometer (measuring wheel), a rangefinder and a laser distance meter.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Choose the unit to suit the size: mm for very small things, cm for small things, m for heights and room lengths, km for long distances.</li>
+        <li>10 mm = 1 cm; 100 cm = 1 m; 1,000 m = 1 km. Kilo means thousand.</li>
+        <li>To compare lengths, convert them to the same unit first: 456 cm &lt; 5 m because 5 m = 500 cm.</li>
+        <li>A double number line converts units: multiply by 10 (cm → mm), by 100 (m → cm), by 1,000 (km → m).</li>
+        <li>Long distances are measured with a long tape, a rodometer (measuring wheel), a rangefinder or a laser distance meter.</li>
+        <li>Add/subtract lengths: add like units (km with km, m with m) and regroup — 1,000 m = 1 km, 100 cm = 1 m.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (33)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Identify the appropriate unit for each quantity: height of India Gate (42), length of a handkerchief (40), depth of a well (50), length of a mobile phone (13), length of an elephant's trunk (2), distance between two buttons on a shirt (5).</summary>
+<p class="nw-a"><b>Ans:</b> Height of India Gate — 42 m. Length of a handkerchief — 40 cm. Depth of a well — 50 m. Length of a mobile phone — 13 cm. Length of an elephant's trunk — 2 m. Distance between two buttons — 5 cm.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Find which measures represent the same sari or stole, using the double number line (100 cm = 1 m, 200 cm = 2 m, 300 cm = 3 m, 400 cm = 4 m, 500 cm = 5 m, 600 cm = 6 m, 700 cm = 7 m).</summary>
+<p class="nw-a"><b>Ans:</b> 204 cm = 2 m 4 cm. 540 cm = 5 m 40 cm. 750 cm = 6 m 150 cm. 240 cm = 2 m 40 cm. 404 cm = 2 m 204 cm.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Compare using &lt;, = or &gt;: (a) 456 cm ___ 5 m (b) 55 cm + 200 cm ___ 200 cm + 54 cm (c) 6 m 5 cm ___ 6 m 50 cm (d) 2 m 150 cm ___ 3 m 50 cm (e) 238 cm ___ 138 cm + 1 m.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 456 cm &lt; 5 m (5 m = 500 cm). (b) 55 cm + 200 cm &gt; 200 cm + 54 cm (255 cm &gt; 254 cm). (c) 6 m 5 cm &lt; 6 m 50 cm (605 cm &lt; 650 cm). (d) 2 m 150 cm = 3 m 50 cm (both are 350 cm). (e) 238 cm = 138 cm + 1 m (138 + 100 = 238 cm).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>World's tallest statues: Statue of Unity 182 m, Spring Temple Buddha 128 m, Guanyin of Nanshan 108 m, Statue of Liberty 93 m, The Motherland Calls 91 m, Christ the Redeemer 38 m. (a) Difference between the tallest statue and the Statue of Liberty? (b) Which two statues have the least difference in height? (c) Which two have the largest difference?</summary>
+<p class="nw-a"><b>Ans:</b> (a) 182 − 93 = 89 m. (b) Statue of Liberty (93 m) and The Motherland Calls (91 m) — difference only 2 m. (c) Statue of Unity (182 m) and Christ the Redeemer (38 m) — difference 182 − 38 = 144 m. (d) The Motherland Calls — 91 × 2 = 182 m.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>(Let Us Do) Measure 100 m and 200 m on the playground with a long tape, walk and count steps, and use steps to find distances of at least 3 locations. (a) Nearest and farthest locations from your home. (b) Write the distances in increasing order. (c) Name a location 1,000 m or more from your home.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in your school and home — answers depend on your own steps and places.) First find how many of your steps make 100 m; then distance = (steps ÷ steps per 100 m) × 100 m.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>(Let Us Explore) How many ropes are needed to make 1 km, if the rope is 1,000 m / 100 m / 10 m / 200 m / 500 m / 250 m long?</summary>
+<p class="nw-a"><b>Ans:</b> 1,000 m rope — 1. 100 m rope — 10. 10 m rope — 100. 200 m rope — 5. 500 m rope — 2. 250 m rope — 4.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Sheena and Jennifer organise a 3-km race. (1) Water stations after every 500 m — how many, and at what positions? (2) Children at intervals of 300 m to direct runners — how many, and where? (3) Red and blue flags alternately at every 50 m — how many red and blue flags till the finish line?</summary>
+<p class="nw-a"><b>Ans:</b> (1) 3 km = 3,000 m; 3,000 ÷ 500 = 6 intervals → 6 water stations, at 500 m, 1,000 m, 1,500 m, 2,000 m, 2,500 m and 3,000 m (the last one at the finish line; 5 stations along the way). (2) 3,000 ÷ 300 = 10 intervals → 10 children, at 300 m, 600 m, 900 m, 1,200 m, 1,500 m, 1,800 m, 2,100 m, 2,400 m, 2,700 m and 3,000 m. (3) 3,000 ÷ 50 = 60 intervals → 60 flags: 30 red and 30 blue, alternating every 50 m up to the finish line.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>The table gives distances from Dibrugarh: Dimapur 306 km, Guwahati 556 km, Jalpaiguri Road 983 km, Bhubaneswar 2,007 km, Visakhapatnam 2,450 km, Vijayawada JN 2,800 km, Coimbatore JN 3,675 km, Kanniyakumari 4,187 km. (1) Total length of the route? (2) Distance between Vijayawada and Jalpaiguri Road? (3) Distance between Vijayawada and Visakhapatnam?</summary>
+<p class="nw-a"><b>Ans:</b> (1) 4,187 km. (2) 2,800 − 983 = 1,817 km. (3) 2,800 − 2,450 = 350 km. (4) Guwahati–Dimapur = 556 − 306 = 250 km; Bhubaneswar–Jalpaiguri Road = 2,007 − 983 = 1,024 km. Bhubaneswar and Jalpaiguri Road are farther apart. (5) 3,675 − 556 = 3,119 km.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>How can we measure small things like a sprout, small screws or a nail? How many marks are there between 1 cm and 2 cm on the scale?</summary>
+<p class="nw-a"><b>Ans:</b> Use millimetres. One centimetre is divided into 10 equal parts; each part is 1 mm. So 1 cm = 10 mm, and the small marks let us measure small lengths precisely.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>(Let Us Measure) Measure the lines in the design and write their measurements in cm and mm.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in your textbook with a scale — the lines are in the picture.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>(Let Us Do) Soak moong/chana seeds, sprout them, and measure the sprout length each day for 4 days (in mm).</summary>
+<p class="nw-a"><b>Ans:</b> (Do this at home and record your own measurements in the table in your textbook.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>(Let Us Draw) Draw lines of: (1) 5 cm 5 mm (2) 3 cm 6 mm (3) 8 cm 3 mm (4) 36 mm (5) 67 mm. How did you draw the lines of 36 mm and 67 mm?</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in your notebook.) (1) 5 cm 5 mm = 55 mm. (2) 3 cm 6 mm = 36 mm. (3) 8 cm 3 mm = 83 mm. (4) 36 mm = 3 cm 6 mm. (5) 67 mm = 6 cm 7 mm. Convert mm into cm and mm first, then draw with the scale.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Fill in the double number lines: (a) cm → mm (×10): 1 cm, 7 cm, 15 cm, ___, ___, ___, 50 cm. (b) m → cm (×100): 1 m, 4 m, 10 m, ___, ___, ___, 21 m. (c) km → m (×1,000): 1 km, 9 km, 25 km, ___, ___, ___, 82 km.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 1 cm = 10 mm; 7 cm = 70 mm; 15 cm = 150 mm; 25 cm = 250 mm; 32 cm = 320 mm; 45 cm = 450 mm; 50 cm = 500 mm. (b) 1 m = 100 cm; 4 m = 400 cm; 10 m = 1,000 cm; 12 m = 1,200 cm; 14 m = 1,400 cm; 17 m = 1,700 cm; 21 m = 2,100 cm. (c) 1 km = 1,000 m; 9 km = 9,000 m; 25 km = 25,000 m; 41 km = 41,000 m; 55 km = 55,000 m; 67 km = 67,000 m; 82 km = 82,000 m.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Fill in the blanks: (a) 4 cm 5 mm = ___ mm (b) 89 mm = ___ cm ___ mm (c) 234 cm = ___ mm (d) 514 mm = ___ cm ___ mm (e) 6 m 34 cm = ___ cm (f) 20 m 12 cm = ___ cm (g) 397 m = ___ cm (h) 5,792 cm = ___ m ___ cm (i) 9,108 cm = ___ m ___ cm (j) 34 km = ___ m (k) 6,870 m = ___ km ___ m (l) 10,552 m = ___ km ___ m (m) 29 km 30 m = ___ m (n) 32 km 359 m = ___ m.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 45 mm. (b) 8 cm 9 mm. (c) 2,340 mm. (d) 51 cm 4 mm. (e) 634 cm. (f) 2,012 cm. (g) 39,700 cm. (h) 57 m 92 cm. (i) 91 m 8 cm. (j) 34,000 m. (k) 6 km 870 m. (l) 10 km 552 m. (m) 29,030 m. (n) 32,359 m.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Saji walked 3 km 450 m in the morning and 4 km 650 m in the evening. How much did he walk in the whole day?</summary>
+<p class="nw-a"><b>Ans:</b> 3 km 450 m + 4 km 650 m = 7 km + 1,100 m = 8 km 100 m. (Or convert: 3,450 m + 4,650 m = 8,100 m = 8 km 100 m.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Electricians need 63 m of cable. They used 16 m 75 cm in the first room. What length of cable is left?</summary>
+<p class="nw-a"><b>Ans:</b> 63 m − 16 m 75 cm = 6,300 cm − 1,675 cm = 4,625 cm = 46 m 25 cm.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>(Let Us Do 1) Rani has two red ribbon rolls, 3 m 75 cm and 2 m 25 cm long. How much ribbon does she have?</summary>
+<p class="nw-a"><b>Ans:</b> 3 m 75 cm + 2 m 25 cm = 6 m.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>(Let Us Do 2) Bhopal to Sanchi is 48 km 700 m. Bhadbhada Ghat waterfall is 17 km 900 m from Bhopal, on the way. How far is Sanchi from the waterfall?</summary>
+<p class="nw-a"><b>Ans:</b> 48 km 700 m − 17 km 900 m = 30 km 800 m.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>(Let Us Do 3) The Gulmarg Gondola has two sections: 2 km 300 m and 2 km 650 m. What is the total distance covered?</summary>
+<p class="nw-a"><b>Ans:</b> 2 km 300 m + 2 km 650 m = 4 km 950 m.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>(Let Us Do 4) Circle the bigger length and find the difference: (a) 11 mm and 1 cm (b) 26 mm and 2 cm (c) 20 cm and 201 mm (d) 1,020 mm and 1 m (e) 2 m and 245 cm (f) 5,678 m and 6 km (g) 6 km 1,480 m and 7 km 479 m.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 11 mm is bigger; difference 1 mm. (b) 26 mm is bigger; difference 6 mm. (c) 201 mm is bigger; difference 1 mm. (d) 1,020 mm is bigger; difference 20 mm. (e) 245 cm is bigger; difference 45 cm. (f) 6 km is bigger; difference 322 m. (g) 6 km 1,480 m (7,480 m) is bigger; difference 1 m.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>A 1 m 80 cm cloth is needed to make a shirt for a 10-year-old child. How much cloth is needed for 20 such children?</summary>
+<p class="nw-a"><b>Ans:</b> 20 × 1 m 80 cm = 20 m + 1,600 cm = 20 m + 16 m = 36 m.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>A shop sells cloth at ₹100 for 5 m. How much money is needed to buy 1 m of cloth? Use the double number line to find the cost for 10 m, 20 m, 40 m and the length for ₹2,000.</summary>
+<p class="nw-a"><b>Ans:</b> 1 m costs 100 ÷ 5 = ₹20. Double number line: 5 m — ₹100; 10 m — ₹200; 20 m — ₹400; 40 m — ₹800; 100 m — ₹2,000.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Anita needs a 1 m thread to embroider a 50 cm sari border. How much thread for a 5 m sari border? A 1 m thread costs ₹50. How much money is needed?</summary>
+<p class="nw-a"><b>Ans:</b> 5 m = 500 cm is 10 times 50 cm, so she needs 10 × 1 m = 10 m of thread. Cost = 10 × ₹50 = ₹500.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>A road 12 km 600 m long is laid in 6 days, with an equal length each day. How much road is laid each day?</summary>
+<p class="nw-a"><b>Ans:</b> 12 km 600 m = 12,600 m; 12,600 ÷ 6 = 2,100 m = 2 km 100 m per day.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>(Let Us Estimate) Estimate: (1) the height of the tallest building in your neighbourhood (2) the height of the tallest tree (3) the depth of a well or swimming pool. What did you use as a reference?</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in your neighbourhood — answers are your own estimates. Use a known height as a reference, e.g. a single-storey house is about 3 m, an electric pole about 7–8 m.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>(Let Us Explore) How many cm and mm equal 1 inch? What is 1 foot?</summary>
+<p class="nw-a"><b>Ans:</b> 1 inch = 2 cm 5 mm. 1 foot = 12 inches = 30 cm.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>(Measure Your Height) Stand against a wall, mark your height and measure it in feet and inches. Who is the tallest student in your class?</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in class — measure your own height and compare.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>(Try This) Put operation signs (+, −, ×, ÷) such that each row, each column and each 4 × 4 box does not repeat a sign.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in your textbook — the grid is a figure; each row, column and 4 × 4 box must contain +, −, × and ÷ exactly once.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>Convert 7 km 250 m into metres.</summary>
+<p class="nw-a"><b>Ans:</b> 7 × 1,000 + 250 = 7,250 m.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>Which is longer: 3 m 40 cm or 340 cm?</summary>
+<p class="nw-a"><b>Ans:</b> They are equal — 3 m 40 cm = 340 cm.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>A tailor needs 2 m 50 cm of cloth for one kurta. How much cloth for 8 kurtas?</summary>
+<p class="nw-a"><b>Ans:</b> 8 × 250 cm = 2,000 cm = 20 m.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>A rope is 15 m long. It is cut into 5 equal pieces. How long is each piece?</summary>
+<p class="nw-a"><b>Ans:</b> 15 ÷ 5 = 3 m each.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>How many millimetres are there in 12 cm?</summary>
+<p class="nw-a"><b>Ans:</b> 12 × 10 = 120 mm.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="5|Maths|Maths Mela|5" data-title="Far and Near">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Identify the appropriate unit for each quantity: height of India Gate (42), length of a handkerchief (40), depth of a well (50), length of a mobile phone (13), length of an elephant's trunk (2), distance between two buttons on a shirt (5).","a":"Height of India Gate — 42 m. Length of a handkerchief — 40 cm. Depth of a well — 50 m. Length of a mobile phone — 13 cm. Length of an elephant's trunk — 2 m. Distance between two buttons — 5 cm."},{"q":"Find which measures represent the same sari or stole, using the double number line (100 cm = 1 m, 200 cm = 2 m, 300 cm = 3 m, 400 cm = 4 m, 500 cm = 5 m, 600 cm = 6 m, 700 cm = 7 m).","a":"204 cm = 2 m 4 cm. 540 cm = 5 m 40 cm. 750 cm = 6 m 150 cm. 240 cm = 2 m 40 cm. 404 cm = 2 m 204 cm."},{"q":"Compare using \u003c, = or >: (a) 456 cm ___ 5 m (b) 55 cm + 200 cm ___ 200 cm + 54 cm (c) 6 m 5 cm ___ 6 m 50 cm (d) 2 m 150 cm ___ 3 m 50 cm (e) 238 cm ___ 138 cm + 1 m.","a":"(a) 456 cm \u003c 5 m (5 m = 500 cm). (b) 55 cm + 200 cm > 200 cm + 54 cm (255 cm > 254 cm). (c) 6 m 5 cm \u003c 6 m 50 cm (605 cm \u003c 650 cm). (d) 2 m 150 cm = 3 m 50 cm (both are 350 cm). (e) 238 cm = 138 cm + 1 m (138 + 100 = 238 cm)."},{"q":"World's tallest statues: Statue of Unity 182 m, Spring Temple Buddha 128 m, Guanyin of Nanshan 108 m, Statue of Liberty 93 m, The Motherland Calls 91 m, Christ the Redeemer 38 m. (a) Difference between the tallest statue and the Statue of Liberty? (b) Which two statues have the least difference in height? (c) Which two have the largest difference?","a":"(a) 182 − 93 = 89 m. (b) Statue of Liberty (93 m) and The Motherland Calls (91 m) — difference only 2 m. (c) Statue of Unity (182 m) and Christ the Redeemer (38 m) — difference 182 − 38 = 144 m. (d) The Motherland Calls — 91 × 2 = 182 m."},{"q":"(Let Us Do) Measure 100 m and 200 m on the playground with a long tape, walk and count steps, and use steps to find distances of at least 3 locations. (a) Nearest and farthest locations from your home. (b) Write the distances in increasing order. (c) Name a location 1,000 m or more from your home.","a":"(Do this in your school and home — answers depend on your own steps and places.) First find how many of your steps make 100 m; then distance = (steps ÷ steps per 100 m) × 100 m."},{"q":"(Let Us Explore) How many ropes are needed to make 1 km, if the rope is 1,000 m / 100 m / 10 m / 200 m / 500 m / 250 m long?","a":"1,000 m rope — 1. 100 m rope — 10. 10 m rope — 100. 200 m rope — 5. 500 m rope — 2. 250 m rope — 4."},{"q":"Sheena and Jennifer organise a 3-km race. (1) Water stations after every 500 m — how many, and at what positions? (2) Children at intervals of 300 m to direct runners — how many, and where? (3) Red and blue flags alternately at every 50 m — how many red and blue flags till the finish line?","a":"(1) 3 km = 3,000 m; 3,000 ÷ 500 = 6 intervals → 6 water stations, at 500 m, 1,000 m, 1,500 m, 2,000 m, 2,500 m and 3,000 m (the last one at the finish line; 5 stations along the way). (2) 3,000 ÷ 300 = 10 intervals → 10 children, at 300 m, 600 m, 900 m, 1,200 m, 1,500 m, 1,800 m, 2,100 m, 2,400 m, 2,700 m and 3,000 m. (3) 3,000 ÷ 50 = 60 intervals → 60 flags: 30 red and 30 blue, alternating every 50 m up to the finish line."},{"q":"The table gives distances from Dibrugarh: Dimapur 306 km, Guwahati 556 km, Jalpaiguri Road 983 km, Bhubaneswar 2,007 km, Visakhapatnam 2,450 km, Vijayawada JN 2,800 km, Coimbatore JN 3,675 km, Kanniyakumari 4,187 km. (1) Total length of the route? (2) Distance between Vijayawada and Jalpaiguri Road? (3) Distance between Vijayawada and Visakhapatnam?","a":"(1) 4,187 km. (2) 2,800 − 983 = 1,817 km. (3) 2,800 − 2,450 = 350 km. (4) Guwahati–Dimapur = 556 − 306 = 250 km; Bhubaneswar–Jalpaiguri Road = 2,007 − 983 = 1,024 km. Bhubaneswar and Jalpaiguri Road are farther apart. (5) 3,675 − 556 = 3,119 km."},{"q":"How can we measure small things like a sprout, small screws or a nail? How many marks are there between 1 cm and 2 cm on the scale?","a":"Use millimetres. One centimetre is divided into 10 equal parts; each part is 1 mm. So 1 cm = 10 mm, and the small marks let us measure small lengths precisely."},{"q":"(Let Us Measure) Measure the lines in the design and write their measurements in cm and mm.","a":"(Do this in your textbook with a scale — the lines are in the picture.)"},{"q":"(Let Us Do) Soak moong/chana seeds, sprout them, and measure the sprout length each day for 4 days (in mm).","a":"(Do this at home and record your own measurements in the table in your textbook.)"},{"q":"(Let Us Draw) Draw lines of: (1) 5 cm 5 mm (2) 3 cm 6 mm (3) 8 cm 3 mm (4) 36 mm (5) 67 mm. How did you draw the lines of 36 mm and 67 mm?","a":"(Do this in your notebook.) (1) 5 cm 5 mm = 55 mm. (2) 3 cm 6 mm = 36 mm. (3) 8 cm 3 mm = 83 mm. (4) 36 mm = 3 cm 6 mm. (5) 67 mm = 6 cm 7 mm. Convert mm into cm and mm first, then draw with the scale."},{"q":"Fill in the double number lines: (a) cm → mm (×10): 1 cm, 7 cm, 15 cm, ___, ___, ___, 50 cm. (b) m → cm (×100): 1 m, 4 m, 10 m, ___, ___, ___, 21 m. (c) km → m (×1,000): 1 km, 9 km, 25 km, ___, ___, ___, 82 km.","a":"(a) 1 cm = 10 mm; 7 cm = 70 mm; 15 cm = 150 mm; 25 cm = 250 mm; 32 cm = 320 mm; 45 cm = 450 mm; 50 cm = 500 mm. (b) 1 m = 100 cm; 4 m = 400 cm; 10 m = 1,000 cm; 12 m = 1,200 cm; 14 m = 1,400 cm; 17 m = 1,700 cm; 21 m = 2,100 cm. (c) 1 km = 1,000 m; 9 km = 9,000 m; 25 km = 25,000 m; 41 km = 41,000 m; 55 km = 55,000 m; 67 km = 67,000 m; 82 km = 82,000 m."},{"q":"Fill in the blanks: (a) 4 cm 5 mm = ___ mm (b) 89 mm = ___ cm ___ mm (c) 234 cm = ___ mm (d) 514 mm = ___ cm ___ mm (e) 6 m 34 cm = ___ cm (f) 20 m 12 cm = ___ cm (g) 397 m = ___ cm (h) 5,792 cm = ___ m ___ cm (i) 9,108 cm = ___ m ___ cm (j) 34 km = ___ m (k) 6,870 m = ___ km ___ m (l) 10,552 m = ___ km ___ m (m) 29 km 30 m = ___ m (n) 32 km 359 m = ___ m.","a":"(a) 45 mm. (b) 8 cm 9 mm. (c) 2,340 mm. (d) 51 cm 4 mm. (e) 634 cm. (f) 2,012 cm. (g) 39,700 cm. (h) 57 m 92 cm. (i) 91 m 8 cm. (j) 34,000 m. (k) 6 km 870 m. (l) 10 km 552 m. (m) 29,030 m. (n) 32,359 m."},{"q":"Saji walked 3 km 450 m in the morning and 4 km 650 m in the evening. How much did he walk in the whole day?","a":"3 km 450 m + 4 km 650 m = 7 km + 1,100 m = 8 km 100 m. (Or convert: 3,450 m + 4,650 m = 8,100 m = 8 km 100 m.)"},{"q":"Electricians need 63 m of cable. They used 16 m 75 cm in the first room. What length of cable is left?","a":"63 m − 16 m 75 cm = 6,300 cm − 1,675 cm = 4,625 cm = 46 m 25 cm."},{"q":"(Let Us Do 1) Rani has two red ribbon rolls, 3 m 75 cm and 2 m 25 cm long. How much ribbon does she have?","a":"3 m 75 cm + 2 m 25 cm = 6 m."},{"q":"(Let Us Do 2) Bhopal to Sanchi is 48 km 700 m. Bhadbhada Ghat waterfall is 17 km 900 m from Bhopal, on the way. How far is Sanchi from the waterfall?","a":"48 km 700 m − 17 km 900 m = 30 km 800 m."},{"q":"(Let Us Do 3) The Gulmarg Gondola has two sections: 2 km 300 m and 2 km 650 m. What is the total distance covered?","a":"2 km 300 m + 2 km 650 m = 4 km 950 m."},{"q":"(Let Us Do 4) Circle the bigger length and find the difference: (a) 11 mm and 1 cm (b) 26 mm and 2 cm (c) 20 cm and 201 mm (d) 1,020 mm and 1 m (e) 2 m and 245 cm (f) 5,678 m and 6 km (g) 6 km 1,480 m and 7 km 479 m.","a":"(a) 11 mm is bigger; difference 1 mm. (b) 26 mm is bigger; difference 6 mm. (c) 201 mm is bigger; difference 1 mm. (d) 1,020 mm is bigger; difference 20 mm. (e) 245 cm is bigger; difference 45 cm. (f) 6 km is bigger; difference 322 m. (g) 6 km 1,480 m (7,480 m) is bigger; difference 1 m."},{"q":"A 1 m 80 cm cloth is needed to make a shirt for a 10-year-old child. How much cloth is needed for 20 such children?","a":"20 × 1 m 80 cm = 20 m + 1,600 cm = 20 m + 16 m = 36 m."},{"q":"A shop sells cloth at ₹100 for 5 m. How much money is needed to buy 1 m of cloth? Use the double number line to find the cost for 10 m, 20 m, 40 m and the length for ₹2,000.","a":"1 m costs 100 ÷ 5 = ₹20. Double number line: 5 m — ₹100; 10 m — ₹200; 20 m — ₹400; 40 m — ₹800; 100 m — ₹2,000."},{"q":"Anita needs a 1 m thread to embroider a 50 cm sari border. How much thread for a 5 m sari border? A 1 m thread costs ₹50. How much money is needed?","a":"5 m = 500 cm is 10 times 50 cm, so she needs 10 × 1 m = 10 m of thread. Cost = 10 × ₹50 = ₹500."},{"q":"A road 12 km 600 m long is laid in 6 days, with an equal length each day. How much road is laid each day?","a":"12 km 600 m = 12,600 m; 12,600 ÷ 6 = 2,100 m = 2 km 100 m per day."},{"q":"(Let Us Estimate) Estimate: (1) the height of the tallest building in your neighbourhood (2) the height of the tallest tree (3) the depth of a well or swimming pool. What did you use as a reference?","a":"(Do this in your neighbourhood — answers are your own estimates. Use a known height as a reference, e.g. a single-storey house is about 3 m, an electric pole about 7–8 m.)"},{"q":"(Let Us Explore) How many cm and mm equal 1 inch? What is 1 foot?","a":"1 inch = 2 cm 5 mm. 1 foot = 12 inches = 30 cm."},{"q":"(Measure Your Height) Stand against a wall, mark your height and measure it in feet and inches. Who is the tallest student in your class?","a":"(Do this in class — measure your own height and compare.)"},{"q":"(Try This) Put operation signs (+, −, ×, ÷) such that each row, each column and each 4 × 4 box does not repeat a sign.","a":"(Do this in your textbook — the grid is a figure; each row, column and 4 × 4 box must contain +, −, × and ÷ exactly once.)"},{"q":"Convert 7 km 250 m into metres.","a":"7 × 1,000 + 250 = 7,250 m."},{"q":"Which is longer: 3 m 40 cm or 340 cm?","a":"They are equal — 3 m 40 cm = 340 cm."},{"q":"A tailor needs 2 m 50 cm of cloth for one kurta. How much cloth for 8 kurtas?","a":"8 × 250 cm = 2,000 cm = 20 m."},{"q":"A rope is 15 m long. It is cut into 5 equal pieces. How long is each piece?","a":"15 ÷ 5 = 3 m each."},{"q":"How many millimetres are there in 12 cm?","a":"12 × 10 = 120 mm."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">5 of 15 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="5 of 15 chapters in Maths"><i style="width:33%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="we-the-travellers-ii.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 4</span><span class="pager-title">We the Travellers — II</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="the-dairy-farm.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 6</span><span class="pager-title">The Dairy Farm</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-5/index.html">Back to Class 5 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

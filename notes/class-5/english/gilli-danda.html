@@ -1,0 +1,337 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Gilli Danda — Class 5 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Gilli Danda — Class 5 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-5/index.html">Class 5</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 5 &middot; English &middot; Santoor</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 7: Gilli Danda</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">5 key points · 43 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">In the playground, we gather around, with a stick and a small gilli to throw — Gilli Danda, our game is so sound! We play with joy, watch it go! One, two, three, swing and hit — with our friends, we never quit! With every swing, we feel so free — oh, what fun it is, you see! The small gilli, up high it flies, underneath the bright blue skies. Laughing, playing, having fun, under the golden rays of the sun!</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Gilli Danda is a traditional outdoor game played in the playground with two sticks — one long stick (danda) and one small stick (gilli).</li>
+        <li>One player hits the gilli with the danda to make it fly in the air; the other players try to catch it.</li>
+        <li>The children play with joy, feel free, laugh and have fun under the bright blue sky and the golden rays of the sun.</li>
+        <li>Did You Know (book, p. 83): Gilli Danda is known as tip-cat in English.</li>
+        <li>How to make a Gilli Danda from waste material (Let us Do, pp.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (43)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Which game does the poem mention? What are the things needed to play this game?</summary>
+<p class="nw-a"><b>Ans:</b> The poem mentions Gilli Danda. It needs a stick (the danda) and a small gilli to throw/hit.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>According to the poem, how do the players feel while playing Gilli Danda?</summary>
+<p class="nw-a"><b>Ans:</b> They feel joyful and free — they play with joy, laugh, and have fun: &quot;We play with joy&quot;, &quot;With every swing, we feel so free&quot;, &quot;Laughing, playing, having fun&quot;.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>What happens to the tiny gilli when the stick strikes it?</summary>
+<p class="nw-a"><b>Ans:</b> The small gilli flies up high into the sky: &quot;The small gilli, up high it flies, / Underneath the bright blue skies.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Which lines tell us that the children are playing the game outside?</summary>
+<p class="nw-a"><b>Ans:</b> &quot;In the playground, we gather around&quot; and &quot;Underneath the bright blue skies&quot; and &quot;Under the golden rays of the sun&quot; — the playground, the blue sky and the sun show they are playing outdoors.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>What is the meaning of the line &quot;our game is so sound&quot;?</summary>
+<p class="nw-a"><b>Ans:</b> It means the game is very good, fine and enjoyable — &quot;sound&quot; here means strong, good and healthy (the children love the game).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Which word in the poem shows 'happiness'?</summary>
+<p class="nw-a"><b>Ans:</b> Joy (&quot;We play with joy&quot;) — also &quot;laughing&quot; and &quot;fun&quot; show happiness.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Do you enjoy playing outdoors? Why or why not?</summary>
+<p class="nw-a"><b>Ans:</b> (Personal answer — discuss in class.) For example: &quot;Yes, I enjoy playing outdoors because I can run, play with my friends and breathe fresh air.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Name five outdoor games that you enjoy playing with your friends.</summary>
+<p class="nw-a"><b>Ans:</b> (Personal answer.) For example: cricket, football, kabaddi, kho-kho and hide-and-seek. (Gilli Danda is one more.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Imagine you are the small gilli. What would you see while flying up in the sky?</summary>
+<p class="nw-a"><b>Ans:</b> (Sample answer) I would see the playground below, my friends looking up at me, the trees, the houses, the birds and the bright blue sky.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Un- + common (given).</summary>
+<p class="nw-a"><b>Ans:</b> uncommon — something that is not easily found.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>… + write.</summary>
+<p class="nw-a"><b>Ans:</b> rewrite — to write again.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>… + aware.</summary>
+<p class="nw-a"><b>Ans:</b> unaware — not aware.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>… + comfortable.</summary>
+<p class="nw-a"><b>Ans:</b> uncomfortable — not comfortable.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>… + arrange.</summary>
+<p class="nw-a"><b>Ans:</b> rearrange — to arrange again.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>… + think.</summary>
+<p class="nw-a"><b>Ans:</b> rethink — to think again.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Encircle the nouns you can see, taste, touch or smell. Which words are NOT encircled, and what are they called?</summary>
+<p class="nw-a"><b>Ans:</b> Encircled (concrete nouns): leaf, mountain, sun, shirt, toffee, rose, ice cube, sugar, hat, chessboard, football, deer, tree, cat, spoon, river, cup, tiger. NOT encircled — abstract nouns: joy, anger, truth, lie, happiness, fear. Abstract nouns have no physical shape — feelings, thoughts and ideas that cannot be touched, smelt or seen.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>These crayons belong to me. These are …</summary>
+<p class="nw-a"><b>Ans:</b> mine.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>The toy train belongs to Mudit. The toy train is …</summary>
+<p class="nw-a"><b>Ans:</b> his.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>The house with the red roof belongs to my cousins. The house is …</summary>
+<p class="nw-a"><b>Ans:</b> theirs.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>The little girl has bought a set of bowls to play Jal Tarang. The bowls belong to her. The bowls are …</summary>
+<p class="nw-a"><b>Ans:</b> hers.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>We have a cow with large brown eyes. The cow is …</summary>
+<p class="nw-a"><b>Ans:</b> ours.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>You should take better care of your things. After all, they belong to you. The things are …</summary>
+<p class="nw-a"><b>Ans:</b> yours.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>(a) Describe a group game: its name, indoor or outdoor, number of players, material needed, rules and safety instructions. (b) Listen to the teacher and respond with a matching action: &quot;Swing and hit&quot;, &quot;Watch it go!&quot;, &quot;Laughing, playing&quot;, &quot;Shade your eyes from the sun&quot;.</summary>
+<p class="nw-a"><b>Ans:</b> Do in class. The book describes Gilli Danda as the example: it is played with two sticks — one short (gilli) and one long (danda); one player hits the gilli with the danda to make it fly in the air; the other players try to catch the gilli.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>Find the meanings of quit, gather, swing, underneath, golden, and use each in a sentence of your own.</summary>
+<p class="nw-a"><b>Ans:</b> quit — to stop doing something / to leave: &quot;He will never quit the game.&quot; gather — to come together / collect: &quot;We gather in the playground every evening.&quot; swing — to move back and forth through the air: &quot;She can swing the bat very well.&quot; underneath — below / under: &quot;The ball rolled underneath the chair.&quot; golden — made of gold, or bright yellow like gold: &quot;We play under the golden rays of the sun.&quot; (Look up the exact dictionary meanings in class, as the book asks.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>are cows where the.</summary>
+<p class="nw-a"><b>Ans:</b> Where are the cows?</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>is your house which.</summary>
+<p class="nw-a"><b>Ans:</b> Which is your house?</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>it time is what.</summary>
+<p class="nw-a"><b>Ans:</b> What time is it?</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>the blue why sky is.</summary>
+<p class="nw-a"><b>Ans:</b> Why is the sky blue?</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>the many are how birds on tree.</summary>
+<p class="nw-a"><b>Ans:</b> How many birds are on the tree?</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>you my when return will book.</summary>
+<p class="nw-a"><b>Ans:</b> When will you return my book?</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>walk you to do school.</summary>
+<p class="nw-a"><b>Ans:</b> Do you walk to school?</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>a can fly kite you.</summary>
+<p class="nw-a"><b>Ans:</b> Can you fly a kite?</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>Write three words with each double letter: tt, pp, ee, mm, bb, rr, nn, dd, ss, gg.</summary>
+<p class="nw-a"><b>Ans:</b> tt — butter, little, bottle; pp — apple, happy, pepper; ee — see, tree, sleep; mm — summer, hammer, mummy; bb — rabbit, bubble, rubber; rr — carry, mirror, parrot; nn — funny, sunny, dinner; dd — ladder, middle, puddle; ss — glass, class, dress; gg — egg, bigger, giggle. (Any correct words are right.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q34</span>Miibi bought an expensive toy. (precious / costly / cheap)</summary>
+<p class="nw-a"><b>Ans:</b> cheap (expensive means costly/precious in price; cheap is the opposite).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q35</span>Anju and Farida forgot to buy popcorn and juice. (remembered / revised / ignored)</summary>
+<p class="nw-a"><b>Ans:</b> remembered (the opposite of forgot).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q36</span>The moon continued to count the stars night after night. (stopped / began / started)</summary>
+<p class="nw-a"><b>Ans:</b> stopped (the opposite of continued).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q37</span>I always complete my homework on time. (often / never / sometimes)</summary>
+<p class="nw-a"><b>Ans:</b> never (the opposite of always).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q38</span>There was excitement in the shop among the toys. (interest / enjoyment / boredom)</summary>
+<p class="nw-a"><b>Ans:</b> boredom (the opposite of excitement).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q39</span>Badal nervously told his mother about the dog. (sadly / joyfully / confidently)</summary>
+<p class="nw-a"><b>Ans:</b> confidently (the opposite of nervously).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q40</span>Everyone liked the vibrant colours of the bangles. (dull / bright / shiny)</summary>
+<p class="nw-a"><b>Ans:</b> dull (the opposite of vibrant/bright).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q41</span>The fort is known for its unique style of construction. (different / unusual / common)</summary>
+<p class="nw-a"><b>Ans:</b> common (the opposite of unique).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q42</span>Riddle: &quot;It belongs to you. But, your friends use it more than you. What is it?&quot;</summary>
+<p class="nw-a"><b>Ans:</b> Your name. (Answer key, book page 134.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q43</span>Spellathon: how many words of three or more letters can you make from the letters in the wheel? Can you make a seven-letter word using all the letters?</summary>
+<p class="nw-a"><b>Ans:</b> The wheel has the letters A, C, E, E, H, R, T. The seven-letter word using all of them is TEACHER. Other words of three or more letters (using each letter only as many times as it appears in the wheel): tea, eat, ear, art, cat, rat, hat, heat, heart, reach, teach, tree, care, cheer, three, earth, chart, teacher. (Make your own letter wheel as the book asks.)</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="5|English|Santoor|7" data-title="Gilli Danda">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Which game does the poem mention? What are the things needed to play this game?","a":"The poem mentions Gilli Danda. It needs a stick (the danda) and a small gilli to throw/hit."},{"q":"According to the poem, how do the players feel while playing Gilli Danda?","a":"They feel joyful and free — they play with joy, laugh, and have fun: \"We play with joy\", \"With every swing, we feel so free\", \"Laughing, playing, having fun\"."},{"q":"What happens to the tiny gilli when the stick strikes it?","a":"The small gilli flies up high into the sky: \"The small gilli, up high it flies, / Underneath the bright blue skies.\""},{"q":"Which lines tell us that the children are playing the game outside?","a":"\"In the playground, we gather around\" and \"Underneath the bright blue skies\" and \"Under the golden rays of the sun\" — the playground, the blue sky and the sun show they are playing outdoors."},{"q":"What is the meaning of the line \"our game is so sound\"?","a":"It means the game is very good, fine and enjoyable — \"sound\" here means strong, good and healthy (the children love the game)."},{"q":"Which word in the poem shows 'happiness'?","a":"Joy (\"We play with joy\") — also \"laughing\" and \"fun\" show happiness."},{"q":"Do you enjoy playing outdoors? Why or why not?","a":"(Personal answer — discuss in class.) For example: \"Yes, I enjoy playing outdoors because I can run, play with my friends and breathe fresh air.\""},{"q":"Name five outdoor games that you enjoy playing with your friends.","a":"(Personal answer.) For example: cricket, football, kabaddi, kho-kho and hide-and-seek. (Gilli Danda is one more.)"},{"q":"Imagine you are the small gilli. What would you see while flying up in the sky?","a":"(Sample answer) I would see the playground below, my friends looking up at me, the trees, the houses, the birds and the bright blue sky."},{"q":"Un- + common (given).","a":"uncommon — something that is not easily found."},{"q":"… + write.","a":"rewrite — to write again."},{"q":"… + aware.","a":"unaware — not aware."},{"q":"… + comfortable.","a":"uncomfortable — not comfortable."},{"q":"… + arrange.","a":"rearrange — to arrange again."},{"q":"… + think.","a":"rethink — to think again."},{"q":"Encircle the nouns you can see, taste, touch or smell. Which words are NOT encircled, and what are they called?","a":"Encircled (concrete nouns): leaf, mountain, sun, shirt, toffee, rose, ice cube, sugar, hat, chessboard, football, deer, tree, cat, spoon, river, cup, tiger. NOT encircled — abstract nouns: joy, anger, truth, lie, happiness, fear. Abstract nouns have no physical shape — feelings, thoughts and ideas that cannot be touched, smelt or seen."},{"q":"These crayons belong to me. These are …","a":"mine."},{"q":"The toy train belongs to Mudit. The toy train is …","a":"his."},{"q":"The house with the red roof belongs to my cousins. The house is …","a":"theirs."},{"q":"The little girl has bought a set of bowls to play Jal Tarang. The bowls belong to her. The bowls are …","a":"hers."},{"q":"We have a cow with large brown eyes. The cow is …","a":"ours."},{"q":"You should take better care of your things. After all, they belong to you. The things are …","a":"yours."},{"q":"(a) Describe a group game: its name, indoor or outdoor, number of players, material needed, rules and safety instructions. (b) Listen to the teacher and respond with a matching action: \"Swing and hit\", \"Watch it go!\", \"Laughing, playing\", \"Shade your eyes from the sun\".","a":"Do in class. The book describes Gilli Danda as the example: it is played with two sticks — one short (gilli) and one long (danda); one player hits the gilli with the danda to make it fly in the air; the other players try to catch the gilli."},{"q":"Find the meanings of quit, gather, swing, underneath, golden, and use each in a sentence of your own.","a":"quit — to stop doing something / to leave: \"He will never quit the game.\" gather — to come together / collect: \"We gather in the playground every evening.\" swing — to move back and forth through the air: \"She can swing the bat very well.\" underneath — below / under: \"The ball rolled underneath the chair.\" golden — made of gold, or bright yellow like gold: \"We play under the golden rays of the sun.\" (Look up the exact dictionary meanings in class, as the book asks.)"},{"q":"are cows where the.","a":"Where are the cows?"},{"q":"is your house which.","a":"Which is your house?"},{"q":"it time is what.","a":"What time is it?"},{"q":"the blue why sky is.","a":"Why is the sky blue?"},{"q":"the many are how birds on tree.","a":"How many birds are on the tree?"},{"q":"you my when return will book.","a":"When will you return my book?"},{"q":"walk you to do school.","a":"Do you walk to school?"},{"q":"a can fly kite you.","a":"Can you fly a kite?"},{"q":"Write three words with each double letter: tt, pp, ee, mm, bb, rr, nn, dd, ss, gg.","a":"tt — butter, little, bottle; pp — apple, happy, pepper; ee — see, tree, sleep; mm — summer, hammer, mummy; bb — rabbit, bubble, rubber; rr — carry, mirror, parrot; nn — funny, sunny, dinner; dd — ladder, middle, puddle; ss — glass, class, dress; gg — egg, bigger, giggle. (Any correct words are right.)"},{"q":"Miibi bought an expensive toy. (precious / costly / cheap)","a":"cheap (expensive means costly/precious in price; cheap is the opposite)."},{"q":"Anju and Farida forgot to buy popcorn and juice. (remembered / revised / ignored)","a":"remembered (the opposite of forgot)."},{"q":"The moon continued to count the stars night after night. (stopped / began / started)","a":"stopped (the opposite of continued)."},{"q":"I always complete my homework on time. (often / never / sometimes)","a":"never (the opposite of always)."},{"q":"There was excitement in the shop among the toys. (interest / enjoyment / boredom)","a":"boredom (the opposite of excitement)."},{"q":"Badal nervously told his mother about the dog. (sadly / joyfully / confidently)","a":"confidently (the opposite of nervously)."},{"q":"Everyone liked the vibrant colours of the bangles. (dull / bright / shiny)","a":"dull (the opposite of vibrant/bright)."},{"q":"The fort is known for its unique style of construction. (different / unusual / common)","a":"common (the opposite of unique)."},{"q":"Riddle: \"It belongs to you. But, your friends use it more than you. What is it?\"","a":"Your name. (Answer key, book page 134.)"},{"q":"Spellathon: how many words of three or more letters can you make from the letters in the wheel? Can you make a seven-letter word using all the letters?","a":"The wheel has the letters A, C, E, E, H, R, T. The seven-letter word using all of them is TEACHER. Other words of three or more letters (using each letter only as many times as it appears in the wheel): tea, eat, ear, art, cat, rat, hat, heat, heart, reach, teach, tree, care, cheer, three, earth, chart, teacher. (Make your own letter wheel as the book asks.)"}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">14 of 20 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="14 of 20 chapters in English"><i style="width:70%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="topsy-turvy-land-gulliver-s-travels.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 7</span><span class="pager-title">Topsy-turvy Land • Gulliver's Travels</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="nobody-s-friend-the-little-bully.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 8</span><span class="pager-title">Nobody's Friend • The Little Bully</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-5/index.html">Back to Class 5 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

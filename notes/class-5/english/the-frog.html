@@ -1,0 +1,263 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="The Frog — Class 5 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>The Frog — Class 5 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-5/index.html">Class 5</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 5 &middot; English &middot; Santoor</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 5: The Frog</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 18 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">The frog sits in ponds and in the rain, or hops about in a muddy drain. As a tadpole, it swims with cheer, a tiny fish-like thing. It flicks its tongue to catch its food — it works so fast! It lives on land and water too, in places damp with drops of dew. Its colours match the plants and trees, so it hides well in grass and leaves. But snakes are near — it must beware, or they will catch it unaware! It croaks its songs, loud and proud, in its pond. It hops around and jumps so high, up into the sky! With webbed feet it swims with ease and leaps high in the joyful breeze.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>A frog lives both on land and in water — in ponds, in the rain, and in muddy drains.</li>
+        <li>As a tadpole it swims like a tiny fish; as a grown frog it hops and jumps on land and swims with webbed feet.</li>
+        <li>It catches food by flicking out its tongue very fast.</li>
+        <li>Its colours match the plants and trees, so it can hide in grass and leaves.</li>
+        <li>Snakes are its enemies — the frog must beware of them.</li>
+        <li>It croaks loudly, and it is proud of its pond.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (18)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Where does the frog like to sit or spend time?</summary>
+<p class="nw-a"><b>Ans:</b> The frog likes to sit in ponds and in the rain, and to hop about in a muddy drain. It lives in places damp with drops of dew.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>How does the frog catch its food?</summary>
+<p class="nw-a"><b>Ans:</b> It flicks its tongue to catch its food — its tongue works so fast.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>How does the frog move in water and on land?</summary>
+<p class="nw-a"><b>Ans:</b> In water it swims with its webbed feet (as a tadpole it swims like a tiny fish). On land it hops around and jumps/leaps high.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>What helps the frog hide in its surroundings?</summary>
+<p class="nw-a"><b>Ans:</b> Its colours match the plants and trees, so it hides very well in grass and leaves.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>What would it feel like to live like a frog, both in water and on land?</summary>
+<p class="nw-a"><b>Ans:</b> (Sample answer) It would be fun — I could swim in the pond and hop on the grass. But it would also be hard, because I would have to watch out for snakes all the time.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>If you could hop as high as a frog, what fun things would you do?</summary>
+<p class="nw-a"><b>Ans:</b> (Sample answer) I would hop over walls and fences, jump up to pick mangoes from trees, and play hopping games with my friends.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>How is a frog's life different from a fish's life?</summary>
+<p class="nw-a"><b>Ans:</b> (Sample answer) A frog lives both on land and in water, while a fish lives only in water. A frog has legs for hopping and webbed feet for swimming; a fish has fins and gills and cannot live on land. A frog starts life as a tadpole that swims like a fish, then grows legs.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>How are frogs' webbed feet similar to the flippers used by scuba divers?</summary>
+<p class="nw-a"><b>Ans:</b> (Sample answer) Both help in swimming — webbed feet and flippers are wide and flat, so they push more water with each kick and help the swimmer move faster and more easily in water.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>My colours match the plants … trees. (or/and)</summary>
+<p class="nw-a"><b>Ans:</b> and — &quot;My colours match the plants and trees.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Would you like to learn about frogs … tadpoles? (because/and)</summary>
+<p class="nw-a"><b>Ans:</b> and — &quot;Would you like to learn about frogs and tadpoles?&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>I hop around happily, … I must watch out for snakes! (but/so)</summary>
+<p class="nw-a"><b>Ans:</b> but — &quot;I hop around happily, but I must watch out for snakes!&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Frogs swim easily … they have webbed feet. (because/or)</summary>
+<p class="nw-a"><b>Ans:</b> because — &quot;Frogs swim easily because they have webbed feet.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>hunts / night / the / silently / tiger / at.</summary>
+<p class="nw-a"><b>Ans:</b> (a) &quot;The tiger hunts silently at night.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>elephants / in / forests / live / large / groups / in.</summary>
+<p class="nw-a"><b>Ans:</b> (c) &quot;Elephants live in large groups in forests.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>web / a / spider / carefully / its / weaves.</summary>
+<p class="nw-a"><b>Ans:</b> (a) &quot;A spider carefully weaves its web.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>crocodile / waits / the / silently / riverbank / the / near.</summary>
+<p class="nw-a"><b>Ans:</b> (c) &quot;The crocodile waits silently near the riverbank.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>a / swims / turtle / slowly / in / ocean / the.</summary>
+<p class="nw-a"><b>Ans:</b> (a) &quot;A turtle swims slowly in the ocean.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>(a) Listen to the teacher and draw your own 'Frog's World' — a pond, forest or rainy place, with your frog in it, words from the poem around it, and colours. (b) Write a reply to Hopper the frog's message. (c) Find the five frogs hiding in the picture. (d) Draw a duck in five steps. (e) Move three crayons to change the direction the fish is swimming.</summary>
+<p class="nw-a"><b>Ans:</b> (a), (c), (d) and (e) are picture/drawing activities — do them in your textbook. (The answer to (e) is a picture in the book's Answer Key, p. 64, and cannot be written in words here.) (b) Model reply (write your own in your notebook): &quot;Dear Hopper, Thank you for your message from your big lily leaf pad! I like to play in the rain too, and my favourite hobby is reading storybooks. I also like eating mangoes in summer.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="5|English|Santoor|5" data-title="The Frog">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Where does the frog like to sit or spend time?","a":"The frog likes to sit in ponds and in the rain, and to hop about in a muddy drain. It lives in places damp with drops of dew."},{"q":"How does the frog catch its food?","a":"It flicks its tongue to catch its food — its tongue works so fast."},{"q":"How does the frog move in water and on land?","a":"In water it swims with its webbed feet (as a tadpole it swims like a tiny fish). On land it hops around and jumps/leaps high."},{"q":"What helps the frog hide in its surroundings?","a":"Its colours match the plants and trees, so it hides very well in grass and leaves."},{"q":"What would it feel like to live like a frog, both in water and on land?","a":"(Sample answer) It would be fun — I could swim in the pond and hop on the grass. But it would also be hard, because I would have to watch out for snakes all the time."},{"q":"If you could hop as high as a frog, what fun things would you do?","a":"(Sample answer) I would hop over walls and fences, jump up to pick mangoes from trees, and play hopping games with my friends."},{"q":"How is a frog's life different from a fish's life?","a":"(Sample answer) A frog lives both on land and in water, while a fish lives only in water. A frog has legs for hopping and webbed feet for swimming; a fish has fins and gills and cannot live on land. A frog starts life as a tadpole that swims like a fish, then grows legs."},{"q":"How are frogs' webbed feet similar to the flippers used by scuba divers?","a":"(Sample answer) Both help in swimming — webbed feet and flippers are wide and flat, so they push more water with each kick and help the swimmer move faster and more easily in water."},{"q":"My colours match the plants … trees. (or/and)","a":"and — \"My colours match the plants and trees.\""},{"q":"Would you like to learn about frogs … tadpoles? (because/and)","a":"and — \"Would you like to learn about frogs and tadpoles?\""},{"q":"I hop around happily, … I must watch out for snakes! (but/so)","a":"but — \"I hop around happily, but I must watch out for snakes!\""},{"q":"Frogs swim easily … they have webbed feet. (because/or)","a":"because — \"Frogs swim easily because they have webbed feet.\""},{"q":"hunts / night / the / silently / tiger / at.","a":"(a) \"The tiger hunts silently at night.\""},{"q":"elephants / in / forests / live / large / groups / in.","a":"(c) \"Elephants live in large groups in forests.\""},{"q":"web / a / spider / carefully / its / weaves.","a":"(a) \"A spider carefully weaves its web.\""},{"q":"crocodile / waits / the / silently / riverbank / the / near.","a":"(c) \"The crocodile waits silently near the riverbank.\""},{"q":"a / swims / turtle / slowly / in / ocean / the.","a":"(a) \"A turtle swims slowly in the ocean.\""},{"q":"(a) Listen to the teacher and draw your own 'Frog's World' — a pond, forest or rainy place, with your frog in it, words from the poem around it, and colours. (b) Write a reply to Hopper the frog's message. (c) Find the five frogs hiding in the picture. (d) Draw a duck in five steps. (e) Move three crayons to change the direction the fish is swimming.","a":"(a), (c), (d) and (e) are picture/drawing activities — do them in your textbook. (The answer to (e) is a picture in the book's Answer Key, p. 64, and cannot be written in words here.) (b) Model reply (write your own in your notebook): \"Dear Hopper, Thank you for your message from your big lily leaf pad! I like to play in the rain too, and my favourite hobby is reading storybooks. I also like eating mangoes in summer."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">10 of 20 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="10 of 20 chapters in English"><i style="width:50%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="the-lazy-frog-rip-van-winkle.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 5</span><span class="pager-title">The Lazy Frog • Rip Van Winkle</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="class-discussion-the-talkative-barber.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 6</span><span class="pager-title">Class Discussion • The Talkative Barber</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-5/index.html">Back to Class 5 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

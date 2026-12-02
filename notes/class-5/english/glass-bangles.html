@@ -1,0 +1,272 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Glass Bangles — Class 5 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Glass Bangles — Class 5 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-5/index.html">Class 5</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 5 &middot; English &middot; Santoor</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 10: Glass Bangles</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 21 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">The busy district of Firozabad in Uttar Pradesh is popular for its rich tradition of glassware. Ravi was a skilled glass artisan who lived in this town. Firozabad is famous for its beautiful glass bangles, and Ravi's family had been crafting these beautiful bangles for a very long time. Each bangle was a piece of art, showing both the culture of the town and the wonderful craftsmanship of the artisans. Ravi's workshop was a centre of activity. The air was filled with the clinking of glass and the gentle hum of conversation as artisans shaped beautiful bangles. Making glass bangles was difficult and needed great skill. First, Ravi and his team would heat glass in a furnace.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Firozabad (Uttar Pradesh) is famous for glassware and beautiful glass bangles; Ravi's family had crafted bangles there for a very long time.</li>
+        <li>How bangles are made: heat glass in a furnace → carefully shape it into bangles → add colours and designs → cool to perfection.</li>
+        <li>Diwali (festival of lights) brings the highest demand; artisans work around the clock.</li>
+        <li>Ananya, Ravi's daughter, had completed her schooling and had an eye for design.</li>
+        <li>Ravi was at first hesitant, then agreed; their special Diwali collection (traditional + modern) was a big success.</li>
+        <li>The success helped the whole community: more work for local artisans and more jobs in packing and transportation.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (21)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>How were glass bangles made in Ravi's small workshop?</summary>
+<p class="nw-a"><b>Ans:</b> First, Ravi and his team would heat glass in a furnace. They would then carefully shape the glass into bangles, adding beautiful colours and designs, before cooling them to perfection. The work needed great skill.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Who was Ananya? How did she help Ravi?</summary>
+<p class="nw-a"><b>Ans:</b> Ananya was Ravi's daughter. She had completed her schooling, had an eye for design, and wanted to put modern elements into the traditional bangle designs. She introduced delicate floral patterns and geometric shapes, combining the old with the new, and together they created a special Diwali collection.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>How did the success of the new bangles help the community?</summary>
+<p class="nw-a"><b>Ans:</b> The increased demand for bangles led to more work for local artisans, and more jobs were generated in packing and transportation.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>If you were in Ananya's place, what other modern designs or colours would you add to make the bangles more attractive?</summary>
+<p class="nw-a"><b>Ans:</b> (Sample answer) I would add star and moon patterns, rainbow colours, and glittering dots, and I would make bangles in bright pink and peacock blue.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Ravi and Ananya felt proud seeing people wearing their bangles on Diwali night. Have you ever created something (drawing, writing, or a project) that made you happy? Share your experience with the class.</summary>
+<p class="nw-a"><b>Ans:</b> (Personal answer — discuss in class.) For example: &quot;Yes, I once made a Diwali card for my mother. When she smiled and put it on the wall, I felt very proud and happy.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Make a list of things that you buy from local markets during festivals.</summary>
+<p class="nw-a"><b>Ans:</b> (Personal list — do in your notebook.) For example: diyas, flowers, sweets, new clothes, bangles, rangoli colours and firecrackers (where allowed).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Festivals (given in the book: Joy … Sweets … Family). Bangle, Factory, Friend, School — list three words you associate with each.</summary>
+<p class="nw-a"><b>Ans:</b> Bangle — glass, colours, Diwali. Factory — machines, workers, products. Friend — play, share, help. School — teacher, books, classroom. (Any sensible words are right — these are your own associations.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>the air was filled with the clinking of glass.</summary>
+<p class="nw-a"><b>Ans:</b> The air was filled with the clinking of glass.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>On diwali night the streets of Firozabad were lit with lamps and lights.</summary>
+<p class="nw-a"><b>Ans:</b> On Diwali night, the streets of Firozabad were lit with lamps and lights.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>did ravi like ananya's new designs at first.</summary>
+<p class="nw-a"><b>Ans:</b> Did Ravi like Ananya's new designs at first?</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>ravi and ananya made a special collection for diwali.</summary>
+<p class="nw-a"><b>Ans:</b> Ravi and Ananya made a special collection for Diwali.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>did the customers love the new bangles.</summary>
+<p class="nw-a"><b>Ans:</b> Did the customers love the new bangles?</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>The crowd had dispersed when we reached the market.</summary>
+<p class="nw-a"><b>Ans:</b> First action: the crowd had dispersed. Second action: we reached the market.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Shivangi had finished the portrait when I called her.</summary>
+<p class="nw-a"><b>Ans:</b> First action: Shivangi had finished the portrait. Second action: I called her.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>When you rang the doorbell, I had switched off the TV.</summary>
+<p class="nw-a"><b>Ans:</b> First action: I had switched off the TV. Second action: you rang the doorbell.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>When we reached the cinema hall, the movie had ended.</summary>
+<p class="nw-a"><b>Ans:</b> First action: the movie had ended. Second action: we reached the cinema hall.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Samar had set the table when the phone rang.</summary>
+<p class="nw-a"><b>Ans:</b> First action: Samar had set the table. Second action: the phone rang.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Put the steps in the correct order: (1) The father adds ghee and sugar and stirs. (2) The mother roasts chickpea flour until golden brown. (3) The kids decorate each laddu with chopped nuts. (4) Meera and Arjun shape the mixture into small round balls. (5) Arjun and his sister, Meera, help their mother prepare besan laddus.</summary>
+<p class="nw-a"><b>Ans:</b> Correct order: 5 → 2 → 1 → 4 → 3. (5) Arjun and Meera help their mother prepare besan laddus. (2) The mother roasts chickpea flour in a pan until it turns golden brown. (1) The father adds ghee and sugar to the mixture and stirs it well. (4) Meera and Arjun shape the mixture into small round balls. (3) The kids decorate each laddu with a sprinkle of chopped nuts. (Note the book's printing slip: the question says &quot;Aarav&quot;, the paragraph says &quot;Arjun&quot;.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Write a paragraph of 80–100 words on how you recently celebrated a festival.</summary>
+<p class="nw-a"><b>Ans:</b> Model paragraph (write your own in your notebook): &quot;Last Diwali, my family and I celebrated the festival of lights at home. We cleaned the house, put up colourful lights and made a beautiful rangoli at the door. My mother made sweets and my sister and I wore new clothes. In the evening we lit diyas, prayed together and met our friends and neighbours. We ate delicious food and shared sweets with everyone. I enjoyed the lights and the happy time with my family very much.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Look at the picture of the Rock Garden, Chandigarh. Discuss with your teacher and write a paragraph of 100–120 words in your notebook.</summary>
+<p class="nw-a"><b>Ans:</b> Model paragraph (write your own in your notebook): &quot;The Rock Garden in Chandigarh is a very special garden. It was made by Nek Chand, who built beautiful sculptures and walls from waste material like broken bangles, tiles, pots and stones. Walking through the garden feels like walking through a magical place, with small waterfalls, narrow paths and hundreds of statues of people and animals. The garden shows that waste can be turned into art.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>(a) Find out the places in India known for: Madhubani painting, Paithani saree, Blue pottery, Phulkari embroidery. (b) Find out what your State/UT is famous for. (c) Follow the steps to create a rangoli. (d) Bank account: do you have one? Find out about Fixed Deposit and Recurring Deposit. (e) Locate the pictures in the textbook and write their names.</summary>
+<p class="nw-a"><b>Ans:</b> (a) Madhubani painting — Mithila, Bihar (Madhubani district); Paithani saree — Paithan, Maharashtra; Blue pottery — Jaipur, Rajasthan; Phulkari embroidery — Punjab. (b) and (d) are your own research — do them in class. (c) and (e) are picture activities in the book (pp. 130, 132–133) — do them in your textbook.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="5|English|Santoor|10" data-title="Glass Bangles">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"How were glass bangles made in Ravi's small workshop?","a":"First, Ravi and his team would heat glass in a furnace. They would then carefully shape the glass into bangles, adding beautiful colours and designs, before cooling them to perfection. The work needed great skill."},{"q":"Who was Ananya? How did she help Ravi?","a":"Ananya was Ravi's daughter. She had completed her schooling, had an eye for design, and wanted to put modern elements into the traditional bangle designs. She introduced delicate floral patterns and geometric shapes, combining the old with the new, and together they created a special Diwali collection."},{"q":"How did the success of the new bangles help the community?","a":"The increased demand for bangles led to more work for local artisans, and more jobs were generated in packing and transportation."},{"q":"If you were in Ananya's place, what other modern designs or colours would you add to make the bangles more attractive?","a":"(Sample answer) I would add star and moon patterns, rainbow colours, and glittering dots, and I would make bangles in bright pink and peacock blue."},{"q":"Ravi and Ananya felt proud seeing people wearing their bangles on Diwali night. Have you ever created something (drawing, writing, or a project) that made you happy? Share your experience with the class.","a":"(Personal answer — discuss in class.) For example: \"Yes, I once made a Diwali card for my mother. When she smiled and put it on the wall, I felt very proud and happy.\""},{"q":"Make a list of things that you buy from local markets during festivals.","a":"(Personal list — do in your notebook.) For example: diyas, flowers, sweets, new clothes, bangles, rangoli colours and firecrackers (where allowed)."},{"q":"Festivals (given in the book: Joy … Sweets … Family). Bangle, Factory, Friend, School — list three words you associate with each.","a":"Bangle — glass, colours, Diwali. Factory — machines, workers, products. Friend — play, share, help. School — teacher, books, classroom. (Any sensible words are right — these are your own associations.)"},{"q":"the air was filled with the clinking of glass.","a":"The air was filled with the clinking of glass."},{"q":"On diwali night the streets of Firozabad were lit with lamps and lights.","a":"On Diwali night, the streets of Firozabad were lit with lamps and lights."},{"q":"did ravi like ananya's new designs at first.","a":"Did Ravi like Ananya's new designs at first?"},{"q":"ravi and ananya made a special collection for diwali.","a":"Ravi and Ananya made a special collection for Diwali."},{"q":"did the customers love the new bangles.","a":"Did the customers love the new bangles?"},{"q":"The crowd had dispersed when we reached the market.","a":"First action: the crowd had dispersed. Second action: we reached the market."},{"q":"Shivangi had finished the portrait when I called her.","a":"First action: Shivangi had finished the portrait. Second action: I called her."},{"q":"When you rang the doorbell, I had switched off the TV.","a":"First action: I had switched off the TV. Second action: you rang the doorbell."},{"q":"When we reached the cinema hall, the movie had ended.","a":"First action: the movie had ended. Second action: we reached the cinema hall."},{"q":"Samar had set the table when the phone rang.","a":"First action: Samar had set the table. Second action: the phone rang."},{"q":"Put the steps in the correct order: (1) The father adds ghee and sugar and stirs. (2) The mother roasts chickpea flour until golden brown. (3) The kids decorate each laddu with chopped nuts. (4) Meera and Arjun shape the mixture into small round balls. (5) Arjun and his sister, Meera, help their mother prepare besan laddus.","a":"Correct order: 5 → 2 → 1 → 4 → 3. (5) Arjun and Meera help their mother prepare besan laddus. (2) The mother roasts chickpea flour in a pan until it turns golden brown. (1) The father adds ghee and sugar to the mixture and stirs it well. (4) Meera and Arjun shape the mixture into small round balls. (3) The kids decorate each laddu with a sprinkle of chopped nuts. (Note the book's printing slip: the question says \"Aarav\", the paragraph says \"Arjun\".)"},{"q":"Write a paragraph of 80–100 words on how you recently celebrated a festival.","a":"Model paragraph (write your own in your notebook): \"Last Diwali, my family and I celebrated the festival of lights at home. We cleaned the house, put up colourful lights and made a beautiful rangoli at the door. My mother made sweets and my sister and I wore new clothes. In the evening we lit diyas, prayed together and met our friends and neighbours. We ate delicious food and shared sweets with everyone. I enjoyed the lights and the happy time with my family very much.\""},{"q":"Look at the picture of the Rock Garden, Chandigarh. Discuss with your teacher and write a paragraph of 100–120 words in your notebook.","a":"Model paragraph (write your own in your notebook): \"The Rock Garden in Chandigarh is a very special garden. It was made by Nek Chand, who built beautiful sculptures and walls from waste material like broken bangles, tiles, pots and stones. Walking through the garden feels like walking through a magical place, with small waterfalls, narrow paths and hundreds of statues of people and animals. The garden shows that waste can be turned into art."},{"q":"(a) Find out the places in India known for: Madhubani painting, Paithani saree, Blue pottery, Phulkari embroidery. (b) Find out what your State/UT is famous for. (c) Follow the steps to create a rangoli. (d) Bank account: do you have one? Find out about Fixed Deposit and Recurring Deposit. (e) Locate the pictures in the textbook and write their names.","a":"(a) Madhubani painting — Mithila, Bihar (Madhubani district); Paithani saree — Paithan, Maharashtra; Blue pottery — Jaipur, Rajasthan; Phulkari embroidery — Punjab. (b) and (d) are your own research — do them in class. (c) and (e) are picture activities in the book (pp. 130, 132–133) — do them in your textbook."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">20 of 20 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="20 of 20 chapters in English"><i style="width:100%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="malu-bhalu-who-will-be-ningthou.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 10</span><span class="pager-title">Malu Bhalu • Who Will Be Ningthou?</span></a>
+          <span class="pager-card pager-card--off" style="--i:1" aria-disabled="true"><span class="pager-dir">Next &rarr;</span><span class="pager-title">End of English — this is the last chapter</span></span>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-5/index.html">Back to Class 5 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

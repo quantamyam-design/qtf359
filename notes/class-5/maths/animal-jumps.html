@@ -1,0 +1,281 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Animal Jumps — Class 5 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Animal Jumps — Class 5 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-5/index.html">Class 5</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 5 &middot; Maths &middot; Maths Mela</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 13: Animal Jumps</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 24 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">A box multiplies the numbers put into it: the numbers 28, 36, 48 and 72 come out, and the multipliers 1, 2 and 4 are their common factors. The product of two or more factors gives a multiple. Arrays show factors: 15 = 3 × 5, and 12 = 1 × 12 = 2 × 6 = 3 × 4, so the factors of 12 are 1, 2, 3, 4, 6 and 12. A rabbit jumping 4 at a time and a frog jumping 3 at a time both touch 12, 24, 36… — these are the common multiples of 3 and 4, and 12 is the first (smallest) common multiple. A spider jumping 3 and a grasshopper jumping 6 share the multiples 6, 12, 18… — every multiple of 6 is a multiple of 3.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Factor: a number that divides another number exactly (with no remainder). The number itself and 1 are always factors of any number.</li>
+        <li>Multiple: the product of a number and another whole number. 12 is a multiple of 1, 2, 3, 4, 6 and 12.</li>
+        <li>Common factor: a factor shared by two or more numbers; it exactly divides each of them. 1 is a common factor of every pair of numbers.</li>
+        <li>Common multiple: a multiple shared by two or more numbers. The first (smallest) common multiple of 3 and 4 is 12; of 4 and 6 is 12; of 3 and 5 is 15.</li>
+        <li>Prime number: a number with only two factors, 1 and itself — for example 13 and 37.</li>
+        <li>Arrays show factors: a number arranged in rows and columns (3 × 5 = 15) shows its factor pairs.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (24)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Numbers put in the box get multiplied by a number and come out as 28, 36, 48 and 72. (a) Can you guess the multiplier? (b) Is there more than one possible multiplier? (c) What numbers might have been put inside the box?</summary>
+<p class="nw-a"><b>Ans:</b> (a) The multipliers could be 1, 2 or 4 — these are the common factors of 28, 36, 48 and 72. (b) Yes — there is more than one possible multiplier. (c) If the multiplier is 1, the numbers put in were 28, 36, 48, 72; if it is 2, they were 14, 18, 24, 36; if it is 4, they were 7, 9, 12, 18.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Are there other numbers that are factors of 15? Make arrays for 15.</summary>
+<p class="nw-a"><b>Ans:</b> Arrays for 15: 1 × 15 and 3 × 5. The factors of 15 are 1, 3, 5 and 15.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Make arrays for 12. What are the factors of 12? Fill in: 2 × __ = 12; 3 × __ = 12; 12 × __ = 12; 1 × __ = 12.</summary>
+<p class="nw-a"><b>Ans:</b> Arrays: 1 × 12, 2 × 6, 3 × 4. The factors of 12 are 1, 2, 3, 4, 6 and 12. Blanks: 2 × 6 = 12; 3 × 4 = 12; 12 × 1 = 12; 1 × 12 = 12. The number itself is always a multiple of itself.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Make different arrays for the following numbers and identify the factors: (a) 10 (b) 14 (c) 13 (d) 20 (e) 25 (f) 32 (g) 37 (h) 46 (i) 54. Why are 13 and 37 called prime numbers?</summary>
+<p class="nw-a"><b>Ans:</b> (a) 10: 1, 2, 5, 10 (1 × 10, 2 × 5). (b) 14: 1, 2, 7, 14. (c) 13: 1, 13. (d) 20: 1, 2, 4, 5, 10, 20. (e) 25: 1, 5, 25. (f) 32: 1, 2, 4, 8, 16, 32. (g) 37: 1, 37. (h) 46: 1, 2, 23, 46. (i) 54: 1, 2, 3, 6, 9, 18, 27, 54. 13 and 37 are prime numbers because they have only two factors, 1 and themselves.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>A rabbit jumps 4 each time and a frog jumps 3 each time, both starting from 0. Which numbers will both touch? What is the first common multiple of 3 and 4? What are some other common multiples?</summary>
+<p class="nw-a"><b>Ans:</b> Rabbit touches 4, 8, 12, 16, 20, 24…; frog touches 3, 6, 9, 12, 15, 18, 21, 24…. Both touch 12, 24, 36, 48, 60… — the common multiples of 3 and 4. The first common multiple is 12.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>A spider jumps 3 each time and a grasshopper jumps 6 each time. Find the common multiples of 3 and 6. What do you notice?</summary>
+<p class="nw-a"><b>Ans:</b> Common multiples of 3 and 6: 6, 12, 18, 24, 30… Every multiple of 6 is also a multiple of 3, because 6 itself is a multiple of 3.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Write the multiples of 4 and 6. What are the common multiples? List a few more.</summary>
+<p class="nw-a"><b>Ans:</b> Multiples of 4: 4, 8, 12, 16, 20, 24, 28, 32, 36… Multiples of 6: 6, 12, 18, 24, 30, 36… Common multiples: 12, 24, 36, 48, 60, 72…</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Find 5 common multiples of each pair: (a) 2 and 3 (b) 5 and 8 (c) 2 and 4 (d) 3 and 9 (e) 5 and 10 (f) 8 and 12 (g) 6 and 8 (h) 9 and 12 (i) 6 and 9.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 2 and 3: 6, 12, 18, 24, 30. (b) 5 and 8: 40, 80, 120, 160, 200. (c) 2 and 4: 4, 8, 12, 16, 20. (d) 3 and 9: 9, 18, 27, 36, 45. (e) 5 and 10: 10, 20, 30, 40, 50. (f) 8 and 12: 24, 48, 72, 96, 120. (g) 6 and 8: 24, 48, 72, 96, 120. (h) 9 and 12: 36, 72, 108, 144, 180. (i) 6 and 9: 18, 36, 54, 72, 90.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Food is at the end of a cobbled road. Robby the rabbit jumps 4 each time and Deeku the deer jumps 6 each time, both starting at 0. Will both reach the food? Who will reach first?</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in your textbook — the food's position is shown in the picture.) Both reach the food only if its position is a common multiple of 4 and 6 (12, 24, 36…). The deer takes bigger jumps, so it reaches a common-multiple position in fewer jumps than the rabbit.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Mowgli's friends live along the trail. Which friends will he visit if he jumps by 2 steps from 0? Did he meet the ant (4), frog (12), bird (14) and rabbit (50)? Which friends will he meet if he jumps by 3 steps? By 5 steps? By 10 steps?</summary>
+<p class="nw-a"><b>Ans:</b> Jumps of 2 touch all even numbers: 2, 4, 6, 8… 60 — so he meets all four: the ant (4), the frog (12), the bird (14) and the rabbit (50), because 2 is a common factor of 4, 12, 14 and 50. Jumps of 3 touch multiples of 3: he meets the friends at 9, 21, 39 and 57 (3 is a common factor of these numbers). Jumps of 5 touch multiples of 5: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60 (5 is a common factor of these numbers).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>(a) Can we jump by 2 steps to reach both 24 and 36? (b) By 3 steps? (c) By 4 steps? (d) What other jumps reach both? (e) How many common factors do 24 and 36 have? List them. (f) What about jumping by 1 step?</summary>
+<p class="nw-a"><b>Ans:</b> (a) Yes — 2 is a common factor of 24 and 36. (b) Yes — 3 is a common factor. (c) Yes — 4 is a common factor (24 ÷ 4 = 6, 36 ÷ 4 = 9). (d) Other jumps: 1, 6 and 12. (e) Six common factors: 1, 2, 3, 4, 6, 12. (f) Yes — jumping by 1 step reaches every number, because 1 is a factor of all numbers.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>(Q5) What are the common factors of 12 and 13?</summary>
+<p class="nw-a"><b>Ans:</b> Only 1 (13 is prime, so its only factors are 1 and 13).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>(Q6) Which of these numbers can be reached by jumps of 4 steps: 0, 10, 16, 27, 36, 48?</summary>
+<p class="nw-a"><b>Ans:</b> 0, 16, 36 and 48 (these are multiples of 4). 10 and 27 cannot be reached, because 4 is not a factor of 10 or 27.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>(Q7) Find the common factors of: (a) 12 and 16 (b) 8 and 12 (c) 4 and 16 (d) 2 and 9 (e) 3 and 5 (f) 20 and 5 (g) 12 and 15 (h) 9 and 21 (i) 6 and 27.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 1, 2, 4. (b) 1, 2, 4. (c) 1, 2, 4. (d) 1. (e) 1. (f) 1, 5. (g) 1, 3. (h) 1, 3. (i) 1, 3.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>State true (T) or false (F): (a) Factors of even numbers must be even. (b) Multiples of odd numbers cannot be even. (c) Factors of odd numbers cannot be even. (d) One of the common multiples of two consecutive numbers is their product. (e) The only common factor of any two consecutive numbers is 1. (f) 0 cannot be a factor of any number.</summary>
+<p class="nw-a"><b>Ans:</b> (a) F — for example, 3 is a factor of 12, and 3 is odd. (b) F — for example, 3 × 2 = 6, an even multiple of 3. (c) T — an even factor would make the number even. (d) T — for example, 4 and 5 have the common multiple 20 = 4 × 5. (e) T — consecutive numbers share no factor other than 1. (f) T — division by 0 is not possible, so 0 is never a factor.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>(Q9) Sher Khan the tiger goes hunting every 3rd day. Bagheera the panther goes hunting every 5th day. If both start on the same day, on which days will they hunt together?</summary>
+<p class="nw-a"><b>Ans:</b> On the common multiples of 3 and 5: day 15, day 30, day 45, day 60…</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>(Q10a) Sher Khan's house is on number 25 and Baloo the bear's house is on number 30. Mowgli wants to meet Baloo but avoid Sher Khan's house. How long (in steps) could each jump be?</summary>
+<p class="nw-a"><b>Ans:</b> The jump size must divide 30 but not 25: 2, 3, 6, 10, 15 or 30 steps. (A jump of 5 steps would land on 25, so it must be avoided; a jump of 1 step would land on 25 too.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>(Q10b) What jump size lets Mowgli meet both Kaa the snake at 21 and Akela the wolf at 35?</summary>
+<p class="nw-a"><b>Ans:</b> The jump must be a common factor of 21 and 35: 7 steps (the common factors are 1 and 7).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>(Q11) Sort these numbers: 90, 22, 38, 30, 75, 45, 66, 78, 62, 40, 84, 56, 25, 95, 55 — (a) divisible by 2 only (b) divisible by 5 only (c) divisible by 10 only (d) divisible by 2, 5 and 10.</summary>
+<p class="nw-a"><b>Ans:</b> (a) Divisible by 2 only: 22, 38, 56, 62, 66, 78, 84. (b) Divisible by 5 only: 25, 45, 55, 75, 95. (c) Divisible by 10 only: none — every number divisible by 10 is also divisible by 2 and by 5. (d) Divisible by 2, 5 and 10: 30, 40, 90.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Find all the factors of 36.</summary>
+<p class="nw-a"><b>Ans:</b> 1, 2, 3, 4, 6, 9, 12, 18, 36.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Find the first three common multiples of 6 and 10.</summary>
+<p class="nw-a"><b>Ans:</b> 30, 60, 90.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Is 51 a prime number? Why or why not?</summary>
+<p class="nw-a"><b>Ans:</b> No — 51 = 3 × 17, so it has factors other than 1 and itself.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Find the common factors of 18 and 24.</summary>
+<p class="nw-a"><b>Ans:</b> 1, 2, 3, 6.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>A frog jumps 5 steps and a rabbit jumps 7 steps from 0. What is the first number both will touch?</summary>
+<p class="nw-a"><b>Ans:</b> 35 (the first common multiple of 5 and 7).</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="5|Maths|Maths Mela|13" data-title="Animal Jumps">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Numbers put in the box get multiplied by a number and come out as 28, 36, 48 and 72. (a) Can you guess the multiplier? (b) Is there more than one possible multiplier? (c) What numbers might have been put inside the box?","a":"(a) The multipliers could be 1, 2 or 4 — these are the common factors of 28, 36, 48 and 72. (b) Yes — there is more than one possible multiplier. (c) If the multiplier is 1, the numbers put in were 28, 36, 48, 72; if it is 2, they were 14, 18, 24, 36; if it is 4, they were 7, 9, 12, 18."},{"q":"Are there other numbers that are factors of 15? Make arrays for 15.","a":"Arrays for 15: 1 × 15 and 3 × 5. The factors of 15 are 1, 3, 5 and 15."},{"q":"Make arrays for 12. What are the factors of 12? Fill in: 2 × __ = 12; 3 × __ = 12; 12 × __ = 12; 1 × __ = 12.","a":"Arrays: 1 × 12, 2 × 6, 3 × 4. The factors of 12 are 1, 2, 3, 4, 6 and 12. Blanks: 2 × 6 = 12; 3 × 4 = 12; 12 × 1 = 12; 1 × 12 = 12. The number itself is always a multiple of itself."},{"q":"Make different arrays for the following numbers and identify the factors: (a) 10 (b) 14 (c) 13 (d) 20 (e) 25 (f) 32 (g) 37 (h) 46 (i) 54. Why are 13 and 37 called prime numbers?","a":"(a) 10: 1, 2, 5, 10 (1 × 10, 2 × 5). (b) 14: 1, 2, 7, 14. (c) 13: 1, 13. (d) 20: 1, 2, 4, 5, 10, 20. (e) 25: 1, 5, 25. (f) 32: 1, 2, 4, 8, 16, 32. (g) 37: 1, 37. (h) 46: 1, 2, 23, 46. (i) 54: 1, 2, 3, 6, 9, 18, 27, 54. 13 and 37 are prime numbers because they have only two factors, 1 and themselves."},{"q":"A rabbit jumps 4 each time and a frog jumps 3 each time, both starting from 0. Which numbers will both touch? What is the first common multiple of 3 and 4? What are some other common multiples?","a":"Rabbit touches 4, 8, 12, 16, 20, 24…; frog touches 3, 6, 9, 12, 15, 18, 21, 24…. Both touch 12, 24, 36, 48, 60… — the common multiples of 3 and 4. The first common multiple is 12."},{"q":"A spider jumps 3 each time and a grasshopper jumps 6 each time. Find the common multiples of 3 and 6. What do you notice?","a":"Common multiples of 3 and 6: 6, 12, 18, 24, 30… Every multiple of 6 is also a multiple of 3, because 6 itself is a multiple of 3."},{"q":"Write the multiples of 4 and 6. What are the common multiples? List a few more.","a":"Multiples of 4: 4, 8, 12, 16, 20, 24, 28, 32, 36… Multiples of 6: 6, 12, 18, 24, 30, 36… Common multiples: 12, 24, 36, 48, 60, 72…"},{"q":"Find 5 common multiples of each pair: (a) 2 and 3 (b) 5 and 8 (c) 2 and 4 (d) 3 and 9 (e) 5 and 10 (f) 8 and 12 (g) 6 and 8 (h) 9 and 12 (i) 6 and 9.","a":"(a) 2 and 3: 6, 12, 18, 24, 30. (b) 5 and 8: 40, 80, 120, 160, 200. (c) 2 and 4: 4, 8, 12, 16, 20. (d) 3 and 9: 9, 18, 27, 36, 45. (e) 5 and 10: 10, 20, 30, 40, 50. (f) 8 and 12: 24, 48, 72, 96, 120. (g) 6 and 8: 24, 48, 72, 96, 120. (h) 9 and 12: 36, 72, 108, 144, 180. (i) 6 and 9: 18, 36, 54, 72, 90."},{"q":"Food is at the end of a cobbled road. Robby the rabbit jumps 4 each time and Deeku the deer jumps 6 each time, both starting at 0. Will both reach the food? Who will reach first?","a":"(Do this in your textbook — the food's position is shown in the picture.) Both reach the food only if its position is a common multiple of 4 and 6 (12, 24, 36…). The deer takes bigger jumps, so it reaches a common-multiple position in fewer jumps than the rabbit."},{"q":"Mowgli's friends live along the trail. Which friends will he visit if he jumps by 2 steps from 0? Did he meet the ant (4), frog (12), bird (14) and rabbit (50)? Which friends will he meet if he jumps by 3 steps? By 5 steps? By 10 steps?","a":"Jumps of 2 touch all even numbers: 2, 4, 6, 8… 60 — so he meets all four: the ant (4), the frog (12), the bird (14) and the rabbit (50), because 2 is a common factor of 4, 12, 14 and 50. Jumps of 3 touch multiples of 3: he meets the friends at 9, 21, 39 and 57 (3 is a common factor of these numbers). Jumps of 5 touch multiples of 5: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60 (5 is a common factor of these numbers)."},{"q":"(a) Can we jump by 2 steps to reach both 24 and 36? (b) By 3 steps? (c) By 4 steps? (d) What other jumps reach both? (e) How many common factors do 24 and 36 have? List them. (f) What about jumping by 1 step?","a":"(a) Yes — 2 is a common factor of 24 and 36. (b) Yes — 3 is a common factor. (c) Yes — 4 is a common factor (24 ÷ 4 = 6, 36 ÷ 4 = 9). (d) Other jumps: 1, 6 and 12. (e) Six common factors: 1, 2, 3, 4, 6, 12. (f) Yes — jumping by 1 step reaches every number, because 1 is a factor of all numbers."},{"q":"(Q5) What are the common factors of 12 and 13?","a":"Only 1 (13 is prime, so its only factors are 1 and 13)."},{"q":"(Q6) Which of these numbers can be reached by jumps of 4 steps: 0, 10, 16, 27, 36, 48?","a":"0, 16, 36 and 48 (these are multiples of 4). 10 and 27 cannot be reached, because 4 is not a factor of 10 or 27."},{"q":"(Q7) Find the common factors of: (a) 12 and 16 (b) 8 and 12 (c) 4 and 16 (d) 2 and 9 (e) 3 and 5 (f) 20 and 5 (g) 12 and 15 (h) 9 and 21 (i) 6 and 27.","a":"(a) 1, 2, 4. (b) 1, 2, 4. (c) 1, 2, 4. (d) 1. (e) 1. (f) 1, 5. (g) 1, 3. (h) 1, 3. (i) 1, 3."},{"q":"State true (T) or false (F): (a) Factors of even numbers must be even. (b) Multiples of odd numbers cannot be even. (c) Factors of odd numbers cannot be even. (d) One of the common multiples of two consecutive numbers is their product. (e) The only common factor of any two consecutive numbers is 1. (f) 0 cannot be a factor of any number.","a":"(a) F — for example, 3 is a factor of 12, and 3 is odd. (b) F — for example, 3 × 2 = 6, an even multiple of 3. (c) T — an even factor would make the number even. (d) T — for example, 4 and 5 have the common multiple 20 = 4 × 5. (e) T — consecutive numbers share no factor other than 1. (f) T — division by 0 is not possible, so 0 is never a factor."},{"q":"(Q9) Sher Khan the tiger goes hunting every 3rd day. Bagheera the panther goes hunting every 5th day. If both start on the same day, on which days will they hunt together?","a":"On the common multiples of 3 and 5: day 15, day 30, day 45, day 60…"},{"q":"(Q10a) Sher Khan's house is on number 25 and Baloo the bear's house is on number 30. Mowgli wants to meet Baloo but avoid Sher Khan's house. How long (in steps) could each jump be?","a":"The jump size must divide 30 but not 25: 2, 3, 6, 10, 15 or 30 steps. (A jump of 5 steps would land on 25, so it must be avoided; a jump of 1 step would land on 25 too.)"},{"q":"(Q10b) What jump size lets Mowgli meet both Kaa the snake at 21 and Akela the wolf at 35?","a":"The jump must be a common factor of 21 and 35: 7 steps (the common factors are 1 and 7)."},{"q":"(Q11) Sort these numbers: 90, 22, 38, 30, 75, 45, 66, 78, 62, 40, 84, 56, 25, 95, 55 — (a) divisible by 2 only (b) divisible by 5 only (c) divisible by 10 only (d) divisible by 2, 5 and 10.","a":"(a) Divisible by 2 only: 22, 38, 56, 62, 66, 78, 84. (b) Divisible by 5 only: 25, 45, 55, 75, 95. (c) Divisible by 10 only: none — every number divisible by 10 is also divisible by 2 and by 5. (d) Divisible by 2, 5 and 10: 30, 40, 90."},{"q":"Find all the factors of 36.","a":"1, 2, 3, 4, 6, 9, 12, 18, 36."},{"q":"Find the first three common multiples of 6 and 10.","a":"30, 60, 90."},{"q":"Is 51 a prime number? Why or why not?","a":"No — 51 = 3 × 17, so it has factors other than 1 and itself."},{"q":"Find the common factors of 18 and 24.","a":"1, 2, 3, 6."},{"q":"A frog jumps 5 steps and a rabbit jumps 7 steps from 0. What is the first number both will touch?","a":"35 (the first common multiple of 5 and 7)."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">13 of 15 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="13 of 15 chapters in Maths"><i style="width:87%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="racing-seconds.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 12</span><span class="pager-title">Racing Seconds</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="maps-and-locations.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 14</span><span class="pager-title">Maps and Locations</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-5/index.html">Back to Class 5 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

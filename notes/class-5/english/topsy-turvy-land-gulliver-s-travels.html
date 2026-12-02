@@ -1,0 +1,283 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Topsy-turvy Land • Gulliver's Travels — Class 5 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Topsy-turvy Land • Gulliver's Travels — Class 5 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-5/index.html">Class 5</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 5 &middot; English &middot; Marigold</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 7: Topsy-turvy Land • Gulliver's Travels</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">5 key points · 25 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">In Topsy-turvy Land everything is upside down: the people walk upon their heads, the sea is made of sand, the children go to school by night, the front-door step is at the back, you are walking when you stand, you wear your hat upon your feet, buses travel on the sea while pleasure boats are planned to travel up and down the streets, you pay for what you never get, and when you go, you are coming back. It must be grand! Gulliver, a sailor, tells his own story (an autobiography). On the 16th of June 1730, his ship discovered land. The captain sent a dozen men with vessels for water, but there was no river or spring and no inhabitants. Gulliver went to explore.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>&quot;Topsy-turvy&quot; means upside down — everything in the poem is the opposite of normal life.</li>
+        <li>Gulliver was in the land of Giants (Brobdingnag in Swift's book, though the NCERT chapter does not name it).</li>
+        <li>The giants were curious and gentle, not cruel — they placed Gulliver gently on the ground, and the farmer's wife saved him from the baby.</li>
+        <li>An autobiography is when a person tells the story of his own life in his own words.</li>
+        <li>The date in the story: 16th June 1730.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (25)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>When do children go to school in Topsy-turvy Land?</summary>
+<p class="nw-a"><b>Ans:</b> Children go to school by night in Topsy-turvy Land.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>In the poem, if buses travel on the sea, then where do the boats travel? How should it rightly be?</summary>
+<p class="nw-a"><b>Ans:</b> The boats travel up and down the streets. Rightly, it should be the other way round: buses should travel on the streets (on land) and boats should sail on the sea.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Compare Topsy-turvy Land with our land.</summary>
+<p class="nw-a"><b>Ans:</b> Topsy-turvy Land — Our land: (i) People walk on their heads. — (i) People walk on their feet. (ii) Buses travel on the sea. — (ii) The buses run on land. (iii) They wear their hats on feet. — (iii) We wear our hats on our heads. (iv) Boats travel up and down the streets. — (iv) Boats sail in the sea. (v) People pay for what they don't get. — (v) People pay for what they get.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Rearrange the jumbled words to make meaningful sentences.</summary>
+<p class="nw-a"><b>Ans:</b> (i) Renu is a naughty girl. (ii) Her room is always untidy. (iii) Her mother advises her to clean it. (iv) She never listens to her mother. (v) What kind of a child are you?</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Can you tell of some things that go topsy-turvy at home and there is disorder?</summary>
+<p class="nw-a"><b>Ans:</b> (Discussion — sample.) Shoes and socks lying here and there, school bag thrown on the bed, toys scattered on the floor, books not kept in their place.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Write five things that you do at home to make your home look neat and clean.</summary>
+<p class="nw-a"><b>Ans:</b> (Sample.) (i) I keep my shoes in the shoe rack. (ii) I keep my school bag in its place. (iii) I make my bed every morning. (iv) I keep my books neatly on the shelf. (v) I put my toys back in the box after playing.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Imagine a topsy-turvy scene and describe it.</summary>
+<p class="nw-a"><b>Ans:</b> (Writing activity — sample.) In my topsy-turvy room, the bed is on the ceiling, the fan is on the floor, I wear my shoes on my hands and my gloves on my feet, and the clock runs backwards.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Two stories got mixed up. Sort them out.</summary>
+<p class="nw-a"><b>Ans:</b> The Magic Kite: Puran was flying the brand new kite in the park. Suddenly the kite lifted him off the ground and took him over the treetops. Puran was frightened and excited. Finally, the kite brought him back to the park. Who Did the Lion Eat?: Our class had gone to the zoo. We thought the lion had eaten someone. He saw a shoe in the lion's cage. Some children stood and screamed, and some ran to the Director of the zoo. The lion had not eaten anyone, because the shoe was one of the lion's toys.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Why did the captain send the men to the land?</summary>
+<p class="nw-a"><b>Ans:</b> The captain sent a dozen men with vessels to fetch water, if any could be found (there was no river or spring).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Why did the men rush back to the ship?</summary>
+<p class="nw-a"><b>Ans:</b> Because a huge creature (a giant) was walking after them in the sea — they rowed for life to get to the ship.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Choose the correct answer. (i) The giant carried a reaping hook because — (b) he was going to reap the corn. (ii) They put Gulliver on the ground to look at him because — (c) they had never seen such a tiny man. (Also (a): they had never seen a human before — the book's expected answer is (c), they had never seen such a tiny man.) (iii) Gulliver was — (b) a sailor.</summary>
+<p class="nw-a nc-a-empty">Discuss this with your teacher. It is a personal-response question.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Name the creature to whom you would look like Gulliver. The creature is now extinct. The word begins with the letter D____.</summary>
+<p class="nw-a"><b>Ans:</b> Dinosaur — next to a dinosaur, a human would look as tiny as Gulliver looked next to the giants.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>From the text, write the sentence that tells you the following. (i) The giant reapers were fascinated by Gulliver. — &quot;They all sat on the ground to take a good look at me.&quot; (ii) Gulliver was a learned man. — &quot;I tried to speak to them loudly in several languages.&quot; (iii) The farmer's son thought Gulliver was a toy.</summary>
+<p class="nw-a nc-a-empty">Discuss this with your teacher. It is a personal-response question.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Complete with as…as using the words in the box (red, slow, black, gentle, warm, strong, sweet, light, white).</summary>
+<p class="nw-a"><b>Ans:</b> as light as a feather; as slow as a tortoise; as sweet as honey; as white as snow; as strong as an ox; as black as night; as red as a rose; as warm as a toast; as gentle as a breeze. Use the expressions to complete the sentences: (i) The old man's hair is as white as snow. (ii) His feet were as cold as ice. (iii) The newspaper boy was as slow as a tortoise in delivering the papers. (iv) I felt as light as a feather after exercising.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Match and write complete sentences (past continuous + simple past).</summary>
+<p class="nw-a"><b>Ans:</b> (i) I was writing a letter when the lights went out. (ii) Paul was looking out of the window when the bell rang. (iii) When I met Arun, he was looking for his dog. (iv) I was just completing the last answer when ma'am said, &quot;Stop writing.&quot; (v) The man was painting the wall when he fell off the ladder. (vi) Amit was doing his homework when his pen ran out.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Complete suitably.</summary>
+<p class="nw-a"><b>Ans:</b> (Sample.) (i) I was sitting in a taxi yesterday when it suddenly stopped / the traffic jam started. (ii) He was cleaning out his cupboard when he found his old photo album. (iii) I was walking to school when a dog ran out onto the road. (iv) I was reading a book when the teacher walked into the room.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Degrees of comparison (easy/strong; juicy/exciting).</summary>
+<p class="nw-a"><b>Ans:</b> (i) Skipping is easy. Jumping is easier than skipping. Walking is the easiest of all. (ii) The dog is strong. The horse is stronger than the dog. The elephant is the strongest of all. Juicy: apple — juicy; orange — juicier; sugarcane — the juiciest. Exciting: rock climbing — exciting; skiing — more exciting; river rafting — the most exciting. (Order may vary by choice.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Correct the use of the describing words.</summary>
+<p class="nw-a"><b>Ans:</b> (i) This is the simplest problem of them all. (ii) Which is the lighter of the two parcels? (iii) He is cleverer than I am. — Correct. (iv) I like this the better of the two. (v) The flood became worse as the rain increased.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Punctuate the letter.</summary>
+<p class="nw-a"><b>Ans:</b> Dear Samir, I am sending you a photograph of my newest pet. Frisky is a bulldog and a very playful puppy. By next summer he should be old enough to go with us on our long walks. I'm sure you are looking forward to seeing him. I know you will like him. Warm regards, Sanju</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Punctuate the following sentences.</summary>
+<p class="nw-a"><b>Ans:</b> (i) Next Wednesday, my sister Mita is going to join the State Bank of India. (ii) The dog wags its tail when it's pleased, but a cat waves its tail when it's angry. (iii) When I went fishing, I caught an old shoe, a plastic bag and a bad cold. (iv) She fed the baby, washed the dishes, put the lights off and went to sleep. (v) Wasn't Tim born on the 26th of January, 1989? (vi) Oh no! The bus has gone.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Who wrote the poem &quot;Topsy-turvy Land&quot; and the story &quot;Gulliver's Travels&quot;?</summary>
+<p class="nw-a"><b>Ans:</b> The poem is by H.E. Wilkinson; the story is adapted from Jonathan Swift's Gulliver's Travels.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>On what date did Gulliver's ship discover land, and what did the captain send men ashore for?</summary>
+<p class="nw-a"><b>Ans:</b> On the 16th of June 1730. The captain sent a dozen men with vessels to look for water.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>How high was the corn in the giants' fields, and how high was each step of the fence?</summary>
+<p class="nw-a"><b>Ans:</b> The corn rose up to forty feet; every step of the fence was six feet high.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>What is an autobiography?</summary>
+<p class="nw-a"><b>Ans:</b> When a person tells the story of his or her own life in his or her own words, it is called an autobiography.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>Give one example of a simile from this unit and explain it.</summary>
+<p class="nw-a"><b>Ans:</b> &quot;The giant farmer's voice was as loud as thunder&quot; — the voice is compared to thunder because both are extremely loud.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="5|English|Marigold|7" data-title="Topsy-turvy Land • Gulliver's Travels">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"When do children go to school in Topsy-turvy Land?","a":"Children go to school by night in Topsy-turvy Land."},{"q":"In the poem, if buses travel on the sea, then where do the boats travel? How should it rightly be?","a":"The boats travel up and down the streets. Rightly, it should be the other way round: buses should travel on the streets (on land) and boats should sail on the sea."},{"q":"Compare Topsy-turvy Land with our land.","a":"Topsy-turvy Land — Our land: (i) People walk on their heads. — (i) People walk on their feet. (ii) Buses travel on the sea. — (ii) The buses run on land. (iii) They wear their hats on feet. — (iii) We wear our hats on our heads. (iv) Boats travel up and down the streets. — (iv) Boats sail in the sea. (v) People pay for what they don't get. — (v) People pay for what they get."},{"q":"Rearrange the jumbled words to make meaningful sentences.","a":"(i) Renu is a naughty girl. (ii) Her room is always untidy. (iii) Her mother advises her to clean it. (iv) She never listens to her mother. (v) What kind of a child are you?"},{"q":"Can you tell of some things that go topsy-turvy at home and there is disorder?","a":"(Discussion — sample.) Shoes and socks lying here and there, school bag thrown on the bed, toys scattered on the floor, books not kept in their place."},{"q":"Write five things that you do at home to make your home look neat and clean.","a":"(Sample.) (i) I keep my shoes in the shoe rack. (ii) I keep my school bag in its place. (iii) I make my bed every morning. (iv) I keep my books neatly on the shelf. (v) I put my toys back in the box after playing."},{"q":"Imagine a topsy-turvy scene and describe it.","a":"(Writing activity — sample.) In my topsy-turvy room, the bed is on the ceiling, the fan is on the floor, I wear my shoes on my hands and my gloves on my feet, and the clock runs backwards."},{"q":"Two stories got mixed up. Sort them out.","a":"The Magic Kite: Puran was flying the brand new kite in the park. Suddenly the kite lifted him off the ground and took him over the treetops. Puran was frightened and excited. Finally, the kite brought him back to the park. Who Did the Lion Eat?: Our class had gone to the zoo. We thought the lion had eaten someone. He saw a shoe in the lion's cage. Some children stood and screamed, and some ran to the Director of the zoo. The lion had not eaten anyone, because the shoe was one of the lion's toys."},{"q":"Why did the captain send the men to the land?","a":"The captain sent a dozen men with vessels to fetch water, if any could be found (there was no river or spring)."},{"q":"Why did the men rush back to the ship?","a":"Because a huge creature (a giant) was walking after them in the sea — they rowed for life to get to the ship."},{"q":"Choose the correct answer. (i) The giant carried a reaping hook because — (b) he was going to reap the corn. (ii) They put Gulliver on the ground to look at him because — (c) they had never seen such a tiny man. (Also (a): they had never seen a human before — the book's expected answer is (c), they had never seen such a tiny man.) (iii) Gulliver was — (b) a sailor.","a":""},{"q":"Name the creature to whom you would look like Gulliver. The creature is now extinct. The word begins with the letter D____.","a":"Dinosaur — next to a dinosaur, a human would look as tiny as Gulliver looked next to the giants."},{"q":"From the text, write the sentence that tells you the following. (i) The giant reapers were fascinated by Gulliver. — \"They all sat on the ground to take a good look at me.\" (ii) Gulliver was a learned man. — \"I tried to speak to them loudly in several languages.\" (iii) The farmer's son thought Gulliver was a toy.","a":""},{"q":"Complete with as…as using the words in the box (red, slow, black, gentle, warm, strong, sweet, light, white).","a":"as light as a feather; as slow as a tortoise; as sweet as honey; as white as snow; as strong as an ox; as black as night; as red as a rose; as warm as a toast; as gentle as a breeze. Use the expressions to complete the sentences: (i) The old man's hair is as white as snow. (ii) His feet were as cold as ice. (iii) The newspaper boy was as slow as a tortoise in delivering the papers. (iv) I felt as light as a feather after exercising."},{"q":"Match and write complete sentences (past continuous + simple past).","a":"(i) I was writing a letter when the lights went out. (ii) Paul was looking out of the window when the bell rang. (iii) When I met Arun, he was looking for his dog. (iv) I was just completing the last answer when ma'am said, \"Stop writing.\" (v) The man was painting the wall when he fell off the ladder. (vi) Amit was doing his homework when his pen ran out."},{"q":"Complete suitably.","a":"(Sample.) (i) I was sitting in a taxi yesterday when it suddenly stopped / the traffic jam started. (ii) He was cleaning out his cupboard when he found his old photo album. (iii) I was walking to school when a dog ran out onto the road. (iv) I was reading a book when the teacher walked into the room."},{"q":"Degrees of comparison (easy/strong; juicy/exciting).","a":"(i) Skipping is easy. Jumping is easier than skipping. Walking is the easiest of all. (ii) The dog is strong. The horse is stronger than the dog. The elephant is the strongest of all. Juicy: apple — juicy; orange — juicier; sugarcane — the juiciest. Exciting: rock climbing — exciting; skiing — more exciting; river rafting — the most exciting. (Order may vary by choice.)"},{"q":"Correct the use of the describing words.","a":"(i) This is the simplest problem of them all. (ii) Which is the lighter of the two parcels? (iii) He is cleverer than I am. — Correct. (iv) I like this the better of the two. (v) The flood became worse as the rain increased."},{"q":"Punctuate the letter.","a":"Dear Samir, I am sending you a photograph of my newest pet. Frisky is a bulldog and a very playful puppy. By next summer he should be old enough to go with us on our long walks. I'm sure you are looking forward to seeing him. I know you will like him. Warm regards, Sanju"},{"q":"Punctuate the following sentences.","a":"(i) Next Wednesday, my sister Mita is going to join the State Bank of India. (ii) The dog wags its tail when it's pleased, but a cat waves its tail when it's angry. (iii) When I went fishing, I caught an old shoe, a plastic bag and a bad cold. (iv) She fed the baby, washed the dishes, put the lights off and went to sleep. (v) Wasn't Tim born on the 26th of January, 1989? (vi) Oh no! The bus has gone."},{"q":"Who wrote the poem \"Topsy-turvy Land\" and the story \"Gulliver's Travels\"?","a":"The poem is by H.E. Wilkinson; the story is adapted from Jonathan Swift's Gulliver's Travels."},{"q":"On what date did Gulliver's ship discover land, and what did the captain send men ashore for?","a":"On the 16th of June 1730. The captain sent a dozen men with vessels to look for water."},{"q":"How high was the corn in the giants' fields, and how high was each step of the fence?","a":"The corn rose up to forty feet; every step of the fence was six feet high."},{"q":"What is an autobiography?","a":"When a person tells the story of his or her own life in his or her own words, it is called an autobiography."},{"q":"Give one example of a simile from this unit and explain it.","a":"\"The giant farmer's voice was as loud as thunder\" — the voice is compared to thunder because both are extremely loud."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">13 of 20 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="13 of 20 chapters in English"><i style="width:65%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="what-a-tank.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 6</span><span class="pager-title">What a Tank!</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="gilli-danda.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 7</span><span class="pager-title">Gilli Danda</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-5/index.html">Back to Class 5 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

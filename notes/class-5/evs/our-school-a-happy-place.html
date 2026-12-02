@@ -1,0 +1,308 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Our School: A Happy Place — Class 5 EVS notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Our School: A Happy Place — Class 5 EVS — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-5/index.html">Class 5</a><span aria-hidden="true">/</span>
+    <span>EVS</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 5 &middot; EVS &middot; Our Wondrous World</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 4: Our School: A Happy Place</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 33 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Aasha and Mohit love school — it is their happy place, where they see friends, play and learn. Aasha wants to make it a green school: a school that manages its waste, saves water, uses electricity carefully, and makes the campus green by planting more trees and taking care of them. The class forms School Explorer Teams — Water Watchers, Electricity Savers, Waste Warriors, Green Guardians and Traffic Trackers — and walks around the school to observe leaks, litter, lights left on, trees and traffic. Waste is separated into dry (blue bin) and wet (green bin), and old newspapers and other items go to traditional recyclers.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>A green school manages its waste, saves water, uses electricity carefully, and makes the campus green by planting more trees and taking care of them.</li>
+        <li>Swachh Bharat Swachh Vidyalaya (Clean India, Clean Schools) is part of the Swachh Bharat Mission: clean toilets, safe drinking water, proper waste management an</li>
+        <li>School Explorer Teams: Water Watchers (leaking taps, wasted water, clean covered tanks, wet places breeding mosquitoes), Electricity Savers (lights and fans lef</li>
+        <li>Waste segregation: dry waste → blue bin; wet waste → green bin.</li>
+        <li>Keeping cool: trees give shade; classrooms with windows let the breeze in; a white roof reflects the Sun's heat and keeps the roof cool, while a black surface a</li>
+        <li>Dripping water: even a small leak wastes a lot of water over time, drop by drop. Fix leaking taps, turn taps off, and report leaks.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (33)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>What is a green school? How can we make our school a green school?</summary>
+<p class="nw-a"><b>Ans:</b> A green school is a school where we manage our waste, save water, use electricity carefully, and make the campus green by planting more trees and taking care of them. We begin by taking a closer look at our school and deciding what we can do.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>What is Swachh Bharat Swachh Vidyalaya?</summary>
+<p class="nw-a"><b>Ans:</b> It is part of the Swachh Bharat Mission started by the Government of India. It focuses on keeping schools clean and healthy — clean toilets, safe drinking water, proper waste management and hygiene education. Every child has the right to study in a clean and safe environment.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>(Activity 1) Walk around your school and create its map, including the main building, playground, garden, water tanks, school gate and pathways.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this yourself — draw your school map.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>(Write) What do I really like about my school? How can I make my school greener? If there is any difficulty at school, whom do I talk to or inform?</summary>
+<p class="nw-a"><b>Ans:</b> (Answer from your own school — for example, tell your teacher, the principal, or a trusted adult.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>What are the School Explorer Teams and what does each observe?</summary>
+<p class="nw-a"><b>Ans:</b> Water Watchers: leaking taps, wasted water, clean and covered water tanks, wet places that could breed mosquitoes. Electricity Savers: lights and fans left on when no one uses them, use of natural light, the hottest and coolest areas of the school. Waste Warriors: where litter is found and what kind, whether there are enough dustbins, whether students use them, and whether there are separate bins for food waste.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>After exploring, what do the teams discuss?</summary>
+<p class="nw-a"><b>Ans:</b> What did you find? Was anything concerning? Did anything surprise you? What made you feel proud?</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>How can we reduce waste?</summary>
+<p class="nw-a"><b>Ans:</b> By using only what we need, reusing things and not throwing away useful items. Waste that remains — like food peels, leftovers and paper — is separated into dry and wet categories.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Name the colour of the bin used for dry waste and for wet waste.</summary>
+<p class="nw-a"><b>Ans:</b> Dry waste — blue bin. Wet waste — green bin.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>What happens to old newspapers? What are the various recyclers in your area called, and what does each collect?</summary>
+<p class="nw-a"><b>Ans:</b> Old newspapers are never thrown into the bins — they are kept aside and given to traditional recyclers. Different recyclers collect different items. (Find out what the recyclers in your area are called and what each one collects.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>(Write) What things does your school give to recyclers? Ask your parents if there are items they set aside to give to recyclers. What are they?</summary>
+<p class="nw-a"><b>Ans:</b> (Answer from your school and home.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>(Activity 2 — Segregation Game) Put chits with item names into three boxes: green for wet waste, blue for dry waste, and a third for items for the recycler. Discuss whether each was put correctly.</summary>
+<p class="nw-a"><b>Ans:</b> (Play this game in class — for example, vegetable peels and leftover food go in the green box; paper, plastic bottles and cans go in the blue box; old newspapers, glass bottles and metal go to the recycler.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>How is wet waste managed in your school and in your home? What happens if we do not separate our waste? How can we make the work of sanitation workers easier and safer?</summary>
+<p class="nw-a"><b>Ans:</b> (Answer from your school and home — wet waste is often put in a compost pit to make manure.) If we do not separate waste, it cannot be recycled or composted properly and our surroundings get dirty. We can help sanitation workers by separating waste, not throwing sharp or harmful items loosely, and respecting their work.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Why do some rooms feel warmer than others? What keeps them cool?</summary>
+<p class="nw-a"><b>Ans:</b> Trees that give shade and classrooms with windows where the breeze can come in make a difference. A white roof reflects the Sun's heat and keeps the roof cool; a black surface absorbs heat.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>(Activity 3) Paint one tile black and one white, keep them in the Sun, then touch them. Which one felt cooler?</summary>
+<p class="nw-a"><b>Ans:</b> The white tile felt cooler — white reflects heat, black absorbs it.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>If you paint the roof of your school or home white, what would happen? If your area is getting warmer, what actions can be taken to keep it cool?</summary>
+<p class="nw-a"><b>Ans:</b> A white roof would reflect the Sun's heat and keep the rooms cooler. To keep an area cool: plant more trees, paint roofs white, use natural light and breeze, and save water and electricity.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>How much water can be lost drop by drop from a leaking tap? (Activity 4) Let water drip into a glass and measure the time it takes to fill. How many glasses would become full in one day?</summary>
+<p class="nw-a"><b>Ans:</b> (Do this yourself with a dripping tap or a bottle with a small hole.) Even a small leak wastes a surprising amount of water in a day — the water adds up quickly without anyone noticing.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>What are some easy things we can do in school to prevent wastage of water? How can you collect and use rainwater at home or in school?</summary>
+<p class="nw-a"><b>Ans:</b> Fix leaking taps, turn taps off after use, report leaks, and use only as much water as needed. Rainwater can be collected in tanks (rainwater harvesting) and in soak pits, and used for watering plants and cleaning.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>What is the Jal Shakti Abhiyan?</summary>
+<p class="nw-a"><b>Ans:</b> A campaign to save and protect water — it encourages people to plant trees, catch rainwater and use water wisely. Schools can help by teaching students to fix leaks, collect rainwater and use water smartly.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Name the trees on your campus or near your school. Which birds and insects have you seen near the plants or trees?</summary>
+<p class="nw-a"><b>Ans:</b> (Answer from your school campus.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Why are trees important?</summary>
+<p class="nw-a"><b>Ans:</b> Trees are home to many living beings; they keep the air clean, provide shade and food to birds and insects, and help keep the surroundings cool.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>(Activity 5) Keep one glass of water under a tree and one under the Sun for an hour, then measure the temperature of each. What do the readings tell us?</summary>
+<p class="nw-a"><b>Ans:</b> (Do this with a thermometer.) The water kept under the tree stays cooler than the water kept under the Sun — trees keep the surroundings cool.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Find the names of trees and plants that attract birds and butterflies. Try to create a butterfly garden in your school.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this with your teacher.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Why do many accidents happen on roads? Write at least three traffic rules.</summary>
+<p class="nw-a"><b>Ans:</b> Many accidents happen because people do not follow traffic rules correctly. (Any three.) Stop at a red light; wear a helmet on a two-wheeler; wear a seatbelt in a car; use the zebra crossing to cross the road; walk on the footpath; do not overspeed; do not use a mobile phone while driving.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>What did you see at the school gate? Design a signboard for the school gate.</summary>
+<p class="nw-a"><b>Ans:</b> (Answer from your school and design the signboard — it should give a clear message to drivers, parents or students, for example &quot;Slow down — school ahead&quot; or &quot;No parking near the gate&quot;.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>Besides making signboards, what else can we do to improve traffic near the school?</summary>
+<p class="nw-a"><b>Ans:</b> (Discuss in class — for example, a pedestrian crossing, speed breakers, a traffic policeman at arrival and exit times, and asking parents not to park near the gate.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>Where is the fire extinguisher kept in your school? In case of a fire, where is the assembly point?</summary>
+<p class="nw-a"><b>Ans:</b> (Answer from your school.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>What should you do if there is a fire or if you smell smoke?</summary>
+<p class="nw-a"><b>Ans:</b> Stay calm and inform a teacher or adult. Move quickly and calmly to the nearest exit (do not panic, do not run). Crawl low under smoke with your mouth covered to breathe cleaner air. Do not hide in closets or bathrooms. Help others if it is safe, but never return to the building once you are outside. Go to the assembly point, stay with your group, and alert staff or teachers immediately if anyone is missing or injured. (Practise a safe fire drill with your teacher.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>(Activity 6) Discuss these situations — what would you do, and how can such incidents be prevented? (1) Two students push and skip the line at the water tap. (2) A student scribbles on a bench and another watches silently. (3) Someone throws a wrapper in the playground and a younger student copies it. (4) One student teases and makes fun of another.</summary>
+<p class="nw-a"><b>Ans:</b> (Discuss in small groups.) The right behaviour is to wait for your turn, speak up politely, use the dustbin, use kind words and respect others. Respect and kindness are shown by waiting for your turn, using kind words, helping someone and keeping your place clean. When we are kind and polite, everyone feels happy.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>What is a green school?</summary>
+<p class="nw-a"><b>Ans:</b> A school that manages its waste, saves water, uses electricity carefully, and plants and takes care of more trees.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>Which bin is used for wet waste and which for dry waste?</summary>
+<p class="nw-a"><b>Ans:</b> Wet waste — green bin; dry waste — blue bin.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>Why does a white roof keep a house cooler than a black roof?</summary>
+<p class="nw-a"><b>Ans:</b> White reflects the Sun's heat, while black absorbs it.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>Name two ways to save water in school.</summary>
+<p class="nw-a"><b>Ans:</b> Fix leaking taps and turn off taps after use (or collect rainwater and report leaks).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>What should you do first if you smell smoke in school?</summary>
+<p class="nw-a"><b>Ans:</b> Stay calm, inform a teacher or adult, and move quickly and calmly to the nearest exit and then to the assembly point.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="5|EVS|Our Wondrous World|4" data-title="Our School: A Happy Place">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"What is a green school? How can we make our school a green school?","a":"A green school is a school where we manage our waste, save water, use electricity carefully, and make the campus green by planting more trees and taking care of them. We begin by taking a closer look at our school and deciding what we can do."},{"q":"What is Swachh Bharat Swachh Vidyalaya?","a":"It is part of the Swachh Bharat Mission started by the Government of India. It focuses on keeping schools clean and healthy — clean toilets, safe drinking water, proper waste management and hygiene education. Every child has the right to study in a clean and safe environment."},{"q":"(Activity 1) Walk around your school and create its map, including the main building, playground, garden, water tanks, school gate and pathways.","a":"(Do this yourself — draw your school map.)"},{"q":"(Write) What do I really like about my school? How can I make my school greener? If there is any difficulty at school, whom do I talk to or inform?","a":"(Answer from your own school — for example, tell your teacher, the principal, or a trusted adult.)"},{"q":"What are the School Explorer Teams and what does each observe?","a":"Water Watchers: leaking taps, wasted water, clean and covered water tanks, wet places that could breed mosquitoes. Electricity Savers: lights and fans left on when no one uses them, use of natural light, the hottest and coolest areas of the school. Waste Warriors: where litter is found and what kind, whether there are enough dustbins, whether students use them, and whether there are separate bins for food waste."},{"q":"After exploring, what do the teams discuss?","a":"What did you find? Was anything concerning? Did anything surprise you? What made you feel proud?"},{"q":"How can we reduce waste?","a":"By using only what we need, reusing things and not throwing away useful items. Waste that remains — like food peels, leftovers and paper — is separated into dry and wet categories."},{"q":"Name the colour of the bin used for dry waste and for wet waste.","a":"Dry waste — blue bin. Wet waste — green bin."},{"q":"What happens to old newspapers? What are the various recyclers in your area called, and what does each collect?","a":"Old newspapers are never thrown into the bins — they are kept aside and given to traditional recyclers. Different recyclers collect different items. (Find out what the recyclers in your area are called and what each one collects.)"},{"q":"(Write) What things does your school give to recyclers? Ask your parents if there are items they set aside to give to recyclers. What are they?","a":"(Answer from your school and home.)"},{"q":"(Activity 2 — Segregation Game) Put chits with item names into three boxes: green for wet waste, blue for dry waste, and a third for items for the recycler. Discuss whether each was put correctly.","a":"(Play this game in class — for example, vegetable peels and leftover food go in the green box; paper, plastic bottles and cans go in the blue box; old newspapers, glass bottles and metal go to the recycler.)"},{"q":"How is wet waste managed in your school and in your home? What happens if we do not separate our waste? How can we make the work of sanitation workers easier and safer?","a":"(Answer from your school and home — wet waste is often put in a compost pit to make manure.) If we do not separate waste, it cannot be recycled or composted properly and our surroundings get dirty. We can help sanitation workers by separating waste, not throwing sharp or harmful items loosely, and respecting their work."},{"q":"Why do some rooms feel warmer than others? What keeps them cool?","a":"Trees that give shade and classrooms with windows where the breeze can come in make a difference. A white roof reflects the Sun's heat and keeps the roof cool; a black surface absorbs heat."},{"q":"(Activity 3) Paint one tile black and one white, keep them in the Sun, then touch them. Which one felt cooler?","a":"The white tile felt cooler — white reflects heat, black absorbs it."},{"q":"If you paint the roof of your school or home white, what would happen? If your area is getting warmer, what actions can be taken to keep it cool?","a":"A white roof would reflect the Sun's heat and keep the rooms cooler. To keep an area cool: plant more trees, paint roofs white, use natural light and breeze, and save water and electricity."},{"q":"How much water can be lost drop by drop from a leaking tap? (Activity 4) Let water drip into a glass and measure the time it takes to fill. How many glasses would become full in one day?","a":"(Do this yourself with a dripping tap or a bottle with a small hole.) Even a small leak wastes a surprising amount of water in a day — the water adds up quickly without anyone noticing."},{"q":"What are some easy things we can do in school to prevent wastage of water? How can you collect and use rainwater at home or in school?","a":"Fix leaking taps, turn taps off after use, report leaks, and use only as much water as needed. Rainwater can be collected in tanks (rainwater harvesting) and in soak pits, and used for watering plants and cleaning."},{"q":"What is the Jal Shakti Abhiyan?","a":"A campaign to save and protect water — it encourages people to plant trees, catch rainwater and use water wisely. Schools can help by teaching students to fix leaks, collect rainwater and use water smartly."},{"q":"Name the trees on your campus or near your school. Which birds and insects have you seen near the plants or trees?","a":"(Answer from your school campus.)"},{"q":"Why are trees important?","a":"Trees are home to many living beings; they keep the air clean, provide shade and food to birds and insects, and help keep the surroundings cool."},{"q":"(Activity 5) Keep one glass of water under a tree and one under the Sun for an hour, then measure the temperature of each. What do the readings tell us?","a":"(Do this with a thermometer.) The water kept under the tree stays cooler than the water kept under the Sun — trees keep the surroundings cool."},{"q":"Find the names of trees and plants that attract birds and butterflies. Try to create a butterfly garden in your school.","a":"(Do this with your teacher.)"},{"q":"Why do many accidents happen on roads? Write at least three traffic rules.","a":"Many accidents happen because people do not follow traffic rules correctly. (Any three.) Stop at a red light; wear a helmet on a two-wheeler; wear a seatbelt in a car; use the zebra crossing to cross the road; walk on the footpath; do not overspeed; do not use a mobile phone while driving."},{"q":"What did you see at the school gate? Design a signboard for the school gate.","a":"(Answer from your school and design the signboard — it should give a clear message to drivers, parents or students, for example \"Slow down — school ahead\" or \"No parking near the gate\".)"},{"q":"Besides making signboards, what else can we do to improve traffic near the school?","a":"(Discuss in class — for example, a pedestrian crossing, speed breakers, a traffic policeman at arrival and exit times, and asking parents not to park near the gate.)"},{"q":"Where is the fire extinguisher kept in your school? In case of a fire, where is the assembly point?","a":"(Answer from your school.)"},{"q":"What should you do if there is a fire or if you smell smoke?","a":"Stay calm and inform a teacher or adult. Move quickly and calmly to the nearest exit (do not panic, do not run). Crawl low under smoke with your mouth covered to breathe cleaner air. Do not hide in closets or bathrooms. Help others if it is safe, but never return to the building once you are outside. Go to the assembly point, stay with your group, and alert staff or teachers immediately if anyone is missing or injured. (Practise a safe fire drill with your teacher.)"},{"q":"(Activity 6) Discuss these situations — what would you do, and how can such incidents be prevented? (1) Two students push and skip the line at the water tap. (2) A student scribbles on a bench and another watches silently. (3) Someone throws a wrapper in the playground and a younger student copies it. (4) One student teases and makes fun of another.","a":"(Discuss in small groups.) The right behaviour is to wait for your turn, speak up politely, use the dustbin, use kind words and respect others. Respect and kindness are shown by waiting for your turn, using kind words, helping someone and keeping your place clean. When we are kind and polite, everyone feels happy."},{"q":"What is a green school?","a":"A school that manages its waste, saves water, uses electricity carefully, and plants and takes care of more trees."},{"q":"Which bin is used for wet waste and which for dry waste?","a":"Wet waste — green bin; dry waste — blue bin."},{"q":"Why does a white roof keep a house cooler than a black roof?","a":"White reflects the Sun's heat, while black absorbs it."},{"q":"Name two ways to save water in school.","a":"Fix leaking taps and turn off taps after use (or collect rainwater and report leaks)."},{"q":"What should you do first if you smell smoke in school?","a":"Stay calm, inform a teacher or adult, and move quickly and calmly to the nearest exit and then to the assembly point."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">4 of 10 chapters &middot; EVS</span><span class="chapter-pos-bar" role="img" aria-label="4 of 10 chapters in EVS"><i style="width:40%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="the-mystery-of-food.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 3</span><span class="pager-title">The Mystery of Food</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="our-vibrant-country.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 5</span><span class="pager-title">Our Vibrant Country</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-5/index.html">Back to Class 5 &middot; EVS</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

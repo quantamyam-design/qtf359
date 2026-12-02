@@ -1,0 +1,344 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="The Decision of the Panchayat — Class 5 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>The Decision of the Panchayat — Class 5 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-5/index.html">Class 5</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 5 &middot; English &middot; Santoor</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 8: The Decision of the Panchayat</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 45 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Once upon a time, a farmer in a small village had two fields. He worked very hard, and when he prospered he bought another field. There was a well next to it, and since he needed a source of water for his fields, he bought the well from his neighbour. The neighbour was a cunning man. He thought of a plan to cheat the farmer. The next day, when the farmer reached the well, the neighbour refused to let him take water. &quot;I sold only the well to you, not the water. The water still belongs to me. You cannot take it.&quot; The worried farmer went to the village chief and told her about his case. The chief fixed a day for a meeting of the Panchayat.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>The farmer buys a third field and then the well next to it, because he needs water for his fields.</li>
+        <li>The cunning neighbour says he sold only the well, not the water in it, and stops the farmer from taking water.</li>
+        <li>The farmer complains to the village chief, who calls a Panchayat meeting under the banyan tree.</li>
+        <li>The Panchayat's wise judgment: it is true that only the well was sold — so the neighbour must remove his water from the farmer's well at once, or use it all up;</li>
+        <li>The neighbour has to pay a fine and apologise. Cheating does not pay; wisdom and fairness win.</li>
+        <li>Did You Know (book, p. 102): The banyan tree is the national tree of India. It can live for over 200 years and grow to cover several acres of land.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (45)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Why did the farmer buy the well?</summary>
+<p class="nw-a"><b>Ans:</b> The farmer bought the well because he needed a source of water for his fields.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Why did the farmer become upset?</summary>
+<p class="nw-a"><b>Ans:</b> The farmer became upset (worried) because his neighbour refused to let him take water from the well he had bought, saying he had sold only the well, not the water in it.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>How did the Panchayat solve the problem?</summary>
+<p class="nw-a"><b>Ans:</b> The Panchayat listened to both sides and gave a wise judgment: it agreed that only the well was sold, so the neighbour must remove his water from the farmer's well or use it all up immediately — otherwise the water would belong to the owner of the well.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>What was the final judgment given by the Panchayat?</summary>
+<p class="nw-a"><b>Ans:</b> &quot;If you have NOT sold the water and the water is yours, then you have no business keeping your water in his well. Remove the water or use it all up immediately. If not, the water will belong to the owner of the well.&quot; The neighbour also had to pay a fine and apologise to the farmer.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Do you think the decision of the Panchayat was correct?</summary>
+<p class="nw-a"><b>Ans:</b> (Sample answer) Yes, the decision was correct and very wise. It accepted the neighbour's own words — that only the well was sold — and turned them against his cheating: if the water was still his, he could not keep it in someone else's well.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>You have an extra painting box which you wish to share with your friends in the class to complete an activity. Two of your best friends, Radha and Sita, fight for the box. How would you deal with the situation so that you are fair to both of them?</summary>
+<p class="nw-a"><b>Ans:</b> (Sample answer) I would be fair to both: I would ask Radha and Sita to share the box, taking turns, or I would divide the colours between them so both can finish their work.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Who said to whom: (a) &quot;I sold only the well, not the water.&quot; (b) &quot;Remove the water or use it all up immediately.&quot; (c) &quot;He is not letting me take the water.&quot;</summary>
+<p class="nw-a"><b>Ans:</b> (a) The neighbour said it to the farmer (and later to the Panchayat). (b) The village chief (speaking for the Panchayat) said it to the neighbour. (c) The farmer said it to the village chief.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>prospered.</summary>
+<p class="nw-a"><b>Ans:</b> (f) to grow wealthy.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>cunning.</summary>
+<p class="nw-a"><b>Ans:</b> (a) clever in a tricky way.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>worried.</summary>
+<p class="nw-a"><b>Ans:</b> (e) very upset.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>summon.</summary>
+<p class="nw-a"><b>Ans:</b> (c) to order someone to come to a particular place.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>adamant.</summary>
+<p class="nw-a"><b>Ans:</b> (b) refusing to change one's mind.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>judgment.</summary>
+<p class="nw-a"><b>Ans:</b> (d) a decision made by a group.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>The farmer went … the village chief to explain his problem.</summary>
+<p class="nw-a"><b>Ans:</b> to.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>The neighbour was standing … the well, blocking the way.</summary>
+<p class="nw-a"><b>Ans:</b> by.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>The villagers tried to reason … the cunning man.</summary>
+<p class="nw-a"><b>Ans:</b> with.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>The decision was made … careful consideration of both sides.</summary>
+<p class="nw-a"><b>Ans:</b> after.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>There lived a farmer … the small village.</summary>
+<p class="nw-a"><b>Ans:</b> in.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>The Panchayat members listen to both the sides … coming to a decision.</summary>
+<p class="nw-a"><b>Ans:</b> before.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>The villagers gathered [for] the Panchayat … the banyan tree.</summary>
+<p class="nw-a"><b>Ans:</b> under.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>The neighbour was punished … his dishonesty.</summary>
+<p class="nw-a"><b>Ans:</b> for.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>The chief listened carefully … both the farmer and the neighbour.</summary>
+<p class="nw-a"><b>Ans:</b> to.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>The villagers agreed to meet … a later time to discuss the issue.</summary>
+<p class="nw-a"><b>Ans:</b> at.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>The farmer decided to buy a well … buying his third field.</summary>
+<p class="nw-a"><b>Ans:</b> after.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>Put Sam's walk in the correct order: (1) Sam sat by a small stream to rest. (2) Sam felt grateful for the time he spent in nature. (3) Sam decided to go for a walk in the forest. (4) Sam walked along the narrow path, listening to birds and leaves. (5) After resting, Sam continued his walk, feeling refreshed.</summary>
+<p class="nw-a"><b>Ans:</b> Correct order: 3 → 4 → 1 → 5 → 2. (3) Sam decided to go for a walk in the forest near his house. (4) Sam walked along the narrow path, listening to the sound of birds chirping and leaves rustling. (1) Sam sat by a small stream to rest and enjoy the peaceful sound of the water. (5) After resting, Sam continued his walk, feeling refreshed. (2) Sam felt grateful for the time he spent in nature.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>Look at the pictures, discuss in small groups what you think will happen next, and narrate the ending to the class.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — the pictures are printed in the book (pp. 98–99) and the ending is your group's own story.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>Imagine you are the farmer. Write a letter to your friend about the incident and the decision of the Panchayat.</summary>
+<p class="nw-a"><b>Ans:</b> Model letter (write your own in your notebook): &quot;My dear friend, Something happened last week, which I want to tell you. I wanted to buy a well for my fields, so I bought the well next to my new field from my neighbour. But the next day he stopped me from taking water, saying he had sold only the well, not the water! I went to our village chief, and the Panchayat met under the banyan tree.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>Use + less.</summary>
+<p class="nw-a"><b>Ans:</b> useless — &quot;A broken pen is useless.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>Care + less.</summary>
+<p class="nw-a"><b>Ans:</b> careless — &quot;A careless driver can cause an accident.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>Hope + less.</summary>
+<p class="nw-a"><b>Ans:</b> hopeless — &quot;Do not feel hopeless; keep trying.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>Fear + less.</summary>
+<p class="nw-a"><b>Ans:</b> fearless — &quot;The fearless soldier fought bravely.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>Colour + less.</summary>
+<p class="nw-a"><b>Ans:</b> colourless — &quot;Pure water is colourless.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>Where was Sri Ramakrishna Paramahamsa born?</summary>
+<p class="nw-a"><b>Ans:</b> (b) A small village in West Bengal. (The passage says he lived in a small village of West Bengal; the question asks where he was born, and (b) is the closest option given.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q34</span>Who was the curious boy that became Sri Ramakrishna's student?</summary>
+<p class="nw-a"><b>Ans:</b> (b) Swami Vivekananda (Naren).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q35</span>What kind of life did Sri Ramakrishna live?</summary>
+<p class="nw-a"><b>Ans:</b> (b) A simple and loving life.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q36</span>What did Sri Ramakrishna compare religions to?</summary>
+<p class="nw-a"><b>Ans:</b> (c) Rivers flowing to the ocean.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q37</span>What did Sri Ramakrishna teach Naren?</summary>
+<p class="nw-a"><b>Ans:</b> (d) To find peace (within himself — along with courage and kindness).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q38</span>Where can you find neem trees?</summary>
+<p class="nw-a"><b>Ans:</b> Near your house, near the school, or beside the road — almost everywhere.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q39</span>Why do you think 'neem' is called a magic tree?</summary>
+<p class="nw-a"><b>Ans:</b> Because almost every part of the tree is used for medicine — that is why it is called a magic medicine tree.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q40</span>What happens when dry neem leaves are burnt?</summary>
+<p class="nw-a"><b>Ans:</b> The mosquitoes disappear (burn dry neem leaves inside the house and see the mosquitoes disappear).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q41</span>Why do people put neem leaves in clothes and rice containers?</summary>
+<p class="nw-a"><b>Ans:</b> Dry neem leaves kept between winter clothing or blankets help keep away insects; dry neem leaves at the bottom of the rice bin keep pests away.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q42</span>How are neem twigs used?</summary>
+<p class="nw-a"><b>Ans:</b> People use the twigs of the neem tree as a toothbrush to clean their teeth. (Sick people are also sometimes given neem juice to drink.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q43</span>Find the meaning of 'disappear': (a) Appear (b) Vanish (c) Grow (d) Fly.</summary>
+<p class="nw-a"><b>Ans:</b> (b) Vanish.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q44</span>Find the word in the passage which means 'a short stick': (a) Tree (b) Part (c) Twig (d) Leaf.</summary>
+<p class="nw-a"><b>Ans:</b> (c) Twig.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q45</span>Point out 11 differences in the two pictures.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — the two pictures are printed in the book (p. 104), and the answer is a picture in the book's Answer Key (p. 134), so the differences cannot be listed in words here.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="5|English|Santoor|8" data-title="The Decision of the Panchayat">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Why did the farmer buy the well?","a":"The farmer bought the well because he needed a source of water for his fields."},{"q":"Why did the farmer become upset?","a":"The farmer became upset (worried) because his neighbour refused to let him take water from the well he had bought, saying he had sold only the well, not the water in it."},{"q":"How did the Panchayat solve the problem?","a":"The Panchayat listened to both sides and gave a wise judgment: it agreed that only the well was sold, so the neighbour must remove his water from the farmer's well or use it all up immediately — otherwise the water would belong to the owner of the well."},{"q":"What was the final judgment given by the Panchayat?","a":"\"If you have NOT sold the water and the water is yours, then you have no business keeping your water in his well. Remove the water or use it all up immediately. If not, the water will belong to the owner of the well.\" The neighbour also had to pay a fine and apologise to the farmer."},{"q":"Do you think the decision of the Panchayat was correct?","a":"(Sample answer) Yes, the decision was correct and very wise. It accepted the neighbour's own words — that only the well was sold — and turned them against his cheating: if the water was still his, he could not keep it in someone else's well."},{"q":"You have an extra painting box which you wish to share with your friends in the class to complete an activity. Two of your best friends, Radha and Sita, fight for the box. How would you deal with the situation so that you are fair to both of them?","a":"(Sample answer) I would be fair to both: I would ask Radha and Sita to share the box, taking turns, or I would divide the colours between them so both can finish their work."},{"q":"Who said to whom: (a) \"I sold only the well, not the water.\" (b) \"Remove the water or use it all up immediately.\" (c) \"He is not letting me take the water.\"","a":"(a) The neighbour said it to the farmer (and later to the Panchayat). (b) The village chief (speaking for the Panchayat) said it to the neighbour. (c) The farmer said it to the village chief."},{"q":"prospered.","a":"(f) to grow wealthy."},{"q":"cunning.","a":"(a) clever in a tricky way."},{"q":"worried.","a":"(e) very upset."},{"q":"summon.","a":"(c) to order someone to come to a particular place."},{"q":"adamant.","a":"(b) refusing to change one's mind."},{"q":"judgment.","a":"(d) a decision made by a group."},{"q":"The farmer went … the village chief to explain his problem.","a":"to."},{"q":"The neighbour was standing … the well, blocking the way.","a":"by."},{"q":"The villagers tried to reason … the cunning man.","a":"with."},{"q":"The decision was made … careful consideration of both sides.","a":"after."},{"q":"There lived a farmer … the small village.","a":"in."},{"q":"The Panchayat members listen to both the sides … coming to a decision.","a":"before."},{"q":"The villagers gathered [for] the Panchayat … the banyan tree.","a":"under."},{"q":"The neighbour was punished … his dishonesty.","a":"for."},{"q":"The chief listened carefully … both the farmer and the neighbour.","a":"to."},{"q":"The villagers agreed to meet … a later time to discuss the issue.","a":"at."},{"q":"The farmer decided to buy a well … buying his third field.","a":"after."},{"q":"Put Sam's walk in the correct order: (1) Sam sat by a small stream to rest. (2) Sam felt grateful for the time he spent in nature. (3) Sam decided to go for a walk in the forest. (4) Sam walked along the narrow path, listening to birds and leaves. (5) After resting, Sam continued his walk, feeling refreshed.","a":"Correct order: 3 → 4 → 1 → 5 → 2. (3) Sam decided to go for a walk in the forest near his house. (4) Sam walked along the narrow path, listening to the sound of birds chirping and leaves rustling. (1) Sam sat by a small stream to rest and enjoy the peaceful sound of the water. (5) After resting, Sam continued his walk, feeling refreshed. (2) Sam felt grateful for the time he spent in nature."},{"q":"Look at the pictures, discuss in small groups what you think will happen next, and narrate the ending to the class.","a":"Do in your textbook — the pictures are printed in the book (pp. 98–99) and the ending is your group's own story."},{"q":"Imagine you are the farmer. Write a letter to your friend about the incident and the decision of the Panchayat.","a":"Model letter (write your own in your notebook): \"My dear friend, Something happened last week, which I want to tell you. I wanted to buy a well for my fields, so I bought the well next to my new field from my neighbour. But the next day he stopped me from taking water, saying he had sold only the well, not the water! I went to our village chief, and the Panchayat met under the banyan tree."},{"q":"Use + less.","a":"useless — \"A broken pen is useless.\""},{"q":"Care + less.","a":"careless — \"A careless driver can cause an accident.\""},{"q":"Hope + less.","a":"hopeless — \"Do not feel hopeless; keep trying.\""},{"q":"Fear + less.","a":"fearless — \"The fearless soldier fought bravely.\""},{"q":"Colour + less.","a":"colourless — \"Pure water is colourless.\""},{"q":"Where was Sri Ramakrishna Paramahamsa born?","a":"(b) A small village in West Bengal. (The passage says he lived in a small village of West Bengal; the question asks where he was born, and (b) is the closest option given.)"},{"q":"Who was the curious boy that became Sri Ramakrishna's student?","a":"(b) Swami Vivekananda (Naren)."},{"q":"What kind of life did Sri Ramakrishna live?","a":"(b) A simple and loving life."},{"q":"What did Sri Ramakrishna compare religions to?","a":"(c) Rivers flowing to the ocean."},{"q":"What did Sri Ramakrishna teach Naren?","a":"(d) To find peace (within himself — along with courage and kindness)."},{"q":"Where can you find neem trees?","a":"Near your house, near the school, or beside the road — almost everywhere."},{"q":"Why do you think 'neem' is called a magic tree?","a":"Because almost every part of the tree is used for medicine — that is why it is called a magic medicine tree."},{"q":"What happens when dry neem leaves are burnt?","a":"The mosquitoes disappear (burn dry neem leaves inside the house and see the mosquitoes disappear)."},{"q":"Why do people put neem leaves in clothes and rice containers?","a":"Dry neem leaves kept between winter clothing or blankets help keep away insects; dry neem leaves at the bottom of the rice bin keep pests away."},{"q":"How are neem twigs used?","a":"People use the twigs of the neem tree as a toothbrush to clean their teeth. (Sick people are also sometimes given neem juice to drink.)"},{"q":"Find the meaning of 'disappear': (a) Appear (b) Vanish (c) Grow (d) Fly.","a":"(b) Vanish."},{"q":"Find the word in the passage which means 'a short stick': (a) Tree (b) Part (c) Twig (d) Leaf.","a":"(c) Twig."},{"q":"Point out 11 differences in the two pictures.","a":"Do in your textbook — the two pictures are printed in the book (p. 104), and the answer is a picture in the book's Answer Key (p. 134), so the differences cannot be listed in words here."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">16 of 20 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="16 of 20 chapters in English"><i style="width:80%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="nobody-s-friend-the-little-bully.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 8</span><span class="pager-title">Nobody's Friend • The Little Bully</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="sing-a-song-of-people-around-the-world.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 9</span><span class="pager-title">Sing a Song of People • Around the World</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-5/index.html">Back to Class 5 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

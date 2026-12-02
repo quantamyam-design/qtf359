@@ -1,0 +1,311 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Crying • My Elder Brother — Class 5 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Crying • My Elder Brother — Class 5 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-5/index.html">Class 5</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 5 &middot; English &middot; Marigold</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 4: Crying • My Elder Brother</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 34 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">The poet says crying only a little bit is no use — you must cry until your pillow is soaked! Then you can jump in the shower and splash-splash-splash, throw open your window and laugh, &quot;Ha, ha! ha ha!&quot; And if people ask, &quot;Hey, what's going on up there?&quot; sing back, &quot;Ha ha! Happiness was hiding in the last tear! I wept it! Ha ha!&quot; The poem shows that after fully expressing sadness, happiness follows. Two brothers, Bhaiya (aged 14) and Munna (aged 9), live in a hostel room. Bhaiya studies very hard — he reads for hours, writes the same word twenty times, and takes two years to do one year's work, because he wants his foundation in education to be very strong.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>&quot;Crying&quot; teaches that it is healthy to express feelings fully — after a good cry, you can feel happy and light again.</li>
+        <li>Bhaiya (14) is five years older than Munna (9) and three classes ahead of him.</li>
+        <li>Bhaiya believes a strong foundation in education is like the strong base of a building — if the base is strong, the building stands firmly.</li>
+        <li>Munna loves the green fields, the gentle breeze, kabaddi (&quot;touch and go and hu tu tu&quot;), volleyball and football.</li>
+        <li>The play's message: book learning is important, but learning from day-to-day experience is equally important; elders deserve respect because of their experience</li>
+        <li>The play is based on Premchand's Hindi story Bade Bhai Saheb.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (34)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>According to the poet, should you cry a little or should you cry a lot?</summary>
+<p class="nw-a"><b>Ans:</b> You should cry a lot — &quot;Crying only a little bit is no use. You must cry until your pillow is soaked!&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>What can you do after crying a lot?</summary>
+<p class="nw-a"><b>Ans:</b> After crying a lot you can jump in the shower and splash-splash-splash, throw open your window and laugh &quot;Ha, ha! ha ha!&quot; and sing that happiness was hiding in the last tear.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>(i) Read the first two lines of the poem. Is the mood happy? sad? angry? jealous? upset?</summary>
+<p class="nw-a"><b>Ans:</b> (i) The mood is sad / upset — the poet is crying. (ii) In the last few lines the mood of the poet has changed. What is it now? (very happy / angry / cheerful / sad / jealous) A3. (ii) The mood is now very happy / cheerful — he is laughing &quot;Ha ha!&quot; and says happiness was hiding in the last tear.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Are these sentences right or wrong? (i) The poet says you must not cry much. — Wrong (ii) The poet says that you should cry till your pillow is soaked. — Right (iii) The poet says that after crying you should open the window and laugh so that people will see that you are happy. — Right (iv) The poet says that you should open the window and show people that you are crying. — Wrong</summary>
+<p class="nw-a nc-a-empty">Discuss this with your teacher. It is a personal-response question.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Where do you cry? What are the things that make you cry?</summary>
+<p class="nw-a"><b>Ans:</b> (Discussion — sample.) I cry at home when I am hurt or sad, for example when I lose something I love or when I am scolded.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Can you cry when you are happy?</summary>
+<p class="nw-a"><b>Ans:</b> (Discussion — sample.) Yes, sometimes people cry tears of joy, for example when something wonderful happens after a long wait.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Which are the things that make you happy? In what ways do you show your happiness?</summary>
+<p class="nw-a"><b>Ans:</b> (Discussion — sample.) Playing with friends, getting good marks and festivals make me happy. I show it by smiling, laughing, jumping with joy and hugging my family.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Fill in the blanks with the exact feeling word. (i) The tourists were amazed to see the beautiful Taj Mahal. (amazed, shocked, worried) (ii) The lights went out suddenly. I was alone and frightened. (worried, shocked, frightened) (iii) He has been ill for a long time and his parents were worried.</summary>
+<p class="nw-a nc-a-empty">Discuss this with your teacher. It is a personal-response question.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>What are the things that Munna liked to do?</summary>
+<p class="nw-a"><b>Ans:</b> Munna liked to play — play marbles, fly paper kites, play kabaddi and volleyball and football, run to the green fields, and sit idling away with friends for fun.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>What did Bhaiya do all day?</summary>
+<p class="nw-a"><b>Ans:</b> Bhaiya studied all day — he sat with a book for hours together, wrote the same word twenty times, copied poems several times in beautiful letters, and repeated classes to make his foundation strong. He did not go to fairs or to watch cricket or hockey matches.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Why was Munna not happy with the timetable that Bhaiya made for him?</summary>
+<p class="nw-a"><b>Ans:</b> Because the timetable was full of study from 6 AM to 11 PM with almost no time to play — Munna asked, &quot;But when is the time to play?&quot; and Bhaiya replied, &quot;Play? What is the need, Munna?&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>How do you think Munna felt when his brother was so strict with him? Why was Bhaiya so strict with him?</summary>
+<p class="nw-a"><b>Ans:</b> Munna felt sad and upset — he cried on being scolded and even felt like running away home. Bhaiya was strict because he wanted Munna to study hard, pass his classes and not waste their father's hard-earned money; he also felt responsible for Munna.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Whose character do you like more — Munna's or Bhaiya's? Why?</summary>
+<p class="nw-a"><b>Ans:</b> (Opinion question — sample.) I like Bhaiya's character more because he is hard-working, caring and responsible — he studies hard and looks after his younger brother. (Another child may prefer Munna because he is cheerful and loves to play; either answer with a reason is acceptable.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Do you have a timetable at school? How many periods are there for the following subjects in one week? English, Hindi, Maths, Science, Social Studies, Games, Art, Craft, Music, Dance, any other activity?</summary>
+<p class="nw-a"><b>Ans:</b> (Activity — to be filled from the child's own school timetable.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Now make a timetable for yourself including your study time and your play time.</summary>
+<p class="nw-a"><b>Ans:</b> (Activity — sample.) 6 AM wake up, 6.30–8 AM study, 8 AM school, 4–5 PM play, 5–7 PM homework/study, 7–8 PM dinner and rest, 9 PM sleep.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>After reading the letter, answer the following questions. (i) Who has written the letter? — Pratap (ii) To whom has the letter been written? — To his mother (Ma) (iii) Where is the writer of the letter? — At Krishna Boys' Hostel, Model Public School, Kolkata (in the hostel, at school) (iv) What is the name of his hostel? — Krishna Boys' Hostel (v) On which date was this letter written?</summary>
+<p class="nw-a nc-a-empty">Discuss this with your teacher. It is a personal-response question.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Write a letter to your friend or relative in another city telling him/her about activities/events in your school. Follow the same pattern.</summary>
+<p class="nw-a"><b>Ans:</b> (Letter-writing activity — follow the format: writer's address, date, greeting, introduction, body, ending, closing, signature.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Why did Oliver live in the orphanage?</summary>
+<p class="nw-a"><b>Ans:</b> Oliver was a nine-year-old boy who lived with other homeless boys in the orphanage — he was an orphan (a homeless boy with no parents to live with).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Who was Mr Bumble?</summary>
+<p class="nw-a"><b>Ans:</b> Mr Bumble was the owner of the orphanage, a cruel man who ill-treated the boys.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>What meals were the boys given?</summary>
+<p class="nw-a"><b>Ans:</b> They were given three meals a day, but each meal consisted only of a bowl of watery soup.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>What did Oliver say to Mr Bumble?</summary>
+<p class="nw-a"><b>Ans:</b> Oliver said tremblingly, &quot;Please sir, I want some more.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>The boys were given three meals a day. Then why were they always hungry? (i) Because the soup they were given was never enough. (ii) Because they worked very hard all day long. (iii) Because the older boys drank up their soup.</summary>
+<p class="nw-a"><b>Ans:</b> (i) Because the soup they were given was never enough.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Find the words from the passage that mean the same as (i) very hungry (para 2) (ii) to vanish (para 3).</summary>
+<p class="nw-a"><b>Ans:</b> (i) starving (&quot;They were almost starving.&quot;) (ii) disappeared (&quot;The soup was served. It soon disappeared.&quot;)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>'All the boys assembled in the cold stone hall.' Here the word assembled means (i) moved away (ii) collected (iii) worked together.</summary>
+<p class="nw-a"><b>Ans:</b> (ii) collected (gathered together).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>From the word 'assembled' remove the last two letters. Add one letter to make a word which means a time at the school when the whole school gathers.</summary>
+<p class="nw-a"><b>Ans:</b> assembled → assembl + y = assembly.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>Give a suitable title to the passage.</summary>
+<p class="nw-a"><b>Ans:</b> (Sample.) &quot;Oliver Asks for More&quot; / &quot;Oliver Twist in the Orphanage&quot;.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>Complete the sentences using the correct form of teach or learn.</summary>
+<p class="nw-a"><b>Ans:</b> (i) Will you teach me chess? (ii) Mr Sharma teaches Class VIII. (iii) The students have learned about 'road safety'. (iv) My sister has taught me how to ride a horse. (v) I have learned some of the customs of India. (vi) I learned how to cycle when I was just four years old.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>Choose the correct word and complete the paragraph.</summary>
+<p class="nw-a"><b>Ans:</b> All the class V students of our school were gathering in front of the Principal's office. They were going for the inter-school race. The bus arrived and they left for the stadium. The runners were taken to the starting point. The runners took their positions. Sir blew the whistle. One student of our school ran fast and came first. Everyone did their best and our school won the trophy. Everyone felt joyous.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>Fill in the blanks using for or since.</summary>
+<p class="nw-a"><b>Ans:</b> (i) I have lived in this house since I was a baby. (ii) This big jar has been in our family for many years. (iii) The old banyan tree in the village has been there for the last 200 years. (iv) Nobody has seen him since yesterday.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>Who wrote the poem &quot;Crying&quot;?</summary>
+<p class="nw-a"><b>Ans:</b> Galway Kinnell.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>On whose Hindi story is the play &quot;My Elder Brother&quot; based, and who wrote it?</summary>
+<p class="nw-a"><b>Ans:</b> It is based on the Hindi story Bade Bhai Saheb written by Munshi Premchand.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>How old were Bhaiya and Munna, and how many classes apart were they?</summary>
+<p class="nw-a"><b>Ans:</b> Bhaiya was 14 years old and Munna was 9 years old. Bhaiya was three classes ahead of Munna, and five years older.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>What lesson did Bhaiya teach Munna at the end of the play?</summary>
+<p class="nw-a"><b>Ans:</b> That understanding does not come only from reading books — elders like Ma and Baba, who have little formal schooling, know a thousand things from life experience, and deserve respect.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q34</span>What does the word &quot;assembly&quot; mean, and how is it made from &quot;assembled&quot;?</summary>
+<p class="nw-a"><b>Ans:</b> Assembly means a time at school when the whole school gathers. Remove the last two letters (-ed) from &quot;assembled&quot; to get &quot;assembl&quot;, then add &quot;y&quot; to make &quot;assembly&quot;.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="5|English|Marigold|4" data-title="Crying • My Elder Brother">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"According to the poet, should you cry a little or should you cry a lot?","a":"You should cry a lot — \"Crying only a little bit is no use. You must cry until your pillow is soaked!\""},{"q":"What can you do after crying a lot?","a":"After crying a lot you can jump in the shower and splash-splash-splash, throw open your window and laugh \"Ha, ha! ha ha!\" and sing that happiness was hiding in the last tear."},{"q":"(i) Read the first two lines of the poem. Is the mood happy? sad? angry? jealous? upset?","a":"(i) The mood is sad / upset — the poet is crying. (ii) In the last few lines the mood of the poet has changed. What is it now? (very happy / angry / cheerful / sad / jealous) A3. (ii) The mood is now very happy / cheerful — he is laughing \"Ha ha!\" and says happiness was hiding in the last tear."},{"q":"Are these sentences right or wrong? (i) The poet says you must not cry much. — Wrong (ii) The poet says that you should cry till your pillow is soaked. — Right (iii) The poet says that after crying you should open the window and laugh so that people will see that you are happy. — Right (iv) The poet says that you should open the window and show people that you are crying. — Wrong","a":""},{"q":"Where do you cry? What are the things that make you cry?","a":"(Discussion — sample.) I cry at home when I am hurt or sad, for example when I lose something I love or when I am scolded."},{"q":"Can you cry when you are happy?","a":"(Discussion — sample.) Yes, sometimes people cry tears of joy, for example when something wonderful happens after a long wait."},{"q":"Which are the things that make you happy? In what ways do you show your happiness?","a":"(Discussion — sample.) Playing with friends, getting good marks and festivals make me happy. I show it by smiling, laughing, jumping with joy and hugging my family."},{"q":"Fill in the blanks with the exact feeling word. (i) The tourists were amazed to see the beautiful Taj Mahal. (amazed, shocked, worried) (ii) The lights went out suddenly. I was alone and frightened. (worried, shocked, frightened) (iii) He has been ill for a long time and his parents were worried.","a":""},{"q":"What are the things that Munna liked to do?","a":"Munna liked to play — play marbles, fly paper kites, play kabaddi and volleyball and football, run to the green fields, and sit idling away with friends for fun."},{"q":"What did Bhaiya do all day?","a":"Bhaiya studied all day — he sat with a book for hours together, wrote the same word twenty times, copied poems several times in beautiful letters, and repeated classes to make his foundation strong. He did not go to fairs or to watch cricket or hockey matches."},{"q":"Why was Munna not happy with the timetable that Bhaiya made for him?","a":"Because the timetable was full of study from 6 AM to 11 PM with almost no time to play — Munna asked, \"But when is the time to play?\" and Bhaiya replied, \"Play? What is the need, Munna?\""},{"q":"How do you think Munna felt when his brother was so strict with him? Why was Bhaiya so strict with him?","a":"Munna felt sad and upset — he cried on being scolded and even felt like running away home. Bhaiya was strict because he wanted Munna to study hard, pass his classes and not waste their father's hard-earned money; he also felt responsible for Munna."},{"q":"Whose character do you like more — Munna's or Bhaiya's? Why?","a":"(Opinion question — sample.) I like Bhaiya's character more because he is hard-working, caring and responsible — he studies hard and looks after his younger brother. (Another child may prefer Munna because he is cheerful and loves to play; either answer with a reason is acceptable.)"},{"q":"Do you have a timetable at school? How many periods are there for the following subjects in one week? English, Hindi, Maths, Science, Social Studies, Games, Art, Craft, Music, Dance, any other activity?","a":"(Activity — to be filled from the child's own school timetable.)"},{"q":"Now make a timetable for yourself including your study time and your play time.","a":"(Activity — sample.) 6 AM wake up, 6.30–8 AM study, 8 AM school, 4–5 PM play, 5–7 PM homework/study, 7–8 PM dinner and rest, 9 PM sleep."},{"q":"After reading the letter, answer the following questions. (i) Who has written the letter? — Pratap (ii) To whom has the letter been written? — To his mother (Ma) (iii) Where is the writer of the letter? — At Krishna Boys' Hostel, Model Public School, Kolkata (in the hostel, at school) (iv) What is the name of his hostel? — Krishna Boys' Hostel (v) On which date was this letter written?","a":""},{"q":"Write a letter to your friend or relative in another city telling him/her about activities/events in your school. Follow the same pattern.","a":"(Letter-writing activity — follow the format: writer's address, date, greeting, introduction, body, ending, closing, signature.)"},{"q":"Why did Oliver live in the orphanage?","a":"Oliver was a nine-year-old boy who lived with other homeless boys in the orphanage — he was an orphan (a homeless boy with no parents to live with)."},{"q":"Who was Mr Bumble?","a":"Mr Bumble was the owner of the orphanage, a cruel man who ill-treated the boys."},{"q":"What meals were the boys given?","a":"They were given three meals a day, but each meal consisted only of a bowl of watery soup."},{"q":"What did Oliver say to Mr Bumble?","a":"Oliver said tremblingly, \"Please sir, I want some more.\""},{"q":"The boys were given three meals a day. Then why were they always hungry? (i) Because the soup they were given was never enough. (ii) Because they worked very hard all day long. (iii) Because the older boys drank up their soup.","a":"(i) Because the soup they were given was never enough."},{"q":"Find the words from the passage that mean the same as (i) very hungry (para 2) (ii) to vanish (para 3).","a":"(i) starving (\"They were almost starving.\") (ii) disappeared (\"The soup was served. It soon disappeared.\")"},{"q":"'All the boys assembled in the cold stone hall.' Here the word assembled means (i) moved away (ii) collected (iii) worked together.","a":"(ii) collected (gathered together)."},{"q":"From the word 'assembled' remove the last two letters. Add one letter to make a word which means a time at the school when the whole school gathers.","a":"assembled → assembl + y = assembly."},{"q":"Give a suitable title to the passage.","a":"(Sample.) \"Oliver Asks for More\" / \"Oliver Twist in the Orphanage\"."},{"q":"Complete the sentences using the correct form of teach or learn.","a":"(i) Will you teach me chess? (ii) Mr Sharma teaches Class VIII. (iii) The students have learned about 'road safety'. (iv) My sister has taught me how to ride a horse. (v) I have learned some of the customs of India. (vi) I learned how to cycle when I was just four years old."},{"q":"Choose the correct word and complete the paragraph.","a":"All the class V students of our school were gathering in front of the Principal's office. They were going for the inter-school race. The bus arrived and they left for the stadium. The runners were taken to the starting point. The runners took their positions. Sir blew the whistle. One student of our school ran fast and came first. Everyone did their best and our school won the trophy. Everyone felt joyous."},{"q":"Fill in the blanks using for or since.","a":"(i) I have lived in this house since I was a baby. (ii) This big jar has been in our family for many years. (iii) The old banyan tree in the village has been there for the last 200 years. (iv) Nobody has seen him since yesterday."},{"q":"Who wrote the poem \"Crying\"?","a":"Galway Kinnell."},{"q":"On whose Hindi story is the play \"My Elder Brother\" based, and who wrote it?","a":"It is based on the Hindi story Bade Bhai Saheb written by Munshi Premchand."},{"q":"How old were Bhaiya and Munna, and how many classes apart were they?","a":"Bhaiya was 14 years old and Munna was 9 years old. Bhaiya was three classes ahead of Munna, and five years older."},{"q":"What lesson did Bhaiya teach Munna at the end of the play?","a":"That understanding does not come only from reading books — elders like Ma and Baba, who have little formal schooling, know a thousand things from life experience, and deserve respect."},{"q":"What does the word \"assembly\" mean, and how is it made from \"assembled\"?","a":"Assembly means a time at school when the whole school gathers. Remove the last two letters (-ed) from \"assembled\" to get \"assembl\", then add \"y\" to make \"assembly\"."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">7 of 20 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="7 of 20 chapters in English"><i style="width:35%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="the-rainbow.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 3</span><span class="pager-title">The Rainbow</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="the-wise-parrot.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 4</span><span class="pager-title">The Wise Parrot</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-5/index.html">Back to Class 5 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

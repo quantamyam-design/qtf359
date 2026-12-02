@@ -1,0 +1,286 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Gone with the Scooter — Class 5 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Gone with the Scooter — Class 5 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-5/index.html">Class 5</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 5 &middot; English &middot; Santoor</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 2: Gone with the Scooter</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">5 key points · 26 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">It was a summer afternoon. Gopi was sitting in the veranda, reading a book. Suddenly he heard something rustling past and falling with a thud in the garden — perhaps a mango falling from the tree. He ran into the garden and searched in the thick grass near the fence and among the bushes, but found nothing. Then his eyes fell on a heap of dry leaves, and there was a white ball on it — a hockey ball. Gopi wondered whose ball it could be. He peeped outside the gate but could see no one. His mother called him inside because it was very hot. Gopi drank a glass of water and decided, &quot;I can't keep this ball for myself.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Gopi finds a white hockey ball on a heap of dry leaves in his garden on a summer afternoon.</li>
+        <li>He is honest: he decides he cannot keep a ball that is not his, and asks his friends about it.</li>
+        <li>Manoj lost a ball four months ago, so it cannot be his. Ramani claims it without proof. Deepak's new ball is a football, not a hockey ball.</li>
+        <li>The friends start a hockey game: Manoj is goalkeeper, Gopi passes to Deepak, Deepak to Ramani, Ramani dribbles to Jay.</li>
+        <li>Jay hits the ball so hard it lands in a passing scooter's basket, and the scooter drives away with the ball. Everyone laughs.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (26)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>What was Gopi doing on the veranda?</summary>
+<p class="nw-a"><b>Ans:</b> Gopi was sitting in the veranda, reading a book, on a summer afternoon.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>What sound did Gopi hear before he went to the garden?</summary>
+<p class="nw-a"><b>Ans:</b> He heard something rustling past and falling with a thud in the garden.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Describe Gopi's search for the ball.</summary>
+<p class="nw-a"><b>Ans:</b> Gopi searched in between the thick grass near the garden fence, then looked among the bushes, and found nothing in either place. Then his eyes fell on a heap of dry leaves, where he found a white ball — a hockey ball.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Complete the table: who said each dialogue, and to whom?</summary>
+<p class="nw-a"><b>Ans:</b> (a) &quot;The ball I found is a hockey ball.&quot; — said by Gopi, to his friends. (b) &quot;My father bought me a brand-new football.&quot; — said by Deepak, to Gopi and his friends. (c) &quot;I lost a ball four months ago.&quot; — said by Manoj, to Gopi. (d) &quot;Show me the ball and I will tell you.&quot; — said by Ramani, to Gopi.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Who grabbed the ball from Gopi? How did the game start?</summary>
+<p class="nw-a"><b>Ans:</b> Manoj grabbed the ball from Gopi and tossed it over to Deepak. Gopi shouted, &quot;Stop! Let's play before it gets dark.&quot; Manoj went to the goalpost as he liked to be a goalkeeper. Gopi stood at the centre of the field holding the hockey stick and passed the ball to Deepak, who drove it towards Ramani. Ramani dribbled the ball with the stick and it went to Jay.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Why did everyone laugh at the end of the story?</summary>
+<p class="nw-a"><b>Ans:</b> Because Jay hit the ball so hard that it went past the playground gate and fell into the basket of a passing scooter. The scooterist drove away without knowing, and by the time the children ran to the gate, the scooter — and the ball — were gone.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>What would you have done if, like Gopi, you had found a ball that did not belong to you?</summary>
+<p class="nw-a"><b>Ans:</b> (Sample answer) Like Gopi, I would not keep it for myself. I would ask my friends and neighbours whose ball it was, and return it to its owner.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Imagine what happens to the hockey ball after it is taken away by the scooter. Where does it go? Who finds it?</summary>
+<p class="nw-a"><b>Ans:</b> (Sample answer — imagine and discuss in class.) Perhaps the ball falls out of the basket on the road, and another child playing nearby finds it and starts a game with it.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>The scooterist is wearing a helmet. Why is it important to wear a helmet? Should the pillion rider also wear a helmet?</summary>
+<p class="nw-a"><b>Ans:</b> (Sample answer) A helmet protects the head in an accident, so it can save a rider's life. Yes, the pillion rider should also wear a helmet, because the pillion rider can be hurt just as badly in an accident.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Dribble.</summary>
+<p class="nw-a"><b>Ans:</b> Moving a ball with small taps while playing hockey.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Boast.</summary>
+<p class="nw-a"><b>Ans:</b> To speak too proudly.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Rustle.</summary>
+<p class="nw-a"><b>Ans:</b> A soft crackling sound.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Grab.</summary>
+<p class="nw-a"><b>Ans:</b> Take something with a sudden movement.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Fill in the four blanks.</summary>
+<p class="nw-a"><b>Ans:</b> &quot;Gopi completed his work since he wanted to go outside and play. However, when he reached the playground nobody was there. Because his friends were yet to join him, he decided to take a walk. After 15 minutes, five of them came and everyone started to discuss the games. They decided to play hopscotch when they got to know that Ramani would not be joining them.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>(a) Gopi immediately got up and ran into the garden.</summary>
+<p class="nw-a"><b>Ans:</b> immediately — adverb of time (when it happened).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>(b) Shama often writes in her diary.</summary>
+<p class="nw-a"><b>Ans:</b> often — adverb of frequency (how many times).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>(c) All his friends regularly gathered to play hockey.</summary>
+<p class="nw-a"><b>Ans:</b> regularly — adverb of frequency.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>(d) I always complete my homework.</summary>
+<p class="nw-a"><b>Ans:</b> always — adverb of frequency.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>(e) Yesterday I ate an ice cream after lunch.</summary>
+<p class="nw-a"><b>Ans:</b> Yesterday — adverb of time.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>(f) Monika never eats junk food.</summary>
+<p class="nw-a"><b>Ans:</b> never — adverb of frequency.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>(g) Now they are going to sing their favourite song.</summary>
+<p class="nw-a"><b>Ans:</b> Now — adverb of time.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Say the words aloud. Encircle the words which have a long 'oo' sound: Hood, School, Foot, Maroon, Scooter, Shook, Bloom, Food, Look, Moon, Book, Took.</summary>
+<p class="nw-a"><b>Ans:</b> Long 'oo': School, Maroon, Scooter, Bloom, Food, Moon. Short 'oo': Hood, Foot, Shook, Look, Book, Took.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Make new words from: sun + rise/set/shine/flower; foot/base/basket/volley + ball.</summary>
+<p class="nw-a"><b>Ans:</b> sun + rise = sunrise; sun + set = sunset; sun + shine = sunshine; sun + flower = sunflower; foot + ball = football; base + ball = baseball; basket + ball = basketball; volley + ball = volleyball. (Write one sentence using each word in your notebook.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>Write ten words with 'ai' in the middle, from the clues. (1 is done: chair.)</summary>
+<p class="nw-a"><b>Ans:</b> 1. chair (something with four legs to sit on). 2. rain (water that falls from clouds). 3. train (a vehicle that runs on tracks). 4. paint (used to colour walls or pictures). 5. brain (the part of the body that helps you think). 6. snail (a slow-moving creature with a shell). 7. mail (letters and packages you send or receive). 8. sail (the movement of boats on water). 9. tails (all animals have them, long or short). 10. stairs (steps that take us from one floor to another).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>(a) Listen and draw the dry leaves, ball and twigs. (b) Continue the class story, one sentence each. (c) Write a conversation between Gopi and his friends after the scooter took the ball. (d) Make the 'Tigers and Goats' board game. (e) Prepare a chart of games and write a mini-biography of a famous sportsperson; find out about a famous hockey player.</summary>
+<p class="nw-a"><b>Ans:</b> (a), (b) and (d) are classroom/drawing activities — do them in your textbook. (c) Model conversation (write your own in your notebook): Gopi: &quot;Oh no! The ball has gone with the scooter!&quot; Ramani: &quot;Jay, you hit it too hard!&quot; Deepak: &quot;Now we have no ball to play with.&quot; Manoj: &quot;Never mind — it was not our ball anyway.&quot; Jay: &quot;Let us laugh — and next time, let us play more gently!&quot; (e) Research tasks — choose a sportsperson and a hockey player yourself and write about them; the book does not name one,</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>How is 'Tigers and Goats' played? (Let us Do — rules from the book.)</summary>
+<p class="nw-a"><b>Ans:</b> At least two players are needed. One is the 'Tiger' and the other is the 'Goat'. The tiger must 'defeat' (capture) five goats; the goat player must surround all three tigers so they cannot move. Pebbles are placed on the intersecting points of the pattern — the goat player places one pebble first, then the tiger places one. The tiger may jump over a goat to the next intersection, and that goat is captured and taken off the board. Goats cannot move until all thirteen of them are on the board.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="5|English|Santoor|2" data-title="Gone with the Scooter">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"What was Gopi doing on the veranda?","a":"Gopi was sitting in the veranda, reading a book, on a summer afternoon."},{"q":"What sound did Gopi hear before he went to the garden?","a":"He heard something rustling past and falling with a thud in the garden."},{"q":"Describe Gopi's search for the ball.","a":"Gopi searched in between the thick grass near the garden fence, then looked among the bushes, and found nothing in either place. Then his eyes fell on a heap of dry leaves, where he found a white ball — a hockey ball."},{"q":"Complete the table: who said each dialogue, and to whom?","a":"(a) \"The ball I found is a hockey ball.\" — said by Gopi, to his friends. (b) \"My father bought me a brand-new football.\" — said by Deepak, to Gopi and his friends. (c) \"I lost a ball four months ago.\" — said by Manoj, to Gopi. (d) \"Show me the ball and I will tell you.\" — said by Ramani, to Gopi."},{"q":"Who grabbed the ball from Gopi? How did the game start?","a":"Manoj grabbed the ball from Gopi and tossed it over to Deepak. Gopi shouted, \"Stop! Let's play before it gets dark.\" Manoj went to the goalpost as he liked to be a goalkeeper. Gopi stood at the centre of the field holding the hockey stick and passed the ball to Deepak, who drove it towards Ramani. Ramani dribbled the ball with the stick and it went to Jay."},{"q":"Why did everyone laugh at the end of the story?","a":"Because Jay hit the ball so hard that it went past the playground gate and fell into the basket of a passing scooter. The scooterist drove away without knowing, and by the time the children ran to the gate, the scooter — and the ball — were gone."},{"q":"What would you have done if, like Gopi, you had found a ball that did not belong to you?","a":"(Sample answer) Like Gopi, I would not keep it for myself. I would ask my friends and neighbours whose ball it was, and return it to its owner."},{"q":"Imagine what happens to the hockey ball after it is taken away by the scooter. Where does it go? Who finds it?","a":"(Sample answer — imagine and discuss in class.) Perhaps the ball falls out of the basket on the road, and another child playing nearby finds it and starts a game with it."},{"q":"The scooterist is wearing a helmet. Why is it important to wear a helmet? Should the pillion rider also wear a helmet?","a":"(Sample answer) A helmet protects the head in an accident, so it can save a rider's life. Yes, the pillion rider should also wear a helmet, because the pillion rider can be hurt just as badly in an accident."},{"q":"Dribble.","a":"Moving a ball with small taps while playing hockey."},{"q":"Boast.","a":"To speak too proudly."},{"q":"Rustle.","a":"A soft crackling sound."},{"q":"Grab.","a":"Take something with a sudden movement."},{"q":"Fill in the four blanks.","a":"\"Gopi completed his work since he wanted to go outside and play. However, when he reached the playground nobody was there. Because his friends were yet to join him, he decided to take a walk. After 15 minutes, five of them came and everyone started to discuss the games. They decided to play hopscotch when they got to know that Ramani would not be joining them.\""},{"q":"(a) Gopi immediately got up and ran into the garden.","a":"immediately — adverb of time (when it happened)."},{"q":"(b) Shama often writes in her diary.","a":"often — adverb of frequency (how many times)."},{"q":"(c) All his friends regularly gathered to play hockey.","a":"regularly — adverb of frequency."},{"q":"(d) I always complete my homework.","a":"always — adverb of frequency."},{"q":"(e) Yesterday I ate an ice cream after lunch.","a":"Yesterday — adverb of time."},{"q":"(f) Monika never eats junk food.","a":"never — adverb of frequency."},{"q":"(g) Now they are going to sing their favourite song.","a":"Now — adverb of time."},{"q":"Say the words aloud. Encircle the words which have a long 'oo' sound: Hood, School, Foot, Maroon, Scooter, Shook, Bloom, Food, Look, Moon, Book, Took.","a":"Long 'oo': School, Maroon, Scooter, Bloom, Food, Moon. Short 'oo': Hood, Foot, Shook, Look, Book, Took."},{"q":"Make new words from: sun + rise/set/shine/flower; foot/base/basket/volley + ball.","a":"sun + rise = sunrise; sun + set = sunset; sun + shine = sunshine; sun + flower = sunflower; foot + ball = football; base + ball = baseball; basket + ball = basketball; volley + ball = volleyball. (Write one sentence using each word in your notebook.)"},{"q":"Write ten words with 'ai' in the middle, from the clues. (1 is done: chair.)","a":"1. chair (something with four legs to sit on). 2. rain (water that falls from clouds). 3. train (a vehicle that runs on tracks). 4. paint (used to colour walls or pictures). 5. brain (the part of the body that helps you think). 6. snail (a slow-moving creature with a shell). 7. mail (letters and packages you send or receive). 8. sail (the movement of boats on water). 9. tails (all animals have them, long or short). 10. stairs (steps that take us from one floor to another)."},{"q":"(a) Listen and draw the dry leaves, ball and twigs. (b) Continue the class story, one sentence each. (c) Write a conversation between Gopi and his friends after the scooter took the ball. (d) Make the 'Tigers and Goats' board game. (e) Prepare a chart of games and write a mini-biography of a famous sportsperson; find out about a famous hockey player.","a":"(a), (b) and (d) are classroom/drawing activities — do them in your textbook. (c) Model conversation (write your own in your notebook): Gopi: \"Oh no! The ball has gone with the scooter!\" Ramani: \"Jay, you hit it too hard!\" Deepak: \"Now we have no ball to play with.\" Manoj: \"Never mind — it was not our ball anyway.\" Jay: \"Let us laugh — and next time, let us play more gently!\" (e) Research tasks — choose a sportsperson and a hockey player yourself and write about them; the book does not name one,"},{"q":"How is 'Tigers and Goats' played? (Let us Do — rules from the book.)","a":"At least two players are needed. One is the 'Tiger' and the other is the 'Goat'. The tiger must 'defeat' (capture) five goats; the goat player must surround all three tigers so they cannot move. Pebbles are placed on the intersecting points of the pattern — the goat player places one pebble first, then the tiger places one. The tiger may jump over a goat to the next intersection, and that goat is captured and taken off the board. Goats cannot move until all thirteen of them are on the board."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">4 of 20 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="4 of 20 chapters in English"><i style="width:20%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="teamwork-flying-together.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 2</span><span class="pager-title">Teamwork • Flying Together</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="my-shadow-robinson-crusoe-discovers-a-footprint.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 3</span><span class="pager-title">My Shadow • Robinson Crusoe Discovers a Footprint</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-5/index.html">Back to Class 5 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

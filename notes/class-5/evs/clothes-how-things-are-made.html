@@ -1,0 +1,311 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Clothes: How Things are Made — Class 5 EVS notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Clothes: How Things are Made — Class 5 EVS — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-5/index.html">Class 5</a><span aria-hidden="true">/</span>
+    <span>EVS</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 5 &middot; EVS &middot; Our Wondrous World</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 8: Clothes: How Things are Made</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 34 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Nature is full of hidden artists: birds build nests and spiders spin webs. The male baya weaver weaves beautiful hanging pouch-shaped nests from grass, crossing strands over and under — and the tiny green tailorbird sews the edges of a big leaf together with plant fibres or spider silk to make a nest. Weaving is the same idea: one set of threads goes vertically and another horizontally, crossed over and under to form a fabric. People in India have woven for 4,000 years — on a hand loom, making handloom fabric like Kanjeevaram, Pashmina and Ikat.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Weaving: combining strips or threads of a material into a patterned fabric.</li>
+        <li>Nature's weavers: the male baya weaver (weaverbird) builds hanging pouch-shaped nests from grass, weaving strands over and under; expert weaverbirds make fine n</li>
+        <li>Natural materials woven by people: coconut fibre, palm reeds, bamboo, grass, jute, cotton and silk.</li>
+        <li>People in India knew how to weave 4,000 years ago. Traditional weaving is done by hand on an instrument called a loom; the cloth is called handloom fabric.</li>
+        <li>The Indian handloom sector employs over 45 lakh people, especially women and rural artisans, making it one of the largest cottage industries in the world.</li>
+        <li>Indian muslin was so fine it was known as &quot;woven air&quot;, and a whole saree could pass through a ring.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (34)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>What do you see in the picture (birds building nests, spiders spinning webs)? Who is the hidden artist that has been weaving long before humans?</summary>
+<p class="nw-a"><b>Ans:</b> Nature is full of hidden artists — birds weaving nests and spiders spinning webs. The baya weaver (weaverbird) has been weaving long before humans: the male builds beautiful hanging nests from grass, weaving strands over and under to make the nest strong; the nest is shaped like a pouch and hangs from tree branches.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>What is weaving? What natural materials have people woven?</summary>
+<p class="nw-a"><b>Ans:</b> Weaving combines strips or threads of a material into a patterned fabric: one set of threads is placed vertically and the other horizontally, and they are carefully crossed over and under each other. People have woven mats, baskets and sheets from coconut fibre, palm reeds, bamboo, grass, jute, cotton and silk.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>(Discuss) Have you seen products woven out of natural material at home or elsewhere? What are they?</summary>
+<p class="nw-a"><b>Ans:</b> (Answer from your home — for example, mats, baskets, brooms or ropes.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>(Activity 1) Weave paper strips over and under to make a mat. Can you use this method to make a basket?</summary>
+<p class="nw-a"><b>Ans:</b> (Do this yourself — tape 5–6 blue strips at the top, weave yellow strips through them over, under, over, under. Yes, the same method can make a basket. Try strings, ropes, ribbons or reeds too.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>(Activity 2) Look at a piece of cloth through a magnifying glass or a phone camera zoom. What do you see?</summary>
+<p class="nw-a"><b>Ans:</b> The amazing criss-cross pattern of threads woven over and under each other.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>How long have people in India known how to weave? What is a loom, and what is handloom fabric?</summary>
+<p class="nw-a"><b>Ans:</b> People in India knew how to weave 4,000 years ago. Traditional weaving is done by hand on an instrument called a loom; the cloth made this way is called handloom fabric. India has some of the best handloom weavers in the world.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Name three handloom traditions of India and where they come from.</summary>
+<p class="nw-a"><b>Ans:</b> Kanjeevaram from Tamil Nadu, Pashmina from Kashmir, and Ikat from Odisha and Gujarat.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Why is weaving special for India?</summary>
+<p class="nw-a"><b>Ans:</b> Weaving provides work to many families and keeps traditional skills and designs alive — the handloom sector employs over 45 lakh people, especially women and rural artisans, and is one of the largest cottage industries in the world.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>(Activity 3) Pull a cotton ball into a strand, twist it slowly, and wind it on a pencil. What happens? What is spinning? What is a fibre?</summary>
+<p class="nw-a"><b>Ans:</b> Twisting the strand makes it stronger — this is spinning: twisting cotton fibres together to make thread or yarn. A charkha (spinning wheel) spins thread from cotton, just like the pencil does. The thin hair-like thread you get when untwisting the cotton strand is called a fibre.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Why is khadi important? What did Gandhi ji show us?</summary>
+<p class="nw-a"><b>Ans:</b> Gandhi ji showed that making our own cloth by spinning thread from cotton and weaving it into fabric makes us self-sufficient (atmanirbhar) — it became a symbol of the freedom struggle. The cloth made this way is known as khadi.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Name the natural fibres and the synthetic fibres.</summary>
+<p class="nw-a"><b>Ans:</b> Natural fibres: bamboo, cotton, linen, wool, silk. Synthetic fibres: nylon, rayon, polyester, terylene.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>How is silk made? What is the life cycle of the silkworm?</summary>
+<p class="nw-a"><b>Ans:</b> Silk comes from the cocoon of the silk moth: the cocoons are put in hot water, the silk thread is gently pulled out, and then made into thread for silk fabric. Life cycle: (1) silk moth lays eggs → (2) eggs hatch into tiny caterpillars → (3) caterpillars eat mulberry leaves and grow big → (4) caterpillars spin cocoons around themselves → (5) adult moth comes out of the cocoon → (6) the cycle begins again.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>(Activity 4) Look at some clothes, bags or other things you use every day. List the materials. Are they natural or synthetic fibres? Write one thing you like about each.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this yourself — for example, a cotton shirt is natural and cool; a nylon bag is synthetic and strong.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Which tiny green bird stitches its own nest? How does it do it?</summary>
+<p class="nw-a"><b>Ans:</b> The tailorbird. With its beak, it sews the edges of a big leaf together using plant fibres or spider silk — it pokes holes along the edge of the leaf and pulls the thread through, like a tailor sewing cloth with a needle and thread. It pads the green sleeve to make a soft, safe nest to lay its eggs and raise its babies.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>(Activity 5) Collect broad leaves (palash, teak, jackfruit) and small twigs, and pin them together to create a plate or a spoon.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this yourself.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>(Activity 6) Have you ever tried stitching? Can you fix a tear or sew a button? Have you seen someone stitching at home or in your neighbourhood? Look at your shirt or school bag — can you find where the pieces have been stitched together?</summary>
+<p class="nw-a"><b>Ans:</b> (Do this yourself — with an adult's help for the needle.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>(Activity 7) Learn the running stitch: up at A, down at B, up at C, down at D, in a straight line.</summary>
+<p class="nw-a"><b>Ans:</b> (Practise this with a needle and thread — carefully, under an adult's watch.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>(Activity 8) Use the running stitch to join two pieces of cloth. What can you make? Where else can we use running stitches? If one thread breaks, what happens to the rest of the stitches?</summary>
+<p class="nw-a"><b>Ans:</b> Join more pieces to create a table cloth, mat, coaster or cleaning cloth. Running stitches are used to join cloth, fix tears and sew buttons. If one thread breaks, the rest of the stitches can come loose and unravel — that is why each thread is important.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Name the traditional embroideries of India and where they come from.</summary>
+<p class="nw-a"><b>Ans:</b> See the table in the Study Notes above: Chikankari (Lucknow, UP), Banjara (Rajasthan), Kantha (West Bengal, Odisha, Tripura), Gota (Rajasthan), Phulkari (Punjab), Toda (Tamil Nadu), Kashmiri (Kashmir), Khneng (Meghalaya).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>What is Bandhani?</summary>
+<p class="nw-a"><b>Ans:</b> Bandhani is a type of tie-dye: small parts of the cloth are tied and dyed to make dots, circles and patterns, done by hand using just fingers and thread.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>What do people in India do with old clothes instead of throwing them away?</summary>
+<p class="nw-a"><b>Ans:</b> They rarely throw clothes away — clothes that no longer fit are given to a younger sibling or to anyone who can use them, elders make something else from them, and small pieces are joined into beautiful quilts.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>(Exhibition) Display your mats, stitched cloth pieces and leaf cutlery with name tags and short notes. Invite classmates or parents to visit.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in class.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Have you ever reused or recycled an old piece of cloth? What did you or your family make from it?</summary>
+<p class="nw-a"><b>Ans:</b> (Answer yourself — for example, a quilt, a bag, a cleaning cloth or a mat.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>If one thread breaks in a stitched cloth or a woven mat, what might happen? Why is each thread important?</summary>
+<p class="nw-a"><b>Ans:</b> The stitching or weaving can come loose and unravel. Each thread is important because all the threads together hold the cloth or mat together.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>Visit a tailor's shop or a handloom store with an adult. What tools or machines did you see being used there?</summary>
+<p class="nw-a"><b>Ans:</b> (Do this on a visit — for example, a sewing machine, needles, scissors, measuring tape, loom.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>Find out what kind of weaving or stitching work is famous in your area or state. Name it.</summary>
+<p class="nw-a"><b>Ans:</b> (Find out from your area or state.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>Why should we not throw old clothes away?</summary>
+<p class="nw-a"><b>Ans:</b> Because they can be reused, given to others, or made into something new (like quilts or bags) — throwing them away wastes cloth and resources.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>Number the steps of the life cycle of a moth from 1 to 6: adult moth comes out of the cocoon; eggs hatch into tiny caterpillars; silk moth lays eggs; the cycle begins again; caterpillars eat mulberry leaves and grow big; caterpillars spin cocoons around themselves.</summary>
+<p class="nw-a"><b>Ans:</b> 1. Silk moth lays eggs. 2. Eggs hatch into tiny caterpillars. 3. Caterpillars eat mulberry leaves and grow big. 4. Caterpillars spin cocoons around themselves. 5. Adult moth comes out of the cocoon. 6. The cycle begins again.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>Bring 5–6 pieces of different types of clothes from home or nearby tailors. Observe each piece closely and complete the table (how it feels, thick/thin, shiny, stretchy, what it is made of — cotton, wool, silk, jute, polyester or nylon).</summary>
+<p class="nw-a"><b>Ans:</b> (Do this yourself with an elder's help.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>What is weaving?</summary>
+<p class="nw-a"><b>Ans:</b> Crossing one set of threads over and under another set to make a fabric like cloth, a mat or a basket.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>What is spinning, and what instrument is used for it?</summary>
+<p class="nw-a"><b>Ans:</b> Twisting fibres together to make thread or yarn; a charkha (spinning wheel) is used.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>Name two natural fibres and two synthetic fibres.</summary>
+<p class="nw-a"><b>Ans:</b> Natural: cotton and silk (or wool, linen, bamboo). Synthetic: nylon and polyester (or rayon, terylene).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>Which bird stitches its nest with its beak, and which bird weaves a hanging nest?</summary>
+<p class="nw-a"><b>Ans:</b> The tailorbird stitches its nest; the male baya weaver weaves a hanging pouch nest.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q34</span>What is khadi, and why is it important?</summary>
+<p class="nw-a"><b>Ans:</b> Khadi is cloth made by spinning cotton thread and weaving it by hand; Gandhi ji made it a symbol of self-reliance (atmanirbhar) and the freedom struggle.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="5|EVS|Our Wondrous World|8" data-title="Clothes: How Things are Made">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"What do you see in the picture (birds building nests, spiders spinning webs)? Who is the hidden artist that has been weaving long before humans?","a":"Nature is full of hidden artists — birds weaving nests and spiders spinning webs. The baya weaver (weaverbird) has been weaving long before humans: the male builds beautiful hanging nests from grass, weaving strands over and under to make the nest strong; the nest is shaped like a pouch and hangs from tree branches."},{"q":"What is weaving? What natural materials have people woven?","a":"Weaving combines strips or threads of a material into a patterned fabric: one set of threads is placed vertically and the other horizontally, and they are carefully crossed over and under each other. People have woven mats, baskets and sheets from coconut fibre, palm reeds, bamboo, grass, jute, cotton and silk."},{"q":"(Discuss) Have you seen products woven out of natural material at home or elsewhere? What are they?","a":"(Answer from your home — for example, mats, baskets, brooms or ropes.)"},{"q":"(Activity 1) Weave paper strips over and under to make a mat. Can you use this method to make a basket?","a":"(Do this yourself — tape 5–6 blue strips at the top, weave yellow strips through them over, under, over, under. Yes, the same method can make a basket. Try strings, ropes, ribbons or reeds too.)"},{"q":"(Activity 2) Look at a piece of cloth through a magnifying glass or a phone camera zoom. What do you see?","a":"The amazing criss-cross pattern of threads woven over and under each other."},{"q":"How long have people in India known how to weave? What is a loom, and what is handloom fabric?","a":"People in India knew how to weave 4,000 years ago. Traditional weaving is done by hand on an instrument called a loom; the cloth made this way is called handloom fabric. India has some of the best handloom weavers in the world."},{"q":"Name three handloom traditions of India and where they come from.","a":"Kanjeevaram from Tamil Nadu, Pashmina from Kashmir, and Ikat from Odisha and Gujarat."},{"q":"Why is weaving special for India?","a":"Weaving provides work to many families and keeps traditional skills and designs alive — the handloom sector employs over 45 lakh people, especially women and rural artisans, and is one of the largest cottage industries in the world."},{"q":"(Activity 3) Pull a cotton ball into a strand, twist it slowly, and wind it on a pencil. What happens? What is spinning? What is a fibre?","a":"Twisting the strand makes it stronger — this is spinning: twisting cotton fibres together to make thread or yarn. A charkha (spinning wheel) spins thread from cotton, just like the pencil does. The thin hair-like thread you get when untwisting the cotton strand is called a fibre."},{"q":"Why is khadi important? What did Gandhi ji show us?","a":"Gandhi ji showed that making our own cloth by spinning thread from cotton and weaving it into fabric makes us self-sufficient (atmanirbhar) — it became a symbol of the freedom struggle. The cloth made this way is known as khadi."},{"q":"Name the natural fibres and the synthetic fibres.","a":"Natural fibres: bamboo, cotton, linen, wool, silk. Synthetic fibres: nylon, rayon, polyester, terylene."},{"q":"How is silk made? What is the life cycle of the silkworm?","a":"Silk comes from the cocoon of the silk moth: the cocoons are put in hot water, the silk thread is gently pulled out, and then made into thread for silk fabric. Life cycle: (1) silk moth lays eggs → (2) eggs hatch into tiny caterpillars → (3) caterpillars eat mulberry leaves and grow big → (4) caterpillars spin cocoons around themselves → (5) adult moth comes out of the cocoon → (6) the cycle begins again."},{"q":"(Activity 4) Look at some clothes, bags or other things you use every day. List the materials. Are they natural or synthetic fibres? Write one thing you like about each.","a":"(Do this yourself — for example, a cotton shirt is natural and cool; a nylon bag is synthetic and strong.)"},{"q":"Which tiny green bird stitches its own nest? How does it do it?","a":"The tailorbird. With its beak, it sews the edges of a big leaf together using plant fibres or spider silk — it pokes holes along the edge of the leaf and pulls the thread through, like a tailor sewing cloth with a needle and thread. It pads the green sleeve to make a soft, safe nest to lay its eggs and raise its babies."},{"q":"(Activity 5) Collect broad leaves (palash, teak, jackfruit) and small twigs, and pin them together to create a plate or a spoon.","a":"(Do this yourself.)"},{"q":"(Activity 6) Have you ever tried stitching? Can you fix a tear or sew a button? Have you seen someone stitching at home or in your neighbourhood? Look at your shirt or school bag — can you find where the pieces have been stitched together?","a":"(Do this yourself — with an adult's help for the needle.)"},{"q":"(Activity 7) Learn the running stitch: up at A, down at B, up at C, down at D, in a straight line.","a":"(Practise this with a needle and thread — carefully, under an adult's watch.)"},{"q":"(Activity 8) Use the running stitch to join two pieces of cloth. What can you make? Where else can we use running stitches? If one thread breaks, what happens to the rest of the stitches?","a":"Join more pieces to create a table cloth, mat, coaster or cleaning cloth. Running stitches are used to join cloth, fix tears and sew buttons. If one thread breaks, the rest of the stitches can come loose and unravel — that is why each thread is important."},{"q":"Name the traditional embroideries of India and where they come from.","a":"See the table in the Study Notes above: Chikankari (Lucknow, UP), Banjara (Rajasthan), Kantha (West Bengal, Odisha, Tripura), Gota (Rajasthan), Phulkari (Punjab), Toda (Tamil Nadu), Kashmiri (Kashmir), Khneng (Meghalaya)."},{"q":"What is Bandhani?","a":"Bandhani is a type of tie-dye: small parts of the cloth are tied and dyed to make dots, circles and patterns, done by hand using just fingers and thread."},{"q":"What do people in India do with old clothes instead of throwing them away?","a":"They rarely throw clothes away — clothes that no longer fit are given to a younger sibling or to anyone who can use them, elders make something else from them, and small pieces are joined into beautiful quilts."},{"q":"(Exhibition) Display your mats, stitched cloth pieces and leaf cutlery with name tags and short notes. Invite classmates or parents to visit.","a":"(Do this in class.)"},{"q":"Have you ever reused or recycled an old piece of cloth? What did you or your family make from it?","a":"(Answer yourself — for example, a quilt, a bag, a cleaning cloth or a mat.)"},{"q":"If one thread breaks in a stitched cloth or a woven mat, what might happen? Why is each thread important?","a":"The stitching or weaving can come loose and unravel. Each thread is important because all the threads together hold the cloth or mat together."},{"q":"Visit a tailor's shop or a handloom store with an adult. What tools or machines did you see being used there?","a":"(Do this on a visit — for example, a sewing machine, needles, scissors, measuring tape, loom.)"},{"q":"Find out what kind of weaving or stitching work is famous in your area or state. Name it.","a":"(Find out from your area or state.)"},{"q":"Why should we not throw old clothes away?","a":"Because they can be reused, given to others, or made into something new (like quilts or bags) — throwing them away wastes cloth and resources."},{"q":"Number the steps of the life cycle of a moth from 1 to 6: adult moth comes out of the cocoon; eggs hatch into tiny caterpillars; silk moth lays eggs; the cycle begins again; caterpillars eat mulberry leaves and grow big; caterpillars spin cocoons around themselves.","a":"1. Silk moth lays eggs. 2. Eggs hatch into tiny caterpillars. 3. Caterpillars eat mulberry leaves and grow big. 4. Caterpillars spin cocoons around themselves. 5. Adult moth comes out of the cocoon. 6. The cycle begins again."},{"q":"Bring 5–6 pieces of different types of clothes from home or nearby tailors. Observe each piece closely and complete the table (how it feels, thick/thin, shiny, stretchy, what it is made of — cotton, wool, silk, jute, polyester or nylon).","a":"(Do this yourself with an elder's help.)"},{"q":"What is weaving?","a":"Crossing one set of threads over and under another set to make a fabric like cloth, a mat or a basket."},{"q":"What is spinning, and what instrument is used for it?","a":"Twisting fibres together to make thread or yarn; a charkha (spinning wheel) is used."},{"q":"Name two natural fibres and two synthetic fibres.","a":"Natural: cotton and silk (or wool, linen, bamboo). Synthetic: nylon and polyester (or rayon, terylene)."},{"q":"Which bird stitches its nest with its beak, and which bird weaves a hanging nest?","a":"The tailorbird stitches its nest; the male baya weaver weaves a hanging pouch nest."},{"q":"What is khadi, and why is it important?","a":"Khadi is cloth made by spinning cotton thread and weaving it by hand; Gandhi ji made it a symbol of self-reliance (atmanirbhar) and the freedom struggle."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">8 of 10 chapters &middot; EVS</span><span class="chapter-pos-bar" role="img" aria-label="8 of 10 chapters in EVS"><i style="width:80%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="energy-how-things-work.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 7</span><span class="pager-title">Energy: How Things Work</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="rhythms-of-nature.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 9</span><span class="pager-title">Rhythms of Nature</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-5/index.html">Back to Class 5 &middot; EVS</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

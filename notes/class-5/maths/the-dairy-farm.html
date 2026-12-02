@@ -1,0 +1,380 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="The Dairy Farm — Class 5 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>The Dairy Farm — Class 5 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-5/index.html">Class 5</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 5 &middot; Maths &middot; Maths Mela</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 6: The Dairy Farm</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 57 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">This chapter explores many ways to multiply. Daljeet Kaur's butter packets show that changing the order of numbers does not change the product (2 × 3 = 3 × 2 = 6; 6 × 13 = 13 × 6 = 78), and that 9 × 0 = 0 × 9 = 0. Multiplying by 10s and 100s follows the zeros: 20 × 50 = 1,000 and 2 × 1,000 = 2,000. We learn doubling and halving (3 × 18 = 6 × 9 = 54; 22 × 5 = 11 × 10 = 110) — very useful with 5 and 25 — and the nearest multiple trick (4 × 19 = 4 × 20 − 4 = 76; 14 × 21 = 14 × 20 + 14 = 294). The chapter shows splitting numbers to multiply (18 × 5 = 90 in five different ways), the area/box method (35 × 12 = 420; 24 × 150 = 3,600) and the standard column method (Mili's father's method: 268 × 4 =</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Order does not matter in multiplication: a × b = b × a (commutative property). 8 × 5 = 5 × 8 = 40.</li>
+        <li>Any number × 0 = 0.</li>
+        <li>Multiplying by 10 moves each digit one place left (adds a zero); by 100, two places; by 1,000, three places. 20 × 50 = (2 × 5) × 100 = 1,000.</li>
+        <li>Doubling and halving: double one number and halve the other — the product stays the same. 3 × 18 = 6 × 9 = 54.</li>
+        <li>Nearest multiple: 4 × 19 = 4 × 20 − 4 = 76 (19 is 1 less than 20); 14 × 21 = 14 × 20 + 14 = 294 (21 is 1 more than 20).</li>
+        <li>Splitting (distributive property): 18 × 5 = (10 + 8) × 5 = 50 + 40 = 90; 32 × 8 = (30 + 2) × 8 = 240 + 16 = 256.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (57)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>The shapes stand for numbers between 1 and 24. The same shape denotes the same number across all problems. Find the numbers hiding in all the shapes.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in your textbook — the shapes and their products are pictures.) Work out each shape's number from the multiplication facts given in the pictures, using the rule that the same shape always means the same number.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Place the digits 2, 5 and 3 appropriately to get a product close to 100.</summary>
+<p class="nw-a"><b>Ans:</b> 53 × 2 = 106 (only 6 away from 100). Other tries: 25 × 3 = 75, 35 × 2 = 70, 52 × 3 = 156, 32 × 5 = 160, 23 × 5 = 115.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>A dairy has packed butter milk pouches in arrangements that all hold 60 pouches (one is 30 × 2 = 60). Find the number of pouches in each arrangement. What other groups can you make?</summary>
+<p class="nw-a"><b>Ans:</b> Every arrangement holds 60 pouches. Other ways to group 60: 20 × 3, 15 × 4, 12 × 5, 10 × 6, 6 × 10, 5 × 12, 4 × 15, 3 × 20, 2 × 30, 1 × 60. (Match the pictured arrangements in your textbook to these factor pairs.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Which number am I? Two-digit number; greater than 8; not a multiple of 4; a multiple of 9; an odd number; not a multiple of 11; less than 50; ones digit is even; tens digit is odd.</summary>
+<p class="nw-a"><b>Ans:</b> Clues (a)–(f) leave only 27 and 45 (multiples of 9 below 50 that are odd and not multiples of 4 or 11). But clues (g) and (h) cannot both be true together with clue (d): an odd number must have an odd ones digit, so no number satisfies all the clues. The puzzle as printed has contradictory clues — (g) and (h) are the clues that do not help. (If clue (g) is ignored, 27 and 45 both fit clues (a)–(f).)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Make your own numbers. Choose any two numbers and one operation from the grid (100, 25, 5, 10, 2, 36, 12, 4, 3 and +, −, ×, ÷). Try to make all the numbers between 0 and 20. Which numbers could you not make? Can you make them using three numbers?</summary>
+<p class="nw-a"><b>Ans:</b> With two numbers: 1 = 5 − 4; 2 = 5 − 3; 3 = 36 ÷ 12; 4 = 100 ÷ 25; 5 = 10 − 5; 6 = 10 − 4; 7 = 12 − 5; 8 = 12 − 4; 9 = 36 ÷ 4; 10 = 100 ÷ 10; 12 = 36 ÷ 3; 13 = 25 − 12; 14 = 12 + 2; 15 = 25 − 10; 16 = 12 + 4; 17 = 12 + 5; 18 = 36 ÷ 2; 20 = 100 ÷ 5. 0, 11 and 19 cannot be made with two numbers. With three numbers they can: 0 = 12 − 10 − 2; 11 = 25 − 12 − 2; 19 = 25 − 10 + 4.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Find the number of butter packets: (a) 2 × 3 and 3 × 2 (b) 8 × 5 and 5 × 8 (c) 6 groups of 13 and 13 × 6 (d) 10 × 5 and 5 × 10 (e) 8 × 20 and 20 × 8 (f) 12 × 9 and 9 × 12. What is 9 × 0? 0 × 9?</summary>
+<p class="nw-a"><b>Ans:</b> (a) 6. (b) 40. (c) 78. (d) 50. (e) 160. (f) 108. In each case the total is the same when the order is changed. 9 × 0 = 0 and 0 × 9 = 0. This is true for the product of any two numbers.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>(1) a) 4 × 10 b) 20 × 10 c) 10 × 40 d) 10 × 10 e) 20 × 50 f) 80 × 10 g) 3 × 100 h) 8 × 100 i) 10 × 100.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 40. (b) 200. (c) 400. (d) 100. (e) 1,000. (f) 800. (g) 300. (h) 800. (i) 1,000.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Fill in the table: 100 × 90; 400 × 10; 60 × 50; 30 × 20; 700 × 4; 10 × 45; 30 × 10; 700 × 8; and the place-value table (60 × 50; 220 × 20; 11 × 300; 80 × 90; 10 × 63; 40 × 12).</summary>
+<p class="nw-a"><b>Ans:</b> 100 × 90 = 9,000; 400 × 10 = 4,000; 60 × 50 = 3,000; 30 × 20 = 600; 700 × 4 = 2,800; 10 × 45 = 450; 30 × 10 = 300; 700 × 8 = 5,600. Place-value table: 60 × 50 = 3,000; 220 × 20 = 4,400; 11 × 300 = 3,300; 80 × 90 = 7,200; 10 × 63 = 630; 40 × 12 = 480. (30 × 20 = 3 × 10 × 2 × 10 = 6 × 100 = 600.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>What happens if we multiply by 1,000? Fill the table: 2 × 1,000; 5 × 1,000; 10 × 1,000; 20 × 1,000; 3 × 5,000; 8 × 3,000; 5 × 7,000; and 20 × 100; 40 × 500; 60 × 300; 600 × 30; 80 × 900; 70 × 600; 5 × 7,000.</summary>
+<p class="nw-a"><b>Ans:</b> 2 × 1,000 = 2,000; 5 × 1,000 = 5,000; 10 × 1,000 = 10,000; 20 × 1,000 = 20,000; 3 × 5,000 = 15,000; 8 × 3,000 = 24,000; 5 × 7,000 = 35,000. Second table: 20 × 100 = 2,000; 40 × 500 = 20,000; 60 × 300 = 18,000; 600 × 30 = 18,000; 80 × 900 = 72,000; 70 × 600 = 42,000; 5 × 7,000 = 35,000.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>What is 18 × 5? Five children solved it differently: (i) half of 18 is 9; 9 × 5 + 9 × 5 = 90 (ii) doubled 18 to 36, doubled to 72, added 18 = 90 (iii) split 18 into 8 and 10: 8 × 5 + 10 × 5 = 90 (iv) 18 × 5 = 9 × 10 = 90 (v) 20 × 5 − 2 × 5 = 100 − 10 = 90. Are they all correct? Why?</summary>
+<p class="nw-a"><b>Ans:</b> Yes, all are correct. Each method uses a true property: (i) splitting 18 into 9 + 9; (ii) 18 × 5 = 18 × (2 + 2 + 1); (iii) splitting 18 into 10 + 8; (iv) halving 18 and doubling 5; (v) 18 = 20 − 2. All give 90.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>(a) 3 × 18 (b) 22 × 5 (c) 14 × 3; 38 × 5; 16 × 4; 35 × 14 — solve by doubling and halving.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 3 × 18 = 6 × 9 = 54. (b) 22 × 5 = 11 × 10 = 110. (c) 14 × 3 = 7 × 6 = 42; 38 × 5 = 19 × 10 = 190; 16 × 4 = 8 × 8 = 64; 35 × 14 = 70 × 7 = 490.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>(d) Find the product by halving and doubling: (1) 5 × 18 (2) 50 × 28 (3) 15 × 22 (4) 25 × 12 (5) 12 × 45 (6) 16 × 45.</summary>
+<p class="nw-a"><b>Ans:</b> (1) 5 × 18 = 10 × 9 = 90. (2) 50 × 28 = 25 × 56 = 1,400. (3) 15 × 22 = 30 × 11 = 330. (4) 25 × 12 = 50 × 6 = 300. (5) 12 × 45 = 6 × 90 = 540. (6) 16 × 45 = 8 × 90 = 720.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>(e) Give 5 examples where halving and doubling helps. Find the products.</summary>
+<p class="nw-a"><b>Ans:</b> (Sample answers.) 25 × 16 = 50 × 8 = 400; 5 × 24 = 10 × 12 = 120; 15 × 12 = 30 × 6 = 180; 35 × 12 = 70 × 6 = 420; 45 × 12 = 90 × 6 = 540.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>(a) 4 × 19 (b) 14 × 21 — solve using the nearest multiple.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 4 × 19 = 4 × 20 − 4 = 80 − 4 = 76. (b) 14 × 21 = 14 × 20 + 14 = 280 + 14 = 294.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>(c) Give 5 examples where you can use the nearest multiple. Find the products.</summary>
+<p class="nw-a"><b>Ans:</b> (Sample answers.) 6 × 29 = 6 × 30 − 6 = 174; 8 × 49 = 8 × 50 − 8 = 392; 13 × 21 = 13 × 20 + 13 = 273; 9 × 98 = 9 × 100 − 18 = 882; 7 × 51 = 7 × 50 + 7 = 357.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>(d) Find the products by finding the nearest multiple: (1) 7 × 52 (2) 12 × 28 (3) 75 × 31 (4) 99 × 15 (5) 8 × 25 (6) 22 × 42.</summary>
+<p class="nw-a"><b>Ans:</b> (1) 7 × 52 = 7 × 50 + 14 = 364. (2) 12 × 28 = 12 × 30 − 24 = 336. (3) 75 × 31 = 75 × 30 + 75 = 2,325. (4) 99 × 15 = 100 × 15 − 15 = 1,485. (5) 8 × 25 = 200. (6) 22 × 42 = 22 × 40 + 44 = 924.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>A school auditorium has 35 rows with 42 seats in each row. How many people can sit?</summary>
+<p class="nw-a"><b>Ans:</b> 35 × 42 = 1,470 people.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Priya jogs 4 km every day. How many km will she jog in 31 days?</summary>
+<p class="nw-a"><b>Ans:</b> 4 × 31 = 124 km.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>A school received 36 boxes of books with 48 books in each box. How many books in total?</summary>
+<p class="nw-a"><b>Ans:</b> 36 × 48 = 1,728 books.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Priya uses 16 m of cloth to make 4 kurtas. How much cloth for 8 kurtas?</summary>
+<p class="nw-a"><b>Ans:</b> 16 ÷ 4 = 4 m per kurta; 8 × 4 = 32 m.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Gollappa has 29 cows; each produces 5 litres of milk per day. How many litres in total each day?</summary>
+<p class="nw-a"><b>Ans:</b> 29 × 5 = 145 litres.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Maska Cow Farm has 297 cows; each needs 18 kg of fodder per day. How much fodder is needed every day?</summary>
+<p class="nw-a"><b>Ans:</b> 297 × 18 = 300 × 18 − 3 × 18 = 5,400 − 54 = 5,346 kg.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>A family of 4 produces around 35 kg of kitchen waste in a month. How much waste in a year?</summary>
+<p class="nw-a"><b>Ans:</b> 12 × 35 = 420 kg. (Nida's box method: 12 × 30 = 360 and 12 × 5 = 60; 360 + 60 = 420. Kanti's and John's methods split 35 = 30 + 5 and 12 = 10 + 2 in different orders — all give 420.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>The family composts the waste and gets around 150 kg of compost each year. 1 kg of compost sells at ₹24. How much money have they saved in a year by making their own compost?</summary>
+<p class="nw-a"><b>Ans:</b> 150 × 24 = ₹3,600. (24 × 150 = 24 × 100 + 24 × 50 = 2,400 + 1,200 = 3,600.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>(a) 32 × 8 (b) 69 × 45 — solve by the box method.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 32 × 8 = (30 × 8) + (2 × 8) = 240 + 16 = 256. (b) 69 × 45 = (60 × 40) + (60 × 5) + (9 × 40) + (9 × 5) = 2,400 + 300 + 360 + 45 = 3,105.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>Solve like Nida: (a) 78 × 4 (b) 83 × 9 (c) 67 × 28 (d) 53 × 37.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 312. (b) 747. (c) 1,876. (d) 1,961.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>Solve like Kanti: (a) 94 × 5 (b) 49 × 6 (c) 37 × 53 (d) 28 × 79.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 470. (b) 294. (c) 1,961. (d) 2,212.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>Solve like John: (a) 86 × 3 (b) 72 × 7 (c) 94 × 36 (d) 66 × 22.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 258. (b) 504. (c) 3,384. (d) 1,452.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>(a) A movie theatre has 8 rows of 12 seats. If half the seats are filled, how many people are watching? If 3 more rows get filled, how many people in total? (b) In a test match, India hit twenty-four 4s and eighteen 6s. How many runs in 4s and 6s each? 234 runs were made by running; 23 runs were extras. How many runs in total? (c) Anjali buys 15 bulbs at ₹25 each and 12 tube lights at ₹34 each.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 8 × 12 = 96 seats; half filled = 48 people; 3 more rows = 36 more people, total 84 people. (b) 24 × 4 = 96 runs in 4s; 18 × 6 = 108 runs in 6s; total = 96 + 108 + 234 + 23 = 461 runs. (c) 15 × 25 = 375; 12 × 34 = 408; total ₹783. (d) 28 × 350 = ₹9,800. (e) 86 × 162 = 13,932 books.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>A dairy cooperative gets milk from 268 villagers; each villager has at least 4 milk-giving cows. What is the minimum number of cows?</summary>
+<p class="nw-a"><b>Ans:</b> 268 × 4 = 1,072 cows.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>There are 453 Gir cows; each gives 13 litres of milk a day. How many litres does the cooperative receive from Gir cows every day?</summary>
+<p class="nw-a"><b>Ans:</b> 453 × 13 = 5,889 litres.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>The cooperative sells 1 kg cow ghee for ₹574 and produces around 125 kg of ghee in a month. How much do they earn in a month?</summary>
+<p class="nw-a"><b>Ans:</b> 574 × 125 = ₹71,750.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>Solve like Nida: (a) 548 × 6 (b) 682 × 3 (c) 324 × 18 (d) 507 × 23 (e) 190 × 65.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 3,288. (b) 2,046. (c) 5,832. (d) 11,661. (e) 12,350.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q34</span>Solve like John: (a) 123 × 84 (b) 368 × 32 (c) 159 × 324 (d) 239 × 401 (e) 592 × 5 (f) 101 × 22.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 10,332. (b) 11,776. (c) 51,516. (d) 95,839. (e) 2,960. (f) 2,222.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q35</span>Solve like Mili's father (column method): (a) 807 × 5 (b) 143 × 28 (c) 309 × 9 (d) 450 × 38 (e) 584 × 23 (f) 302 × 13 (g) 604 × 54 (h) 112 × 23 (i) 237 × 19.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 4,035. (b) 4,004. (c) 2,781. (d) 17,100. (e) 13,432. (f) 3,926. (g) 32,616. (h) 2,576. (i) 4,503. (Worked examples in the book: 806 × 9 = 7,254; 455 × 26 = 11,830; 143 × 208 = 29,744.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q36</span>Check if these solutions are correct. If correct, explain why. If incorrect, identify the error and correct it. (a) Asma: 46 × 59 = 2,714 (b) Pankaj: 203 × 54 = 135 (c) Lado: 38 × 150 = 5,700 (d) Kira: 193 × 272 = 40,337 (e) Asher: 626 × 323 = 50,108.</summary>
+<p class="nw-a"><b>Ans:</b> (a) Correct. 46 × 59 = (40 × 50) + (40 × 9) + (6 × 50) + (6 × 9) = 2,000 + 360 + 300 + 54 = 2,714. (b) Incorrect. Pankaj added small numbers instead of multiplying by place value. Correct: 203 × 54 = 203 × 50 + 203 × 4 = 10,150 + 812 = 10,962. (c) Correct. 38 × 150 = 38 × 100 + 38 × 50 = 3,800 + 1,900 = 5,700. (d) Incorrect. Kira wrote 70 × 193 as 1,351 (missing a zero) — it is 13,510. Correct: 193 × 272 = 193 × 200 + 193 × 70 + 193 × 2 = 38,600 + 13,510 + 386 = 52,496. (e) Incorrect.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q37</span>Identify the problems that have the same answer as the one at the top of each box. Do not calculate. 12 × 17; 26 × 11; 18 × 4; 55 × 9; 101 × 42; 247 × 8; 1001 × 5; 1999 × 2.</summary>
+<p class="nw-a"><b>Ans:</b> 12 × 17 = 204: 6 × 34 (11 × 18 = 198 is not). 26 × 11 = 286: 26 × 10 and 26 × 1 and 20 × 11 and 6 × 11. 18 × 4 = 72: 9 × 8 and 20 × 4 − 8. 55 × 9 = 495: 50 × 9 and 5 × 9 and 55 × 10 − 55 (54 × 10 = 540 is not). 101 × 42 = 4,242: 100 × 42 and 42 (100 × 42 and 100 = 4,300 is not). 247 × 8 = 1,976: 250 × 8 − 24 (247 × 10 − 247 = 2,223 is not). 1001 × 5 = 5,005: 1,000 × 5 and 5 (1,000 × 6 = 6,000 is not). 1999 × 2 = 3,998: 2,000 × 2 − 2 (2,000 × 2 − 4 = 3,996 is not).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q38</span>Find easy ways of solving: (a) 16 × 25 (b) 12 × 125 (c) 24 × 250 (d) 36 × 25 (e) 28 × 75 (f) 300 × 15 (g) 50 × 78 (h) 199 × 63 (i) 128 × 35.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 16 × 25 = 4 × 100 = 400. (b) 12 × 125 = 12 × 1,000 ÷ 8 = 1,500. (c) 24 × 250 = 24 × 1,000 ÷ 4 = 6,000. (d) 36 × 25 = 9 × 100 = 900. (e) 28 × 75 = 28 × 3 × 25 = 84 × 25 = 2,100. (f) 300 × 15 = 4,500. (g) 50 × 78 = 3,900. (h) 199 × 63 = 63 × 200 − 63 = 12,537. (i) 128 × 35 = 128 × 5 × 7 = 640 × 7 = 4,480.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q39</span>Write 5 other examples for which you can find easy ways of getting products.</summary>
+<p class="nw-a"><b>Ans:</b> (Sample answers.) 24 × 25 = 600; 18 × 50 = 900; 32 × 125 = 4,000; 99 × 17 = 17 × 100 − 17 = 1,683; 48 × 15 = 48 × 10 + 48 × 5 = 720.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q40</span>Given 17 × 23 = 391, find: (a) 17 × 23 (b) 17 × 24 (c) 17 × 22 (d) 16 × 23 (e) 8 × 9 = 72, find (f) 18 × 9 (g) 28 × 9 (h) 108 × 9 (i) 18 × 23.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 391. (b) 391 + 17 = 408. (c) 391 − 17 = 374. (d) 391 − 23 = 368. (e) 72. (f) 72 + 90 = 162. (g) 72 + 180 = 252. (h) 900 + 72 = 972. (i) 391 + 23 = 414. (To find 17 × 24, add 17 to 17 × 23; to find 18 × 23, add 23.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q41</span>Find the possible values of the coloured boxes in each problem. The same colour indicates the same number in a problem. Some problems can have more than one answer.</summary>
+<p class="nw-a"><b>Ans:</b> (Do this in your textbook — the multiplications with coloured boxes are figures.) Use the multiplication facts and the rule that the same colour always means the same digit to work out each box.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q42</span>Estimate the products and match them to the numbers on the right: 25 × 31; 132 × 19; 101 × 11; 248 × 49; 12 × 25 → 2,600; 12,500; 300; 750; 1,000.</summary>
+<p class="nw-a"><b>Ans:</b> 25 × 31 ≈ 25 × 30 = 750. 132 × 19 ≈ 132 × 20 = 2,640 ≈ 2,600. 101 × 11 ≈ 100 × 10 = 1,000. 248 × 49 ≈ 250 × 50 = 12,500. 12 × 25 = 300.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q43</span>Three ministers choose: Choice 1 — take 5 gold coins and double them every day for 7 days. Choice 2 — take 3 coins and triple them every day for 7 days. Choice 3 — take 1 coin and multiply by 5 every day for 7 days. Which would you choose? Who received the most after a week?</summary>
+<p class="nw-a"><b>Ans:</b> Choice 1: 5 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 5 × 128 = 640 coins. Choice 2: 3 × 3⁷ = 3 × 2,187 = 6,561 coins. Choice 3: 1 × 5⁷ = 78,125 coins. Minister 3 (Choice 3) received the most by far — multiplying by 5 every day grows fastest, even starting from just 1 coin.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q44</span>(a) 16 × 44 = 704. Find: (1) 8 × 88 (2) 8 × 22 (3) 16 × 22 (4) 32 × 44. (b) 12 × 32 = 384. Find: (1) 6 × 16 (2) 24 × 16 (3) 24 × 64 (4) 12 × 16.</summary>
+<p class="nw-a"><b>Ans:</b> (a) (1) 8 × 88 = 704 (half one factor, double the other — same product). (2) 8 × 22 = 176 (both halved — quarter). (3) 16 × 22 = 352 (half). (4) 32 × 44 = 1,408 (double). (b) (1) 6 × 16 = 96 (quarter). (2) 24 × 16 = 384 (same). (3) 24 × 64 = 1,536 (4 times). (4) 12 × 16 = 192 (half).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q45</span>Observe and complete the patterns: 1 × 1 = 1; 11 × 11 = 121; 111 × 111 = 12,321; 1111 × 1111 = ?; 5 × 5 = 25; 15 × 15 = 225; 25 × 25 = 625; 35 × 35 = 1,225; 45 × 45 = ?; 55 × 55 = ?; 11 × 12 = 132; 11 × 34 = 374; 11 × 56 = 616; 11 × 78 = 858; 11 × 54 = ?; 11 × 82 = ?; 1 × 9 + 1 = 10; 12 × 9 + 2 = 110; 123 × 9 + 3 = 1,110; 1,234 × 9 + 4 = ?</summary>
+<p class="nw-a"><b>Ans:</b> 1111 × 1111 = 1,234,321. 45 × 45 = 2,025. 55 × 55 = 3,025. 11 × 54 = 594. 11 × 82 = 902. 1,234 × 9 + 4 = 11,110.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q46</span>In the number grid (8, 35, 75 / 32, 62, 13 / 66, 11, 14), identify the adjacent pair (row or column) whose product is the smallest and the one whose product is the largest. Do you need to find every product?</summary>
+<p class="nw-a"><b>Ans:</b> Smallest product: 11 × 14 = 154. Largest product: 35 × 75 = 2,625. No — you do not need every product: the smallest product comes from the two smallest adjacent numbers (11 and 14) and the largest from the two largest adjacent numbers (35 and 75).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q47</span>Mala bought 18 books; the shop sells 3 books for ₹150. After buying, she still had ₹20 left. How much money did Mala have at the beginning?</summary>
+<p class="nw-a"><b>Ans:</b> 18 books = 6 sets of 3 → 6 × 150 = ₹900 spent. She had 900 + 20 = ₹920 at the beginning.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q48</span>A sports club sold 57 tickets at ₹115 each; 3 teams paid ₹1,599 each as participation fee; the club paid ₹1,750 to rent the ground and ₹1,129 for food and water. (a) How much money did the club collect in total? (b) What were the total expenses?</summary>
+<p class="nw-a"><b>Ans:</b> (a) Tickets: 57 × 115 = ₹6,555. Fees: 3 × 1,599 = ₹4,797. Total collected = 6,555 + 4,797 = ₹11,352. (b) Expenses: 1,750 + 1,129 = ₹2,879.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q49</span>Ananya is watching Republic Day celebrations. There are 12 rows of students in front of her and 17 rows behind her; 18 students to her right and 22 to her left. (a) How many rows in total? (b) How many students in Ananya's row? (c) Total number of students?</summary>
+<p class="nw-a"><b>Ans:</b> (a) 12 + 1 + 17 = 30 rows. (b) 18 + 1 + 22 = 41 students. (c) 30 × 41 = 1,230 students.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q50</span>Multiply: (a) 67 × 78 (b) 34 × 56 (c) 45 × 263 (d) 86 × 542 (e) 432 × 107 (f) 310 × 120.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 5,226. (b) 1,904. (c) 11,835. (d) 46,612. (e) 46,224. (f) 37,200.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q51</span>If 67 × 67 = 4,489, without multiplication find 67 × 68.</summary>
+<p class="nw-a"><b>Ans:</b> 4,489 + 67 = 4,556.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q52</span>If 99 × 100 = 9,900, without multiplication find 99 × 99.</summary>
+<p class="nw-a"><b>Ans:</b> 9,900 − 99 = 9,801.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q53</span>Find 24 × 15 using the doubling-and-halving method.</summary>
+<p class="nw-a"><b>Ans:</b> 24 × 15 = 12 × 30 = 360. (Halve 24, double 15.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q54</span>Find 8 × 99 using the nearest multiple.</summary>
+<p class="nw-a"><b>Ans:</b> 8 × 99 = 8 × 100 − 8 = 792.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q55</span>A dairy sells 250 litres of milk a day. How much milk does it sell in 30 days?</summary>
+<p class="nw-a"><b>Ans:</b> 250 × 30 = 7,500 litres.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q56</span>What is 36 × 0? And 36 × 1?</summary>
+<p class="nw-a"><b>Ans:</b> 36 × 0 = 0; 36 × 1 = 36.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q57</span>Estimate 48 × 21 by rounding to the nearest ten.</summary>
+<p class="nw-a"><b>Ans:</b> 50 × 20 = 1,000 (exact answer is 1,008).</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="5|Maths|Maths Mela|6" data-title="The Dairy Farm">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"The shapes stand for numbers between 1 and 24. The same shape denotes the same number across all problems. Find the numbers hiding in all the shapes.","a":"(Do this in your textbook — the shapes and their products are pictures.) Work out each shape's number from the multiplication facts given in the pictures, using the rule that the same shape always means the same number."},{"q":"Place the digits 2, 5 and 3 appropriately to get a product close to 100.","a":"53 × 2 = 106 (only 6 away from 100). Other tries: 25 × 3 = 75, 35 × 2 = 70, 52 × 3 = 156, 32 × 5 = 160, 23 × 5 = 115."},{"q":"A dairy has packed butter milk pouches in arrangements that all hold 60 pouches (one is 30 × 2 = 60). Find the number of pouches in each arrangement. What other groups can you make?","a":"Every arrangement holds 60 pouches. Other ways to group 60: 20 × 3, 15 × 4, 12 × 5, 10 × 6, 6 × 10, 5 × 12, 4 × 15, 3 × 20, 2 × 30, 1 × 60. (Match the pictured arrangements in your textbook to these factor pairs.)"},{"q":"Which number am I? Two-digit number; greater than 8; not a multiple of 4; a multiple of 9; an odd number; not a multiple of 11; less than 50; ones digit is even; tens digit is odd.","a":"Clues (a)–(f) leave only 27 and 45 (multiples of 9 below 50 that are odd and not multiples of 4 or 11). But clues (g) and (h) cannot both be true together with clue (d): an odd number must have an odd ones digit, so no number satisfies all the clues. The puzzle as printed has contradictory clues — (g) and (h) are the clues that do not help. (If clue (g) is ignored, 27 and 45 both fit clues (a)–(f).)"},{"q":"Make your own numbers. Choose any two numbers and one operation from the grid (100, 25, 5, 10, 2, 36, 12, 4, 3 and +, −, ×, ÷). Try to make all the numbers between 0 and 20. Which numbers could you not make? Can you make them using three numbers?","a":"With two numbers: 1 = 5 − 4; 2 = 5 − 3; 3 = 36 ÷ 12; 4 = 100 ÷ 25; 5 = 10 − 5; 6 = 10 − 4; 7 = 12 − 5; 8 = 12 − 4; 9 = 36 ÷ 4; 10 = 100 ÷ 10; 12 = 36 ÷ 3; 13 = 25 − 12; 14 = 12 + 2; 15 = 25 − 10; 16 = 12 + 4; 17 = 12 + 5; 18 = 36 ÷ 2; 20 = 100 ÷ 5. 0, 11 and 19 cannot be made with two numbers. With three numbers they can: 0 = 12 − 10 − 2; 11 = 25 − 12 − 2; 19 = 25 − 10 + 4."},{"q":"Find the number of butter packets: (a) 2 × 3 and 3 × 2 (b) 8 × 5 and 5 × 8 (c) 6 groups of 13 and 13 × 6 (d) 10 × 5 and 5 × 10 (e) 8 × 20 and 20 × 8 (f) 12 × 9 and 9 × 12. What is 9 × 0? 0 × 9?","a":"(a) 6. (b) 40. (c) 78. (d) 50. (e) 160. (f) 108. In each case the total is the same when the order is changed. 9 × 0 = 0 and 0 × 9 = 0. This is true for the product of any two numbers."},{"q":"(1) a) 4 × 10 b) 20 × 10 c) 10 × 40 d) 10 × 10 e) 20 × 50 f) 80 × 10 g) 3 × 100 h) 8 × 100 i) 10 × 100.","a":"(a) 40. (b) 200. (c) 400. (d) 100. (e) 1,000. (f) 800. (g) 300. (h) 800. (i) 1,000."},{"q":"Fill in the table: 100 × 90; 400 × 10; 60 × 50; 30 × 20; 700 × 4; 10 × 45; 30 × 10; 700 × 8; and the place-value table (60 × 50; 220 × 20; 11 × 300; 80 × 90; 10 × 63; 40 × 12).","a":"100 × 90 = 9,000; 400 × 10 = 4,000; 60 × 50 = 3,000; 30 × 20 = 600; 700 × 4 = 2,800; 10 × 45 = 450; 30 × 10 = 300; 700 × 8 = 5,600. Place-value table: 60 × 50 = 3,000; 220 × 20 = 4,400; 11 × 300 = 3,300; 80 × 90 = 7,200; 10 × 63 = 630; 40 × 12 = 480. (30 × 20 = 3 × 10 × 2 × 10 = 6 × 100 = 600.)"},{"q":"What happens if we multiply by 1,000? Fill the table: 2 × 1,000; 5 × 1,000; 10 × 1,000; 20 × 1,000; 3 × 5,000; 8 × 3,000; 5 × 7,000; and 20 × 100; 40 × 500; 60 × 300; 600 × 30; 80 × 900; 70 × 600; 5 × 7,000.","a":"2 × 1,000 = 2,000; 5 × 1,000 = 5,000; 10 × 1,000 = 10,000; 20 × 1,000 = 20,000; 3 × 5,000 = 15,000; 8 × 3,000 = 24,000; 5 × 7,000 = 35,000. Second table: 20 × 100 = 2,000; 40 × 500 = 20,000; 60 × 300 = 18,000; 600 × 30 = 18,000; 80 × 900 = 72,000; 70 × 600 = 42,000; 5 × 7,000 = 35,000."},{"q":"What is 18 × 5? Five children solved it differently: (i) half of 18 is 9; 9 × 5 + 9 × 5 = 90 (ii) doubled 18 to 36, doubled to 72, added 18 = 90 (iii) split 18 into 8 and 10: 8 × 5 + 10 × 5 = 90 (iv) 18 × 5 = 9 × 10 = 90 (v) 20 × 5 − 2 × 5 = 100 − 10 = 90. Are they all correct? Why?","a":"Yes, all are correct. Each method uses a true property: (i) splitting 18 into 9 + 9; (ii) 18 × 5 = 18 × (2 + 2 + 1); (iii) splitting 18 into 10 + 8; (iv) halving 18 and doubling 5; (v) 18 = 20 − 2. All give 90."},{"q":"(a) 3 × 18 (b) 22 × 5 (c) 14 × 3; 38 × 5; 16 × 4; 35 × 14 — solve by doubling and halving.","a":"(a) 3 × 18 = 6 × 9 = 54. (b) 22 × 5 = 11 × 10 = 110. (c) 14 × 3 = 7 × 6 = 42; 38 × 5 = 19 × 10 = 190; 16 × 4 = 8 × 8 = 64; 35 × 14 = 70 × 7 = 490."},{"q":"(d) Find the product by halving and doubling: (1) 5 × 18 (2) 50 × 28 (3) 15 × 22 (4) 25 × 12 (5) 12 × 45 (6) 16 × 45.","a":"(1) 5 × 18 = 10 × 9 = 90. (2) 50 × 28 = 25 × 56 = 1,400. (3) 15 × 22 = 30 × 11 = 330. (4) 25 × 12 = 50 × 6 = 300. (5) 12 × 45 = 6 × 90 = 540. (6) 16 × 45 = 8 × 90 = 720."},{"q":"(e) Give 5 examples where halving and doubling helps. Find the products.","a":"(Sample answers.) 25 × 16 = 50 × 8 = 400; 5 × 24 = 10 × 12 = 120; 15 × 12 = 30 × 6 = 180; 35 × 12 = 70 × 6 = 420; 45 × 12 = 90 × 6 = 540."},{"q":"(a) 4 × 19 (b) 14 × 21 — solve using the nearest multiple.","a":"(a) 4 × 19 = 4 × 20 − 4 = 80 − 4 = 76. (b) 14 × 21 = 14 × 20 + 14 = 280 + 14 = 294."},{"q":"(c) Give 5 examples where you can use the nearest multiple. Find the products.","a":"(Sample answers.) 6 × 29 = 6 × 30 − 6 = 174; 8 × 49 = 8 × 50 − 8 = 392; 13 × 21 = 13 × 20 + 13 = 273; 9 × 98 = 9 × 100 − 18 = 882; 7 × 51 = 7 × 50 + 7 = 357."},{"q":"(d) Find the products by finding the nearest multiple: (1) 7 × 52 (2) 12 × 28 (3) 75 × 31 (4) 99 × 15 (5) 8 × 25 (6) 22 × 42.","a":"(1) 7 × 52 = 7 × 50 + 14 = 364. (2) 12 × 28 = 12 × 30 − 24 = 336. (3) 75 × 31 = 75 × 30 + 75 = 2,325. (4) 99 × 15 = 100 × 15 − 15 = 1,485. (5) 8 × 25 = 200. (6) 22 × 42 = 22 × 40 + 44 = 924."},{"q":"A school auditorium has 35 rows with 42 seats in each row. How many people can sit?","a":"35 × 42 = 1,470 people."},{"q":"Priya jogs 4 km every day. How many km will she jog in 31 days?","a":"4 × 31 = 124 km."},{"q":"A school received 36 boxes of books with 48 books in each box. How many books in total?","a":"36 × 48 = 1,728 books."},{"q":"Priya uses 16 m of cloth to make 4 kurtas. How much cloth for 8 kurtas?","a":"16 ÷ 4 = 4 m per kurta; 8 × 4 = 32 m."},{"q":"Gollappa has 29 cows; each produces 5 litres of milk per day. How many litres in total each day?","a":"29 × 5 = 145 litres."},{"q":"Maska Cow Farm has 297 cows; each needs 18 kg of fodder per day. How much fodder is needed every day?","a":"297 × 18 = 300 × 18 − 3 × 18 = 5,400 − 54 = 5,346 kg."},{"q":"A family of 4 produces around 35 kg of kitchen waste in a month. How much waste in a year?","a":"12 × 35 = 420 kg. (Nida's box method: 12 × 30 = 360 and 12 × 5 = 60; 360 + 60 = 420. Kanti's and John's methods split 35 = 30 + 5 and 12 = 10 + 2 in different orders — all give 420.)"},{"q":"The family composts the waste and gets around 150 kg of compost each year. 1 kg of compost sells at ₹24. How much money have they saved in a year by making their own compost?","a":"150 × 24 = ₹3,600. (24 × 150 = 24 × 100 + 24 × 50 = 2,400 + 1,200 = 3,600.)"},{"q":"(a) 32 × 8 (b) 69 × 45 — solve by the box method.","a":"(a) 32 × 8 = (30 × 8) + (2 × 8) = 240 + 16 = 256. (b) 69 × 45 = (60 × 40) + (60 × 5) + (9 × 40) + (9 × 5) = 2,400 + 300 + 360 + 45 = 3,105."},{"q":"Solve like Nida: (a) 78 × 4 (b) 83 × 9 (c) 67 × 28 (d) 53 × 37.","a":"(a) 312. (b) 747. (c) 1,876. (d) 1,961."},{"q":"Solve like Kanti: (a) 94 × 5 (b) 49 × 6 (c) 37 × 53 (d) 28 × 79.","a":"(a) 470. (b) 294. (c) 1,961. (d) 2,212."},{"q":"Solve like John: (a) 86 × 3 (b) 72 × 7 (c) 94 × 36 (d) 66 × 22.","a":"(a) 258. (b) 504. (c) 3,384. (d) 1,452."},{"q":"(a) A movie theatre has 8 rows of 12 seats. If half the seats are filled, how many people are watching? If 3 more rows get filled, how many people in total? (b) In a test match, India hit twenty-four 4s and eighteen 6s. How many runs in 4s and 6s each? 234 runs were made by running; 23 runs were extras. How many runs in total? (c) Anjali buys 15 bulbs at ₹25 each and 12 tube lights at ₹34 each.","a":"(a) 8 × 12 = 96 seats; half filled = 48 people; 3 more rows = 36 more people, total 84 people. (b) 24 × 4 = 96 runs in 4s; 18 × 6 = 108 runs in 6s; total = 96 + 108 + 234 + 23 = 461 runs. (c) 15 × 25 = 375; 12 × 34 = 408; total ₹783. (d) 28 × 350 = ₹9,800. (e) 86 × 162 = 13,932 books."},{"q":"A dairy cooperative gets milk from 268 villagers; each villager has at least 4 milk-giving cows. What is the minimum number of cows?","a":"268 × 4 = 1,072 cows."},{"q":"There are 453 Gir cows; each gives 13 litres of milk a day. How many litres does the cooperative receive from Gir cows every day?","a":"453 × 13 = 5,889 litres."},{"q":"The cooperative sells 1 kg cow ghee for ₹574 and produces around 125 kg of ghee in a month. How much do they earn in a month?","a":"574 × 125 = ₹71,750."},{"q":"Solve like Nida: (a) 548 × 6 (b) 682 × 3 (c) 324 × 18 (d) 507 × 23 (e) 190 × 65.","a":"(a) 3,288. (b) 2,046. (c) 5,832. (d) 11,661. (e) 12,350."},{"q":"Solve like John: (a) 123 × 84 (b) 368 × 32 (c) 159 × 324 (d) 239 × 401 (e) 592 × 5 (f) 101 × 22.","a":"(a) 10,332. (b) 11,776. (c) 51,516. (d) 95,839. (e) 2,960. (f) 2,222."},{"q":"Solve like Mili's father (column method): (a) 807 × 5 (b) 143 × 28 (c) 309 × 9 (d) 450 × 38 (e) 584 × 23 (f) 302 × 13 (g) 604 × 54 (h) 112 × 23 (i) 237 × 19.","a":"(a) 4,035. (b) 4,004. (c) 2,781. (d) 17,100. (e) 13,432. (f) 3,926. (g) 32,616. (h) 2,576. (i) 4,503. (Worked examples in the book: 806 × 9 = 7,254; 455 × 26 = 11,830; 143 × 208 = 29,744.)"},{"q":"Check if these solutions are correct. If correct, explain why. If incorrect, identify the error and correct it. (a) Asma: 46 × 59 = 2,714 (b) Pankaj: 203 × 54 = 135 (c) Lado: 38 × 150 = 5,700 (d) Kira: 193 × 272 = 40,337 (e) Asher: 626 × 323 = 50,108.","a":"(a) Correct. 46 × 59 = (40 × 50) + (40 × 9) + (6 × 50) + (6 × 9) = 2,000 + 360 + 300 + 54 = 2,714. (b) Incorrect. Pankaj added small numbers instead of multiplying by place value. Correct: 203 × 54 = 203 × 50 + 203 × 4 = 10,150 + 812 = 10,962. (c) Correct. 38 × 150 = 38 × 100 + 38 × 50 = 3,800 + 1,900 = 5,700. (d) Incorrect. Kira wrote 70 × 193 as 1,351 (missing a zero) — it is 13,510. Correct: 193 × 272 = 193 × 200 + 193 × 70 + 193 × 2 = 38,600 + 13,510 + 386 = 52,496. (e) Incorrect."},{"q":"Identify the problems that have the same answer as the one at the top of each box. Do not calculate. 12 × 17; 26 × 11; 18 × 4; 55 × 9; 101 × 42; 247 × 8; 1001 × 5; 1999 × 2.","a":"12 × 17 = 204: 6 × 34 (11 × 18 = 198 is not). 26 × 11 = 286: 26 × 10 and 26 × 1 and 20 × 11 and 6 × 11. 18 × 4 = 72: 9 × 8 and 20 × 4 − 8. 55 × 9 = 495: 50 × 9 and 5 × 9 and 55 × 10 − 55 (54 × 10 = 540 is not). 101 × 42 = 4,242: 100 × 42 and 42 (100 × 42 and 100 = 4,300 is not). 247 × 8 = 1,976: 250 × 8 − 24 (247 × 10 − 247 = 2,223 is not). 1001 × 5 = 5,005: 1,000 × 5 and 5 (1,000 × 6 = 6,000 is not). 1999 × 2 = 3,998: 2,000 × 2 − 2 (2,000 × 2 − 4 = 3,996 is not)."},{"q":"Find easy ways of solving: (a) 16 × 25 (b) 12 × 125 (c) 24 × 250 (d) 36 × 25 (e) 28 × 75 (f) 300 × 15 (g) 50 × 78 (h) 199 × 63 (i) 128 × 35.","a":"(a) 16 × 25 = 4 × 100 = 400. (b) 12 × 125 = 12 × 1,000 ÷ 8 = 1,500. (c) 24 × 250 = 24 × 1,000 ÷ 4 = 6,000. (d) 36 × 25 = 9 × 100 = 900. (e) 28 × 75 = 28 × 3 × 25 = 84 × 25 = 2,100. (f) 300 × 15 = 4,500. (g) 50 × 78 = 3,900. (h) 199 × 63 = 63 × 200 − 63 = 12,537. (i) 128 × 35 = 128 × 5 × 7 = 640 × 7 = 4,480."},{"q":"Write 5 other examples for which you can find easy ways of getting products.","a":"(Sample answers.) 24 × 25 = 600; 18 × 50 = 900; 32 × 125 = 4,000; 99 × 17 = 17 × 100 − 17 = 1,683; 48 × 15 = 48 × 10 + 48 × 5 = 720."},{"q":"Given 17 × 23 = 391, find: (a) 17 × 23 (b) 17 × 24 (c) 17 × 22 (d) 16 × 23 (e) 8 × 9 = 72, find (f) 18 × 9 (g) 28 × 9 (h) 108 × 9 (i) 18 × 23.","a":"(a) 391. (b) 391 + 17 = 408. (c) 391 − 17 = 374. (d) 391 − 23 = 368. (e) 72. (f) 72 + 90 = 162. (g) 72 + 180 = 252. (h) 900 + 72 = 972. (i) 391 + 23 = 414. (To find 17 × 24, add 17 to 17 × 23; to find 18 × 23, add 23.)"},{"q":"Find the possible values of the coloured boxes in each problem. The same colour indicates the same number in a problem. Some problems can have more than one answer.","a":"(Do this in your textbook — the multiplications with coloured boxes are figures.) Use the multiplication facts and the rule that the same colour always means the same digit to work out each box."},{"q":"Estimate the products and match them to the numbers on the right: 25 × 31; 132 × 19; 101 × 11; 248 × 49; 12 × 25 → 2,600; 12,500; 300; 750; 1,000.","a":"25 × 31 ≈ 25 × 30 = 750. 132 × 19 ≈ 132 × 20 = 2,640 ≈ 2,600. 101 × 11 ≈ 100 × 10 = 1,000. 248 × 49 ≈ 250 × 50 = 12,500. 12 × 25 = 300."},{"q":"Three ministers choose: Choice 1 — take 5 gold coins and double them every day for 7 days. Choice 2 — take 3 coins and triple them every day for 7 days. Choice 3 — take 1 coin and multiply by 5 every day for 7 days. Which would you choose? Who received the most after a week?","a":"Choice 1: 5 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 5 × 128 = 640 coins. Choice 2: 3 × 3⁷ = 3 × 2,187 = 6,561 coins. Choice 3: 1 × 5⁷ = 78,125 coins. Minister 3 (Choice 3) received the most by far — multiplying by 5 every day grows fastest, even starting from just 1 coin."},{"q":"(a) 16 × 44 = 704. Find: (1) 8 × 88 (2) 8 × 22 (3) 16 × 22 (4) 32 × 44. (b) 12 × 32 = 384. Find: (1) 6 × 16 (2) 24 × 16 (3) 24 × 64 (4) 12 × 16.","a":"(a) (1) 8 × 88 = 704 (half one factor, double the other — same product). (2) 8 × 22 = 176 (both halved — quarter). (3) 16 × 22 = 352 (half). (4) 32 × 44 = 1,408 (double). (b) (1) 6 × 16 = 96 (quarter). (2) 24 × 16 = 384 (same). (3) 24 × 64 = 1,536 (4 times). (4) 12 × 16 = 192 (half)."},{"q":"Observe and complete the patterns: 1 × 1 = 1; 11 × 11 = 121; 111 × 111 = 12,321; 1111 × 1111 = ?; 5 × 5 = 25; 15 × 15 = 225; 25 × 25 = 625; 35 × 35 = 1,225; 45 × 45 = ?; 55 × 55 = ?; 11 × 12 = 132; 11 × 34 = 374; 11 × 56 = 616; 11 × 78 = 858; 11 × 54 = ?; 11 × 82 = ?; 1 × 9 + 1 = 10; 12 × 9 + 2 = 110; 123 × 9 + 3 = 1,110; 1,234 × 9 + 4 = ?","a":"1111 × 1111 = 1,234,321. 45 × 45 = 2,025. 55 × 55 = 3,025. 11 × 54 = 594. 11 × 82 = 902. 1,234 × 9 + 4 = 11,110."},{"q":"In the number grid (8, 35, 75 / 32, 62, 13 / 66, 11, 14), identify the adjacent pair (row or column) whose product is the smallest and the one whose product is the largest. Do you need to find every product?","a":"Smallest product: 11 × 14 = 154. Largest product: 35 × 75 = 2,625. No — you do not need every product: the smallest product comes from the two smallest adjacent numbers (11 and 14) and the largest from the two largest adjacent numbers (35 and 75)."},{"q":"Mala bought 18 books; the shop sells 3 books for ₹150. After buying, she still had ₹20 left. How much money did Mala have at the beginning?","a":"18 books = 6 sets of 3 → 6 × 150 = ₹900 spent. She had 900 + 20 = ₹920 at the beginning."},{"q":"A sports club sold 57 tickets at ₹115 each; 3 teams paid ₹1,599 each as participation fee; the club paid ₹1,750 to rent the ground and ₹1,129 for food and water. (a) How much money did the club collect in total? (b) What were the total expenses?","a":"(a) Tickets: 57 × 115 = ₹6,555. Fees: 3 × 1,599 = ₹4,797. Total collected = 6,555 + 4,797 = ₹11,352. (b) Expenses: 1,750 + 1,129 = ₹2,879."},{"q":"Ananya is watching Republic Day celebrations. There are 12 rows of students in front of her and 17 rows behind her; 18 students to her right and 22 to her left. (a) How many rows in total? (b) How many students in Ananya's row? (c) Total number of students?","a":"(a) 12 + 1 + 17 = 30 rows. (b) 18 + 1 + 22 = 41 students. (c) 30 × 41 = 1,230 students."},{"q":"Multiply: (a) 67 × 78 (b) 34 × 56 (c) 45 × 263 (d) 86 × 542 (e) 432 × 107 (f) 310 × 120.","a":"(a) 5,226. (b) 1,904. (c) 11,835. (d) 46,612. (e) 46,224. (f) 37,200."},{"q":"If 67 × 67 = 4,489, without multiplication find 67 × 68.","a":"4,489 + 67 = 4,556."},{"q":"If 99 × 100 = 9,900, without multiplication find 99 × 99.","a":"9,900 − 99 = 9,801."},{"q":"Find 24 × 15 using the doubling-and-halving method.","a":"24 × 15 = 12 × 30 = 360. (Halve 24, double 15.)"},{"q":"Find 8 × 99 using the nearest multiple.","a":"8 × 99 = 8 × 100 − 8 = 792."},{"q":"A dairy sells 250 litres of milk a day. How much milk does it sell in 30 days?","a":"250 × 30 = 7,500 litres."},{"q":"What is 36 × 0? And 36 × 1?","a":"36 × 0 = 0; 36 × 1 = 36."},{"q":"Estimate 48 × 21 by rounding to the nearest ten.","a":"50 × 20 = 1,000 (exact answer is 1,008)."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">6 of 15 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="6 of 15 chapters in Maths"><i style="width:40%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="far-and-near.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 5</span><span class="pager-title">Far and Near</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="shapes-and-patterns.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 7</span><span class="pager-title">Shapes and Patterns</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-5/index.html">Back to Class 5 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>
