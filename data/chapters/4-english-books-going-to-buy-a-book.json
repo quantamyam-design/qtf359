@@ -1,0 +1,79 @@
+{
+  "cls": 4,
+  "subj": "English",
+  "book": "Marigold",
+  "title": "Books • Going to buy a Book",
+  "ch": 8,
+  "flag": null,
+  "sum": "The library door says, \"Come in, come in!\" The child opens it wide and sees books galore — tall skinny books up high on the shelves, and little fat books that stand by themselves. The child opens one up and sits down to look; the pictures tell stories! What a wonderful book! The earliest books were written by hand. Two thousand years ago in India, birch bark (bhojapatra) and palm leaves (talapatra) were used for pages. A pen and black ink were used to write on birch bark. A sharp, iron spike was used for writing on palm leaves. The palm-leaf book was held together by a string! One day grandfather gave the narrator (a girl) and her brother some money. \"Go and buy books,\" he said.",
+  "points": [
+    "Describing words (adjectives) before naming words — a big market, a small shop, a thin book, a fat book, a big book, a tall skinny book, a little fat book.",
+    "and / or — use or to offer a choice (story book or a book of poems; animal stories or adventure stories; either Black Beauty or Panchatantra Stories).",
+    "A place where... — A library is a place where books are kept. An airport is a place where aeroplanes take off and land.",
+    "Should for asking about choices — \"Should we go now? Should we go later? Should we go today? Should we go tomorrow? Should we go to the big market?",
+    "I shall for the future — \"I shall go to the bookshop tomorrow. I shall look at the books. I shall read a story book. I shall buy a book of poems.",
+    "Opposites — big/small, fat/thin, tall/short, many/few, quiet/noisy."
+  ],
+  "qa": [
+    {
+      "q": "What did the library door say?",
+      "a": "The library door said, \"Come in, come in!\""
+    },
+    {
+      "q": "What did the books in the library look like?",
+      "a": "There were tall skinny books up high on the shelves, and little fat books that stood by themselves."
+    },
+    {
+      "q": "Why did the child in the poem like looking at the pictures?",
+      "a": "Because the pictures told stories — the child opened a book and sat down to look, and the pictures told stories. What a wonderful book!"
+    },
+    {
+      "q": "Do you like reading story books?",
+      "a": "(Personal answer — e.g. Yes, I love reading story books, especially animal stories.)"
+    },
+    {
+      "q": "What kinds of stories do you like?",
+      "a": "(Personal answer — e.g. I like adventure stories and funny stories.)"
+    },
+    {
+      "q": "The word galore means \"in great numbers\". Do you also have a class library or a school library which keeps many books? Can you borrow books?",
+      "a": "(Personal answer — e.g. Yes, my school has a library with many books, and I can borrow one book every week.)"
+    },
+    {
+      "q": "Tell the class about your favourite story book. Talk about the character you liked most in the book.",
+      "a": "(Speaking activity — describe your favourite book and character.)"
+    },
+    {
+      "q": "Why did grandfather give the children money?",
+      "a": "Grandfather gave the children money so that they could go and buy books."
+    },
+    {
+      "q": "Where did they go to buy books?",
+      "a": "They went to the small bookshop (the small shop) — just the two of them."
+    },
+    {
+      "q": "Did the girl buy a picture book?",
+      "a": "No. The girl bought a fat book with many stories; her brother bought a big book with many pictures."
+    },
+    {
+      "q": "What does \"books galore\" mean?",
+      "a": "\"Galore\" means in great numbers — so \"books galore\" means very many books."
+    },
+    {
+      "q": "How long did the children read in the bookshop before buying?",
+      "a": "They read for two hours — one hour passed, then two hours passed — before they finally knew which books to buy."
+    },
+    {
+      "q": "What kind of books did the shopkeeper show them?",
+      "a": "Books about animals, books about machines, and books about wars."
+    },
+    {
+      "q": "Complete with and or or: Do you want a story book ___ a book of poems?",
+      "a": "or (a choice is being offered)."
+    },
+    {
+      "q": "What were the earliest books in India written on?",
+      "a": "Two thousand years ago in India, birch bark (bhojapatra) and palm leaves (talapatra) were used as pages for books."
+    }
+  ]
+}
