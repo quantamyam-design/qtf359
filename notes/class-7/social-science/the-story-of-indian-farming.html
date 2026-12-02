@@ -1,0 +1,254 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="The Story of Indian Farming — Class 7 Social Science notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>The Story of Indian Farming — Class 7 Social Science — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-7/index.html">Class 7</a><span aria-hidden="true">/</span>
+    <span>Social Science</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 7 &middot; Social Science &middot; Exploring Society: India and Beyond (Part 2)</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 1: The Story of Indian Farming</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 15 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">The chapter opens with the Kṛiṣhi Parāśhara: &quot;A farmer who looks after the welfare of his cattle, visits his farms daily, has the knowledge of the seasons, is careful about seeds, and is industrious, is rewarded with harvests of all kinds and never perishes.&quot; India's agricultural landscape: Farming or agriculture is one of the oldest occupations of humankind. It includes the preparation of soil, cultivation of plants, rearing of livestock and, in many cases, growing trees as part of a comprehensive farming system. The word 'agriculture' comes from Latin: agri means field and culture means to cultivate.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Agriculture: soil preparation, cultivation, rearing livestock, growing trees; from Latin agri (field) + culture (cultivate); 'agriculture and allied activities'</li>
+        <li>More than 75% of people working in agriculture in rural India are women.</li>
+        <li>Vedas: yava (barley), godhūma (wheat), vrīhi (rice), sesame, black gram, pulses and legumes.</li>
+        <li>Intercropping: two or more crops grown simultaneously; evidence from ~2800 BCE (perpendicular furrows).</li>
+        <li>Climates: alpine (Himalayas), temperate (lower Himalayas), subtropical (northern plains), arid (Thar), tropical wet (western coast), semi-arid (central Deccan).</li>
+        <li>Monsoons: southwest and northeast; Malabar and Coromandel plains get both; Tamil Nadu, West Bengal, Andhra Pradesh grow rice all year.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (15)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Why do farmers in Kerala grow rice while farmers in Punjab grow mostly wheat? What would happen if they swapped?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) Crops grow where the climate, soil and water suit them: Kerala's Malabar plains get rainfall from both the southwest and northeast monsoons and have abundant water, which suits rice, while Punjab's subtropical northern plains suit wheat (a rabi/winter crop). If they swapped, the crops would not thrive — rice would lack enough water in Punjab's drier conditions and wheat would suffer in Kerala's heavy rain and wet conditions.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Match the following: (a) Kharif crops (b) Rabi crops (c) Alluvial soil (d) Terrace farming (e) Alpine soil (f) Zaid crops — (i) Crops during the winter (ii) Crops grown during the monsoon (iii) Thin, rough, and rocky soil found in mountainous regions (iv) Crops grown in summer (v) Soil rich in nutrients deposited by rivers (vi) Method of farming on hillsides.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) (a) Kharif crops — (ii) Crops grown during the monsoon. (b) Rabi crops — (i) Crops during the winter. (c) Alluvial soil — (v) Soil rich in nutrients deposited by rivers. (d) Terrace farming — (vi) Method of farming on hillsides. (e) Alpine soil — (iii) Thin, rough, and rocky soil found in mountainous regions. (f) Zaid crops — (iv) Crops grown in summer.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Why do certain crops thrive in specific regions?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) Because India's varied geography and climate influence what grows where: crops need particular temperatures, rainfall, seasons and soils. Rice thrives where water is abundant (Kerala, Tamil Nadu, West Bengal, Andhra Pradesh), wheat in the subtropical northern plains, and each region's cropping season — kharif, rabi or zaid — matches its monsoon and climate.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>How has modern technology helped farmers?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) Modern technology brought high-yielding, pest-resistant seeds, machinery, drip and sprinkler irrigation that use water efficiently, weather forecasts, research and training, and methods like hydroponics and greenhouses; the Green Revolution of the 1960s–70s sharply increased wheat production. (The chapter also notes the limits: soil impoverishment, groundwater depletion and contamination from pesticides and fertilisers.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Why is sustainable agriculture important? Write a short note on this.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter — write the note in your textbook.) Sample: Sustainable agriculture combines modern productivity with traditional wisdom so farming can continue without destroying the soil, water and health. The Green Revolution raised yields but impoverished the soil, depleted groundwater and contaminated soil and water with chemicals.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Name some challenges that farmers face today. What might be their impact for people?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) Challenges: dependence on the timely monsoon (and crop destruction from excessive rain), decreasing groundwater, soil impoverishment and contamination from pesticides and fertilisers, stress on rivers like the Ganga, dependency on seed companies, and loans that trap farmers in debt. For people, this can mean lower harvests, higher food prices, distress in farming families and pressure on the food supply for over 500 million people in the Ganga basin alone.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Have a debate in class on the topic &quot;Traditional irrigation methods are better than modern ones.&quot;</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter — debate in class.) For traditional: phad systems, bamboo drip irrigation and small ponds are community-based, low-cost and suited to local conditions, and the Kallanai has worked for about 1,800 years. For modern: drip and sprinkler irrigation deliver water precisely to roots and save water where groundwater is fast decreasing. The chapter suggests combining the two.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Write a short essay describing what farming might be like when you are 60 years old. You could also draw / paint a picture to illustrate what you envision.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter — do in your textbook.) Imagine farming that combines the chapter's ideas: sustainable methods, drip irrigation, hydroponics and greenhouses, organic practices like Sikkim's, and traditional wisdom such as seed preservation.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Form small groups and discuss the issues affecting the Ganga basin. Prepare a presentation proposing your solutions and their rationale (your reasons). Share and discuss in class.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter — do in your textbook.) Issues: Himalayan glaciers melting from global warming, water diverted to irrigation, huge groundwater pumping by agriculture and industry, and hundreds of dams interfering with the river's flow — while the basin's alluvial soil feeds over 500 million people.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Looking at the crops listed in the section 'Echoes from the Past', which ones do you find in use in your home? What conclusion can you draw from your observations?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter — do in your textbook.) Check your kitchen for the ancient crops named in the chapter — barley (yava), wheat (godhūma), rice (vrīhi), sesame, black gram and pulses — and note that foods eaten for thousands of years are still part of our daily diet.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>What are the three cropping seasons of India?</summary>
+<p class="nw-a"><b>Ans:</b> Kharif (monsoon crops), rabi (winter crops) and zaid (summer crops).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>What is humus?</summary>
+<p class="nw-a"><b>Ans:</b> The dark organic matter in soil formed by the decomposition of plant and animal matter.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Name two traditional and two modern irrigation methods from the chapter.</summary>
+<p class="nw-a"><b>Ans:</b> Traditional: phad systems and bamboo drip irrigation. Modern: drip (trickle) irrigation and sprinkler irrigation.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>What is Sikkim famous for in farming?</summary>
+<p class="nw-a"><b>Ans:</b> It is the world's first 100 per cent organic state — it banned chemical fertilisers and pesticides in 2014.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>What is hydroponics?</summary>
+<p class="nw-a"><b>Ans:</b> A method of growing plants in nutrient-rich water solutions, with essential minerals given directly to the roots, without soil. End of Chapter 1 notes — Exploring Society: India and Beyond, Class 7, Part 2.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="7|Social Science|Exploring Society: India and Beyond (Part 2)|1" data-title="The Story of Indian Farming">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Why do farmers in Kerala grow rice while farmers in Punjab grow mostly wheat? What would happen if they swapped?","a":"(Worked from the chapter.) Crops grow where the climate, soil and water suit them: Kerala's Malabar plains get rainfall from both the southwest and northeast monsoons and have abundant water, which suits rice, while Punjab's subtropical northern plains suit wheat (a rabi/winter crop). If they swapped, the crops would not thrive — rice would lack enough water in Punjab's drier conditions and wheat would suffer in Kerala's heavy rain and wet conditions."},{"q":"Match the following: (a) Kharif crops (b) Rabi crops (c) Alluvial soil (d) Terrace farming (e) Alpine soil (f) Zaid crops — (i) Crops during the winter (ii) Crops grown during the monsoon (iii) Thin, rough, and rocky soil found in mountainous regions (iv) Crops grown in summer (v) Soil rich in nutrients deposited by rivers (vi) Method of farming on hillsides.","a":"(Worked from the chapter.) (a) Kharif crops — (ii) Crops grown during the monsoon. (b) Rabi crops — (i) Crops during the winter. (c) Alluvial soil — (v) Soil rich in nutrients deposited by rivers. (d) Terrace farming — (vi) Method of farming on hillsides. (e) Alpine soil — (iii) Thin, rough, and rocky soil found in mountainous regions. (f) Zaid crops — (iv) Crops grown in summer."},{"q":"Why do certain crops thrive in specific regions?","a":"(Worked from the chapter.) Because India's varied geography and climate influence what grows where: crops need particular temperatures, rainfall, seasons and soils. Rice thrives where water is abundant (Kerala, Tamil Nadu, West Bengal, Andhra Pradesh), wheat in the subtropical northern plains, and each region's cropping season — kharif, rabi or zaid — matches its monsoon and climate."},{"q":"How has modern technology helped farmers?","a":"(Worked from the chapter.) Modern technology brought high-yielding, pest-resistant seeds, machinery, drip and sprinkler irrigation that use water efficiently, weather forecasts, research and training, and methods like hydroponics and greenhouses; the Green Revolution of the 1960s–70s sharply increased wheat production. (The chapter also notes the limits: soil impoverishment, groundwater depletion and contamination from pesticides and fertilisers.)"},{"q":"Why is sustainable agriculture important? Write a short note on this.","a":"(Worked from the chapter — write the note in your textbook.) Sample: Sustainable agriculture combines modern productivity with traditional wisdom so farming can continue without destroying the soil, water and health. The Green Revolution raised yields but impoverished the soil, depleted groundwater and contaminated soil and water with chemicals."},{"q":"Name some challenges that farmers face today. What might be their impact for people?","a":"(Worked from the chapter.) Challenges: dependence on the timely monsoon (and crop destruction from excessive rain), decreasing groundwater, soil impoverishment and contamination from pesticides and fertilisers, stress on rivers like the Ganga, dependency on seed companies, and loans that trap farmers in debt. For people, this can mean lower harvests, higher food prices, distress in farming families and pressure on the food supply for over 500 million people in the Ganga basin alone."},{"q":"Have a debate in class on the topic \"Traditional irrigation methods are better than modern ones.\"","a":"(Worked from the chapter — debate in class.) For traditional: phad systems, bamboo drip irrigation and small ponds are community-based, low-cost and suited to local conditions, and the Kallanai has worked for about 1,800 years. For modern: drip and sprinkler irrigation deliver water precisely to roots and save water where groundwater is fast decreasing. The chapter suggests combining the two."},{"q":"Write a short essay describing what farming might be like when you are 60 years old. You could also draw / paint a picture to illustrate what you envision.","a":"(Worked from the chapter — do in your textbook.) Imagine farming that combines the chapter's ideas: sustainable methods, drip irrigation, hydroponics and greenhouses, organic practices like Sikkim's, and traditional wisdom such as seed preservation."},{"q":"Form small groups and discuss the issues affecting the Ganga basin. Prepare a presentation proposing your solutions and their rationale (your reasons). Share and discuss in class.","a":"(Worked from the chapter — do in your textbook.) Issues: Himalayan glaciers melting from global warming, water diverted to irrigation, huge groundwater pumping by agriculture and industry, and hundreds of dams interfering with the river's flow — while the basin's alluvial soil feeds over 500 million people."},{"q":"Looking at the crops listed in the section 'Echoes from the Past', which ones do you find in use in your home? What conclusion can you draw from your observations?","a":"(Worked from the chapter — do in your textbook.) Check your kitchen for the ancient crops named in the chapter — barley (yava), wheat (godhūma), rice (vrīhi), sesame, black gram and pulses — and note that foods eaten for thousands of years are still part of our daily diet."},{"q":"What are the three cropping seasons of India?","a":"Kharif (monsoon crops), rabi (winter crops) and zaid (summer crops)."},{"q":"What is humus?","a":"The dark organic matter in soil formed by the decomposition of plant and animal matter."},{"q":"Name two traditional and two modern irrigation methods from the chapter.","a":"Traditional: phad systems and bamboo drip irrigation. Modern: drip (trickle) irrigation and sprinkler irrigation."},{"q":"What is Sikkim famous for in farming?","a":"It is the world's first 100 per cent organic state — it banned chemical fertilisers and pesticides in 2014."},{"q":"What is hydroponics?","a":"A method of growing plants in nutrient-rich water solutions, with essential minerals given directly to the roots, without soil. End of Chapter 1 notes — Exploring Society: India and Beyond, Class 7, Part 2."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">2 of 20 chapters &middot; Social Science</span><span class="chapter-pos-bar" role="img" aria-label="2 of 20 chapters in Social Science"><i style="width:10%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="geographical-diversity-of-india.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 1</span><span class="pager-title">Geographical Diversity of India</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="understanding-the-weather.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 2</span><span class="pager-title">Understanding the Weather</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-7/index.html">Back to Class 7 &middot; Social Science</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

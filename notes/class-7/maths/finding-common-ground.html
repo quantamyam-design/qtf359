@@ -1,0 +1,266 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Finding Common Ground — Class 7 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Finding Common Ground — Class 7 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-7/index.html">Class 7</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 7 &middot; Maths &middot; Ganita Prakash (Part 2)</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 3: Finding Common Ground</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 19 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">The chapter revisits factors, multiples, primes, HCF and LCM, and finds them all through prime factorisation. Section 3.1 (&quot;The Greatest of All&quot;) starts with Lekhana's rice: 84 kg from one farm and 108 kg from another must be packed in equal-weight bags, each bag from only one farm, using as few bags as possible. The bag weight must be a common factor of 84 and 108 — the common factors are 1, 2, 3, 4, 6 and 12 — and the largest, 12 kg, gives the fewest bags (7 + 9 = 16 bags). The Highest Common Factor (HCF), also called the Greatest Common Divisor (GCD), is the highest among the common factors.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>A prime is a number greater than 1 with only 1 and itself as factors.</li>
+        <li>Prime factorisation: writing a number as a product of primes; it is unique (up to order). Example: 90 = 2 × 3 × 3 × 5.</li>
+        <li>Every factor of a number is a subpart of its prime factorisation; every common multiple contains the prime factorisations of the numbers.</li>
+        <li>HCF: the highest common factor. Take each common prime the minimum number of times it occurs in the factorisations.</li>
+        <li>LCM: the lowest common multiple. Take each prime the maximum number of times it occurs in the factorisations.</li>
+        <li>Conjecture: a statement made without proof or verification; it can be disproved by a counterexample.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (19)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>In the &quot;Jump Jackpot&quot; game, find the longest jump size (starting from 0) that lands on both treasure numbers: (a) 14 and 30 (b) 7 and 11 (c) 30 and 50 (d) 28 and 42. Is the longest jump size the same as their HCF?</summary>
+<p class="nw-a"><b>Ans:</b> (a) 2 (b) 1 (c) 10 (d) 14. Yes — the longest jump that lands on both numbers is exactly their HCF, because the jump size must be a common factor of both numbers, and the longest such jump is the highest common factor.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Lekhana bought 84 kg of rice from one farm and 108 kg from another. She wants equal-weight bags, each bag from only one farm, using as few bags as possible. What should the weight of each bag be, and how many bags will she need?</summary>
+<p class="nw-a"><b>Ans:</b> The bag weight must be a common factor of 84 and 108: common factors are 1, 2, 3, 4, 6, 12. The largest, 12 kg, gives the fewest bags: 84 ÷ 12 = 7 bags and 108 ÷ 12 = 9 bags, i.e. 16 bags in all.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>List all the factors of: (a) 90 (b) 105 (c) 132. Anshu claims &quot;The larger a number is, the longer its prime factorisation will be.&quot; What do you think?</summary>
+<p class="nw-a"><b>Ans:</b> (a) 90 = 2 × 3 × 3 × 5; factors: 1, 2, 3, 5, 6, 9, 10, 15, 18, 30, 45, 90. (b) 105 = 3 × 5 × 7; factors: 1, 3, 5, 7, 15, 21, 35, 105. (c) 132 = 2 × 2 × 3 × 11; factors: 1, 2, 3, 4, 6, 11, 12, 22, 33, 44, 66, 132. Anshu's claim is false: 96 = 2⁵ × 3 has six prime factors, but the larger number 121 = 11 × 11 has only two. This counterexample disproves the conjecture.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Find the common factors and the HCF of 45 and 75.</summary>
+<p class="nw-a"><b>Ans:</b> 45 = 3 × 3 × 5; 75 = 3 × 5 × 5. Common factors: 1, 3, 5, 15. HCF = 15.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Find the common factors and the HCF of: (a) 50, 60 (b) 140, 275 (c) 77, 725 (d) 370, 592 (e) 81, 243.</summary>
+<p class="nw-a"><b>Ans:</b> (a) HCF = 10. (b) 140 = 2² × 5 × 7, 275 = 5² × 11; HCF = 5. (c) 77 = 7 × 11, 725 = 5² × 29; HCF = 1. (d) 370 = 2 × 5 × 37, 592 = 2⁴ × 37; HCF = 2 × 37 = 74. (e) 81 = 3⁴, 243 = 3⁵; HCF = 81.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Find the HCF of: (a) 24, 180 (b) 42, 75, 24 (c) 240, 378 (d) 400, 2500 (e) 300, 800.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 24 = 2³ × 3, 180 = 2² × 3² × 5; HCF = 2² × 3 = 12. (b) HCF = 3. (c) 240 = 2⁴ × 3 × 5, 378 = 2 × 3³ × 7; HCF = 2 × 3 = 6. (d) HCF = 100. (e) HCF = 100.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>72 and 144 are factorised into composite numbers as 72 = 6 × 12 and 144 = 8 × 18. Can one say that these two numbers have no common factor other than 1? Why not?</summary>
+<p class="nw-a"><b>Ans:</b> No. Composite factorisations do not show the prime factors: 72 = 2³ × 3² and 144 = 2⁴ × 3², so they share the primes 2 and 3 (HCF = 72). Only prime factorisation reveals the common factors.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Anshu uses cloth strips of 6 cm and Guna uses strips of 8 cm to make torans of the same length. What is the smallest possible length?</summary>
+<p class="nw-a"><b>Ans:</b> The toran length must be a common multiple of 6 and 8: multiples of 6 are 6, 12, 18, 24, …; multiples of 8 are 8, 16, 24, … The smallest common multiple is 24 cm — so LCM(6, 8) = 24.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Find the LCM of: (a) 30, 72 (b) 36, 54 (c) 105, 195, 65 (d) 222, 370.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 30 = 2 × 3 × 5, 72 = 2³ × 3²; LCM = 2³ × 3² × 5 = 360. (b) 36 = 2² × 3², 54 = 2 × 3³; LCM = 2² × 3³ = 108. (c) 105 = 3 × 5 × 7, 195 = 3 × 5 × 13, 65 = 5 × 13; LCM = 3 × 5 × 7 × 13 = 1365. (d) 222 = 2 × 3 × 37, 370 = 2 × 5 × 37; LCM = 2 × 3 × 5 × 37 = 1110.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>In the &quot;Idli-Vada&quot; game, find the first number for which &quot;idli-vada&quot; will be called out: (a) 4 and 6 (b) 7 and 11 (c) 14 and 30 (d) 15 and 55. Is the answer always the LCM?</summary>
+<p class="nw-a"><b>Ans:</b> (a) 12 (b) 77 (c) 210 (d) 165. Yes — &quot;idli-vada&quot; is called at a common multiple of the two numbers, and the first such number is their LCM.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Make a general statement about the HCF for: (a) two consecutive even numbers (b) two consecutive odd numbers (c) two even numbers (d) two consecutive numbers (e) two co-prime numbers.</summary>
+<p class="nw-a"><b>Ans:</b> (a) Two consecutive even numbers have HCF 2 (e.g. HCF(8, 10) = 2). (b) Two consecutive odd numbers have HCF 1 (e.g. HCF(9, 11) = 1). (c) Two even numbers have an even HCF, at least 2. (d) Two consecutive numbers have HCF 1. (e) Two co-prime numbers have HCF 1.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>The LCM of 3 and 24 is 24. Find more such pairs and make a general statement. Also make a general statement about the LCM for: (a) two multiples of 3 (b) two consecutive even numbers (c) two consecutive numbers (d) two co-prime numbers.</summary>
+<p class="nw-a"><b>Ans:</b> The LCM is one of the numbers exactly when one number is a multiple of the other — e.g. LCM(5, 20) = 20, LCM(7, 21) = 21; in algebra, LCM(n, 5n) = 5n. (a) The LCM of two multiples of 3 is a multiple of 3. (b) The LCM of two consecutive even numbers is half their product (e.g. LCM(8, 10) = 40 = 80 ÷ 2). (c) The LCM of two consecutive numbers is their product (e.g. LCM(9, 10) = 90). (d) The LCM of two co-prime numbers is their product.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Verify that HCF × LCM = product of the two numbers for 105 and 95.</summary>
+<p class="nw-a"><b>Ans:</b> 105 = 3 × 5 × 7, 95 = 5 × 19. HCF = 5, LCM = 3 × 5 × 7 × 19 = 1995. HCF × LCM = 5 × 1995 = 9975, and 105 × 95 = 9975. ✓</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>What happens to the HCF of two numbers if both numbers are doubled?</summary>
+<p class="nw-a"><b>Ans:</b> The HCF also doubles — doubling adds an extra factor of 2 to both prime factorisations, and that 2 is included in the largest common subpart. (The LCM doubles too.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Find the HCF and LCM of 12 and 18 by prime factorisation.</summary>
+<p class="nw-a"><b>Ans:</b> 12 = 2² × 3, 18 = 2 × 3². HCF = 2 × 3 = 6; LCM = 2² × 3² = 36. Check: 6 × 36 = 216 = 12 × 18. ✓</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Two bells ring every 18 minutes and every 24 minutes. If they ring together now, after how many minutes will they ring together again?</summary>
+<p class="nw-a"><b>Ans:</b> LCM(18, 24) = 72 minutes. (18 = 2 × 3², 24 = 2³ × 3; LCM = 2³ × 3² = 72.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>What is the HCF of 17 and 19? What does this tell you about the numbers?</summary>
+<p class="nw-a"><b>Ans:</b> HCF = 1. They are co-prime (both are prime, and different primes share no factor except 1).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Find the largest number that divides both 84 and 108 exactly.</summary>
+<p class="nw-a"><b>Ans:</b> That is the HCF: HCF(84, 108) = 12.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>If the HCF of two numbers is 8 and their product is 384, what is their LCM?</summary>
+<p class="nw-a"><b>Ans:</b> LCM = product ÷ HCF = 384 ÷ 8 = 48. End of Chapter 3 notes — Ganita Prakash, Class 7, Part 2.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="7|Maths|Ganita Prakash (Part 2)|3" data-title="Finding Common Ground">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"In the \"Jump Jackpot\" game, find the longest jump size (starting from 0) that lands on both treasure numbers: (a) 14 and 30 (b) 7 and 11 (c) 30 and 50 (d) 28 and 42. Is the longest jump size the same as their HCF?","a":"(a) 2 (b) 1 (c) 10 (d) 14. Yes — the longest jump that lands on both numbers is exactly their HCF, because the jump size must be a common factor of both numbers, and the longest such jump is the highest common factor."},{"q":"Lekhana bought 84 kg of rice from one farm and 108 kg from another. She wants equal-weight bags, each bag from only one farm, using as few bags as possible. What should the weight of each bag be, and how many bags will she need?","a":"The bag weight must be a common factor of 84 and 108: common factors are 1, 2, 3, 4, 6, 12. The largest, 12 kg, gives the fewest bags: 84 ÷ 12 = 7 bags and 108 ÷ 12 = 9 bags, i.e. 16 bags in all."},{"q":"List all the factors of: (a) 90 (b) 105 (c) 132. Anshu claims \"The larger a number is, the longer its prime factorisation will be.\" What do you think?","a":"(a) 90 = 2 × 3 × 3 × 5; factors: 1, 2, 3, 5, 6, 9, 10, 15, 18, 30, 45, 90. (b) 105 = 3 × 5 × 7; factors: 1, 3, 5, 7, 15, 21, 35, 105. (c) 132 = 2 × 2 × 3 × 11; factors: 1, 2, 3, 4, 6, 11, 12, 22, 33, 44, 66, 132. Anshu's claim is false: 96 = 2⁵ × 3 has six prime factors, but the larger number 121 = 11 × 11 has only two. This counterexample disproves the conjecture."},{"q":"Find the common factors and the HCF of 45 and 75.","a":"45 = 3 × 3 × 5; 75 = 3 × 5 × 5. Common factors: 1, 3, 5, 15. HCF = 15."},{"q":"Find the common factors and the HCF of: (a) 50, 60 (b) 140, 275 (c) 77, 725 (d) 370, 592 (e) 81, 243.","a":"(a) HCF = 10. (b) 140 = 2² × 5 × 7, 275 = 5² × 11; HCF = 5. (c) 77 = 7 × 11, 725 = 5² × 29; HCF = 1. (d) 370 = 2 × 5 × 37, 592 = 2⁴ × 37; HCF = 2 × 37 = 74. (e) 81 = 3⁴, 243 = 3⁵; HCF = 81."},{"q":"Find the HCF of: (a) 24, 180 (b) 42, 75, 24 (c) 240, 378 (d) 400, 2500 (e) 300, 800.","a":"(a) 24 = 2³ × 3, 180 = 2² × 3² × 5; HCF = 2² × 3 = 12. (b) HCF = 3. (c) 240 = 2⁴ × 3 × 5, 378 = 2 × 3³ × 7; HCF = 2 × 3 = 6. (d) HCF = 100. (e) HCF = 100."},{"q":"72 and 144 are factorised into composite numbers as 72 = 6 × 12 and 144 = 8 × 18. Can one say that these two numbers have no common factor other than 1? Why not?","a":"No. Composite factorisations do not show the prime factors: 72 = 2³ × 3² and 144 = 2⁴ × 3², so they share the primes 2 and 3 (HCF = 72). Only prime factorisation reveals the common factors."},{"q":"Anshu uses cloth strips of 6 cm and Guna uses strips of 8 cm to make torans of the same length. What is the smallest possible length?","a":"The toran length must be a common multiple of 6 and 8: multiples of 6 are 6, 12, 18, 24, …; multiples of 8 are 8, 16, 24, … The smallest common multiple is 24 cm — so LCM(6, 8) = 24."},{"q":"Find the LCM of: (a) 30, 72 (b) 36, 54 (c) 105, 195, 65 (d) 222, 370.","a":"(a) 30 = 2 × 3 × 5, 72 = 2³ × 3²; LCM = 2³ × 3² × 5 = 360. (b) 36 = 2² × 3², 54 = 2 × 3³; LCM = 2² × 3³ = 108. (c) 105 = 3 × 5 × 7, 195 = 3 × 5 × 13, 65 = 5 × 13; LCM = 3 × 5 × 7 × 13 = 1365. (d) 222 = 2 × 3 × 37, 370 = 2 × 5 × 37; LCM = 2 × 3 × 5 × 37 = 1110."},{"q":"In the \"Idli-Vada\" game, find the first number for which \"idli-vada\" will be called out: (a) 4 and 6 (b) 7 and 11 (c) 14 and 30 (d) 15 and 55. Is the answer always the LCM?","a":"(a) 12 (b) 77 (c) 210 (d) 165. Yes — \"idli-vada\" is called at a common multiple of the two numbers, and the first such number is their LCM."},{"q":"Make a general statement about the HCF for: (a) two consecutive even numbers (b) two consecutive odd numbers (c) two even numbers (d) two consecutive numbers (e) two co-prime numbers.","a":"(a) Two consecutive even numbers have HCF 2 (e.g. HCF(8, 10) = 2). (b) Two consecutive odd numbers have HCF 1 (e.g. HCF(9, 11) = 1). (c) Two even numbers have an even HCF, at least 2. (d) Two consecutive numbers have HCF 1. (e) Two co-prime numbers have HCF 1."},{"q":"The LCM of 3 and 24 is 24. Find more such pairs and make a general statement. Also make a general statement about the LCM for: (a) two multiples of 3 (b) two consecutive even numbers (c) two consecutive numbers (d) two co-prime numbers.","a":"The LCM is one of the numbers exactly when one number is a multiple of the other — e.g. LCM(5, 20) = 20, LCM(7, 21) = 21; in algebra, LCM(n, 5n) = 5n. (a) The LCM of two multiples of 3 is a multiple of 3. (b) The LCM of two consecutive even numbers is half their product (e.g. LCM(8, 10) = 40 = 80 ÷ 2). (c) The LCM of two consecutive numbers is their product (e.g. LCM(9, 10) = 90). (d) The LCM of two co-prime numbers is their product."},{"q":"Verify that HCF × LCM = product of the two numbers for 105 and 95.","a":"105 = 3 × 5 × 7, 95 = 5 × 19. HCF = 5, LCM = 3 × 5 × 7 × 19 = 1995. HCF × LCM = 5 × 1995 = 9975, and 105 × 95 = 9975. ✓"},{"q":"What happens to the HCF of two numbers if both numbers are doubled?","a":"The HCF also doubles — doubling adds an extra factor of 2 to both prime factorisations, and that 2 is included in the largest common subpart. (The LCM doubles too.)"},{"q":"Find the HCF and LCM of 12 and 18 by prime factorisation.","a":"12 = 2² × 3, 18 = 2 × 3². HCF = 2 × 3 = 6; LCM = 2² × 3² = 36. Check: 6 × 36 = 216 = 12 × 18. ✓"},{"q":"Two bells ring every 18 minutes and every 24 minutes. If they ring together now, after how many minutes will they ring together again?","a":"LCM(18, 24) = 72 minutes. (18 = 2 × 3², 24 = 2³ × 3; LCM = 2³ × 3² = 72.)"},{"q":"What is the HCF of 17 and 19? What does this tell you about the numbers?","a":"HCF = 1. They are co-prime (both are prime, and different primes share no factor except 1)."},{"q":"Find the largest number that divides both 84 and 108 exactly.","a":"That is the HCF: HCF(84, 108) = 12."},{"q":"If the HCF of two numbers is 8 and their product is 384, what is their LCM?","a":"LCM = product ÷ HCF = 384 ÷ 8 = 48. End of Chapter 3 notes — Ganita Prakash, Class 7, Part 2."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">6 of 15 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="6 of 15 chapters in Maths"><i style="width:40%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="a-peek-beyond-the-point.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 3</span><span class="pager-title">A Peek Beyond the Point</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="expressions-using-letter-numbers.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 4</span><span class="pager-title">Expressions using Letter-Numbers</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-7/index.html">Back to Class 7 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

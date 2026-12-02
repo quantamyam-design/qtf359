@@ -1,0 +1,263 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="A Tale of Three Intersecting Lines — Class 7 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>A Tale of Three Intersecting Lines — Class 7 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-7/index.html">Class 7</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 7 &middot; Maths &middot; Ganita Prakash (Part 1)</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 7: A Tale of Three Intersecting Lines</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 18 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Three lines intersecting pairwise form a triangle — and this chapter asks which triangles can exist at all. Section 7.1 (&quot;Equilateral Triangles&quot;) constructs an equilateral triangle of side 4 cm: drawing the base AB = 4 cm with a marked ruler alone needs many trials to place C so that AC = BC = 4 cm, but a compass makes it easy — draw an arc of radius 4 cm centred at A and another of radius 4 cm centred at B; their intersection is C, and joining AC and BC gives the triangle. Using points on circles (and their centres) as vertices gives isosceles and equilateral triangles, since radii of the same circle are equal.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>A compass construction of an equilateral triangle: draw the base, then arcs of the same radius from both ends; their intersection is the third vertex.</li>
+        <li>Points on a circle are all at the same distance (the radius) from the centre — so triangles formed with a centre and points on the circle are isosceles or equil</li>
+        <li>Triangle inequality: three lengths can be the sides of a triangle only if each length is smaller than the sum of the other two.</li>
+        <li>To test three lengths, it is enough to check the longest one: if the longest length is smaller than the sum of the other two, the triangle inequality holds.</li>
+        <li>If the sum of the two smaller lengths equals the longest, the circles only touch and no triangle is formed; if it is smaller, the circles do not meet at all.</li>
+        <li>SAS construction (two sides and the included angle): a triangle is always possible.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (18)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>How do you construct an equilateral triangle of side 4 cm using a compass? Why does the construction work?</summary>
+<p class="nw-a"><b>Ans:</b> Draw base AB = 4 cm. With the compass set to 4 cm, draw an arc centred at A and another arc centred at B. Let C be a point where the arcs intersect, and join AC and BC. It works because C lies on the circle of radius 4 cm around A (so AC = 4 cm) and on the circle of radius 4 cm around B (so BC = 4 cm) — hence all three sides are 4 cm.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Use the points on a circle and/or its centre to form isosceles triangles. How?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook: any two points on a circle joined to the centre form an isosceles triangle, because both segments from the centre are radii and therefore equal. With points on two equal circles, equilateral triangles can also be formed.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Can one construct triangles with sidelengths 3 cm, 4 cm and 8 cm? And with 2 cm, 3 cm and 6 cm? What is the pattern?</summary>
+<p class="nw-a"><b>Ans:</b> No, neither is possible. For 3, 4, 8: 3 + 4 = 7 &lt; 8, so the two shorter sides together cannot span the longest side. For 2, 3, 6: 2 + 3 = 5 &lt; 6. The pattern: a triangle is impossible when the longest length is greater than (or equal to) the sum of the other two.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Can we say anything about the existence of a triangle for: (a) 10 km, 10 km, 25 km (b) 5 mm, 10 mm, 20 mm (c) 12 cm, 20 cm, 40 cm?</summary>
+<p class="nw-a"><b>Ans:</b> (a) No: 10 + 10 = 20 &lt; 25. (b) No: 5 + 10 = 15 &lt; 20. (c) No: 12 + 20 = 32 &lt; 40. In each case the longest length is greater than the sum of the other two, so the triangle inequality fails.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Which of the following lengths can be the sidelengths of a triangle? (a) 2, 2, 5 (b) 3, 4, 6 (c) 2, 4, 8 (d) 5, 5, 8 (e) 10, 20, 25 (f) 10, 20, 35 (g) 24, 26, 28.</summary>
+<p class="nw-a"><b>Ans:</b> (a) No: 2 + 2 = 4 &lt; 5. (b) Yes: 3 + 4 = 7 &gt; 6 (and the other checks hold). (c) No: 2 + 4 = 6 &lt; 8. (d) Yes: 5 + 5 = 10 &gt; 8. (e) Yes: 10 + 20 = 30 &gt; 25. (f) No: 10 + 20 = 30 &lt; 35. (g) Yes: 24 + 26 = 50 &gt; 28.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Check if a triangle exists for: (a) 1, 100, 100 (b) 3, 6, 9 (c) 1, 1, 5 (d) 5, 10, 12.</summary>
+<p class="nw-a"><b>Ans:</b> (a) Yes: 1 + 100 = 101 &gt; 100. (b) No: 3 + 6 = 9, which is not less than 9. (c) No: 1 + 1 = 2 &lt; 5. (d) Yes: 5 + 10 = 15 &gt; 12.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Does there exist an equilateral triangle with sides 50, 50, 50? In general, does there exist an equilateral triangle of any sidelength?</summary>
+<p class="nw-a"><b>Ans:</b> Yes — 50 &lt; 50 + 50, so the triangle inequality holds. In general, yes: for any side length s, s &lt; s + s, so an equilateral triangle of any sidelength exists.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>For each pair, give at least 5 possible values for the third length so a triangle exists: (a) 1, 100 (b) 5, 5 (c) 3, 7. Describe all possible lengths of the third side.</summary>
+<p class="nw-a"><b>Ans:</b> (a) The third side must be strictly between 100 − 1 = 99 and 100 + 1 = 101, e.g. 99.2, 99.5, 100, 100.5, 100.8. (b) The third side must be strictly between 0 and 10, e.g. 1, 3, 5, 7, 9. (c) The third side must be strictly between 7 − 3 = 4 and 7 + 3 = 10, e.g. 5, 6, 7, 8, 9.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Construct triangles for the measurements where the angle is included between the sides: (a) 3 cm, 75°, 7 cm (b) 6 cm, 25°, 3 cm (c) 3 cm, 120°, 8 cm. Is there a combination of two sides and the included angle for which a triangle is not possible?</summary>
+<p class="nw-a"><b>Ans:</b> Do the constructions in your textbook (draw one side, construct the given angle at its end, mark the second side along the angle's arm, and join the endpoints). No — with two sides and the included angle a triangle is always possible, whatever the measurements are.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Determine which of the following pairs can be the angles of a triangle and which cannot: (a) 35°, 150° (b) 70°, 30° (c) 90°, 85° (d) 50°, 150°. State the rule.</summary>
+<p class="nw-a"><b>Ans:</b> Rule: two angles can be in a triangle only if their sum is less than 180°. (a) 35° + 150° = 185° ≥ 180° — cannot. (b) 70° + 30° = 100° &lt; 180° — can. (c) 90° + 85° = 175° &lt; 180° — can. (d) 50° + 150° = 200° ≥ 180° — cannot.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Find the third angle of a triangle when two of the angles are: (a) 36°, 72° (b) 150°, 15° (c) 90°, 30°.</summary>
+<p class="nw-a"><b>Ans:</b> The angles of a triangle add to 180°. (a) 180° − 36° − 72° = 72°. (b) 180° − 150° − 15° = 15°. (c) 180° − 90° − 30° = 60°.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>In triangle ABC, ∠B = 50° and ∠C = 70°. Find ∠A using a line through A parallel to BC.</summary>
+<p class="nw-a"><b>Ans:</b> Draw XY through A parallel to BC. Then ∠XAB = ∠B = 50° and ∠YAC = ∠C = 70° (alternate angles). ∠XAB + ∠BAC + ∠YAC = 180° (straight line), so ∠BAC = 180° − 50° − 70° = 60°.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>What is an altitude of a triangle? Classify triangles by sides and by angles.</summary>
+<p class="nw-a"><b>Ans:</b> An altitude is a perpendicular line segment from a vertex to its opposite side. By sides: equilateral (all sides equal), isosceles (two sides equal), scalene (all sides different). By angles: acute-angled (all angles &lt; 90°), right-angled (one angle = 90°), obtuse-angled (one angle &gt; 90°).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Can 7 cm, 10 cm and 15 cm be the sides of a triangle? Why?</summary>
+<p class="nw-a"><b>Ans:</b> Yes: the longest side 15 &lt; 7 + 10 = 17, so the triangle inequality holds.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Two sides of a triangle are 8 cm and 12 cm. Between which two numbers must the third side lie?</summary>
+<p class="nw-a"><b>Ans:</b> Between 12 − 8 = 4 cm and 12 + 8 = 20 cm (strictly between 4 and 20).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Two angles of a triangle are 65° and 75°. Find the third angle and name the type of triangle by angles.</summary>
+<p class="nw-a"><b>Ans:</b> Third angle = 180° − 65° − 75° = 40°. All angles are less than 90°, so it is acute-angled.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Can a triangle have two right angles? Explain.</summary>
+<p class="nw-a"><b>Ans:</b> No — two right angles already add to 180°, leaving 0° for the third angle, but the sum of two angles in a triangle must be less than 180°.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Construct (describe) an isosceles triangle with sides 5 cm, 5 cm and 6 cm. Does it satisfy the triangle inequality?</summary>
+<p class="nw-a"><b>Ans:</b> Yes: 5 + 5 = 10 &gt; 6 and 5 + 6 = 11 &gt; 5. Draw base 6 cm, then arcs of radius 5 cm from each end; their intersection is the third vertex. End of Chapter 7 notes — Ganita Prakash, Class 7, Part 1.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="7|Maths|Ganita Prakash (Part 1)|7" data-title="A Tale of Three Intersecting Lines">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"How do you construct an equilateral triangle of side 4 cm using a compass? Why does the construction work?","a":"Draw base AB = 4 cm. With the compass set to 4 cm, draw an arc centred at A and another arc centred at B. Let C be a point where the arcs intersect, and join AC and BC. It works because C lies on the circle of radius 4 cm around A (so AC = 4 cm) and on the circle of radius 4 cm around B (so BC = 4 cm) — hence all three sides are 4 cm."},{"q":"Use the points on a circle and/or its centre to form isosceles triangles. How?","a":"Do in your textbook: any two points on a circle joined to the centre form an isosceles triangle, because both segments from the centre are radii and therefore equal. With points on two equal circles, equilateral triangles can also be formed."},{"q":"Can one construct triangles with sidelengths 3 cm, 4 cm and 8 cm? And with 2 cm, 3 cm and 6 cm? What is the pattern?","a":"No, neither is possible. For 3, 4, 8: 3 + 4 = 7 \u003c 8, so the two shorter sides together cannot span the longest side. For 2, 3, 6: 2 + 3 = 5 \u003c 6. The pattern: a triangle is impossible when the longest length is greater than (or equal to) the sum of the other two."},{"q":"Can we say anything about the existence of a triangle for: (a) 10 km, 10 km, 25 km (b) 5 mm, 10 mm, 20 mm (c) 12 cm, 20 cm, 40 cm?","a":"(a) No: 10 + 10 = 20 \u003c 25. (b) No: 5 + 10 = 15 \u003c 20. (c) No: 12 + 20 = 32 \u003c 40. In each case the longest length is greater than the sum of the other two, so the triangle inequality fails."},{"q":"Which of the following lengths can be the sidelengths of a triangle? (a) 2, 2, 5 (b) 3, 4, 6 (c) 2, 4, 8 (d) 5, 5, 8 (e) 10, 20, 25 (f) 10, 20, 35 (g) 24, 26, 28.","a":"(a) No: 2 + 2 = 4 \u003c 5. (b) Yes: 3 + 4 = 7 > 6 (and the other checks hold). (c) No: 2 + 4 = 6 \u003c 8. (d) Yes: 5 + 5 = 10 > 8. (e) Yes: 10 + 20 = 30 > 25. (f) No: 10 + 20 = 30 \u003c 35. (g) Yes: 24 + 26 = 50 > 28."},{"q":"Check if a triangle exists for: (a) 1, 100, 100 (b) 3, 6, 9 (c) 1, 1, 5 (d) 5, 10, 12.","a":"(a) Yes: 1 + 100 = 101 > 100. (b) No: 3 + 6 = 9, which is not less than 9. (c) No: 1 + 1 = 2 \u003c 5. (d) Yes: 5 + 10 = 15 > 12."},{"q":"Does there exist an equilateral triangle with sides 50, 50, 50? In general, does there exist an equilateral triangle of any sidelength?","a":"Yes — 50 \u003c 50 + 50, so the triangle inequality holds. In general, yes: for any side length s, s \u003c s + s, so an equilateral triangle of any sidelength exists."},{"q":"For each pair, give at least 5 possible values for the third length so a triangle exists: (a) 1, 100 (b) 5, 5 (c) 3, 7. Describe all possible lengths of the third side.","a":"(a) The third side must be strictly between 100 − 1 = 99 and 100 + 1 = 101, e.g. 99.2, 99.5, 100, 100.5, 100.8. (b) The third side must be strictly between 0 and 10, e.g. 1, 3, 5, 7, 9. (c) The third side must be strictly between 7 − 3 = 4 and 7 + 3 = 10, e.g. 5, 6, 7, 8, 9."},{"q":"Construct triangles for the measurements where the angle is included between the sides: (a) 3 cm, 75°, 7 cm (b) 6 cm, 25°, 3 cm (c) 3 cm, 120°, 8 cm. Is there a combination of two sides and the included angle for which a triangle is not possible?","a":"Do the constructions in your textbook (draw one side, construct the given angle at its end, mark the second side along the angle's arm, and join the endpoints). No — with two sides and the included angle a triangle is always possible, whatever the measurements are."},{"q":"Determine which of the following pairs can be the angles of a triangle and which cannot: (a) 35°, 150° (b) 70°, 30° (c) 90°, 85° (d) 50°, 150°. State the rule.","a":"Rule: two angles can be in a triangle only if their sum is less than 180°. (a) 35° + 150° = 185° ≥ 180° — cannot. (b) 70° + 30° = 100° \u003c 180° — can. (c) 90° + 85° = 175° \u003c 180° — can. (d) 50° + 150° = 200° ≥ 180° — cannot."},{"q":"Find the third angle of a triangle when two of the angles are: (a) 36°, 72° (b) 150°, 15° (c) 90°, 30°.","a":"The angles of a triangle add to 180°. (a) 180° − 36° − 72° = 72°. (b) 180° − 150° − 15° = 15°. (c) 180° − 90° − 30° = 60°."},{"q":"In triangle ABC, ∠B = 50° and ∠C = 70°. Find ∠A using a line through A parallel to BC.","a":"Draw XY through A parallel to BC. Then ∠XAB = ∠B = 50° and ∠YAC = ∠C = 70° (alternate angles). ∠XAB + ∠BAC + ∠YAC = 180° (straight line), so ∠BAC = 180° − 50° − 70° = 60°."},{"q":"What is an altitude of a triangle? Classify triangles by sides and by angles.","a":"An altitude is a perpendicular line segment from a vertex to its opposite side. By sides: equilateral (all sides equal), isosceles (two sides equal), scalene (all sides different). By angles: acute-angled (all angles \u003c 90°), right-angled (one angle = 90°), obtuse-angled (one angle > 90°)."},{"q":"Can 7 cm, 10 cm and 15 cm be the sides of a triangle? Why?","a":"Yes: the longest side 15 \u003c 7 + 10 = 17, so the triangle inequality holds."},{"q":"Two sides of a triangle are 8 cm and 12 cm. Between which two numbers must the third side lie?","a":"Between 12 − 8 = 4 cm and 12 + 8 = 20 cm (strictly between 4 and 20)."},{"q":"Two angles of a triangle are 65° and 75°. Find the third angle and name the type of triangle by angles.","a":"Third angle = 180° − 65° − 75° = 40°. All angles are less than 90°, so it is acute-angled."},{"q":"Can a triangle have two right angles? Explain.","a":"No — two right angles already add to 180°, leaving 0° for the third angle, but the sum of two angles in a triangle must be less than 180°."},{"q":"Construct (describe) an isosceles triangle with sides 5 cm, 5 cm and 6 cm. Does it satisfy the triangle inequality?","a":"Yes: 5 + 5 = 10 > 6 and 5 + 6 = 11 > 5. Draw base 6 cm, then arcs of radius 5 cm from each end; their intersection is the third vertex. End of Chapter 7 notes — Ganita Prakash, Class 7, Part 1."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">13 of 15 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="13 of 15 chapters in Maths"><i style="width:87%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="constructions-and-tilings.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 6</span><span class="pager-title">Constructions and Tilings</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="finding-the-unknown.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 7</span><span class="pager-title">Finding the Unknown</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-7/index.html">Back to Class 7 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

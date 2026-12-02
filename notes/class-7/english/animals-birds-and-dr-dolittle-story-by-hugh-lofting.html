@@ -1,0 +1,308 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Animals, Birds, and Dr. Dolittle (Story by Hugh Lofting) — Class 7 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Animals, Birds, and Dr. Dolittle (Story by Hugh Lofting) — Class 7 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-7/index.html">Class 7</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 7 &middot; English &middot; Poorvi</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 4: Animals, Birds, and Dr. Dolittle (Story by Hugh Lofting)</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 33 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Doctor John Dolittle was sitting in his kitchen talking with the Cat's-food-Man, who had come to see him with a stomach-ache. &quot;Why don't you give up being a people's doctor, and be an animal doctor?&quot; asked the Cat's-food-Man. &quot;You know all about animals — much more than what these vets here do. That book you wrote — about cats, why, it's wonderful! You might have been a cat yourself. You know the way they think.&quot; The parrot, Polynesia, was sitting in the window, singing a sailor song. She flew to the Doctor's table and agreed: &quot;That's what you ought to do. Be an animal doctor. Give the silly people up… Take care of animals instead.&quot; Then she told him something new: animals can talk.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Doctor John Dolittle was a people's doctor; the Cat's-food-Man (whose wife Theodosia read Dolittle's book about cats to him) suggested he become an animal docto</li>
+        <li>The parrot Polynesia agreed and revealed that animals can talk — parrots speak two languages, people's language and bird language (&quot;Ka-ka oi-ee, fee-fee?&quot; means</li>
+        <li>Dolittle wrote down the Birds' A.B.C. in a book, learning animal language with Polynesia's help all afternoon.</li>
+        <li>Animals don't always speak with their mouths — they talk with their ears, feet, tails and noses.</li>
+        <li>Dolittle gave up being a people's doctor altogether and became an animal doctor.</li>
+        <li>A plough horse needed spectacles — he was going blind in one eye; the vet over the hill had only given him big pills for six weeks.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (33)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Do you have a pet or a domestic animal? If yes, why? If not, why not? How do people usually spend time with a pet or domestic animal?</summary>
+<p class="nw-a"><b>Ans:</b> (Personal answer — discuss with your classmates and teacher.) Example: I have a dog. People feed their pets, play with them, take them for walks and look after them when they are ill.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>If you had a chance to communicate with an animal or a bird, who would you like to speak to and why?</summary>
+<p class="nw-a"><b>Ans:</b> (Personal answer.) Example: I would like to speak to a dog, because dogs are loyal friends and I would like to know what they feel and need.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Study the four pictures and find out what emotions the animals and birds are trying to convey through their body language.</summary>
+<p class="nw-a"><b>Ans:</b> (Picture activity — do in your textbook.) Animals convey feelings through ears, tails, feet and noses, not only through sounds — as Polynesia explains in the story.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Complete the sentence by selecting a suitable reason. The Cat's-food-Man suggests to Doctor Dolittle that he should become an animal doctor because he believes that Dolittle __________.</summary>
+<p class="nw-a"><b>Ans:</b> 4. knows more about animals than the local veterinarians — &quot;You know all about animals — much more than what these vets here do… You know the way they think.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Fill in the blanks by choosing the suitable option. Doctor Dolittle reacts to Polynesia's information about animal languages with both excitement and ____________ (certainty/curiosity). He rushes to ____________ (write/memorise) the bird words she provides and is interested in learning more.</summary>
+<p class="nw-a"><b>Ans:</b> excitement and curiosity; he rushes to write the bird words she provides.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Do you think Doctor Dolittle would be famous as an animal doctor? If yes, why? If not, why not?</summary>
+<p class="nw-a"><b>Ans:</b> Yes — because he knows animals deeply, can understand their language, and can find out exactly where the pain is, so he can cure them. The story shows he did become famous among animals all over the world.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>What became a common sight in Puddleby after Doctor Dolittle started treating animals?</summary>
+<p class="nw-a"><b>Ans:</b> 2. Farm animals wearing glasses — &quot;soon it became a common sight to see farm animals wearing glasses in the countryside, round Puddleby; and a blind horse was a thing unknown.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>What challenges do you think Doctor Dolittle might face if more and more animals come to him for help? How might he overcome these challenges to ensure that he provides good treatment?</summary>
+<p class="nw-a"><b>Ans:</b> His garden was already crowded with animals, and he had to make special doors for different kinds. He might run out of space, time and medicine. He could overcome this by making separate doors and waiting areas (as he did), keeping fixed timings, and asking other animal doctors or helpers to assist him.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Arrange the following events in correct order according to the story. (Two have been done for you: event 3 is (i), event 6 is (ii).)</summary>
+<p class="nw-a"><b>Ans:</b> Correct order: 3. A man with a stomach-ache (the Cat's-food-Man) visits Doctor Dolittle and suggests he should treat animals instead of people. → 6. The parrot, Polynesia, encourages Doctor Dolittle to become an animal doctor, revealing that animals can talk. → 4. Polynesia teaches Doctor Dolittle animal languages, and he starts understanding and communicating with animals. → 1. Doctor Dolittle decides to stop being a doctor for people and becomes a doctor for animals. → 10.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>(i) In the line, &quot;Good Gracious!&quot; cried the Doctor, the expression 'Good Gracious' can be replaced by __________! A. bravo B. gosh C. alas D. hurray</summary>
+<p class="nw-a"><b>Ans:</b> B. gosh — both express surprise.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>(ii) Why had Polynesia never used bird language with the Doctor earlier?</summary>
+<p class="nw-a"><b>Ans:</b> Because he would not have understood it — &quot;What would have been the good? You wouldn't have understood me if I had.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>(iii) Identify whether the following statement is true or false. Polynesia had been munching on a food item while talking to Doctor Dolittle.</summary>
+<p class="nw-a"><b>Ans:</b> True — she was &quot;dusting some cracker crumbs off her left wing&quot;, so she had been eating a cracker.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>(iv) How did Doctor Dolittle feel according to the extract? A. anxious B. surprised C. angry D. relaxed</summary>
+<p class="nw-a"><b>Ans:</b> B. surprised — &quot;Good Gracious!&quot; and &quot;My! You don't say so!&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>(i) Choose a word from the extract to complete the analogy. digging: flower bed :: ______________ : field</summary>
+<p class="nw-a"><b>Ans:</b> ploughing — digging is done in a flower bed, ploughing is done in a field.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>(ii) Doctor Dolittle's attitude in the extract is ______________. A. respectful B. sentimental C. understanding D. careful</summary>
+<p class="nw-a"><b>Ans:</b> C. understanding — he listens to the horse, understands its real problem and promises green spectacles at once.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>(iii) Complete the sentence with an appropriate reason. Based on the extract, we can conclude that doctors take animals for granted because ______________.</summary>
+<p class="nw-a"><b>Ans:</b> animals don't complain — &quot;anybody thinks he can doctor animals — just because the animals don't complain.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>(iv) Do you agree with the concluding sentence of the extract? Why/why not?</summary>
+<p class="nw-a"><b>Ans:</b> Yes — it takes a much cleverer man to be a really good animal doctor than a good people's doctor, because animals cannot describe their pain in words; the doctor must observe them and understand their language and behaviour to find out what is wrong.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>How can we say that Polynesia was a good trainer of animal language?</summary>
+<p class="nw-a"><b>Ans:</b> She taught the Doctor patiently all afternoon, giving him the Birds' A.B.C. slowly so he could write it down, and she explained how animals communicate — with ears, feet, tails and noses, not only with their mouths — for example, that Jip twitching his nose meant &quot;Can't you see that it has stopped raining?&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Explain how Doctor Dolittle gave equal and individual attention to each animal who came to him for treatment.</summary>
+<p class="nw-a"><b>Ans:</b> He made special doors for different kinds of animals — 'HORSES' over the front door, 'COWS' over the side door, 'SHEEP' on the kitchen door — and even a tiny tunnel for the mice into the cellar, where they waited patiently in rows for the Doctor to come round to them. Every kind, big or small, had its own way in and its turn.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>How does Doctor Dolittle's readiness to follow the parrot's advice highlight the importance of listening to different viewpoints?</summary>
+<p class="nw-a"><b>Ans:</b> Dolittle listened to a parrot — a viewpoint no one would expect to matter — and it changed his whole life. It shows that good ideas can come from anyone, and that listening with an open mind to different viewpoints can open new paths.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Which qualities of Doctor Dolittle made him famous among the animals? Explain with evidence from the text.</summary>
+<p class="nw-a"><b>Ans:</b> His deep knowledge of animals, his ability to understand their language, and his kindness and patience. Evidence: he wrote a wonderful book about cats; he learnt bird language so well he could talk to animals himself; the horse said he was &quot;a much cleverer man&quot;; animals told him where the pain was and he cured them easily; birds told animals in foreign lands about him, and he became famous all over the world.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>What changes do you think would happen in the world if people suddenly gained the ability like Doctor Dolittle, to understand and communicate with animals?</summary>
+<p class="nw-a"><b>Ans:</b> People would understand animals' pain, hunger and needs, so animals would get better care and treatment; there would be less cruelty, because people would hear animals' feelings; and humans and animals could live together more kindly.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Complete the table by choosing words from the box: sailor song, teatime, check-in, plough horse, harvest mice, windowsill, well-bred. Hyphenated words / Open compound words / Closed compound words. (Example: check-in is hyphenated.)</summary>
+<p class="nw-a"><b>Ans:</b> Hyphenated: check-in, well-bred (and Cat's-food-Man from the text). Open: sailor song, plough horse, harvest mice (and bird language). Closed: teatime, windowsill (and flowerpots).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>Create compound words from the table: A — fun, high, never, early, song, over, tree; B — head, birds, flying, loving, risers, tops, ending. Then complete the paragraph: After being treated by Doctor Dolittle, the A. fun-loving dolphins danced playfully in his sanctuary. The B. _______________ chatter of monkeys echoed through the C. _______________, their ailments cured. D.</summary>
+<p class="nw-a"><b>Ans:</b> Compound words: fun-loving, high-flying, never-ending, early-risers, songbirds, overhead, treetops. Paragraph: B. never-ending C. treetops D. high-flying E. overhead F. early-risers G. songbirds.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>Underline the names of animals hidden in the sentences: 1. Dr. Dolittle was eating oatmeal for his breakfast. (a farm animal) 2. Old ladies began to bring him their pets. (an insect) 3. The author sees the connection between humans and animals. (a farm animal) 4. The three baby dinosaurs are from ice age. (field animal) 5. The patients who came late didn't know where to go. (ship of the desert)</summary>
+<p class="nw-a"><b>Ans:</b> 1. goat — in &quot;eating oatmeal&quot;. 2. ant — in &quot;began to&quot;. 3. cow — in &quot;the connection between&quot;. 4. hare — in &quot;three baby dinosaurs are&quot; (a field animal). 5. camel — in &quot;came late&quot; (the camel is the ship of the desert).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>Read the sentences and identify the palindrome words and sentences. 1. Step on no pets. 2. Naman saw a race car at the show. 3. Nitin speaks in Malayalam. 4. The engineer used a rotator to check the surface level. 5. The pilot relied on the radar to navigate safely. 6. Eva can I see bees in a cave?</summary>
+<p class="nw-a"><b>Ans:</b> 1. &quot;Step on no pets&quot; — a palindrome sentence. 2. &quot;Naman&quot; and &quot;race car&quot; — palindromes. 3. &quot;Nitin&quot; and &quot;Malayalam&quot; — palindromes. 4. &quot;rotator&quot; and &quot;level&quot; — palindromes. 5. &quot;radar&quot; — a palindrome. 6. &quot;Eva can I see bees in a cave?&quot; — a palindrome sentence. (Now create your own palindrome — e.g. &quot;Madam, I'm Adam&quot;.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>Underline the verbs and identify the tense form: 1. He is asking you a question. 2. Oh, there are plenty of animal doctors. 3. I am going blind in one eye. 4. …the trouble is that anybody thinks he can doctor animals.</summary>
+<p class="nw-a"><b>Ans:</b> 1. &quot;is asking&quot; — present continuous. 2. &quot;are&quot; — simple present. 3. &quot;am going&quot; — present continuous. 4. &quot;is&quot;, &quot;thinks&quot; — simple present.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>Fill in the blanks using the correct form of verbs (present perfect). Since becoming an animal doctor, Doctor Dolittle 1. _________ (learn) to communicate with all animals and birds. He 2. _________ (treat) countless farm animals and pets with care. The parrot, Polynesia, 3. _________ (teach) him bird-language, and he 4. _________ (write) books about his adventures. Many people 5.</summary>
+<p class="nw-a"><b>Ans:</b> 1. has learnt (has learned) 2. has treated 3. has taught 4. has written 5. have brought 6. has become.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>I. You will listen to an announcement about Dr. Dolittle's new clinic. State whether the following statement is true or false: Dr. Dolittle's new clinic presents an offer of free medicines.</summary>
+<p class="nw-a"><b>Ans:</b> False — the announcement says nothing about free medicines. It announces the opening of Dr. John Dolittle's new clinic in the town of Woodstock.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>II. Complete the details with one or two exact words you hear. 1. The new clinic is located in the town of ______________. 2. The address is 12, ______________ Lane. 3. The clinic is open Monday to Friday from ______________ a.m. to 5 p.m. 4. Special timings for ______________ are on Saturdays from 11 a.m. to 2 p.m. 5. Dr. Dolittle will ensure that animals get the ______________. 6.</summary>
+<p class="nw-a"><b>Ans:</b> 1. Woodstock 2. Rose 3. 9 4. birds 5. best care possible 6. pets.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>Conversation between a doctor and a patient. Use the cue cards to role-play the four problems: 1. Cough and cold (ginger and honey mix; drink warm fluids and rest) 2. Dry lips (apply ghee; stay hydrated, avoid wetting lips) 3. Sore throat (gargle with warm salt water; drink herbal teas, avoid cold drinks) 4. Fatigue (adequate sleep and balanced diet; short walks).</summary>
+<p class="nw-a"><b>Ans:</b> Do in class — role-play in pairs, taking turns as doctor and patient, using the cue cards (greet, enquire, describe symptoms, diagnose, give advice, fix the next appointment, thank the doctor).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>Write a notice in about 50 words about the Annual Health Check-up for students of Grades 6–8. Remind students to collect their health check-up cards from the class teacher. Use the words: inform, queries, health card, health check-up, assembly hall, Grades 6–8, please contact, Thursday and Friday.</summary>
+<p class="nw-a"><b>Ans:</b> (Model notice.) &gt; Name of the School &gt; &gt; NOTICE &gt; 12 July 20XX &gt; &gt; Annual Health Check-up &gt; &gt; This is to inform all the students of Grades 6–8 about the Annual Health Check-up. &gt; Date: Thursday and Friday, 27 and 28 July 20XX &gt; Time: 9:00 a.m. to 12:15 p.m. &gt; Venue: assembly hall &gt; All students are requested to bring their health card for the check-up. &gt; For queries or further details please contact the undersigned. &gt; Asma &gt; In-charge</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>I. 'Goshala' is a Sanskrit word (go = cow + śālā = shed/hall) meaning cowshed — plan a visit to a goshala and find out how the cows are looked after. II. Ayurveda is the oldest existing medical system in India; Charaka Samhita, Sushruta Samhita and Harita Samhita contain references to the care of animals — find out the names of organisations that work for animal welfare. III.</summary>
+<p class="nw-a"><b>Ans:</b> Do in class / research activity. For III: all three are good — provide food and water, take them to a shelter, or adopt them — with reasons.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="7|English|Poorvi|4" data-title="Animals, Birds, and Dr. Dolittle (Story by Hugh Lofting)">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Do you have a pet or a domestic animal? If yes, why? If not, why not? How do people usually spend time with a pet or domestic animal?","a":"(Personal answer — discuss with your classmates and teacher.) Example: I have a dog. People feed their pets, play with them, take them for walks and look after them when they are ill."},{"q":"If you had a chance to communicate with an animal or a bird, who would you like to speak to and why?","a":"(Personal answer.) Example: I would like to speak to a dog, because dogs are loyal friends and I would like to know what they feel and need."},{"q":"Study the four pictures and find out what emotions the animals and birds are trying to convey through their body language.","a":"(Picture activity — do in your textbook.) Animals convey feelings through ears, tails, feet and noses, not only through sounds — as Polynesia explains in the story."},{"q":"Complete the sentence by selecting a suitable reason. The Cat's-food-Man suggests to Doctor Dolittle that he should become an animal doctor because he believes that Dolittle __________.","a":"4. knows more about animals than the local veterinarians — \"You know all about animals — much more than what these vets here do… You know the way they think.\""},{"q":"Fill in the blanks by choosing the suitable option. Doctor Dolittle reacts to Polynesia's information about animal languages with both excitement and ____________ (certainty/curiosity). He rushes to ____________ (write/memorise) the bird words she provides and is interested in learning more.","a":"excitement and curiosity; he rushes to write the bird words she provides."},{"q":"Do you think Doctor Dolittle would be famous as an animal doctor? If yes, why? If not, why not?","a":"Yes — because he knows animals deeply, can understand their language, and can find out exactly where the pain is, so he can cure them. The story shows he did become famous among animals all over the world."},{"q":"What became a common sight in Puddleby after Doctor Dolittle started treating animals?","a":"2. Farm animals wearing glasses — \"soon it became a common sight to see farm animals wearing glasses in the countryside, round Puddleby; and a blind horse was a thing unknown.\""},{"q":"What challenges do you think Doctor Dolittle might face if more and more animals come to him for help? How might he overcome these challenges to ensure that he provides good treatment?","a":"His garden was already crowded with animals, and he had to make special doors for different kinds. He might run out of space, time and medicine. He could overcome this by making separate doors and waiting areas (as he did), keeping fixed timings, and asking other animal doctors or helpers to assist him."},{"q":"Arrange the following events in correct order according to the story. (Two have been done for you: event 3 is (i), event 6 is (ii).)","a":"Correct order: 3. A man with a stomach-ache (the Cat's-food-Man) visits Doctor Dolittle and suggests he should treat animals instead of people. → 6. The parrot, Polynesia, encourages Doctor Dolittle to become an animal doctor, revealing that animals can talk. → 4. Polynesia teaches Doctor Dolittle animal languages, and he starts understanding and communicating with animals. → 1. Doctor Dolittle decides to stop being a doctor for people and becomes a doctor for animals. → 10."},{"q":"(i) In the line, \"Good Gracious!\" cried the Doctor, the expression 'Good Gracious' can be replaced by __________! A. bravo B. gosh C. alas D. hurray","a":"B. gosh — both express surprise."},{"q":"(ii) Why had Polynesia never used bird language with the Doctor earlier?","a":"Because he would not have understood it — \"What would have been the good? You wouldn't have understood me if I had.\""},{"q":"(iii) Identify whether the following statement is true or false. Polynesia had been munching on a food item while talking to Doctor Dolittle.","a":"True — she was \"dusting some cracker crumbs off her left wing\", so she had been eating a cracker."},{"q":"(iv) How did Doctor Dolittle feel according to the extract? A. anxious B. surprised C. angry D. relaxed","a":"B. surprised — \"Good Gracious!\" and \"My! You don't say so!\""},{"q":"(i) Choose a word from the extract to complete the analogy. digging: flower bed :: ______________ : field","a":"ploughing — digging is done in a flower bed, ploughing is done in a field."},{"q":"(ii) Doctor Dolittle's attitude in the extract is ______________. A. respectful B. sentimental C. understanding D. careful","a":"C. understanding — he listens to the horse, understands its real problem and promises green spectacles at once."},{"q":"(iii) Complete the sentence with an appropriate reason. Based on the extract, we can conclude that doctors take animals for granted because ______________.","a":"animals don't complain — \"anybody thinks he can doctor animals — just because the animals don't complain.\""},{"q":"(iv) Do you agree with the concluding sentence of the extract? Why/why not?","a":"Yes — it takes a much cleverer man to be a really good animal doctor than a good people's doctor, because animals cannot describe their pain in words; the doctor must observe them and understand their language and behaviour to find out what is wrong."},{"q":"How can we say that Polynesia was a good trainer of animal language?","a":"She taught the Doctor patiently all afternoon, giving him the Birds' A.B.C. slowly so he could write it down, and she explained how animals communicate — with ears, feet, tails and noses, not only with their mouths — for example, that Jip twitching his nose meant \"Can't you see that it has stopped raining?\""},{"q":"Explain how Doctor Dolittle gave equal and individual attention to each animal who came to him for treatment.","a":"He made special doors for different kinds of animals — 'HORSES' over the front door, 'COWS' over the side door, 'SHEEP' on the kitchen door — and even a tiny tunnel for the mice into the cellar, where they waited patiently in rows for the Doctor to come round to them. Every kind, big or small, had its own way in and its turn."},{"q":"How does Doctor Dolittle's readiness to follow the parrot's advice highlight the importance of listening to different viewpoints?","a":"Dolittle listened to a parrot — a viewpoint no one would expect to matter — and it changed his whole life. It shows that good ideas can come from anyone, and that listening with an open mind to different viewpoints can open new paths."},{"q":"Which qualities of Doctor Dolittle made him famous among the animals? Explain with evidence from the text.","a":"His deep knowledge of animals, his ability to understand their language, and his kindness and patience. Evidence: he wrote a wonderful book about cats; he learnt bird language so well he could talk to animals himself; the horse said he was \"a much cleverer man\"; animals told him where the pain was and he cured them easily; birds told animals in foreign lands about him, and he became famous all over the world."},{"q":"What changes do you think would happen in the world if people suddenly gained the ability like Doctor Dolittle, to understand and communicate with animals?","a":"People would understand animals' pain, hunger and needs, so animals would get better care and treatment; there would be less cruelty, because people would hear animals' feelings; and humans and animals could live together more kindly."},{"q":"Complete the table by choosing words from the box: sailor song, teatime, check-in, plough horse, harvest mice, windowsill, well-bred. Hyphenated words / Open compound words / Closed compound words. (Example: check-in is hyphenated.)","a":"Hyphenated: check-in, well-bred (and Cat's-food-Man from the text). Open: sailor song, plough horse, harvest mice (and bird language). Closed: teatime, windowsill (and flowerpots)."},{"q":"Create compound words from the table: A — fun, high, never, early, song, over, tree; B — head, birds, flying, loving, risers, tops, ending. Then complete the paragraph: After being treated by Doctor Dolittle, the A. fun-loving dolphins danced playfully in his sanctuary. The B. _______________ chatter of monkeys echoed through the C. _______________, their ailments cured. D.","a":"Compound words: fun-loving, high-flying, never-ending, early-risers, songbirds, overhead, treetops. Paragraph: B. never-ending C. treetops D. high-flying E. overhead F. early-risers G. songbirds."},{"q":"Underline the names of animals hidden in the sentences: 1. Dr. Dolittle was eating oatmeal for his breakfast. (a farm animal) 2. Old ladies began to bring him their pets. (an insect) 3. The author sees the connection between humans and animals. (a farm animal) 4. The three baby dinosaurs are from ice age. (field animal) 5. The patients who came late didn't know where to go. (ship of the desert)","a":"1. goat — in \"eating oatmeal\". 2. ant — in \"began to\". 3. cow — in \"the connection between\". 4. hare — in \"three baby dinosaurs are\" (a field animal). 5. camel — in \"came late\" (the camel is the ship of the desert)."},{"q":"Read the sentences and identify the palindrome words and sentences. 1. Step on no pets. 2. Naman saw a race car at the show. 3. Nitin speaks in Malayalam. 4. The engineer used a rotator to check the surface level. 5. The pilot relied on the radar to navigate safely. 6. Eva can I see bees in a cave?","a":"1. \"Step on no pets\" — a palindrome sentence. 2. \"Naman\" and \"race car\" — palindromes. 3. \"Nitin\" and \"Malayalam\" — palindromes. 4. \"rotator\" and \"level\" — palindromes. 5. \"radar\" — a palindrome. 6. \"Eva can I see bees in a cave?\" — a palindrome sentence. (Now create your own palindrome — e.g. \"Madam, I'm Adam\".)"},{"q":"Underline the verbs and identify the tense form: 1. He is asking you a question. 2. Oh, there are plenty of animal doctors. 3. I am going blind in one eye. 4. …the trouble is that anybody thinks he can doctor animals.","a":"1. \"is asking\" — present continuous. 2. \"are\" — simple present. 3. \"am going\" — present continuous. 4. \"is\", \"thinks\" — simple present."},{"q":"Fill in the blanks using the correct form of verbs (present perfect). Since becoming an animal doctor, Doctor Dolittle 1. _________ (learn) to communicate with all animals and birds. He 2. _________ (treat) countless farm animals and pets with care. The parrot, Polynesia, 3. _________ (teach) him bird-language, and he 4. _________ (write) books about his adventures. Many people 5.","a":"1. has learnt (has learned) 2. has treated 3. has taught 4. has written 5. have brought 6. has become."},{"q":"I. You will listen to an announcement about Dr. Dolittle's new clinic. State whether the following statement is true or false: Dr. Dolittle's new clinic presents an offer of free medicines.","a":"False — the announcement says nothing about free medicines. It announces the opening of Dr. John Dolittle's new clinic in the town of Woodstock."},{"q":"II. Complete the details with one or two exact words you hear. 1. The new clinic is located in the town of ______________. 2. The address is 12, ______________ Lane. 3. The clinic is open Monday to Friday from ______________ a.m. to 5 p.m. 4. Special timings for ______________ are on Saturdays from 11 a.m. to 2 p.m. 5. Dr. Dolittle will ensure that animals get the ______________. 6.","a":"1. Woodstock 2. Rose 3. 9 4. birds 5. best care possible 6. pets."},{"q":"Conversation between a doctor and a patient. Use the cue cards to role-play the four problems: 1. Cough and cold (ginger and honey mix; drink warm fluids and rest) 2. Dry lips (apply ghee; stay hydrated, avoid wetting lips) 3. Sore throat (gargle with warm salt water; drink herbal teas, avoid cold drinks) 4. Fatigue (adequate sleep and balanced diet; short walks).","a":"Do in class — role-play in pairs, taking turns as doctor and patient, using the cue cards (greet, enquire, describe symptoms, diagnose, give advice, fix the next appointment, thank the doctor)."},{"q":"Write a notice in about 50 words about the Annual Health Check-up for students of Grades 6–8. Remind students to collect their health check-up cards from the class teacher. Use the words: inform, queries, health card, health check-up, assembly hall, Grades 6–8, please contact, Thursday and Friday.","a":"(Model notice.) > Name of the School > > NOTICE > 12 July 20XX > > Annual Health Check-up > > This is to inform all the students of Grades 6–8 about the Annual Health Check-up. > Date: Thursday and Friday, 27 and 28 July 20XX > Time: 9:00 a.m. to 12:15 p.m. > Venue: assembly hall > All students are requested to bring their health card for the check-up. > For queries or further details please contact the undersigned. > Asma > In-charge"},{"q":"I. 'Goshala' is a Sanskrit word (go = cow + śālā = shed/hall) meaning cowshed — plan a visit to a goshala and find out how the cows are looked after. II. Ayurveda is the oldest existing medical system in India; Charaka Samhita, Sushruta Samhita and Harita Samhita contain references to the care of animals — find out the names of organisations that work for animal welfare. III.","a":"Do in class / research activity. For III: all three are good — provide food and water, take them to a shelter, or adopt them — with reasons."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">4 of 15 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="4 of 15 chapters in English"><i style="width:27%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="three-days-to-see-essay-by-helen-keller.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 3</span><span class="pager-title">Three Days to See (Essay by Helen Keller)</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="a-funny-man-poem-by-natalie-joan.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 5</span><span class="pager-title">A Funny Man (Poem by Natalie Joan)</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-7/index.html">Back to Class 7 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

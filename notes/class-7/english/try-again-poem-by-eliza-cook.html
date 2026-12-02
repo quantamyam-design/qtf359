@@ -1,0 +1,302 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Try Again (Poem by Eliza Cook) — Class 7 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Try Again (Poem by Eliza Cook) — Class 7 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-7/index.html">Class 7</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 7 &middot; English &middot; Poorvi</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 2: Try Again (Poem by Eliza Cook)</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 31 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">King Bruce of Scotland was a monarch who wore a crown, but his heart was beginning to sink. He had been trying to do a great deed to make his people glad. He had tried and tried, but could not succeed, and so he became quite sad. In low despair he flung himself down and pondered, &quot;I'll give it all up.&quot; Just at that moment a spider dropped down with its silken, filmy clue (thread), hanging by a fine rope, a long way up from its cobweb home in the ceiling dome. The King stopped to watch what the spider would do. The spider began to cling and crawl straight up with strong endeavour — but down it came with a slippery sprawl, as near to the ground as ever.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>King Bruce of Scotland had tried again and again to do a great deed for his people, but he failed and fell into low despair, ready to give up.</li>
+        <li>A spider dropped down on a silken, filmy thread, trying to climb to its cobweb home high up in the ceiling dome.</li>
+        <li>The spider fell again and again — down it came with a slippery sprawl, dizzy and faint — but it never complained and never stopped.</li>
+        <li>Nine brave attempts were counted before the spider finally succeeded, steadily, inch by inch, with a bold little run at the last pinch.</li>
+        <li>The King cried &quot;Bravo, bravo! All honour to those who try&quot; — the spider had defied despair and conquered.</li>
+        <li>Inspired, Bruce braced his mind, tried once more, and this time did not fail.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (31)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Who inspires you to do your best?</summary>
+<p class="nw-a"><b>Ans:</b> (Personal answer — discuss with your classmates and teacher.) Example: My mother inspires me to do my best, because she works hard every day and never gives up.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Work in pairs, identify what you see in the six pictures given below. What can we learn from them?</summary>
+<p class="nw-a"><b>Ans:</b> (Picture activity — do in your textbook.) The pictures show creatures and people who keep trying — like the spider and the ant — teaching us perseverance.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Complete the summary of the poem with words from the box: tried, mounted, despair, attempts, great, conquered, low, strive. The poem tells the story of King Bruce of Scotland, who was feeling 1. _____________ after failing multiple times to achieve something 2. _____________ for his people. In a moment of 3. _____________, he observed a spider trying to reach its web high above. The spider 4.</summary>
+<p class="nw-a"><b>Ans:</b> 1. low 2. great 3. despair 4. tried 5. attempts 6. conquered 7. strive 8. tried. (The word &quot;mounted&quot; from the box is not used.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Complete the sentences suitably. 1. We can say that the poet uses the narrative style because ________. 2. The central idea of the poem is ________.</summary>
+<p class="nw-a"><b>Ans:</b> 1. …because the poem tells a story — the story of King Bruce and the spider — with characters and a sequence of events leading to a conclusion. 2. …never give up; keep trying till you succeed, because failures are stepping stones to success.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Pick three examples from the poem for each of the following: 1. lines that describe the spider's efforts 2. alliteration.</summary>
+<p class="nw-a"><b>Ans:</b> 1. Spider's efforts: (a) &quot;It soon began to cling and crawl / Straight up with strong endeavour&quot; (b) &quot;Up, up it ran, not a second to stay, / To utter the least complaint&quot; (c) &quot;Again it fell and swung below, / But again it quickly mounted&quot;. 2. Alliteration: (a) &quot;flung himself down&quot; (b) &quot;silken, filmy clue&quot; (c) &quot;steadily, steadily&quot;.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Why does the poet repeat the following words or phrases in the poem? tried and tried; steadily, steadily; up, up.</summary>
+<p class="nw-a"><b>Ans:</b> &quot;tried and tried&quot; stresses how many times King Bruce failed before giving up; &quot;steadily, steadily&quot; stresses the spider's slow, patient, determined progress; &quot;up, up&quot; stresses the spider's continuous upward movement despite falling again and again.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Fill in the blanks by choosing the correct answer from within the brackets. 1. The rhyme scheme of the poem is ____________. (AABB/ABBA/ABAB) 2. 'Bravo' is an example of ____________. (conjunction/interjection/adjective) 3. The poet uses 'twas and 'tis for the sake of ____________. (rhythm/rhyme/contraction)</summary>
+<p class="nw-a"><b>Ans:</b> 1. AABB 2. interjection 3. contraction (they are shortened forms of &quot;it was&quot; and &quot;it is&quot;, which also help the rhythm of the lines).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Read the following sentences and identify metaphors and similes. Write M for metaphor and S for simile. (i) He ran as fast as a cheetah. (ii) The world is a stage. (iii) The night was as dark as coal. (iv) He sang like an angel. (v) Her voice was music to his ears. (vi) The classroom was a zoo. (vii) The baby slept like a log. (viii) Her smile was as bright as the sun.</summary>
+<p class="nw-a"><b>Ans:</b> (i) S (ii) M (iii) S (iv) S (v) M (vi) M (vii) S (viii) S (ix) M.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Transform the similes to metaphors and metaphors to similes. (iii) The book was a treasure chest, filled with endless adventures. (iv) Her laughter was a melody that brightened the darkest days. (v) The mountain stood as a guard, watching over the valley below. (vi) The night was like a velvet cloak, wrapping the world in mystery. (vii) Her thoughts were like butterflies in a summer meadow.</summary>
+<p class="nw-a"><b>Ans:</b> (iii) The book was like a treasure chest, filled with endless adventures. (iv) Her laughter was like a melody that brightened the darkest days. (v) The mountain was like a guard, watching over the valley below. (vi) The night was a velvet cloak, wrapping the world in mystery. (vii) Her thoughts were butterflies in a summer meadow. (Given examples: (i) &quot;Knowledge spreads like the branches of a mighty tree&quot; → &quot;Knowledge is a spreading branch of a mighty tree.&quot; (ii) &quot;His courage was a beacon&quot; → &quot;Hi</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>(i) Select the phrase which shows the physical expression of the King's emotional state. (Extract: &quot;He flung himself down in low despair, / As grieved as man could be…&quot;)</summary>
+<p class="nw-a"><b>Ans:</b> &quot;He flung himself down in low despair&quot; — flinging himself down shows his deep sadness and hopelessness.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>(ii) Why does the poet use the word 'low' before despair?</summary>
+<p class="nw-a"><b>Ans:</b> 'Low' shows the depth of his despair — he was not just sad, but deeply dejected and hopeless, at his lowest point.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>(iii) In the line, 'And after a while he pondered there', the word 'pondered' means __________. A. paused B. thought C. noticed D. rested</summary>
+<p class="nw-a"><b>Ans:</b> B. thought (deeply).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>(iv) The phrase 'silken filmy clue' creates an image of something that is __________. (long and light / very delicate and soft)</summary>
+<p class="nw-a"><b>Ans:</b> very delicate and soft.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>(i) Choose the correct option to complete the analogy. toil: hard :: _______________ : _______________ A. roll: tumble B. tumble: circle C. compress: roll D. jump: tumble</summary>
+<p class="nw-a"><b>Ans:</b> A. roll: tumble — toil means to work hard, and a tumble is a roll (both pairs are closely related in meaning).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>(ii) List any two characteristics of the spider highlighted in the line, 'But up the insect went once more'.</summary>
+<p class="nw-a"><b>Ans:</b> Determination (perseverance) and courage — it kept climbing again and again without giving up.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>(iii) The expression 'Ah me!' in the extract indicates a sense of __________. A. happiness B. stress C. relief D. loneliness</summary>
+<p class="nw-a"><b>Ans:</b> B. stress — the poet (and the King) is anxiously wondering whether the spider will lose or win.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>(iv) Complete the sentence with an appropriate reason. Readers are able to relate to this extract because __________.</summary>
+<p class="nw-a"><b>Ans:</b> everyone has faced failure and felt like giving up at some time; the spider's struggle mirrors our own struggles in life.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>How does the first stanza help in setting the mood of the poem?</summary>
+<p class="nw-a"><b>Ans:</b> The first stanza sets a sad, gloomy mood: King Bruce &quot;flung himself down in a lonely mood&quot;, his heart was &quot;beginning to sink&quot;, he had tried and tried but could not succeed, and so he became quite sad. We feel his despair before the spider appears.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Describe how King Bruce's attitude changes from the beginning towards the end of the poem.</summary>
+<p class="nw-a"><b>Ans:</b> In the beginning Bruce is sad, dejected and ready to give up — &quot;I'll give it all up,&quot; said he. After watching the spider try nine times and finally succeed, he becomes inspired, brave and determined — he cries &quot;Bravo, bravo!&quot;, braces his mind, tries once more, and this time does not fail.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>The poet describes every action of the spider in great detail. What does this tell us about his attitude towards the spider?</summary>
+<p class="nw-a"><b>Ans:</b> It shows the poet admires the spider and sees it as a hero — its every climb, fall and brave attempt matters, because the tiny spider is the true teacher of the poem.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>How does the spider inspire us to overcome despair and not give up?</summary>
+<p class="nw-a"><b>Ans:</b> The spider fell again and again — nine times — dizzy and faint, yet it never complained and never stopped. It climbed steadily, inch by inch, till it reached its home. It shows us that persistence, not size or strength, wins in the end.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>The poem teaches us that failures are stepping stones to success. Explain.</summary>
+<p class="nw-a"><b>Ans:</b> Each time the spider fell, it got up and tried again, getting a little higher each time until it succeeded. King Bruce too had failed many times, but his failures did not end his story — when he tried once more, inspired by the spider, he succeeded. Failure is not the end; it is a step towards success.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>The spider's journey tells us that anyone can be a source of inspiration in our lives. Elaborate.</summary>
+<p class="nw-a"><b>Ans:</b> A tiny spider — a creature most people would ignore — inspired a king. Inspiration does not only come from great people; it can come from anyone or anything around us, even the smallest creature, if we watch and learn from it.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>Write the opposites of the following words taken from the poem: 1. up 2. fast 3. glad 4. win 5. succeed.</summary>
+<p class="nw-a"><b>Ans:</b> 1. up × down 2. fast × slow 3. glad × sad 4. win × lose 5. succeed × fail.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>Choose the correct meaning of the underlined words from the box: 1. work very hard and/or for a long time 2. prepared themselves for something difficult 3. an attempt to do something new or difficult 4. to try very hard to achieve something. (i) Please make every endeavour to arrive on time. (ii) Ants toil tirelessly to save food for rainy season.</summary>
+<p class="nw-a"><b>Ans:</b> (i) endeavour — 3. an attempt to do something new or difficult. (ii) toil — 1. work very hard and/or for a long time. (iii) strive — 4. to try very hard to achieve something. (iv) braced — 2. prepared themselves for something difficult. Example sentences: I will endeavour to finish my homework on time. Farmers toil in the fields all day. We must strive to do our best. The players braced themselves for the final match.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>Classify the words in the box based on distance (far or near): proximity, middle of nowhere, vicinity, adjacent, remoteness, yonder, afar, a stone's throw, light year, hairline, farther.</summary>
+<p class="nw-a"><b>Ans:</b> Far: middle of nowhere, remoteness, yonder, afar, light year, farther. Near: proximity, vicinity, adjacent, a stone's throw, hairline.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>Read the line &quot;'Twas a delicate thread it had to tread&quot; five to six times. Create more tongue twisters of your own.</summary>
+<p class="nw-a"><b>Ans:</b> (Example — make your own.) &quot;The brave spider slid and slipped but swiftly succeeded.&quot; The book's line: &quot;'Twas a delicate thread it had to tread.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>Listen to the story about an ant and answer: 1. What was the ant known for? (i) determination (ii) strength (iii) wisdom 2. Why was the ant unable to take the roti home? (i) It was stuck under a rock. (ii) It was too heavy to carry. (iii) It was pulled by other ants. 3. What was the bird doing? (i) playing with the ant (ii) searching for food (iii) picking up leaves 4.</summary>
+<p class="nw-a"><b>Ans:</b> 1. (i) determination — she was known for her determination and never-give-up attitude. 2. (ii) It was too heavy to carry. 3. (iii) picking up leaves (and twigs) — the bird was trying to build a nest. 4. (ii) inspired — &quot;If that bird can keep trying and succeed, then I shouldn't give up either.&quot; 5. (iii) by joining the ant in her efforts — together they formed a chain and lifted the crumb back to the anthill.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>Narrate a personal experience about a time when you were motivated by someone or something to carry on and never give up, using the sentence prompts given in the book.</summary>
+<p class="nw-a"><b>Ans:</b> (Personal narration — do in class.) Example: I remember a time when I felt like giving up — it was when I could not solve sums in Mathematics. I was struggling and felt upset. But then I remembered the poem 'Try Again' and the spider that tried nine times. I decided to practise a little every day. In the end, I was able to solve the sums, and I felt proud. This experience taught me that perseverance is the key to success.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>King Bruce was inspired by the spider that kept on trying till it was successful. Think about the steps you can take to overcome a difficult situation and write them down. Now, write a letter to your cousin on how you plan to overcome any difficult situation. Also, advise not to quit and persevere.</summary>
+<p class="nw-a"><b>Ans:</b> (Letter-writing activity — do in your notebook.) Begin: &quot;20, Rajendra Nagar, Jeevanpur, 23 August 20XX. Dear Monika, Thank you for your letter asking me about…&quot; Use transition words: To begin with…, Next…, After that…, Then…, Finally… End: &quot;Yours affectionately, Deepa.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>I. Collect folk songs in your own language that connect us with nature and compile them as a class project. II. Spiders are not insects — they belong to a group called the arachnids. Observe a spider and an ant from a distance and note the differences between them. III. Learn how to weave a spider web with three sticks and old wool.</summary>
+<p class="nw-a"><b>Ans:</b> Do in class — activities. Note: spiders are arachnids, not insects; ants are insects.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="7|English|Poorvi|2" data-title="Try Again (Poem by Eliza Cook)">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Who inspires you to do your best?","a":"(Personal answer — discuss with your classmates and teacher.) Example: My mother inspires me to do my best, because she works hard every day and never gives up."},{"q":"Work in pairs, identify what you see in the six pictures given below. What can we learn from them?","a":"(Picture activity — do in your textbook.) The pictures show creatures and people who keep trying — like the spider and the ant — teaching us perseverance."},{"q":"Complete the summary of the poem with words from the box: tried, mounted, despair, attempts, great, conquered, low, strive. The poem tells the story of King Bruce of Scotland, who was feeling 1. _____________ after failing multiple times to achieve something 2. _____________ for his people. In a moment of 3. _____________, he observed a spider trying to reach its web high above. The spider 4.","a":"1. low 2. great 3. despair 4. tried 5. attempts 6. conquered 7. strive 8. tried. (The word \"mounted\" from the box is not used.)"},{"q":"Complete the sentences suitably. 1. We can say that the poet uses the narrative style because ________. 2. The central idea of the poem is ________.","a":"1. …because the poem tells a story — the story of King Bruce and the spider — with characters and a sequence of events leading to a conclusion. 2. …never give up; keep trying till you succeed, because failures are stepping stones to success."},{"q":"Pick three examples from the poem for each of the following: 1. lines that describe the spider's efforts 2. alliteration.","a":"1. Spider's efforts: (a) \"It soon began to cling and crawl / Straight up with strong endeavour\" (b) \"Up, up it ran, not a second to stay, / To utter the least complaint\" (c) \"Again it fell and swung below, / But again it quickly mounted\". 2. Alliteration: (a) \"flung himself down\" (b) \"silken, filmy clue\" (c) \"steadily, steadily\"."},{"q":"Why does the poet repeat the following words or phrases in the poem? tried and tried; steadily, steadily; up, up.","a":"\"tried and tried\" stresses how many times King Bruce failed before giving up; \"steadily, steadily\" stresses the spider's slow, patient, determined progress; \"up, up\" stresses the spider's continuous upward movement despite falling again and again."},{"q":"Fill in the blanks by choosing the correct answer from within the brackets. 1. The rhyme scheme of the poem is ____________. (AABB/ABBA/ABAB) 2. 'Bravo' is an example of ____________. (conjunction/interjection/adjective) 3. The poet uses 'twas and 'tis for the sake of ____________. (rhythm/rhyme/contraction)","a":"1. AABB 2. interjection 3. contraction (they are shortened forms of \"it was\" and \"it is\", which also help the rhythm of the lines)."},{"q":"Read the following sentences and identify metaphors and similes. Write M for metaphor and S for simile. (i) He ran as fast as a cheetah. (ii) The world is a stage. (iii) The night was as dark as coal. (iv) He sang like an angel. (v) Her voice was music to his ears. (vi) The classroom was a zoo. (vii) The baby slept like a log. (viii) Her smile was as bright as the sun.","a":"(i) S (ii) M (iii) S (iv) S (v) M (vi) M (vii) S (viii) S (ix) M."},{"q":"Transform the similes to metaphors and metaphors to similes. (iii) The book was a treasure chest, filled with endless adventures. (iv) Her laughter was a melody that brightened the darkest days. (v) The mountain stood as a guard, watching over the valley below. (vi) The night was like a velvet cloak, wrapping the world in mystery. (vii) Her thoughts were like butterflies in a summer meadow.","a":"(iii) The book was like a treasure chest, filled with endless adventures. (iv) Her laughter was like a melody that brightened the darkest days. (v) The mountain was like a guard, watching over the valley below. (vi) The night was a velvet cloak, wrapping the world in mystery. (vii) Her thoughts were butterflies in a summer meadow. (Given examples: (i) \"Knowledge spreads like the branches of a mighty tree\" → \"Knowledge is a spreading branch of a mighty tree.\" (ii) \"His courage was a beacon\" → \"Hi"},{"q":"(i) Select the phrase which shows the physical expression of the King's emotional state. (Extract: \"He flung himself down in low despair, / As grieved as man could be…\")","a":"\"He flung himself down in low despair\" — flinging himself down shows his deep sadness and hopelessness."},{"q":"(ii) Why does the poet use the word 'low' before despair?","a":"'Low' shows the depth of his despair — he was not just sad, but deeply dejected and hopeless, at his lowest point."},{"q":"(iii) In the line, 'And after a while he pondered there', the word 'pondered' means __________. A. paused B. thought C. noticed D. rested","a":"B. thought (deeply)."},{"q":"(iv) The phrase 'silken filmy clue' creates an image of something that is __________. (long and light / very delicate and soft)","a":"very delicate and soft."},{"q":"(i) Choose the correct option to complete the analogy. toil: hard :: _______________ : _______________ A. roll: tumble B. tumble: circle C. compress: roll D. jump: tumble","a":"A. roll: tumble — toil means to work hard, and a tumble is a roll (both pairs are closely related in meaning)."},{"q":"(ii) List any two characteristics of the spider highlighted in the line, 'But up the insect went once more'.","a":"Determination (perseverance) and courage — it kept climbing again and again without giving up."},{"q":"(iii) The expression 'Ah me!' in the extract indicates a sense of __________. A. happiness B. stress C. relief D. loneliness","a":"B. stress — the poet (and the King) is anxiously wondering whether the spider will lose or win."},{"q":"(iv) Complete the sentence with an appropriate reason. Readers are able to relate to this extract because __________.","a":"everyone has faced failure and felt like giving up at some time; the spider's struggle mirrors our own struggles in life."},{"q":"How does the first stanza help in setting the mood of the poem?","a":"The first stanza sets a sad, gloomy mood: King Bruce \"flung himself down in a lonely mood\", his heart was \"beginning to sink\", he had tried and tried but could not succeed, and so he became quite sad. We feel his despair before the spider appears."},{"q":"Describe how King Bruce's attitude changes from the beginning towards the end of the poem.","a":"In the beginning Bruce is sad, dejected and ready to give up — \"I'll give it all up,\" said he. After watching the spider try nine times and finally succeed, he becomes inspired, brave and determined — he cries \"Bravo, bravo!\", braces his mind, tries once more, and this time does not fail."},{"q":"The poet describes every action of the spider in great detail. What does this tell us about his attitude towards the spider?","a":"It shows the poet admires the spider and sees it as a hero — its every climb, fall and brave attempt matters, because the tiny spider is the true teacher of the poem."},{"q":"How does the spider inspire us to overcome despair and not give up?","a":"The spider fell again and again — nine times — dizzy and faint, yet it never complained and never stopped. It climbed steadily, inch by inch, till it reached its home. It shows us that persistence, not size or strength, wins in the end."},{"q":"The poem teaches us that failures are stepping stones to success. Explain.","a":"Each time the spider fell, it got up and tried again, getting a little higher each time until it succeeded. King Bruce too had failed many times, but his failures did not end his story — when he tried once more, inspired by the spider, he succeeded. Failure is not the end; it is a step towards success."},{"q":"The spider's journey tells us that anyone can be a source of inspiration in our lives. Elaborate.","a":"A tiny spider — a creature most people would ignore — inspired a king. Inspiration does not only come from great people; it can come from anyone or anything around us, even the smallest creature, if we watch and learn from it."},{"q":"Write the opposites of the following words taken from the poem: 1. up 2. fast 3. glad 4. win 5. succeed.","a":"1. up × down 2. fast × slow 3. glad × sad 4. win × lose 5. succeed × fail."},{"q":"Choose the correct meaning of the underlined words from the box: 1. work very hard and/or for a long time 2. prepared themselves for something difficult 3. an attempt to do something new or difficult 4. to try very hard to achieve something. (i) Please make every endeavour to arrive on time. (ii) Ants toil tirelessly to save food for rainy season.","a":"(i) endeavour — 3. an attempt to do something new or difficult. (ii) toil — 1. work very hard and/or for a long time. (iii) strive — 4. to try very hard to achieve something. (iv) braced — 2. prepared themselves for something difficult. Example sentences: I will endeavour to finish my homework on time. Farmers toil in the fields all day. We must strive to do our best. The players braced themselves for the final match."},{"q":"Classify the words in the box based on distance (far or near): proximity, middle of nowhere, vicinity, adjacent, remoteness, yonder, afar, a stone's throw, light year, hairline, farther.","a":"Far: middle of nowhere, remoteness, yonder, afar, light year, farther. Near: proximity, vicinity, adjacent, a stone's throw, hairline."},{"q":"Read the line \"'Twas a delicate thread it had to tread\" five to six times. Create more tongue twisters of your own.","a":"(Example — make your own.) \"The brave spider slid and slipped but swiftly succeeded.\" The book's line: \"'Twas a delicate thread it had to tread.\""},{"q":"Listen to the story about an ant and answer: 1. What was the ant known for? (i) determination (ii) strength (iii) wisdom 2. Why was the ant unable to take the roti home? (i) It was stuck under a rock. (ii) It was too heavy to carry. (iii) It was pulled by other ants. 3. What was the bird doing? (i) playing with the ant (ii) searching for food (iii) picking up leaves 4.","a":"1. (i) determination — she was known for her determination and never-give-up attitude. 2. (ii) It was too heavy to carry. 3. (iii) picking up leaves (and twigs) — the bird was trying to build a nest. 4. (ii) inspired — \"If that bird can keep trying and succeed, then I shouldn't give up either.\" 5. (iii) by joining the ant in her efforts — together they formed a chain and lifted the crumb back to the anthill."},{"q":"Narrate a personal experience about a time when you were motivated by someone or something to carry on and never give up, using the sentence prompts given in the book.","a":"(Personal narration — do in class.) Example: I remember a time when I felt like giving up — it was when I could not solve sums in Mathematics. I was struggling and felt upset. But then I remembered the poem 'Try Again' and the spider that tried nine times. I decided to practise a little every day. In the end, I was able to solve the sums, and I felt proud. This experience taught me that perseverance is the key to success."},{"q":"King Bruce was inspired by the spider that kept on trying till it was successful. Think about the steps you can take to overcome a difficult situation and write them down. Now, write a letter to your cousin on how you plan to overcome any difficult situation. Also, advise not to quit and persevere.","a":"(Letter-writing activity — do in your notebook.) Begin: \"20, Rajendra Nagar, Jeevanpur, 23 August 20XX. Dear Monika, Thank you for your letter asking me about…\" Use transition words: To begin with…, Next…, After that…, Then…, Finally… End: \"Yours affectionately, Deepa.\""},{"q":"I. Collect folk songs in your own language that connect us with nature and compile them as a class project. II. Spiders are not insects — they belong to a group called the arachnids. Observe a spider and an ant from a distance and note the differences between them. III. Learn how to weave a spider web with three sticks and old wool.","a":"Do in class — activities. Note: spiders are arachnids, not insects; ants are insects."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">2 of 15 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="2 of 15 chapters in English"><i style="width:13%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="the-day-the-river-spoke-story-by-kamala-nair.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 1</span><span class="pager-title">The Day the River Spoke (Story by Kamala Nair)</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="three-days-to-see-essay-by-helen-keller.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 3</span><span class="pager-title">Three Days to See (Essay by Helen Keller)</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-7/index.html">Back to Class 7 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

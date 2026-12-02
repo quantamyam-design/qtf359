@@ -1,0 +1,251 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="The Rise of Empires — Class 7 Social Science notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>The Rise of Empires — Class 7 Social Science — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-7/index.html">Class 7</a><span aria-hidden="true">/</span>
+    <span>Social Science</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 7 &middot; Social Science &middot; Exploring Society: India and Beyond (Part 1)</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 5: The Rise of Empires</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 14 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">The chapter opens with Kauṭilya in the Arthaśhāstra: &quot;There cannot be a country without people and there is no kingdom without a country.&quot; What is an empire? An empire is much larger than a kingdom: it brings many kingdoms and peoples under one ruler. Its features, as shown in the chapter, are: it maintains an army to keep tributary states under control, expand the empire or protect it from outside aggression; it designs and maintains an administration with officials to manage the empire; it makes laws, issues currencies, weights and measures, and regulates trade; it designs and maintains communication networks (roads, river and sea navigation); it controls and regulates access to resources</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Empire vs kingdom: an empire unites many kingdoms/peoples under one ruler; a kingdom is a single state.</li>
+        <li>Features of an empire: army, administration with officials, laws, currency, weights and measures, communication networks (roads, river, sea), control of resourc</li>
+        <li>Magadha (6th–4th century BCE): south Bihar; Ajātaśhatru; fertile Ganga plains, forests, elephants, iron ore; Buddha and Mahāvīra lived in Ajātaśhatru's time.</li>
+        <li>Alexander of Macedonia: campaigned against Persia 334–331 BCE; reached northwest India; left satraps (governors) behind.</li>
+        <li>Maurya Empire founded by Chandragupta Maurya c. 321 BCE; mentor Kauṭilya; overthrew the Nandas; defeated Greek satraps; empire from northern plains to Deccan.</li>
+        <li>Megasthenes, Greek ambassador/historian, wrote Indika (first written account of India by a foreigner, now lost except excerpts).</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (14)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>What are the features of an empire, and how is it different from a kingdom? Explain.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) An empire maintains an army to control tributary states and protect or expand itself; an administration with officials; laws, currencies, weights and measures; communication networks of roads, rivers and sea routes; control over resources such as mines, forests, farm produce and manpower; and it encourages art, literature, religions and schools of thought. A kingdom is a single state ruled by a king, while an empire brings many kingdoms and peoples under one ruler.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>What are some important factors for the transition from kingdoms to empires?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) A resource-rich base (Magadha's fertile Ganga plains, forests, elephants and nearby iron ore), strong kings such as Ajātaśhatru, iron technology transforming agriculture and warfare, growing trade and communication networks, an able administration and strategy (Chandragupta with Kauṭilya's guidance), and the ability to defeat or absorb rival states and the Greek satraps.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Alexander is considered an important king in the history of the world — why do you think that is so?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) Alexander, a young king from Macedonia, campaigned against the great Persian Empire in 334–331 BCE, reached the northwest of India, and left satraps behind who later shaped the region's politics; his campaign connected India with the Mediterranean world and opened the way for Greek influence in India.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>In early Indian history, the Mauryas are considered important. State your reasons.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) The Mauryas, founded by Chandragupta Maurya around 321 BCE, created India's first empire, stretching from the northern plains to the Deccan; they built a strong administration, taxation system, trade and communication networks, and cities like Pāṭaliputra; and under Aśhoka (268–232 BCE) the empire spread over almost the whole subcontinent and promoted dhamma, welfare and edicts in Prakrit and Brahmi that are among our earliest written records.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>What were some of Kauṭilya's key ideas? Which ones of these can you observe even today in the world around us?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) Kauṭilya wrote that there can be no country without people and no kingdom without a country; that a kingdom must be protected by fortifying the capital and frontier towns and its land must sustain the population and outsiders in calamities; and that a king increases his power by promoting the welfare of his people, since power comes from the countryside, the source of all economic activity.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>What were the unusual things about Aśhoka and his empire? What of that has continued to influence India and why? Write your opinion in about 250 words.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter — write your opinion in your textbook.) Unusual things: after the ferocious Kalinga war, Aśhoka chose peace and dhamma instead of further conquest; he openly recorded the war in his own edicts rather than hiding it; he appointed officers of Dhamma to serve all sects; and he provided medical care for people and animals even beyond his borders.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>After reading the edict of Aśhoka quoted in the exercise (&quot;Thus speaks the Beloved of the Gods, the king Piyadasi: My officers of Dhamma are busy in many matters of public benefit...&quot;), do you think he was tolerant towards other religious beliefs and schools of thought? Share your opinion in the classroom.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter — discuss in class.) Yes. In the edict Aśhoka says his officers of Dhamma work among members of all sects — ascetics and householders alike — and that he appointed officers to look after the Buddhist Order, brahmans, Ājīvikas, Jains and various other sects. Serving all sects equally shows tolerance towards other religious beliefs and schools of thought.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>The Brahmi script was a writing system that was widely used in ancient India. Try to learn more about this script, taking help from your teacher wherever required. Create a small project and include what you have learnt about Brahmi.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter — do the project in your textbook.) Brahmi was the script of Aśhoka's edicts, used to write Prakrit on rocks and pillars, and the Sohagaura copper plate inscription was also written in Brahmi.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Suppose you had to travel from Kauśhāmbī to Kāveripattanam in the 3rd century BCE. How would you undertake this journey, and how long would you expect it to take, with reasonable halts on the way?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter — do in your textbook.) You would travel along the routes and communication networks of the time — roads such as the Uttarapatha and Dakṣiṇapatha, and river and sea routes — with halts at towns and cities on the way; the chapter asks you to estimate the time yourself from the maps given.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Who founded the Maurya Empire, and in about which year?</summary>
+<p class="nw-a"><b>Ans:</b> Chandragupta Maurya, around 321 BCE.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Who was Kauṭilya, and what book is he associated with?</summary>
+<p class="nw-a"><b>Ans:</b> Kauṭilya was Chandragupta Maurya's mentor and strategist, associated with the Arthaśhāstra, a text on politics, governance and economics.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Why is Aśhoka called 'Devanampiya Piyadasi'?</summary>
+<p class="nw-a"><b>Ans:</b> It was the title he used in his edicts: 'Devanampiya' means 'Beloved of the Gods' and 'Piyadasi' means 'one who regards others with kindness'.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>In which language and script were Aśhoka's edicts written?</summary>
+<p class="nw-a"><b>Ans:</b> In the Prakrit language, written in the Brahmi script, engraved on rocks and pillars.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>What was the Sohagaura copper plate?</summary>
+<p class="nw-a"><b>Ans:</b> An inscription from the 4th–3rd century BCE, found in Sohgaura (Uttar Pradesh), written in Prakrit in Brahmi script — one of India's earliest known administrative records. End of Chapter 5 notes — Exploring Society: India and Beyond, Class 7, Part 1.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="7|Social Science|Exploring Society: India and Beyond (Part 1)|5" data-title="The Rise of Empires">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"What are the features of an empire, and how is it different from a kingdom? Explain.","a":"(Worked from the chapter.) An empire maintains an army to control tributary states and protect or expand itself; an administration with officials; laws, currencies, weights and measures; communication networks of roads, rivers and sea routes; control over resources such as mines, forests, farm produce and manpower; and it encourages art, literature, religions and schools of thought. A kingdom is a single state ruled by a king, while an empire brings many kingdoms and peoples under one ruler."},{"q":"What are some important factors for the transition from kingdoms to empires?","a":"(Worked from the chapter.) A resource-rich base (Magadha's fertile Ganga plains, forests, elephants and nearby iron ore), strong kings such as Ajātaśhatru, iron technology transforming agriculture and warfare, growing trade and communication networks, an able administration and strategy (Chandragupta with Kauṭilya's guidance), and the ability to defeat or absorb rival states and the Greek satraps."},{"q":"Alexander is considered an important king in the history of the world — why do you think that is so?","a":"(Worked from the chapter.) Alexander, a young king from Macedonia, campaigned against the great Persian Empire in 334–331 BCE, reached the northwest of India, and left satraps behind who later shaped the region's politics; his campaign connected India with the Mediterranean world and opened the way for Greek influence in India."},{"q":"In early Indian history, the Mauryas are considered important. State your reasons.","a":"(Worked from the chapter.) The Mauryas, founded by Chandragupta Maurya around 321 BCE, created India's first empire, stretching from the northern plains to the Deccan; they built a strong administration, taxation system, trade and communication networks, and cities like Pāṭaliputra; and under Aśhoka (268–232 BCE) the empire spread over almost the whole subcontinent and promoted dhamma, welfare and edicts in Prakrit and Brahmi that are among our earliest written records."},{"q":"What were some of Kauṭilya's key ideas? Which ones of these can you observe even today in the world around us?","a":"(Worked from the chapter.) Kauṭilya wrote that there can be no country without people and no kingdom without a country; that a kingdom must be protected by fortifying the capital and frontier towns and its land must sustain the population and outsiders in calamities; and that a king increases his power by promoting the welfare of his people, since power comes from the countryside, the source of all economic activity."},{"q":"What were the unusual things about Aśhoka and his empire? What of that has continued to influence India and why? Write your opinion in about 250 words.","a":"(Worked from the chapter — write your opinion in your textbook.) Unusual things: after the ferocious Kalinga war, Aśhoka chose peace and dhamma instead of further conquest; he openly recorded the war in his own edicts rather than hiding it; he appointed officers of Dhamma to serve all sects; and he provided medical care for people and animals even beyond his borders."},{"q":"After reading the edict of Aśhoka quoted in the exercise (\"Thus speaks the Beloved of the Gods, the king Piyadasi: My officers of Dhamma are busy in many matters of public benefit...\"), do you think he was tolerant towards other religious beliefs and schools of thought? Share your opinion in the classroom.","a":"(Worked from the chapter — discuss in class.) Yes. In the edict Aśhoka says his officers of Dhamma work among members of all sects — ascetics and householders alike — and that he appointed officers to look after the Buddhist Order, brahmans, Ājīvikas, Jains and various other sects. Serving all sects equally shows tolerance towards other religious beliefs and schools of thought."},{"q":"The Brahmi script was a writing system that was widely used in ancient India. Try to learn more about this script, taking help from your teacher wherever required. Create a small project and include what you have learnt about Brahmi.","a":"(Worked from the chapter — do the project in your textbook.) Brahmi was the script of Aśhoka's edicts, used to write Prakrit on rocks and pillars, and the Sohagaura copper plate inscription was also written in Brahmi."},{"q":"Suppose you had to travel from Kauśhāmbī to Kāveripattanam in the 3rd century BCE. How would you undertake this journey, and how long would you expect it to take, with reasonable halts on the way?","a":"(Worked from the chapter — do in your textbook.) You would travel along the routes and communication networks of the time — roads such as the Uttarapatha and Dakṣiṇapatha, and river and sea routes — with halts at towns and cities on the way; the chapter asks you to estimate the time yourself from the maps given."},{"q":"Who founded the Maurya Empire, and in about which year?","a":"Chandragupta Maurya, around 321 BCE."},{"q":"Who was Kauṭilya, and what book is he associated with?","a":"Kauṭilya was Chandragupta Maurya's mentor and strategist, associated with the Arthaśhāstra, a text on politics, governance and economics."},{"q":"Why is Aśhoka called 'Devanampiya Piyadasi'?","a":"It was the title he used in his edicts: 'Devanampiya' means 'Beloved of the Gods' and 'Piyadasi' means 'one who regards others with kindness'."},{"q":"In which language and script were Aśhoka's edicts written?","a":"In the Prakrit language, written in the Brahmi script, engraved on rocks and pillars."},{"q":"What was the Sohagaura copper plate?","a":"An inscription from the 4th–3rd century BCE, found in Sohgaura (Uttar Pradesh), written in Prakrit in Brahmi script — one of India's earliest known administrative records. End of Chapter 5 notes — Exploring Society: India and Beyond, Class 7, Part 1."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">9 of 20 chapters &middot; Social Science</span><span class="chapter-pos-bar" role="img" aria-label="9 of 20 chapters in Social Science"><i style="width:45%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="turning-tides-11th-and-12th-centuries.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 4</span><span class="pager-title">Turning Tides: 11th and 12th Centuries</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="india-a-home-to-many.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 5</span><span class="pager-title">India, a Home to Many</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-7/index.html">Back to Class 7 &middot; Social Science</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

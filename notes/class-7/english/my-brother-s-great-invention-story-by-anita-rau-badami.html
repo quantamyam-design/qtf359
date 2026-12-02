@@ -1,0 +1,314 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="My Brother's Great Invention (Story by Anita Rau Badami) — Class 7 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>My Brother's Great Invention (Story by Anita Rau Badami) — Class 7 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-7/index.html">Class 7</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 7 &middot; English &middot; Poorvi</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 7: My Brother's Great Invention (Story by Anita Rau Badami)</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 35 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">The narrator is Anita, fourteen years old. Her brother Anand, one year younger, thinks he is a scientist. He loves tinkering with electrical gadgets, tools, dynamos and planks of wood, and keeps creating &quot;inventions&quot; that never work out as they are supposed to. There had been a rush of thefts in the colony, so Anand decided what was needed was a burglar alarm. The minute Papa left for office and Ma for the market, he rigged one up: the moment the door opened, the alarm would trip off with a clanging sound and a water bag would fall on the thief's head.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Narrator: Anita, fourteen years old; her brother Anand is one year younger and thinks he is a scientist.</li>
+        <li>Anand loves tinkering with electrical gadgets, tools, dynamos and planks of wood; his inventions never work out as supposed.</li>
+        <li>The burglar alarm: made because of a rush of thefts in the colony; when the door opened gently, the alarm clanged and a water bag fell on the person's head.</li>
+        <li>Papa, who always opens the door softly, was soaked by the water bag and furious; Anand vanished till after dinner.</li>
+        <li>After watching the film 'Back to the Future', Anand decided to make a time machine; his room became a network of wires, springs, levers and bulbs with an enormo</li>
+        <li>Papa said NO to trying it out; the parents went to Kharagpur for a wedding, leaving the children alone for one night; Anand promised not to use the time machine</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (35)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Work in pairs and guess the invention. 1. I am a concept invented by ancient Indian mathematicians. I add value to numbers. Without me, calculations in the modern digital world would be impossible. Who am I? 2. I am an ancient Indian practice, now popular globally. I focus on physical and mental well-being. What am I?</summary>
+<p class="nw-a"><b>Ans:</b> 1. Zero (0). 2. Yoga.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Discuss in groups what the world today would have been like without inventions and discoveries.</summary>
+<p class="nw-a"><b>Ans:</b> (Group discussion.) Without inventions there would be no electricity, vehicles, telephones, medicines or computers — life would be much harder and slower, and we could not travel, communicate or treat illnesses as we do today.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Fill the grid with missing letters to complete the words. These words display qualities of an inventor.</summary>
+<p class="nw-a"><b>Ans:</b> CREATIVITY, CURIOSITY, RISK-TAKING, DETERMINATION, IMAGINATION.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Complete the cause-and-effect table.</summary>
+<p class="nw-a"><b>Ans:</b> 1. Cause: Anand set up his burglar alarm and rigged it to work when the door was opened softly. → Effect: Papa, who always opens the door softly, was thoroughly soaked with water (and furious). 2. Cause: Anita had warned Anand, &quot;If you get a shelling, don't bring me in,&quot; and said she was not involved. → Effect: Anita was able to avoid any responsibility as Anand faced the consequences alone. 3. Cause: We watched the movie 'Back to the Future'. → Effect: Anand decided to make a time machine. 4.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Do you think Anand was able to keep his promise regarding the time machine? If yes, why? If no, why not?</summary>
+<p class="nw-a"><b>Ans:</b> Not really. Anand himself did not switch the machine on, but the promise was broken in effect — that very night the time machine was started (by Boppa, the thief) and Boppa disappeared. Anand insists the machine worked and Boppa went into the past.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Arrange the following events in the correct order of occurrence. 1. The door swings open, and they see Boppa, standing there with an evil grin. 2. Boppa is nowhere to be found, but his green scarf is lying near the time machine. 3. Mrs. Sharma, her husband, and Dr. Mohan unlock the door and enter the house to help the children. 4.</summary>
+<p class="nw-a"><b>Ans:</b> Correct order: 4 → 1 → 5 → 3 → 2. Anita wakes Anand up (4); the door swings open and they see Boppa (1); Anand misleads Boppa into his room (5); the neighbours unlock the door and enter (3); Boppa is nowhere to be found, but his green scarf lies near the time machine (2).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>(i) When Anita says, &quot;…let me put you in the picture&quot;, she wants to _________ (introduce/summarise) the situation for the benefit of the readers.</summary>
+<p class="nw-a"><b>Ans:</b> introduce — she is introducing the characters and the situation before beginning the story.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>(ii) Anand loves 'tinkering' with all sorts of electrical gadgets. This means that he enjoys _________ gadgets. A. dismantling and creating B. labelling or naming C. repairing or improving D. collecting and displaying</summary>
+<p class="nw-a"><b>Ans:</b> A. dismantling and creating.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>(iii) Which of the following options most suitably describes Anand's personality? A. methodical and cautious B. creative and experimental C. energetic and hasty D. shy and reserved</summary>
+<p class="nw-a"><b>Ans:</b> B. creative and experimental.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>(iv) Based on the extract, compare what Anita thinks of her brother Anand with what he thinks of himself.</summary>
+<p class="nw-a"><b>Ans:</b> Anita thinks Anand is a nuisance who only thinks he is a scientist — his inventions never work out as they are supposed to, and he gets on Papa's nerves and frightens people. Anand thinks of himself as a real scientist and inventor — he uses words like &quot;blueprint&quot;, plans carefully, and is confident that &quot;nothing will go wrong this time&quot;.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>(i) Complete the sentence with a suitable reason. Anita was angry with Anand because ____________.</summary>
+<p class="nw-a"><b>Ans:</b> he had sent Boppa into his own room — the time machine room — instead of their father's room, so the thief would come back &quot;as mad as mad can be&quot;.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>(ii) Which action of Anand shows his presence of mind?</summary>
+<p class="nw-a"><b>Ans:</b> He quickly misled Boppa by saying their father's room was &quot;the one next to this one&quot; — his own room — which gave the children time to think and shout for help while Boppa took a while to locate the light switch.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>(iii) What might be the cause of the strange noises emerging from the next room? A. The intruder moving furniture around B. Anand's time machine getting activated C. The intruder locating the light switch D. Anand's invention malfunctioning</summary>
+<p class="nw-a"><b>Ans:</b> B. Anand's time machine getting activated — &quot;My time machine, he's started it!&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>(iv) Which of the following best describes the atmosphere in this extract? A. relaxing B. peaceful C. tense D. sad E. suspenseful F. joyful — (a) A, D and E (b) B and F (c) C and E (d) Only D</summary>
+<p class="nw-a"><b>Ans:</b> (c) C and E — tense and suspenseful.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Complete the table with the suitable traits of the characters based on evidence from the text. Traits: creative, curious, careful, responsible, bothersome, confident. (Example: Anand — bothersome — &quot;And this is not the first time he's got on Papa's nerves…&quot;)</summary>
+<p class="nw-a"><b>Ans:</b> Anand — creative: &quot;He loves tinkering with all sorts of electrical gadgets, tools, dynamos, planks of wood… And he keeps creating 'inventions'…&quot; Anand — confident: &quot;Nothing will go wrong this time. I've planned it out carefully. See the blueprint.&quot; Anita — responsible: &quot;We're old enough to look after ourselves, Ma…&quot; Anita — curious: &quot;But how does the alarm know that a burglar is opening the door?&quot; Anita — careful: &quot;Now clean up this mess before anyone gets home.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>What prompted Anand to create the burglar alarm?</summary>
+<p class="nw-a"><b>Ans:</b> There had been a rush of thefts in the colony, and Anand got it into his head that what was needed was a burglar alarm.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>How did Anand's father become the target of the burglar alarm?</summary>
+<p class="nw-a"><b>Ans:</b> Anand had rigged the alarm to work only when the door was opened gently — and Papa always opens the door softly. So Papa, not a thief, set off the alarm and the water bag fell on him.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>How did Anand's parents and sister react to his ideas?</summary>
+<p class="nw-a"><b>Ans:</b> Papa was angry about the burglar alarm, said a firm NO to the time machine, locked up his toolbox and hid the key, and later had the time machine dismantled. Ma was worried, kept a wary eye on her oven and mixer, but also defended Anand (&quot;At least let's take a look at it&quot;). Anita was sceptical and warned she was not involved, but she also helped Anand and believed the machine might have worked.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>How did Anand behave when he was on his 'inventing binges'?</summary>
+<p class="nw-a"><b>Ans:</b> He took apart all the gadgets in the house to collect parts; there was hammering, sawing and clattering; his room became a network of wires, springs, levers and bulbs with an enormous control panel; he went around looking like a savage and did not even comb his hair; and he would not let anyone into his room.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Why did Mr. Sharma not believe Anand when he spoke about his time machine?</summary>
+<p class="nw-a"><b>Ans:</b> Because a time machine sounds impossible — Mr. Sharma smiled indulgently and said, &quot;What an imagination this boy has!&quot; He thought Anand was only imagining that Boppa had gone through the machine.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Give an ending to this story, explaining what might have happened to Boppa.</summary>
+<p class="nw-a"><b>Ans:</b> (Personal answer — write your own ending.) Example: Boppa may have been carried by the time machine into the past, hundreds of years ago, where he had no house to steal from and had to work honestly for a living — which is why he was never seen again.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Read the sound words used in the story in Column 1 and match expressions from the box: whispered angrily; constant and loud construction noises; sudden loud sound of breaking; a continuous low and soothing sound. (i) Crash (ii) Humming (iii) Hissed (iv) Hammering, sawing, clattering</summary>
+<p class="nw-a"><b>Ans:</b> (i) Crash — sudden loud sound of breaking (given). (ii) Humming — a continuous low and soothing sound. (iii) Hissed — whispered angrily. (iv) Hammering, sawing, clattering — constant and loud construction noises.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Match the words in Column 1 with the correct pairs in Column 2 to make binomials. (i) safe (ii) odds (iii) make (iv) pros (v) now (vi) give. Pairs: A. break B. cons C. never D. take E. sound F. ends.</summary>
+<p class="nw-a"><b>Ans:</b> (i) safe and sound (E) (ii) odds and ends (F) (iii) make or break (A) (iv) pros and cons (B) (v) now or never (C) (vi) give and take (D).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>Complete the following sentences with suitable binomials from Q23. (i) This project will be a ______________ moment for our team's success. (ii) After a long journey, we were relieved to arrive home ______________. (iii) Every friendship works well when there is a balance of ______________. (iv) She organised all the ______________ in the cupboard, to make space for new clothes.</summary>
+<p class="nw-a"><b>Ans:</b> (i) make-or-break (ii) safe and sound (iii) give and take (iv) odds and ends (v) pros and cons (vi) now or never.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>Complete the paragraph by using the phrasal verbs given in the box: tripped off, let up, turned out, ran out of, rigged up. It had been raining and we (i) ___________ time to set up for the function, so we quickly (ii) ___________ some decorations using whatever materials we had. We accidentally (iii) ___________ the fire alarm because of the smoke from the bonfire.</summary>
+<p class="nw-a"><b>Ans:</b> (i) ran out of (ii) rigged up (iii) tripped off (iv) let up (v) turned out.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>Complete the following sentences by filling in the blanks with suitable idioms from the box: leaving the coast clear, get on our nerves, fell over ourselves, frighten me half to death, get a shelling. 1. Shekhar knew he would _______________________ for breaking his mother's favourite flower vase. 2.</summary>
+<p class="nw-a"><b>Ans:</b> 1. get a shelling 2. fell over ourselves 3. leaving the coast clear 4. get on our nerves 5. frighten me half to death.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>Underline the verbs in simple past and past perfect tense. (i) Ma had rushed in to see what the racket was all about and found Papa standing there, sopping wet and scowling. (ii) Anand had vanished by this time and reappeared only after dinner when Papa had cooled down.</summary>
+<p class="nw-a"><b>Ans:</b> (i) &quot;had rushed&quot; — past perfect; &quot;found&quot; — simple past. (ii) &quot;had vanished&quot; — past perfect; &quot;reappeared&quot; — simple past; &quot;had cooled down&quot; — past perfect.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>Fill in the blanks with the simple past or past perfect form of the verbs given in brackets. (i) After Rohan A. __________ (finish) his homework, he B. __________ (decide) to go for a walk. He C. __________ (leave) the house and D. __________ (realise) he E. __________ (forget) his keys inside. (ii) By the time we A. __________ (reach) the station, the train B. __________ (already/leave). We C.</summary>
+<p class="nw-a"><b>Ans:</b> (i) A. had finished B. decided C. left D. realised E. had forgotten (ii) A. reached B. had already left C. waited.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>Combine the pairs of sentences using the time expressions (before, after, by the time, when) and rewrite them using the past perfect tense. (i) Rohan packed his suitcase. He left for the airport. (Example: Rohan had packed his suitcase before he left for the airport.) (ii) We started work. He arrived in the morning. (iii) They set up the tents. The others brought food and medicine.</summary>
+<p class="nw-a"><b>Ans:</b> (ii) We had started work before he arrived in the morning. (iii) They had set up the tents before the others brought food and medicine. (iv) The students had become quiet when they heard the teacher coming. (v) The villagers had left the village before the flood submerged the entire area.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>I. You will listen to a conversation between Anita and Toby, a Martian stranded on Earth. Choose the true statements from 1–5. 1. Toby misses his school. 2. Anita accepts Toby as her friend. 3. Anita asks Toby about one of his facial features. 4. Toby tells Anita that she had a banana for breakfast. 5. Toby shares that he can see much clearer with a closed eye.</summary>
+<p class="nw-a"><b>Ans:</b> True: 2, 3 and 5. (2) Anita says, &quot;I am happy to have you as my friend.&quot; (3) She asks how he can see with only one eye. (5) He says, &quot;I can see even with my eye closed.&quot; False: 1 — Toby misses his people and home, not school. 4 — Toby says Anita had an apple for breakfast, not a banana.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>II. Listen again and fill in the blanks with the exact words you hear. 1. Toby: I miss my _________________ and home. 2. Toby: Well, we _________________ don't need to eat anything. We get our _________________ from the Sun. 3. Anita: Oh! Don't you ever feel like having ice creams and _________________? 4. Anita: Okay, tell me one thing. How are you able to see with only _________________ eye? 5.</summary>
+<p class="nw-a"><b>Ans:</b> 1. people 2. Martians, energy 3. chocolates 4. one 5. clouds, metals.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>I. Pronounce the –ough words and put them in the correct boxes: bough, dough, through, cough, thought, plough. Sounds like 'oo' / 'off' / 'o' / 'ow' / 'aw'.</summary>
+<p class="nw-a"><b>Ans:</b> Sounds like 'oo': through. Sounds like 'off': cough. Sounds like 'o': dough. Sounds like 'ow': bough, plough. Sounds like 'aw': thought. (Also: 'though' rhymes with 'low'; 'enough' rhymes with 'puff'.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>II. Read the story aloud and check the pronunciation of the –ough words (cough, through, rough, trough, ploughed, bough, though, tough, dough, enough). III. Say the tongue twister fast: &quot;The boy with the tough dough on the rose bough fell in the trough and caught a cough.&quot;</summary>
+<p class="nw-a"><b>Ans:</b> Do in class — pronunciation practice.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q34</span>Choose a vocation (e.g. electrician, mechanic, chef, nurse, graphic designer) and write a paragraph about it — why you like it, what training is needed, what tools are required, who your co-workers would be, the importance of teamwork, how you would deal with customers, and how you plan to pursue it with pride.</summary>
+<p class="nw-a"><b>Ans:</b> (Model paragraph — write your own.) &gt; I like the vocation of an electrician because electricians keep our homes, schools and hospitals safe and bright. An electrician needs training in electrical work, safety rules and wiring, usually through an ITI course or an apprenticeship. The tools required are screwdrivers, pliers, testers, wires and safety gloves.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q35</span>Famous Indian inventors: Sushruta (6th century B.C., pioneer of surgery), Dr. Janaki Ammal (Padma Shri, cytogenetics), Dr. A.P.J. Abdul Kalam (Bharat Ratna; ISRO launched the Rohini satellite with India's first Satellite Launch Vehicle, SLV-III, in 1980), Dr. Narinder Singh Kapany (Padma Vibhushan, Father of Fibre Optics, one of the seven 'Unsung Heroes of the Twentieth Century').</summary>
+<p class="nw-a"><b>Ans:</b> Read about these inventors and find the names of more Indian inventors and their inventions.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="7|English|Poorvi|7" data-title="My Brother's Great Invention (Story by Anita Rau Badami)">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Work in pairs and guess the invention. 1. I am a concept invented by ancient Indian mathematicians. I add value to numbers. Without me, calculations in the modern digital world would be impossible. Who am I? 2. I am an ancient Indian practice, now popular globally. I focus on physical and mental well-being. What am I?","a":"1. Zero (0). 2. Yoga."},{"q":"Discuss in groups what the world today would have been like without inventions and discoveries.","a":"(Group discussion.) Without inventions there would be no electricity, vehicles, telephones, medicines or computers — life would be much harder and slower, and we could not travel, communicate or treat illnesses as we do today."},{"q":"Fill the grid with missing letters to complete the words. These words display qualities of an inventor.","a":"CREATIVITY, CURIOSITY, RISK-TAKING, DETERMINATION, IMAGINATION."},{"q":"Complete the cause-and-effect table.","a":"1. Cause: Anand set up his burglar alarm and rigged it to work when the door was opened softly. → Effect: Papa, who always opens the door softly, was thoroughly soaked with water (and furious). 2. Cause: Anita had warned Anand, \"If you get a shelling, don't bring me in,\" and said she was not involved. → Effect: Anita was able to avoid any responsibility as Anand faced the consequences alone. 3. Cause: We watched the movie 'Back to the Future'. → Effect: Anand decided to make a time machine. 4."},{"q":"Do you think Anand was able to keep his promise regarding the time machine? If yes, why? If no, why not?","a":"Not really. Anand himself did not switch the machine on, but the promise was broken in effect — that very night the time machine was started (by Boppa, the thief) and Boppa disappeared. Anand insists the machine worked and Boppa went into the past."},{"q":"Arrange the following events in the correct order of occurrence. 1. The door swings open, and they see Boppa, standing there with an evil grin. 2. Boppa is nowhere to be found, but his green scarf is lying near the time machine. 3. Mrs. Sharma, her husband, and Dr. Mohan unlock the door and enter the house to help the children. 4.","a":"Correct order: 4 → 1 → 5 → 3 → 2. Anita wakes Anand up (4); the door swings open and they see Boppa (1); Anand misleads Boppa into his room (5); the neighbours unlock the door and enter (3); Boppa is nowhere to be found, but his green scarf lies near the time machine (2)."},{"q":"(i) When Anita says, \"…let me put you in the picture\", she wants to _________ (introduce/summarise) the situation for the benefit of the readers.","a":"introduce — she is introducing the characters and the situation before beginning the story."},{"q":"(ii) Anand loves 'tinkering' with all sorts of electrical gadgets. This means that he enjoys _________ gadgets. A. dismantling and creating B. labelling or naming C. repairing or improving D. collecting and displaying","a":"A. dismantling and creating."},{"q":"(iii) Which of the following options most suitably describes Anand's personality? A. methodical and cautious B. creative and experimental C. energetic and hasty D. shy and reserved","a":"B. creative and experimental."},{"q":"(iv) Based on the extract, compare what Anita thinks of her brother Anand with what he thinks of himself.","a":"Anita thinks Anand is a nuisance who only thinks he is a scientist — his inventions never work out as they are supposed to, and he gets on Papa's nerves and frightens people. Anand thinks of himself as a real scientist and inventor — he uses words like \"blueprint\", plans carefully, and is confident that \"nothing will go wrong this time\"."},{"q":"(i) Complete the sentence with a suitable reason. Anita was angry with Anand because ____________.","a":"he had sent Boppa into his own room — the time machine room — instead of their father's room, so the thief would come back \"as mad as mad can be\"."},{"q":"(ii) Which action of Anand shows his presence of mind?","a":"He quickly misled Boppa by saying their father's room was \"the one next to this one\" — his own room — which gave the children time to think and shout for help while Boppa took a while to locate the light switch."},{"q":"(iii) What might be the cause of the strange noises emerging from the next room? A. The intruder moving furniture around B. Anand's time machine getting activated C. The intruder locating the light switch D. Anand's invention malfunctioning","a":"B. Anand's time machine getting activated — \"My time machine, he's started it!\""},{"q":"(iv) Which of the following best describes the atmosphere in this extract? A. relaxing B. peaceful C. tense D. sad E. suspenseful F. joyful — (a) A, D and E (b) B and F (c) C and E (d) Only D","a":"(c) C and E — tense and suspenseful."},{"q":"Complete the table with the suitable traits of the characters based on evidence from the text. Traits: creative, curious, careful, responsible, bothersome, confident. (Example: Anand — bothersome — \"And this is not the first time he's got on Papa's nerves…\")","a":"Anand — creative: \"He loves tinkering with all sorts of electrical gadgets, tools, dynamos, planks of wood… And he keeps creating 'inventions'…\" Anand — confident: \"Nothing will go wrong this time. I've planned it out carefully. See the blueprint.\" Anita — responsible: \"We're old enough to look after ourselves, Ma…\" Anita — curious: \"But how does the alarm know that a burglar is opening the door?\" Anita — careful: \"Now clean up this mess before anyone gets home.\""},{"q":"What prompted Anand to create the burglar alarm?","a":"There had been a rush of thefts in the colony, and Anand got it into his head that what was needed was a burglar alarm."},{"q":"How did Anand's father become the target of the burglar alarm?","a":"Anand had rigged the alarm to work only when the door was opened gently — and Papa always opens the door softly. So Papa, not a thief, set off the alarm and the water bag fell on him."},{"q":"How did Anand's parents and sister react to his ideas?","a":"Papa was angry about the burglar alarm, said a firm NO to the time machine, locked up his toolbox and hid the key, and later had the time machine dismantled. Ma was worried, kept a wary eye on her oven and mixer, but also defended Anand (\"At least let's take a look at it\"). Anita was sceptical and warned she was not involved, but she also helped Anand and believed the machine might have worked."},{"q":"How did Anand behave when he was on his 'inventing binges'?","a":"He took apart all the gadgets in the house to collect parts; there was hammering, sawing and clattering; his room became a network of wires, springs, levers and bulbs with an enormous control panel; he went around looking like a savage and did not even comb his hair; and he would not let anyone into his room."},{"q":"Why did Mr. Sharma not believe Anand when he spoke about his time machine?","a":"Because a time machine sounds impossible — Mr. Sharma smiled indulgently and said, \"What an imagination this boy has!\" He thought Anand was only imagining that Boppa had gone through the machine."},{"q":"Give an ending to this story, explaining what might have happened to Boppa.","a":"(Personal answer — write your own ending.) Example: Boppa may have been carried by the time machine into the past, hundreds of years ago, where he had no house to steal from and had to work honestly for a living — which is why he was never seen again."},{"q":"Read the sound words used in the story in Column 1 and match expressions from the box: whispered angrily; constant and loud construction noises; sudden loud sound of breaking; a continuous low and soothing sound. (i) Crash (ii) Humming (iii) Hissed (iv) Hammering, sawing, clattering","a":"(i) Crash — sudden loud sound of breaking (given). (ii) Humming — a continuous low and soothing sound. (iii) Hissed — whispered angrily. (iv) Hammering, sawing, clattering — constant and loud construction noises."},{"q":"Match the words in Column 1 with the correct pairs in Column 2 to make binomials. (i) safe (ii) odds (iii) make (iv) pros (v) now (vi) give. Pairs: A. break B. cons C. never D. take E. sound F. ends.","a":"(i) safe and sound (E) (ii) odds and ends (F) (iii) make or break (A) (iv) pros and cons (B) (v) now or never (C) (vi) give and take (D)."},{"q":"Complete the following sentences with suitable binomials from Q23. (i) This project will be a ______________ moment for our team's success. (ii) After a long journey, we were relieved to arrive home ______________. (iii) Every friendship works well when there is a balance of ______________. (iv) She organised all the ______________ in the cupboard, to make space for new clothes.","a":"(i) make-or-break (ii) safe and sound (iii) give and take (iv) odds and ends (v) pros and cons (vi) now or never."},{"q":"Complete the paragraph by using the phrasal verbs given in the box: tripped off, let up, turned out, ran out of, rigged up. It had been raining and we (i) ___________ time to set up for the function, so we quickly (ii) ___________ some decorations using whatever materials we had. We accidentally (iii) ___________ the fire alarm because of the smoke from the bonfire.","a":"(i) ran out of (ii) rigged up (iii) tripped off (iv) let up (v) turned out."},{"q":"Complete the following sentences by filling in the blanks with suitable idioms from the box: leaving the coast clear, get on our nerves, fell over ourselves, frighten me half to death, get a shelling. 1. Shekhar knew he would _______________________ for breaking his mother's favourite flower vase. 2.","a":"1. get a shelling 2. fell over ourselves 3. leaving the coast clear 4. get on our nerves 5. frighten me half to death."},{"q":"Underline the verbs in simple past and past perfect tense. (i) Ma had rushed in to see what the racket was all about and found Papa standing there, sopping wet and scowling. (ii) Anand had vanished by this time and reappeared only after dinner when Papa had cooled down.","a":"(i) \"had rushed\" — past perfect; \"found\" — simple past. (ii) \"had vanished\" — past perfect; \"reappeared\" — simple past; \"had cooled down\" — past perfect."},{"q":"Fill in the blanks with the simple past or past perfect form of the verbs given in brackets. (i) After Rohan A. __________ (finish) his homework, he B. __________ (decide) to go for a walk. He C. __________ (leave) the house and D. __________ (realise) he E. __________ (forget) his keys inside. (ii) By the time we A. __________ (reach) the station, the train B. __________ (already/leave). We C.","a":"(i) A. had finished B. decided C. left D. realised E. had forgotten (ii) A. reached B. had already left C. waited."},{"q":"Combine the pairs of sentences using the time expressions (before, after, by the time, when) and rewrite them using the past perfect tense. (i) Rohan packed his suitcase. He left for the airport. (Example: Rohan had packed his suitcase before he left for the airport.) (ii) We started work. He arrived in the morning. (iii) They set up the tents. The others brought food and medicine.","a":"(ii) We had started work before he arrived in the morning. (iii) They had set up the tents before the others brought food and medicine. (iv) The students had become quiet when they heard the teacher coming. (v) The villagers had left the village before the flood submerged the entire area."},{"q":"I. You will listen to a conversation between Anita and Toby, a Martian stranded on Earth. Choose the true statements from 1–5. 1. Toby misses his school. 2. Anita accepts Toby as her friend. 3. Anita asks Toby about one of his facial features. 4. Toby tells Anita that she had a banana for breakfast. 5. Toby shares that he can see much clearer with a closed eye.","a":"True: 2, 3 and 5. (2) Anita says, \"I am happy to have you as my friend.\" (3) She asks how he can see with only one eye. (5) He says, \"I can see even with my eye closed.\" False: 1 — Toby misses his people and home, not school. 4 — Toby says Anita had an apple for breakfast, not a banana."},{"q":"II. Listen again and fill in the blanks with the exact words you hear. 1. Toby: I miss my _________________ and home. 2. Toby: Well, we _________________ don't need to eat anything. We get our _________________ from the Sun. 3. Anita: Oh! Don't you ever feel like having ice creams and _________________? 4. Anita: Okay, tell me one thing. How are you able to see with only _________________ eye? 5.","a":"1. people 2. Martians, energy 3. chocolates 4. one 5. clouds, metals."},{"q":"I. Pronounce the –ough words and put them in the correct boxes: bough, dough, through, cough, thought, plough. Sounds like 'oo' / 'off' / 'o' / 'ow' / 'aw'.","a":"Sounds like 'oo': through. Sounds like 'off': cough. Sounds like 'o': dough. Sounds like 'ow': bough, plough. Sounds like 'aw': thought. (Also: 'though' rhymes with 'low'; 'enough' rhymes with 'puff'.)"},{"q":"II. Read the story aloud and check the pronunciation of the –ough words (cough, through, rough, trough, ploughed, bough, though, tough, dough, enough). III. Say the tongue twister fast: \"The boy with the tough dough on the rose bough fell in the trough and caught a cough.\"","a":"Do in class — pronunciation practice."},{"q":"Choose a vocation (e.g. electrician, mechanic, chef, nurse, graphic designer) and write a paragraph about it — why you like it, what training is needed, what tools are required, who your co-workers would be, the importance of teamwork, how you would deal with customers, and how you plan to pursue it with pride.","a":"(Model paragraph — write your own.) > I like the vocation of an electrician because electricians keep our homes, schools and hospitals safe and bright. An electrician needs training in electrical work, safety rules and wiring, usually through an ITI course or an apprenticeship. The tools required are screwdrivers, pliers, testers, wires and safety gloves."},{"q":"Famous Indian inventors: Sushruta (6th century B.C., pioneer of surgery), Dr. Janaki Ammal (Padma Shri, cytogenetics), Dr. A.P.J. Abdul Kalam (Bharat Ratna; ISRO launched the Rohini satellite with India's first Satellite Launch Vehicle, SLV-III, in 1980), Dr. Narinder Singh Kapany (Padma Vibhushan, Father of Fibre Optics, one of the seven 'Unsung Heroes of the Twentieth Century').","a":"Read about these inventors and find the names of more Indian inventors and their inventions."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">7 of 15 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="7 of 15 chapters in English"><i style="width:47%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="say-the-right-thing-play-by-g-c-thornley.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 6</span><span class="pager-title">Say the Right Thing (Play by G.C. Thornley)</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="paper-boats-poem-by-rabindranath-tagore.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 8</span><span class="pager-title">Paper Boats (Poem by Rabindranath Tagore)</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-7/index.html">Back to Class 7 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

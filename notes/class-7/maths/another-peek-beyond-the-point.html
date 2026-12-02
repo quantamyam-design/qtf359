@@ -1,0 +1,296 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Another Peek Beyond the Point — Class 7 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Another Peek Beyond the Point — Class 7 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-7/index.html">Class 7</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 7 &middot; Maths &middot; Ganita Prakash (Part 2)</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 4: Another Peek Beyond the Point</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 29 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">The chapter teaches decimal multiplication and division. Section 4.1 (&quot;A Quick Recap of Decimals&quot;) revises writing fractions as decimals: 254/1000 = 0.2 + 0.05 + 0.004 = 0.254. It gives the rule for dividing by 10, 100, 1000, …: move the decimal point left by as many places as there are zeroes in the divisor — for example, 123 ÷ 10 = 12.3, 24 ÷ 100 = 0.24, 678 ÷ 1000 = 0.678 and 12345 ÷ 1000 = 12.345. Section 4.2 (&quot;Decimal Multiplication&quot;) starts with 5 pens at ₹9.50 each: 9.5 × 5 = 47.5, found by repeated addition or by fractions (5 × 95/10 = 475/10 = 47.5).</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Dividing by 10, 100, 1000, …: move the decimal point left by the number of zeroes in the divisor.</li>
+        <li>Decimal multiplication: multiply as counting numbers; the product has as many decimal places as the two factors together.</li>
+        <li>Trailing zeroes after the decimal point do not change a number: 56.50 = 56.5 and 2.250 = 2.25.</li>
+        <li>To convert a fraction to a decimal, find an equivalent fraction with denominator 10, 100, 1000, … if possible (e.g. 29/4 = 725/100 = 7.25).</li>
+        <li>Division using place value: divide place by place (Thousands, Hundreds, Tens, Ones, then Tenths, Hundredths, …), regrouping remainders; put a decimal point in t</li>
+        <li>Some divisions never end: 10 ÷ 3 = 3.333…; 1 ÷ 7 = 0.142857142857… (repeating).</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (29)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Give a simple rule to divide any number by 10, 100 or 1000. Find 123 ÷ 10, 24 ÷ 100, 678 ÷ 1000 and 12345 ÷ 1000.</summary>
+<p class="nw-a"><b>Ans:</b> Write the dividend with a decimal point at the end, then move the point left by as many places as there are zeroes in the divisor. 123 ÷ 10 = 12.3; 24 ÷ 100 = 0.24; 678 ÷ 1000 = 0.678; 12345 ÷ 1000 = 12.345.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Find the products in tenths and hundredths: (a) 6 × 4 tenths (b) 7 × 0.3 (c) 9 × 5 hundredths.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 6 × 4 tenths = 24 tenths = 2.4. (b) 7 × 0.3 = 7 × 3 tenths = 21 tenths = 2.1. (c) 9 × 5 hundredths = 45 hundredths = 0.45.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Find the products: (a) 27.34 × 6 (b) 4.23 × 3.7 (c) 0.432 × 0.23.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 2734 × 6 = 16404; two decimal places ⇒ 164.04. (b) 423 × 37 = 15651; three decimal places ⇒ 15.651. (c) 432 × 23 = 9936; five decimal places ⇒ 0.09936.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Thejus needs 1.65 m of cloth for a shirt. How many metres are needed for 3 shirts?</summary>
+<p class="nw-a"><b>Ans:</b> 1.65 × 3 = 4.95 m.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Meenu bought 4 notebooks at ₹15.50 each and 3 erasers at ₹2.75 each. How much did she spend in all?</summary>
+<p class="nw-a"><b>Ans:</b> Notebooks: 4 × 15.50 = ₹62.00. Erasers: 3 × 2.75 = ₹8.25. Total = 62.00 + 8.25 = ₹70.25.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>The thickness of a rupee coin is 1.45 mm. What is the total height of a stack of 36 rupee coins, in centimetres?</summary>
+<p class="nw-a"><b>Ans:</b> 36 × 1.45 = 52.2 mm = 5.22 cm.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>The price of 1 kg of oranges is ₹56.50. What is the price of 2.250 kg? Can we write 56.50 as 56.5 and 2.250 as 2.25 and multiply?</summary>
+<p class="nw-a"><b>Ans:</b> 56.50 × 2.250 = 127.125, i.e. about ₹127.13. Yes — trailing zeroes after the decimal point do not change the value, so 56.5 × 2.25 gives the same product, 127.125.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Dwarakanath buys notebooks at ₹23.6 each and sells each at ₹30. How much profit does he make if he sells 50 books in a week?</summary>
+<p class="nw-a"><b>Ans:</b> Profit per book = 30 − 23.6 = ₹6.4. For 50 books: 6.4 × 50 = ₹320.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Given that 18 × 12 = 216, find: (a) 18 × 1.2 (b) 18 × 0.12 (c) 1.8 × 1.2 (d) 0.18 × 0.12 (e) 0.018 × 0.012 (f) 1.8 × 12. In which cases is the product less than 1?</summary>
+<p class="nw-a"><b>Ans:</b> (a) 21.6 (b) 2.16 (c) 2.16 (d) 0.0216 (e) 0.000216 (f) 21.6. The product is less than 1 in (d) and (e).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>In which of these multiplications is the product less than 1, without actually multiplying? (a) 7 × 0.6 (b) 0.7 × 0.6 (c) 0.7 × 6 (d) 0.07 × 0.06.</summary>
+<p class="nw-a"><b>Ans:</b> (b) 0.7 × 0.6 = 0.42 and (d) 0.07 × 0.06 = 0.0042 are less than 1 — both factors are less than 1, so their product is smaller than either factor. (a) 7 × 0.6 = 4.2 and (c) 0.7 × 6 = 4.2 are greater than 1.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Find the quotient by converting the denominator into 1, 10, 100 or 1000: (a) 18/5 (b) 415/4 (c) 1217/2 (d) 4827/8.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 18/5 = 36/10 = 3.6. (b) 415/4 = 10375/100 = 103.75. (c) 1217/2 = 6085/10 = 608.5. (d) 4827/8 = 603375/1000 = 603.375.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Choose the correct answer: (a) 1526/4 (i) 38.15 (ii) 380.15 (iii) 381.5 (iv) 381.05 (b) 3567/8 (i) 4458.75 (ii) 44.5875 (iii) 445.875 (iv) 4458.75.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 1526 ÷ 4 = 381.5 — option (iii). (b) 3567 ÷ 8 = 445.875 — option (iii).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>What is the quotient? (a) 132 ÷ 4 (b) 13.2 ÷ 4 (c) 1.32 ÷ 4 (d) 0.132 ÷ 4.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 33 (b) 3.3 (c) 0.33 (d) 0.033. (Dividing by 4 stays the same; the dividend is ten times smaller each time, so the quotient is too.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>What is the quotient? (a) 126 ÷ 8 (b) 12.6 ÷ 8 (c) 1.26 ÷ 8 (d) 0.126 ÷ 8 (e) 0.0126 ÷ 8.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 15.75 (b) 1.575 (c) 0.1575 (d) 0.01575 (e) 0.001575.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Why does 10 ÷ 3 never end? What is 1 ÷ 7 as a decimal?</summary>
+<p class="nw-a"><b>Ans:</b> In long division of 10 by 3, every step leaves a remainder of 1, so the process repeats forever: 10 ÷ 3 = 3.333… Similarly 1 ÷ 7 = 0.142857142857…, where the remainders repeat in the cycle 1, 3, 2, 6, 4, 5 and the digits 142857 repeat.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Express in decimal form: (a) 2/5 (b) 13/4 (c) 4/50 (d) 5/8. Find the quotients: (a) 24.86 ÷ 1.2 (b) 5.728 ÷ 1.52.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 2/5 = 4/10 = 0.4. (b) 13/4 = 325/100 = 3.25. (c) 4/50 = 8/100 = 0.08. (d) 5/8 = 625/1000 = 0.625. Quotients: (a) 24.86 ÷ 1.2 = 248.6 ÷ 12 ≈ 20.72. (b) 5.728 ÷ 1.52 = 572.8 ÷ 152 ≈ 3.77.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Evaluate using 156 × 12 = 1872: (a) 15.6 × 1.2 (b) 187.2 ÷ 1.2 (c) 18.72 ÷ 15.6 (d) 0.156 × 0.12.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 18.72 (b) 156 (c) 1.2 (d) 0.01872. (Count the decimal places: the digits are always 1872.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Fill in the blanks: (a) 25 ÷ ___ = 0.025 (b) 25 ÷ ___ = 250 (c) 25 ÷ ___ = 2.5 (d) 25 ÷ 10 = 25 × ___ (e) 25 ÷ 0.10 = 25 × ___ (f) 25 ÷ 0.01 = 25 × ___.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 1000 (b) 0.1 (c) 10 (d) 0.1 (e) 10 (f) 100.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Find the quotients: (a) 2.46 ÷ 1.5 (b) 2.46 ÷ 0.15 (c) 2.46 ÷ 0.015. Is the quotient in 24.6 ÷ 1.5 the same as in 2.46 ÷ 0.15?</summary>
+<p class="nw-a"><b>Ans:</b> (a) 1.64 (b) 16.4 (c) 164. Yes — 24.6 ÷ 1.5 = 16.4, the same as 2.46 ÷ 0.15, because both the dividend and the divisor are divided by 10.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>(a) A 4 m long wooden block is cut into 5 equal pieces. What is the length of each piece? (b) The perimeter of a regular polygon with 12 sides is 208.8 cm. What is the length of its side? (c) 3 litres of watermelon juice is shared equally among 8 friends. How much does each get, in millilitres? (d) A car covers 234.45 km using 12.6 litres of petrol. What is the distance travelled per litre?</summary>
+<p class="nw-a"><b>Ans:</b> (a) 4 ÷ 5 = 0.8 m. (b) 208.8 ÷ 12 = 17.4 cm. (c) 3 ÷ 8 = 0.375 litres = 375 mL. (d) 234.45 ÷ 12.6 ≈ 18.61 km per litre.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Ravi went from Pune to Matheran by scooter in 2.5 hours, covering 126 km. What was his average speed?</summary>
+<p class="nw-a"><b>Ans:</b> Average speed = 126 ÷ 2.5 = 50.4 km per hour.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>A 210 gram packet of peanut chikki costs ₹70.50, while a 110 gram packet of potato chips costs ₹33.25. Which is cheaper?</summary>
+<p class="nw-a"><b>Ans:</b> Compare the price per gram: chikki = 70.50 ÷ 210 ≈ ₹0.336 per gram; chips = 33.25 ÷ 110 ≈ ₹0.302 per gram. The potato chips are cheaper per gram.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Shyamala bought 3 kg of bananas at ₹30 per kg. She counted 35 bananas in all and sells each banana for ₹5. How much profit does she make selling all the bananas?</summary>
+<p class="nw-a"><b>Ans:</b> Cost = 3 × 30 = ₹90. Selling price = 35 × 5 = ₹175. Profit = 175 − 90 = ₹85.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>A teacher placed textbooks 2.5 cm thick on a 160 cm long bookshelf and wanted to place 80 textbooks. How many books could be placed? Was there any space left?</summary>
+<p class="nw-a"><b>Ans:</b> 160 ÷ 2.5 = 64 books can be placed. 64 × 2.5 = 160 cm, so there is no space left — and 16 of the 80 books will not fit.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>Multiply 3.25 × 4 and 0.25 × 0.4.</summary>
+<p class="nw-a"><b>Ans:</b> 3.25 × 4 = 13.00 = 13. 0.25 × 0.4 = 0.10 = 0.1.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>Divide 7.2 by 0.9.</summary>
+<p class="nw-a"><b>Ans:</b> 7.2 ÷ 0.9 = 72 ÷ 9 = 8.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>What is 1 ÷ 8 as a decimal?</summary>
+<p class="nw-a"><b>Ans:</b> 1/8 = 125/1000 = 0.125.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>A ribbon of length 29 m is shared equally among 4 friends. How much does each get?</summary>
+<p class="nw-a"><b>Ans:</b> 29 ÷ 4 = 7.25 m. (From the chapter: 29/4 = 725/100 = 7.25.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>Is 0.142857 × 7 equal to 1? What is 142857 × 7?</summary>
+<p class="nw-a"><b>Ans:</b> 0.142857 × 7 ≈ 0.999999, which is 1 rounded to 6 decimal places (since 1/7 = 0.142857…). 142857 × 7 = 999999. End of Chapter 4 notes — Ganita Prakash, Class 7, Part 2.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="7|Maths|Ganita Prakash (Part 2)|4" data-title="Another Peek Beyond the Point">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Give a simple rule to divide any number by 10, 100 or 1000. Find 123 ÷ 10, 24 ÷ 100, 678 ÷ 1000 and 12345 ÷ 1000.","a":"Write the dividend with a decimal point at the end, then move the point left by as many places as there are zeroes in the divisor. 123 ÷ 10 = 12.3; 24 ÷ 100 = 0.24; 678 ÷ 1000 = 0.678; 12345 ÷ 1000 = 12.345."},{"q":"Find the products in tenths and hundredths: (a) 6 × 4 tenths (b) 7 × 0.3 (c) 9 × 5 hundredths.","a":"(a) 6 × 4 tenths = 24 tenths = 2.4. (b) 7 × 0.3 = 7 × 3 tenths = 21 tenths = 2.1. (c) 9 × 5 hundredths = 45 hundredths = 0.45."},{"q":"Find the products: (a) 27.34 × 6 (b) 4.23 × 3.7 (c) 0.432 × 0.23.","a":"(a) 2734 × 6 = 16404; two decimal places ⇒ 164.04. (b) 423 × 37 = 15651; three decimal places ⇒ 15.651. (c) 432 × 23 = 9936; five decimal places ⇒ 0.09936."},{"q":"Thejus needs 1.65 m of cloth for a shirt. How many metres are needed for 3 shirts?","a":"1.65 × 3 = 4.95 m."},{"q":"Meenu bought 4 notebooks at ₹15.50 each and 3 erasers at ₹2.75 each. How much did she spend in all?","a":"Notebooks: 4 × 15.50 = ₹62.00. Erasers: 3 × 2.75 = ₹8.25. Total = 62.00 + 8.25 = ₹70.25."},{"q":"The thickness of a rupee coin is 1.45 mm. What is the total height of a stack of 36 rupee coins, in centimetres?","a":"36 × 1.45 = 52.2 mm = 5.22 cm."},{"q":"The price of 1 kg of oranges is ₹56.50. What is the price of 2.250 kg? Can we write 56.50 as 56.5 and 2.250 as 2.25 and multiply?","a":"56.50 × 2.250 = 127.125, i.e. about ₹127.13. Yes — trailing zeroes after the decimal point do not change the value, so 56.5 × 2.25 gives the same product, 127.125."},{"q":"Dwarakanath buys notebooks at ₹23.6 each and sells each at ₹30. How much profit does he make if he sells 50 books in a week?","a":"Profit per book = 30 − 23.6 = ₹6.4. For 50 books: 6.4 × 50 = ₹320."},{"q":"Given that 18 × 12 = 216, find: (a) 18 × 1.2 (b) 18 × 0.12 (c) 1.8 × 1.2 (d) 0.18 × 0.12 (e) 0.018 × 0.012 (f) 1.8 × 12. In which cases is the product less than 1?","a":"(a) 21.6 (b) 2.16 (c) 2.16 (d) 0.0216 (e) 0.000216 (f) 21.6. The product is less than 1 in (d) and (e)."},{"q":"In which of these multiplications is the product less than 1, without actually multiplying? (a) 7 × 0.6 (b) 0.7 × 0.6 (c) 0.7 × 6 (d) 0.07 × 0.06.","a":"(b) 0.7 × 0.6 = 0.42 and (d) 0.07 × 0.06 = 0.0042 are less than 1 — both factors are less than 1, so their product is smaller than either factor. (a) 7 × 0.6 = 4.2 and (c) 0.7 × 6 = 4.2 are greater than 1."},{"q":"Find the quotient by converting the denominator into 1, 10, 100 or 1000: (a) 18/5 (b) 415/4 (c) 1217/2 (d) 4827/8.","a":"(a) 18/5 = 36/10 = 3.6. (b) 415/4 = 10375/100 = 103.75. (c) 1217/2 = 6085/10 = 608.5. (d) 4827/8 = 603375/1000 = 603.375."},{"q":"Choose the correct answer: (a) 1526/4 (i) 38.15 (ii) 380.15 (iii) 381.5 (iv) 381.05 (b) 3567/8 (i) 4458.75 (ii) 44.5875 (iii) 445.875 (iv) 4458.75.","a":"(a) 1526 ÷ 4 = 381.5 — option (iii). (b) 3567 ÷ 8 = 445.875 — option (iii)."},{"q":"What is the quotient? (a) 132 ÷ 4 (b) 13.2 ÷ 4 (c) 1.32 ÷ 4 (d) 0.132 ÷ 4.","a":"(a) 33 (b) 3.3 (c) 0.33 (d) 0.033. (Dividing by 4 stays the same; the dividend is ten times smaller each time, so the quotient is too.)"},{"q":"What is the quotient? (a) 126 ÷ 8 (b) 12.6 ÷ 8 (c) 1.26 ÷ 8 (d) 0.126 ÷ 8 (e) 0.0126 ÷ 8.","a":"(a) 15.75 (b) 1.575 (c) 0.1575 (d) 0.01575 (e) 0.001575."},{"q":"Why does 10 ÷ 3 never end? What is 1 ÷ 7 as a decimal?","a":"In long division of 10 by 3, every step leaves a remainder of 1, so the process repeats forever: 10 ÷ 3 = 3.333… Similarly 1 ÷ 7 = 0.142857142857…, where the remainders repeat in the cycle 1, 3, 2, 6, 4, 5 and the digits 142857 repeat."},{"q":"Express in decimal form: (a) 2/5 (b) 13/4 (c) 4/50 (d) 5/8. Find the quotients: (a) 24.86 ÷ 1.2 (b) 5.728 ÷ 1.52.","a":"(a) 2/5 = 4/10 = 0.4. (b) 13/4 = 325/100 = 3.25. (c) 4/50 = 8/100 = 0.08. (d) 5/8 = 625/1000 = 0.625. Quotients: (a) 24.86 ÷ 1.2 = 248.6 ÷ 12 ≈ 20.72. (b) 5.728 ÷ 1.52 = 572.8 ÷ 152 ≈ 3.77."},{"q":"Evaluate using 156 × 12 = 1872: (a) 15.6 × 1.2 (b) 187.2 ÷ 1.2 (c) 18.72 ÷ 15.6 (d) 0.156 × 0.12.","a":"(a) 18.72 (b) 156 (c) 1.2 (d) 0.01872. (Count the decimal places: the digits are always 1872.)"},{"q":"Fill in the blanks: (a) 25 ÷ ___ = 0.025 (b) 25 ÷ ___ = 250 (c) 25 ÷ ___ = 2.5 (d) 25 ÷ 10 = 25 × ___ (e) 25 ÷ 0.10 = 25 × ___ (f) 25 ÷ 0.01 = 25 × ___.","a":"(a) 1000 (b) 0.1 (c) 10 (d) 0.1 (e) 10 (f) 100."},{"q":"Find the quotients: (a) 2.46 ÷ 1.5 (b) 2.46 ÷ 0.15 (c) 2.46 ÷ 0.015. Is the quotient in 24.6 ÷ 1.5 the same as in 2.46 ÷ 0.15?","a":"(a) 1.64 (b) 16.4 (c) 164. Yes — 24.6 ÷ 1.5 = 16.4, the same as 2.46 ÷ 0.15, because both the dividend and the divisor are divided by 10."},{"q":"(a) A 4 m long wooden block is cut into 5 equal pieces. What is the length of each piece? (b) The perimeter of a regular polygon with 12 sides is 208.8 cm. What is the length of its side? (c) 3 litres of watermelon juice is shared equally among 8 friends. How much does each get, in millilitres? (d) A car covers 234.45 km using 12.6 litres of petrol. What is the distance travelled per litre?","a":"(a) 4 ÷ 5 = 0.8 m. (b) 208.8 ÷ 12 = 17.4 cm. (c) 3 ÷ 8 = 0.375 litres = 375 mL. (d) 234.45 ÷ 12.6 ≈ 18.61 km per litre."},{"q":"Ravi went from Pune to Matheran by scooter in 2.5 hours, covering 126 km. What was his average speed?","a":"Average speed = 126 ÷ 2.5 = 50.4 km per hour."},{"q":"A 210 gram packet of peanut chikki costs ₹70.50, while a 110 gram packet of potato chips costs ₹33.25. Which is cheaper?","a":"Compare the price per gram: chikki = 70.50 ÷ 210 ≈ ₹0.336 per gram; chips = 33.25 ÷ 110 ≈ ₹0.302 per gram. The potato chips are cheaper per gram."},{"q":"Shyamala bought 3 kg of bananas at ₹30 per kg. She counted 35 bananas in all and sells each banana for ₹5. How much profit does she make selling all the bananas?","a":"Cost = 3 × 30 = ₹90. Selling price = 35 × 5 = ₹175. Profit = 175 − 90 = ₹85."},{"q":"A teacher placed textbooks 2.5 cm thick on a 160 cm long bookshelf and wanted to place 80 textbooks. How many books could be placed? Was there any space left?","a":"160 ÷ 2.5 = 64 books can be placed. 64 × 2.5 = 160 cm, so there is no space left — and 16 of the 80 books will not fit."},{"q":"Multiply 3.25 × 4 and 0.25 × 0.4.","a":"3.25 × 4 = 13.00 = 13. 0.25 × 0.4 = 0.10 = 0.1."},{"q":"Divide 7.2 by 0.9.","a":"7.2 ÷ 0.9 = 72 ÷ 9 = 8."},{"q":"What is 1 ÷ 8 as a decimal?","a":"1/8 = 125/1000 = 0.125."},{"q":"A ribbon of length 29 m is shared equally among 4 friends. How much does each get?","a":"29 ÷ 4 = 7.25 m. (From the chapter: 29/4 = 725/100 = 7.25.)"},{"q":"Is 0.142857 × 7 equal to 1? What is 142857 × 7?","a":"0.142857 × 7 ≈ 0.999999, which is 1 rounded to 6 decimal places (since 1/7 = 0.142857…). 142857 × 7 = 999999. End of Chapter 4 notes — Ganita Prakash, Class 7, Part 2."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">8 of 15 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="8 of 15 chapters in Maths"><i style="width:53%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="expressions-using-letter-numbers.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 4</span><span class="pager-title">Expressions using Letter-Numbers</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="parallel-and-intersecting-lines.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 5</span><span class="pager-title">Parallel and Intersecting Lines</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-7/index.html">Back to Class 7 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

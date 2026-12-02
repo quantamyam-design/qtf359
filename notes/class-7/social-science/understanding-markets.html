@@ -1,0 +1,254 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Understanding Markets — Class 7 Social Science notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Understanding Markets — Class 7 Social Science — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-7/index.html">Class 7</a><span aria-hidden="true">/</span>
+    <span>Social Science</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 7 &middot; Social Science &middot; Exploring Society: India and Beyond (Part 1)</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 12: Understanding Markets</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 15 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">The chapter opens with Adam Smith, an 18th-century economist: &quot;Prosperity emanates from the market that develops when people need goods and services that they can't create themselves.&quot; What is a market? A place where people buy and sell goods is called a market — also known as a bazaar, haat (in Hindi) and mārukaṭṭe (in Kannada). In economics, a need is something a person requires to survive, and a want is something a person desires but is not essential for survival. People have always relied on markets to fulfil their needs and wants for goods and services, and markets connect people, traditions and ideas.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Market = a place where people buy and sell goods; also bazaar, haat, mārukaṭṭe.</li>
+        <li>Need = required to survive; want = desired but not essential.</li>
+        <li>Hampi Bazaar (Karnataka), Vijayanagara Empire, opposite the Virupaksha temple.</li>
+        <li>Price = interaction of demand (buyers) and supply (sellers); guava example: ₹80 too high, ₹20 too low, ₹40 just right.</li>
+        <li>Physical market: buyers and sellers meet in person (weekly markets, haats). Online market: apps/websites, home delivery.</li>
+        <li>Domestic market: within a nation's boundaries. International market: across boundaries; export = selling abroad, import = buying from abroad.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (15)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>What are the main features of a market? Recall a recent visit to a market to purchase a product. What are the different features of a market that you observed during this visit?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) A market is a place where buyers and sellers meet (physically or online) to buy and sell goods and services; it has many buyers and sellers, prices fixed by demand and supply, bargaining in many cases, a variety of goods, and participants such as wholesalers and retailers. On a visit you would observe stalls/shops, different sellers offering the same goods, prices being negotiated, and goods moving from wholesalers to retailers to consumers.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Remember the epigraph from a famous economist at the beginning of the chapter? Discuss its relevance in the context of the chapter you have read.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter — discuss in class.) Adam Smith said prosperity comes from the market that develops when people need goods and services they cannot create themselves. The chapter shows exactly this: farmers sell what they grow, manufacturers sell what they make, and everyone buys what they cannot produce — markets connect them and create prosperity.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>In the example of buying and selling of guavas, imagine that the seller is getting a good price, and is able to make a profit. He will try to get more guavas from farmers to be able to sell them at the same price and increase his earnings. What is the farmer likely to do in this kind of a situation? Do you think he will start thinking about the demand for guavas in the next season?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) The farmer is likely to grow more guavas next season, because the seller is buying more and paying a good price. Yes — he will start thinking about the demand for guavas, and will plan his crop around what buyers want, since the price and the quantity sold tell him how much demand there is.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Match the types of markets with their characteristics: (1) Physical market (2) Online market (3) Domestic market (4) International market (5) Wholesale market (6) Retail market — (a) Goods and services flow outside the nation's boundaries (b) Deals in bulk quantities (c) Serves the final consumers with goods and services (d) Requires physical presence of buyers and seller (e) Buyers and sellers me</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) (1) Physical market — (d) Requires physical presence of buyers and seller. (2) Online market — (e) Buyers and sellers meet virtually and can transact at any time. (3) Domestic market — (f) Lies within the boundaries of a nation. (4) International market — (a) Goods and services flow outside the nation's boundaries. (5) Wholesale market — (b) Deals in bulk quantities. (6) Retail market — (c) Serves the final consumers with goods and services.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Prices are generally determined by the interaction between demand from buyers and supply by sellers. Can you think of products where prices are high despite lesser number of buyers demanding the product? What could be the reasons for that?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) Yes — for example, the artist Aakriti's oil paintings: few buyers want them, yet the price is high because each painting takes a lot of time, skill and material to make, so the supply is very small. In general, prices can stay high despite low demand when supply is scarce, the product is rare or handmade, or production costs are high.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Look at the real life situation that a retail seller of vegetables encountered: A family came to shop for vegetables. The price of beans that the seller on the cart was offering was ₹30/kg. The lady started to bargain with the seller to bring the price down to ₹25/kg. The seller protested and refused to sell at that price saying he would make a loss. The lady walks away.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) Yes — factors other than price affect buying: at the super bazaar the beans are neatly packed, clean and convenient, the shop is comfortable, and the family may trust the quality and the fixed price. People also pay more for cleanliness, packaging, convenience, trust and the shopping experience — not just the lowest price.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>There are some districts in India that are famous for growing tomatoes. However, during some seasons, the situation is not good for farmers. With a large quantity of harvest, there are reports of farmers throwing away their produce and all their hard work going to waste. Why do you think farmers do this? What role can wholesalers play in such situations?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) When the harvest is very large, supply is far more than demand, so prices crash and farmers cannot even recover the cost of transporting the tomatoes to the market — so they throw the produce away. Wholesalers can buy in bulk, store the tomatoes, and distribute them to retailers in many places, balancing supply. Other ways: processing tomatoes (sauce, puree), cold storage and warehousing, better transport, and selling in more markets, including online.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Have you heard about or visited a school carnival / fair organized by your school or any other school? Discuss with your friends and teachers about the kind of activities organized by students there. How do they conduct selling and negotiation with the buyers?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter — discuss in class.) At a school fair, students set up stalls, fix prices for their goods, bargain with buyers, and learn how demand and supply work in a small market.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Choose any 5 products and check out the label with the certification signs discussed in the chapter. Did you find products that did not have a logo? Why do you think this is so?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter — do in your textbook.) Check labels for FSSAI, ISI, AGMARK and BEE star ratings. Some products may have no logo because certification applies only to certain kinds of products, or because small, local or unpackaged goods are not covered by these certification schemes.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>You and your classmates have manufactured a soap bar. Design a label for its packaging. What in your opinion should be mentioned on the label for the consumer to know the product better?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter — do in your textbook.) The label should show the product name, net quantity, date of manufacture, batch number, best-before date, MRP, name and address of the manufacturer, ingredients list and allergen declaration, and the relevant quality certification mark.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>What is a market?</summary>
+<p class="nw-a"><b>Ans:</b> A place where people buy and sell goods and services — also called a bazaar, haat or mārukaṭṭe.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>How are prices determined in a market?</summary>
+<p class="nw-a"><b>Ans:</b> By the interaction between demand from buyers and supply by sellers — the price settles where it is not too high for the buyer and not too low for the seller.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>What is the difference between a wholesale market and a retail market?</summary>
+<p class="nw-a"><b>Ans:</b> A wholesale market deals in bulk quantities and supplies retailers; a retail market serves the final consumers with goods and services.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>What is the difference between export and import?</summary>
+<p class="nw-a"><b>Ans:</b> Export is selling goods or services to a buyer in another country; import is buying goods or services from another country.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Name two quality certification marks from the chapter and what each is for.</summary>
+<p class="nw-a"><b>Ans:</b> FSSAI — for food safety (food tested by the government and safe to consume); ISI mark (BIS) — for quality and safety of electrical appliances, construction materials, tyres and paper. End of Chapter 12 notes — Exploring Society: India and Beyond, Class 7, Part 1.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="7|Social Science|Exploring Society: India and Beyond (Part 1)|12" data-title="Understanding Markets">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"What are the main features of a market? Recall a recent visit to a market to purchase a product. What are the different features of a market that you observed during this visit?","a":"(Worked from the chapter.) A market is a place where buyers and sellers meet (physically or online) to buy and sell goods and services; it has many buyers and sellers, prices fixed by demand and supply, bargaining in many cases, a variety of goods, and participants such as wholesalers and retailers. On a visit you would observe stalls/shops, different sellers offering the same goods, prices being negotiated, and goods moving from wholesalers to retailers to consumers."},{"q":"Remember the epigraph from a famous economist at the beginning of the chapter? Discuss its relevance in the context of the chapter you have read.","a":"(Worked from the chapter — discuss in class.) Adam Smith said prosperity comes from the market that develops when people need goods and services they cannot create themselves. The chapter shows exactly this: farmers sell what they grow, manufacturers sell what they make, and everyone buys what they cannot produce — markets connect them and create prosperity."},{"q":"In the example of buying and selling of guavas, imagine that the seller is getting a good price, and is able to make a profit. He will try to get more guavas from farmers to be able to sell them at the same price and increase his earnings. What is the farmer likely to do in this kind of a situation? Do you think he will start thinking about the demand for guavas in the next season?","a":"(Worked from the chapter.) The farmer is likely to grow more guavas next season, because the seller is buying more and paying a good price. Yes — he will start thinking about the demand for guavas, and will plan his crop around what buyers want, since the price and the quantity sold tell him how much demand there is."},{"q":"Match the types of markets with their characteristics: (1) Physical market (2) Online market (3) Domestic market (4) International market (5) Wholesale market (6) Retail market — (a) Goods and services flow outside the nation's boundaries (b) Deals in bulk quantities (c) Serves the final consumers with goods and services (d) Requires physical presence of buyers and seller (e) Buyers and sellers me","a":"(Worked from the chapter.) (1) Physical market — (d) Requires physical presence of buyers and seller. (2) Online market — (e) Buyers and sellers meet virtually and can transact at any time. (3) Domestic market — (f) Lies within the boundaries of a nation. (4) International market — (a) Goods and services flow outside the nation's boundaries. (5) Wholesale market — (b) Deals in bulk quantities. (6) Retail market — (c) Serves the final consumers with goods and services."},{"q":"Prices are generally determined by the interaction between demand from buyers and supply by sellers. Can you think of products where prices are high despite lesser number of buyers demanding the product? What could be the reasons for that?","a":"(Worked from the chapter.) Yes — for example, the artist Aakriti's oil paintings: few buyers want them, yet the price is high because each painting takes a lot of time, skill and material to make, so the supply is very small. In general, prices can stay high despite low demand when supply is scarce, the product is rare or handmade, or production costs are high."},{"q":"Look at the real life situation that a retail seller of vegetables encountered: A family came to shop for vegetables. The price of beans that the seller on the cart was offering was ₹30/kg. The lady started to bargain with the seller to bring the price down to ₹25/kg. The seller protested and refused to sell at that price saying he would make a loss. The lady walks away.","a":"(Worked from the chapter.) Yes — factors other than price affect buying: at the super bazaar the beans are neatly packed, clean and convenient, the shop is comfortable, and the family may trust the quality and the fixed price. People also pay more for cleanliness, packaging, convenience, trust and the shopping experience — not just the lowest price."},{"q":"There are some districts in India that are famous for growing tomatoes. However, during some seasons, the situation is not good for farmers. With a large quantity of harvest, there are reports of farmers throwing away their produce and all their hard work going to waste. Why do you think farmers do this? What role can wholesalers play in such situations?","a":"(Worked from the chapter.) When the harvest is very large, supply is far more than demand, so prices crash and farmers cannot even recover the cost of transporting the tomatoes to the market — so they throw the produce away. Wholesalers can buy in bulk, store the tomatoes, and distribute them to retailers in many places, balancing supply. Other ways: processing tomatoes (sauce, puree), cold storage and warehousing, better transport, and selling in more markets, including online."},{"q":"Have you heard about or visited a school carnival / fair organized by your school or any other school? Discuss with your friends and teachers about the kind of activities organized by students there. How do they conduct selling and negotiation with the buyers?","a":"(Worked from the chapter — discuss in class.) At a school fair, students set up stalls, fix prices for their goods, bargain with buyers, and learn how demand and supply work in a small market."},{"q":"Choose any 5 products and check out the label with the certification signs discussed in the chapter. Did you find products that did not have a logo? Why do you think this is so?","a":"(Worked from the chapter — do in your textbook.) Check labels for FSSAI, ISI, AGMARK and BEE star ratings. Some products may have no logo because certification applies only to certain kinds of products, or because small, local or unpackaged goods are not covered by these certification schemes."},{"q":"You and your classmates have manufactured a soap bar. Design a label for its packaging. What in your opinion should be mentioned on the label for the consumer to know the product better?","a":"(Worked from the chapter — do in your textbook.) The label should show the product name, net quantity, date of manufacture, batch number, best-before date, MRP, name and address of the manufacturer, ingredients list and allergen declaration, and the relevant quality certification mark."},{"q":"What is a market?","a":"A place where people buy and sell goods and services — also called a bazaar, haat or mārukaṭṭe."},{"q":"How are prices determined in a market?","a":"By the interaction between demand from buyers and supply by sellers — the price settles where it is not too high for the buyer and not too low for the seller."},{"q":"What is the difference between a wholesale market and a retail market?","a":"A wholesale market deals in bulk quantities and supplies retailers; a retail market serves the final consumers with goods and services."},{"q":"What is the difference between export and import?","a":"Export is selling goods or services to a buyer in another country; import is buying goods or services from another country."},{"q":"Name two quality certification marks from the chapter and what each is for.","a":"FSSAI — for food safety (food tested by the government and safe to consume); ISI mark (BIS) — for quality and safety of electrical appliances, construction materials, tyres and paper. End of Chapter 12 notes — Exploring Society: India and Beyond, Class 7, Part 1."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">20 of 20 chapters &middot; Social Science</span><span class="chapter-pos-bar" role="img" aria-label="20 of 20 chapters in Social Science"><i style="width:100%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="from-barter-to-money.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 11</span><span class="pager-title">From Barter to Money</span></a>
+          <span class="pager-card pager-card--off" style="--i:1" aria-disabled="true"><span class="pager-dir">Next &rarr;</span><span class="pager-title">End of Social Science — this is the last chapter</span></span>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-7/index.html">Back to Class 7 &middot; Social Science</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

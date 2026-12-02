@@ -1,0 +1,257 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Electricity: Circuits and their Components — Class 7 Science notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Electricity: Circuits and their Components — Class 7 Science — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-7/index.html">Class 7</a><span aria-hidden="true">/</span>
+    <span>Science</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 7 &middot; Science &middot; Curiosity</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 3: Electricity: Circuits and their Components</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 16 book questions</p>
+    </div>
+    <div class="chapter-body">
+      <div class="nw-flag hf-stage"><b>Note:</b> Several exercise questions refer to circuit figures (Figs. 3.16–3.21) that were not readable in the extracted text; for those, the answers are given from the chapter's rules, with the figure limitation noted.</div>
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Nihal and his classmates were excited for their school trip to the Bhakra Nangal Dam, where they would visit the hydroelectric power house where the force of falling water is used to generate electricity. Before the trip they made a presentation on the uses of electricity — cooking (electric kettle, mixer grinder, toaster, oven, microwave), lighting (homes, offices, streets, markets, factories), transportation (train, bus, car, scooter, lift, escalator), heating and cooling (fan, room heater, immersion rod, geyser, refrigerator, air conditioner), entertainment (television, radio), communication (mobile phone, internet), and others (water pump, crane, computer).</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>An electric cell is a portable source of electrical energy; it has a positive terminal (metal cap) and a negative terminal (flat metal disc).</li>
+        <li>A battery is a combination of two or more cells, connected positive terminal of one cell to negative terminal of the next.</li>
+        <li>An incandescent lamp has a filament that gets hot and glows when current passes through it; a fused lamp (broken filament) does not glow.</li>
+        <li>An LED has no filament; its longer wire is positive, shorter wire is negative; current passes through it in one direction only.</li>
+        <li>An electrical circuit provides a complete path for electric current; the lamp glows only when current flows.</li>
+        <li>The direction of electric current is taken from the positive to the negative terminal of the cell.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (16)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Choose the incorrect statement. (i) A switch is the source of electric current in a circuit. (ii) A switch helps to complete or break the circuit. (iii) A switch helps us to use electricity as per our requirement. (iv) When the switch is in 'OFF' position, there is an air gap between its terminals.</summary>
+<p class="nw-a"><b>Ans:</b> (i) is incorrect. A switch is not the source of electric current — the electric cell (or battery) is the source. A switch only completes or breaks the circuit.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Observe Fig. 3.16. With which material connected between the ends A and B, the lamp will not glow?</summary>
+<p class="nw-a"><b>Ans:</b> (The figure was not readable in the extracted text.) By the chapter's rule, the lamp will not glow when an insulator (a poor conductor of electricity, such as plastic, rubber, wood, glass or paper) is connected between A and B, because current cannot pass through it. It will glow when a conductor (a metal) is connected.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>In Fig. 3.17, if the filament of one of the lamps is broken, will the other glow? Justify your answer.</summary>
+<p class="nw-a"><b>Ans:</b> (The figure was not readable in the extracted text.) By the chapter's rule: if the two lamps are connected in the same single path (one after the other), a broken filament breaks the whole circuit, so the other lamp will not glow. If the lamps are on separate paths, the other lamp will still glow because its own path remains complete. A fused lamp does not glow because its broken filament stops the flow of current.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>A student forgot to remove the insulator covering from the connecting wires while making a circuit. If the lamp and the cell are working properly, will the lamp glow?</summary>
+<p class="nw-a"><b>Ans:</b> No. The plastic covering is an insulator, so the metal of the wire does not make contact with the cell or lamp terminals. The circuit remains incomplete and no current flows, so the lamp will not glow.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Draw a circuit diagram for a simple torch using symbols for electric components.</summary>
+<p class="nw-a"><b>Ans:</b> (Draw using the symbols from Table 3.2.) A simple torch circuit is a closed loop: an electric cell (or battery) connected by wires to an electric lamp, with a switch in the loop. The long line of the cell symbol is the positive terminal and the short line is the negative terminal; the lamp is shown by its symbol, and the switch in the ON position completes the circuit so the lamp glows.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>In Fig. 3.18: (i) If S2 is in 'ON' position, S1 is in 'OFF' position, which lamp(s) will glow? (ii) If S2 is in 'OFF' position, S1 is in 'ON' position, which lamp(s) will glow? (iii) If S1 and S2 both are in 'ON' position, which lamp(s) will glow? (iv) If both S1 and S2 are in 'OFF' position, which lamp(s) will glow?</summary>
+<p class="nw-a"><b>Ans:</b> (The figure was not fully readable in the extracted text; this answer follows the usual arrangement in which S1 is the main switch for the whole circuit and S2 controls lamp L2.) (i) Neither lamp glows — S1 is OFF, so the whole circuit is open. (ii) Only L1 glows — S1 is ON so the main circuit is closed, but S2 is OFF so L2's path is open. (iii) Both L1 and L2 glow. (iv) Neither lamp glows.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Vidyut has made the circuit as shown in Fig. 3.19. Even after closing the circuit, the lamp does not glow. What can be the possible reasons? List as many possible reasons as you can for this faulty operation. What will you do to find out why the lamp did not glow?</summary>
+<p class="nw-a"><b>Ans:</b> Possible reasons: the cell is dead or weak; the lamp has fused (broken filament); the connections are loose; the plastic covering was not removed from the wire ends; the switch is not properly closed; the wires are not connected to the correct terminals; (if an LED is used) the LED is connected the wrong way round. To find out, check each part one by one: test the cell with another lamp, test the lamp with another cell, check that the wire ends are bare metal and tightly connected, and check the</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>In Fig. 3.20, in which case(s) the lamp/LED will not glow when the switch is closed?</summary>
+<p class="nw-a"><b>Ans:</b> (The figure was not readable in the extracted text.) By the chapter's rules, a lamp/LED will not glow when the circuit is incomplete (a gap, a loose connection, or an insulator in the path), when the lamp is fused, or — for an LED — when its positive terminal (longer wire) is connected to the negative terminal of the battery, because current can pass through an LED in one direction only.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Suppose the '+' and '–' symbols cannot be read on a battery. Suggest a method to identify the two terminals of this battery.</summary>
+<p class="nw-a"><b>Ans:</b> Use an LED. Connect the LED's longer wire (positive) to one terminal of the battery and its shorter wire (negative) to the other terminal. If the LED glows, the terminal connected to the longer wire is the positive terminal and the other is the negative terminal. If it does not glow, interchange the wires — the LED will glow then, and the terminal now connected to the longer wire is positive.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>You are given six cells marked A, B, C, D, E, and F. Some of these are working and some are not. Design an activity to identify which of them are working. (i) List the items that you require. (ii) Write the procedure that you will follow. (iii) With the items, carry out the activity to identify the cells that are working.</summary>
+<p class="nw-a"><b>Ans:</b> (i) Items required: an electric lamp (or LED) with a lamp holder, connecting wires, a cell holder, and the six cells A–F. (ii) Procedure: make a simple circuit with the lamp and wires, leaving the cell holder in the circuit. Place one cell at a time in the holder and observe whether the lamp glows. (iii) Cells that make the lamp glow are working; cells that do not make the lamp glow (with the same lamp and connections) are not working.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Using an LED that requires two cells in series to glow, Tanya made the circuit as shown in Fig. 3.21. Will the lamp glow? If not, draw the wires for correct connections.</summary>
+<p class="nw-a"><b>Ans:</b> (The figure was only partly readable in the extracted text.) No — the LED will not glow if its terminals are connected the wrong way round or the cells are not connected positive-to-negative in series. For the LED to glow, the two cells must be joined positive terminal of one to negative terminal of the next (a battery), the battery's positive terminal must go to the LED's longer wire, and the battery's negative terminal to the LED's shorter wire.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>What is the difference between an electric cell and a battery?</summary>
+<p class="nw-a"><b>Ans:</b> An electric cell is a single portable source of electrical energy with a positive and a negative terminal. A battery is a combination of two or more cells connected positive terminal of one cell to negative terminal of the next.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Why does an incandescent lamp glow, and why does a fused lamp not glow?</summary>
+<p class="nw-a"><b>Ans:</b> In an incandescent lamp, current passes through the thin filament, which gets hot and glows to produce light. A fused lamp has a broken filament, which stops the flow of current, so it does not glow.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>What is an electrical circuit? When does the lamp in it glow?</summary>
+<p class="nw-a"><b>Ans:</b> An electrical circuit is a setup that provides a complete path for electric current to flow. The lamp glows only when the circuit is complete and current passes through it.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>How can you tell the positive and negative terminals of an LED?</summary>
+<p class="nw-a"><b>Ans:</b> The LED's longer wire is the positive terminal and the shorter wire is the negative terminal. It glows only when the longer wire is connected to the positive terminal of the battery.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Why are electric wires made of copper and covered with plastic?</summary>
+<p class="nw-a"><b>Ans:</b> Copper is a good conductor of electricity (and comparatively cheaper with abundant supply), so current flows through it easily. Plastic is an insulator, so covering the wire with it protects people from electric shocks. End of Chapter 3 notes — Curiosity, Class 7.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="7|Science|Curiosity|3" data-title="Electricity: Circuits and their Components">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Choose the incorrect statement. (i) A switch is the source of electric current in a circuit. (ii) A switch helps to complete or break the circuit. (iii) A switch helps us to use electricity as per our requirement. (iv) When the switch is in 'OFF' position, there is an air gap between its terminals.","a":"(i) is incorrect. A switch is not the source of electric current — the electric cell (or battery) is the source. A switch only completes or breaks the circuit."},{"q":"Observe Fig. 3.16. With which material connected between the ends A and B, the lamp will not glow?","a":"(The figure was not readable in the extracted text.) By the chapter's rule, the lamp will not glow when an insulator (a poor conductor of electricity, such as plastic, rubber, wood, glass or paper) is connected between A and B, because current cannot pass through it. It will glow when a conductor (a metal) is connected."},{"q":"In Fig. 3.17, if the filament of one of the lamps is broken, will the other glow? Justify your answer.","a":"(The figure was not readable in the extracted text.) By the chapter's rule: if the two lamps are connected in the same single path (one after the other), a broken filament breaks the whole circuit, so the other lamp will not glow. If the lamps are on separate paths, the other lamp will still glow because its own path remains complete. A fused lamp does not glow because its broken filament stops the flow of current."},{"q":"A student forgot to remove the insulator covering from the connecting wires while making a circuit. If the lamp and the cell are working properly, will the lamp glow?","a":"No. The plastic covering is an insulator, so the metal of the wire does not make contact with the cell or lamp terminals. The circuit remains incomplete and no current flows, so the lamp will not glow."},{"q":"Draw a circuit diagram for a simple torch using symbols for electric components.","a":"(Draw using the symbols from Table 3.2.) A simple torch circuit is a closed loop: an electric cell (or battery) connected by wires to an electric lamp, with a switch in the loop. The long line of the cell symbol is the positive terminal and the short line is the negative terminal; the lamp is shown by its symbol, and the switch in the ON position completes the circuit so the lamp glows."},{"q":"In Fig. 3.18: (i) If S2 is in 'ON' position, S1 is in 'OFF' position, which lamp(s) will glow? (ii) If S2 is in 'OFF' position, S1 is in 'ON' position, which lamp(s) will glow? (iii) If S1 and S2 both are in 'ON' position, which lamp(s) will glow? (iv) If both S1 and S2 are in 'OFF' position, which lamp(s) will glow?","a":"(The figure was not fully readable in the extracted text; this answer follows the usual arrangement in which S1 is the main switch for the whole circuit and S2 controls lamp L2.) (i) Neither lamp glows — S1 is OFF, so the whole circuit is open. (ii) Only L1 glows — S1 is ON so the main circuit is closed, but S2 is OFF so L2's path is open. (iii) Both L1 and L2 glow. (iv) Neither lamp glows."},{"q":"Vidyut has made the circuit as shown in Fig. 3.19. Even after closing the circuit, the lamp does not glow. What can be the possible reasons? List as many possible reasons as you can for this faulty operation. What will you do to find out why the lamp did not glow?","a":"Possible reasons: the cell is dead or weak; the lamp has fused (broken filament); the connections are loose; the plastic covering was not removed from the wire ends; the switch is not properly closed; the wires are not connected to the correct terminals; (if an LED is used) the LED is connected the wrong way round. To find out, check each part one by one: test the cell with another lamp, test the lamp with another cell, check that the wire ends are bare metal and tightly connected, and check the"},{"q":"In Fig. 3.20, in which case(s) the lamp/LED will not glow when the switch is closed?","a":"(The figure was not readable in the extracted text.) By the chapter's rules, a lamp/LED will not glow when the circuit is incomplete (a gap, a loose connection, or an insulator in the path), when the lamp is fused, or — for an LED — when its positive terminal (longer wire) is connected to the negative terminal of the battery, because current can pass through an LED in one direction only."},{"q":"Suppose the '+' and '–' symbols cannot be read on a battery. Suggest a method to identify the two terminals of this battery.","a":"Use an LED. Connect the LED's longer wire (positive) to one terminal of the battery and its shorter wire (negative) to the other terminal. If the LED glows, the terminal connected to the longer wire is the positive terminal and the other is the negative terminal. If it does not glow, interchange the wires — the LED will glow then, and the terminal now connected to the longer wire is positive."},{"q":"You are given six cells marked A, B, C, D, E, and F. Some of these are working and some are not. Design an activity to identify which of them are working. (i) List the items that you require. (ii) Write the procedure that you will follow. (iii) With the items, carry out the activity to identify the cells that are working.","a":"(i) Items required: an electric lamp (or LED) with a lamp holder, connecting wires, a cell holder, and the six cells A–F. (ii) Procedure: make a simple circuit with the lamp and wires, leaving the cell holder in the circuit. Place one cell at a time in the holder and observe whether the lamp glows. (iii) Cells that make the lamp glow are working; cells that do not make the lamp glow (with the same lamp and connections) are not working."},{"q":"Using an LED that requires two cells in series to glow, Tanya made the circuit as shown in Fig. 3.21. Will the lamp glow? If not, draw the wires for correct connections.","a":"(The figure was only partly readable in the extracted text.) No — the LED will not glow if its terminals are connected the wrong way round or the cells are not connected positive-to-negative in series. For the LED to glow, the two cells must be joined positive terminal of one to negative terminal of the next (a battery), the battery's positive terminal must go to the LED's longer wire, and the battery's negative terminal to the LED's shorter wire."},{"q":"What is the difference between an electric cell and a battery?","a":"An electric cell is a single portable source of electrical energy with a positive and a negative terminal. A battery is a combination of two or more cells connected positive terminal of one cell to negative terminal of the next."},{"q":"Why does an incandescent lamp glow, and why does a fused lamp not glow?","a":"In an incandescent lamp, current passes through the thin filament, which gets hot and glows to produce light. A fused lamp has a broken filament, which stops the flow of current, so it does not glow."},{"q":"What is an electrical circuit? When does the lamp in it glow?","a":"An electrical circuit is a setup that provides a complete path for electric current to flow. The lamp glows only when the circuit is complete and current passes through it."},{"q":"How can you tell the positive and negative terminals of an LED?","a":"The LED's longer wire is the positive terminal and the shorter wire is the negative terminal. It glows only when the longer wire is connected to the positive terminal of the battery."},{"q":"Why are electric wires made of copper and covered with plastic?","a":"Copper is a good conductor of electricity (and comparatively cheaper with abundant supply), so current flows through it easily. Plastic is an insulator, so covering the wire with it protects people from electric shocks. End of Chapter 3 notes — Curiosity, Class 7."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">3 of 12 chapters &middot; Science</span><span class="chapter-pos-bar" role="img" aria-label="3 of 12 chapters in Science"><i style="width:25%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="exploring-substances-acidic-basic-and-neutral.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 2</span><span class="pager-title">Exploring Substances: Acidic, Basic, and Neutral</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="the-world-of-metals-and-non-metals.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 4</span><span class="pager-title">The World of Metals and Non-metals</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-7/index.html">Back to Class 7 &middot; Science</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

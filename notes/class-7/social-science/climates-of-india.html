@@ -1,0 +1,245 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Climates of India — Class 7 Social Science notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Climates of India — Class 7 Social Science — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-7/index.html">Class 7</a><span aria-hidden="true">/</span>
+    <span>Social Science</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 7 &middot; Social Science &middot; Exploring Society: India and Beyond (Part 1)</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 3: Climates of India</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 12 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Weather, seasons and climate: People often say 'climate' when they really mean 'weather'. Weather is what we experience every hour or every day, while climate is the long-term pattern of weather in a place. Human, plant and animal life move in rhythm with the ṛitus (seasons): the crops we grow, the food we eat and the clothes we wear change with the season. What makes climates different? - Latitude: Latitudes measure distance from the Equator. Places near the Equator (low latitudes) are warmer, while places near the poles (high latitudes) are colder, because the sun's rays fall nearly perpendicular at the Equator, concentrating their energy, while near the poles they spread over a larger are</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Weather = short-term (hourly/daily); climate = long-term pattern of weather in a place.</li>
+        <li>Life follows the ṛitus (seasons): crops, food, clothes change with the season.</li>
+        <li>Latitude: low latitudes (near Equator) warmer; high latitudes colder; sun's rays perpendicular at Equator.</li>
+        <li>Altitude: higher = cooler; air pressure and density fall with height; sun heats the surface, so air farther from it is less hot.</li>
+        <li>Hill stations cooler due to altitude: Munnar, Ooty, Madikeri, Mahabaleshwar, Mount Abu, Shimla, Nainital, Darjeeling, Tawang, Shillong.</li>
+        <li>Proximity to the ocean moderates temperature — coastal places milder than inland places.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (12)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Match the climatic factors with their effects: (1) Latitude (2) Altitude (3) Proximity to the ocean (4) Monsoon winds — (a) Brings wet air to India during summer (b) Creates different climates in the north and south (c) Keeps higher places cooler (d) Moderates the temperature.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) (1) Latitude — (b) Creates different climates in the north and south. (2) Altitude — (c) Keeps higher places cooler. (3) Proximity to the ocean — (d) Moderates the temperature. (4) Monsoon winds — (a) Brings wet air to India during summer.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Answer the following questions: (a) What is the difference between weather and climate? (b) Why do places near the ocean have milder temperatures than places far away from it? (c) What role do monsoon winds play in affecting India's climate? (d) Why is Chennai warm or hot throughout the year, while Leh is cold?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter.) (a) Weather is what we experience every hour or every day; climate is the long-term pattern of weather in a place. (b) The ocean moderates temperature, so coastal places stay milder than places far inland. (c) Monsoon winds bring wet air from the ocean in summer, giving India most of its rain — the monsoon season fills rivers, soaks the soil and lets crops grow; in winter the winds reverse and bring mostly dry, cold weather.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Look at a map of India given at the end of this book. Identify the climate for these cities — Leh, Chennai, Delhi, Panaji and Jaipur. Is the place near the sea, in the mountains, or in the desert? How do these factors affect the climate there?</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter — do with the map in your textbook.) Leh is in the high, cold mountains of Ladakh; Chennai is on the southeast coast, warm all year; Delhi is inland in the northern plains with hot summers and cold winters; Panaji is on the west coast with a mild, sea-moderated climate; Jaipur is near the Thar desert and is hot and dry.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Draw the monsoon cycle in summers and winters on a map of India. Label where the winds blow in summer and winter. Show the direction of winds during the monsoon.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter — do in your textbook.) Summer: winds blow from the ocean (high pressure) towards the hot land (low pressure), bringing rain. Winter: winds blow from the cool land (high pressure) towards the warmer ocean (low pressure), and are mostly dry.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Make a colourful poster showing festivals in India linked to farming and weather (e.g., Baisakhi, Onam). Add pictures or drawings of these festivals.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter — do in your textbook.) Use the festivals named in the chapter, such as Baisakhi and Onam, which are linked to farming and the seasons.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Imagine you are a farmer in India. Write a short diary entry about how you would prepare for the rainy season.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter — do in your textbook.) Sample points: watch the monsoon forecast (rains usually arrive in early June in the south), prepare the fields and seeds, arrange storage for the harvest, and keep an eye on warnings of heavy rain or floods.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Identify a natural disaster (e.g., cyclone, flood, landslide, or forest fire) and write a short essay that includes the causes and impacts. Suggest actions that individuals, communities and the government can take to reduce the impact.</summary>
+<p class="nw-a"><b>Ans:</b> (Worked from the chapter — do in your textbook.) Sample points: a cyclone forms around a low-pressure centre over the sea and brings heavy rain and strong winds; a landslide follows heavy monsoon rain in hilly areas such as Uttarakhand (2013) or Himachal Pradesh. Individuals can follow weather warnings, communities can keep drains clear and avoid building on waterways, and the government responds through trained forces like the NDRF.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>What is the difference between weather and climate?</summary>
+<p class="nw-a"><b>Ans:</b> Weather is what we experience every hour or day; climate is the long-term pattern of weather in a place.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Why are hill stations cooler than the plains?</summary>
+<p class="nw-a"><b>Ans:</b> Because they are at a higher altitude: air pressure and density decrease with height, and the sun heats the Earth's surface, so air farther from the surface is less hot.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>What is the monsoon, and when does it usually reach India?</summary>
+<p class="nw-a"><b>Ans:</b> The monsoon is the seasonal wind system (from Arabic mausim, meaning season). In summer, moist winds blow from the ocean to the heated land, bringing rain; the rains usually advance from the southern tip in early June and cover the whole subcontinent by mid-July.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Which place receives the highest average annual rainfall in the world, and how much?</summary>
+<p class="nw-a"><b>Ans:</b> Mawsynram in Meghalaya — about 11,000 mm (11 metres) a year.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>What is the NDRF?</summary>
+<p class="nw-a"><b>Ans:</b> The National Disaster Response Force, specially trained to respond to natural and human-made disasters, with battalions at 12 locations in India. End of Chapter 3 notes — Exploring Society: India and Beyond, Class 7, Part 1.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="7|Social Science|Exploring Society: India and Beyond (Part 1)|3" data-title="Climates of India">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Match the climatic factors with their effects: (1) Latitude (2) Altitude (3) Proximity to the ocean (4) Monsoon winds — (a) Brings wet air to India during summer (b) Creates different climates in the north and south (c) Keeps higher places cooler (d) Moderates the temperature.","a":"(Worked from the chapter.) (1) Latitude — (b) Creates different climates in the north and south. (2) Altitude — (c) Keeps higher places cooler. (3) Proximity to the ocean — (d) Moderates the temperature. (4) Monsoon winds — (a) Brings wet air to India during summer."},{"q":"Answer the following questions: (a) What is the difference between weather and climate? (b) Why do places near the ocean have milder temperatures than places far away from it? (c) What role do monsoon winds play in affecting India's climate? (d) Why is Chennai warm or hot throughout the year, while Leh is cold?","a":"(Worked from the chapter.) (a) Weather is what we experience every hour or every day; climate is the long-term pattern of weather in a place. (b) The ocean moderates temperature, so coastal places stay milder than places far inland. (c) Monsoon winds bring wet air from the ocean in summer, giving India most of its rain — the monsoon season fills rivers, soaks the soil and lets crops grow; in winter the winds reverse and bring mostly dry, cold weather."},{"q":"Look at a map of India given at the end of this book. Identify the climate for these cities — Leh, Chennai, Delhi, Panaji and Jaipur. Is the place near the sea, in the mountains, or in the desert? How do these factors affect the climate there?","a":"(Worked from the chapter — do with the map in your textbook.) Leh is in the high, cold mountains of Ladakh; Chennai is on the southeast coast, warm all year; Delhi is inland in the northern plains with hot summers and cold winters; Panaji is on the west coast with a mild, sea-moderated climate; Jaipur is near the Thar desert and is hot and dry."},{"q":"Draw the monsoon cycle in summers and winters on a map of India. Label where the winds blow in summer and winter. Show the direction of winds during the monsoon.","a":"(Worked from the chapter — do in your textbook.) Summer: winds blow from the ocean (high pressure) towards the hot land (low pressure), bringing rain. Winter: winds blow from the cool land (high pressure) towards the warmer ocean (low pressure), and are mostly dry."},{"q":"Make a colourful poster showing festivals in India linked to farming and weather (e.g., Baisakhi, Onam). Add pictures or drawings of these festivals.","a":"(Worked from the chapter — do in your textbook.) Use the festivals named in the chapter, such as Baisakhi and Onam, which are linked to farming and the seasons."},{"q":"Imagine you are a farmer in India. Write a short diary entry about how you would prepare for the rainy season.","a":"(Worked from the chapter — do in your textbook.) Sample points: watch the monsoon forecast (rains usually arrive in early June in the south), prepare the fields and seeds, arrange storage for the harvest, and keep an eye on warnings of heavy rain or floods."},{"q":"Identify a natural disaster (e.g., cyclone, flood, landslide, or forest fire) and write a short essay that includes the causes and impacts. Suggest actions that individuals, communities and the government can take to reduce the impact.","a":"(Worked from the chapter — do in your textbook.) Sample points: a cyclone forms around a low-pressure centre over the sea and brings heavy rain and strong winds; a landslide follows heavy monsoon rain in hilly areas such as Uttarakhand (2013) or Himachal Pradesh. Individuals can follow weather warnings, communities can keep drains clear and avoid building on waterways, and the government responds through trained forces like the NDRF."},{"q":"What is the difference between weather and climate?","a":"Weather is what we experience every hour or day; climate is the long-term pattern of weather in a place."},{"q":"Why are hill stations cooler than the plains?","a":"Because they are at a higher altitude: air pressure and density decrease with height, and the sun heats the Earth's surface, so air farther from the surface is less hot."},{"q":"What is the monsoon, and when does it usually reach India?","a":"The monsoon is the seasonal wind system (from Arabic mausim, meaning season). In summer, moist winds blow from the ocean to the heated land, bringing rain; the rains usually advance from the southern tip in early June and cover the whole subcontinent by mid-July."},{"q":"Which place receives the highest average annual rainfall in the world, and how much?","a":"Mawsynram in Meghalaya — about 11,000 mm (11 metres) a year."},{"q":"What is the NDRF?","a":"The National Disaster Response Force, specially trained to respond to natural and human-made disasters, with battalions at 12 locations in India. End of Chapter 3 notes — Exploring Society: India and Beyond, Class 7, Part 1."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">5 of 20 chapters &middot; Social Science</span><span class="chapter-pos-bar" role="img" aria-label="5 of 20 chapters in Social Science"><i style="width:25%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="india-and-her-neighbours.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 2</span><span class="pager-title">India and Her Neighbours</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="empires-and-kingdoms-6th-to-10th-centuries.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 3</span><span class="pager-title">Empires and Kingdoms: 6th to 10th Centuries</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-7/index.html">Back to Class 7 &middot; Social Science</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Earth, Moon, and the Sun — Class 7 Science notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Earth, Moon, and the Sun — Class 7 Science — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-7/index.html">Class 7</a><span aria-hidden="true">/</span>
+    <span>Science</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 7 &middot; Science &middot; Curiosity</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 12: Earth, Moon, and the Sun</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 17 book questions</p>
+    </div>
+    <div class="chapter-body">
+      <div class="nw-flag hf-stage"><b>Note:</b> The globe figure in question 1 (Fig. 12.17) was only partly readable in the extracted text; that answer follows the chapter's June/summer-solstice diagrams.</div>
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">One morning in Kanniyakumari, Tamil Nadu, 12-year-old Rashmika cycled to school, noticing that the coconut tree shadows were long in the morning but shorter in the afternoon. She thought the shadows changed because the Sun moved across the sky — but she had learnt that the Earth moves around the Sun, so she was puzzled: does the Sun move in the sky, or does the Earth move? Rotation of the Earth. The Sun rises in the East and sets in the West. In Activity 12.1, sitting on a merry-go-round turning anti-clockwise, the objects around appear to turn in the opposite (clockwise) direction — a fixed tree comes into view from the left and moves out of view on the right.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Rotation: the Earth spins on its own axis (through the North and South Poles), completing one rotation in about 24 hours, from West to East (anti-clockwise view</li>
+        <li>The Earth's rotation from West to East causes day and night, and the apparent motion of the Sun, Moon and stars (Sun rises in the East, sets in the West).</li>
+        <li>The Pole Star appears nearly stationary because the Earth's axis points very close to it; other stars appear to move around it.</li>
+        <li>Revolution: the Earth revolves around the Sun in a nearly circular orbit, completing one revolution in about 365 days and 6 hours.</li>
+        <li>Because of revolution, the stars seen in the night sky change over the year.</li>
+        <li>Seasons occur because of the tilt of the Earth's axis of rotation and the spherical shape of the Earth — not because of the Earth's distance from the Sun (the E</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (17)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>In Fig. 12.17, how many hours of sunlight do the North Pole and the South Pole receive during one rotation of the Earth?</summary>
+<p class="nw-a"><b>Ans:</b> (The figure was only partly readable in the extracted text; this answer follows the chapter's June diagram, Fig. 12.11a.) In June, the North Pole receives sunlight for all 24 hours and the South Pole receives sunlight for 0 hours (it is in darkness for all 24 hours).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Fill in the blanks. (i) Stars rise in the _________ and set in the ___________. (ii) Day and night are caused by the Earth's __________________. (iii) When the Moon fully covers the Sun from our view, it is called a _____________ solar eclipse.</summary>
+<p class="nw-a"><b>Ans:</b> (i) east, west. (ii) rotation. (iii) total.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>State whether True or False. (i) Lunar eclipse occurs when the Sun comes between the Earth and the Moon. (ii) Sunrise happens earlier in Gujarat than in Jharkhand. (iii) In Chennai, the longest day occurs on the summer solstice. (iv) We should watch the solar eclipse directly with our naked eye. (v) Seasons occur due to the tilt of Earth's axis of rotation and its spherical shape.</summary>
+<p class="nw-a"><b>Ans:</b> (i) False — a lunar eclipse occurs when the Earth comes between the Sun and the Moon. (ii) False — sunrise happens earlier in Jharkhand (in the east) than in Gujarat (in the west), because the Earth rotates from West to East. (iii) True — the longest day occurs around the summer solstice, 21 June. (iv) False — we must never watch a solar eclipse directly with the naked eye; it can damage the eyes and cause blindness. (v) True.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Padmashree saw the Orion constellation nearly overhead at 8 pm yesterday. When will she see Orion overhead today?</summary>
+<p class="nw-a"><b>Ans:</b> About 4 minutes earlier — at about 7:56 pm today. The stars appear to rise about 4 minutes earlier each day because the Earth takes about 23 hours 56 minutes (Aryabhata's value: 23 hours 56 minutes 4.1 seconds) to complete one rotation, so the same stars return to the same position in the sky a little earlier each solar day.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Nandhini saw a group of stars rising at midnight on 21 June. When will she see the same group of stars rising at midnight next year?</summary>
+<p class="nw-a"><b>Ans:</b> On 21 June next year. The Earth completes one revolution around the Sun in about 365 days, so after one year the Earth is back in the same position in its orbit and the same stars rise at midnight on the same date.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Abhay noticed that when it was daytime in India, his uncle who was in the USA was generally sleeping as it was night-time there. What is the reason behind this difference?</summary>
+<p class="nw-a"><b>Ans:</b> The Earth's rotation from West to East causes day and night. When the side of the Earth facing India is towards the Sun (daytime in India), the side facing the USA is away from the Sun (night-time there).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Four friends used the following ways to see the solar eclipse. Who among them was being careless? (i) Ravikiran used a solar eclipse goggle. (ii) Jyothi used a mirror to project the Sun's image. (iii) Adithya saw the Sun directly with his eyes. (iv) Aruna attended a programme arranged by a planetarium.</summary>
+<p class="nw-a"><b>Ans:</b> Adithya was being careless. Looking directly at the Sun during a solar eclipse can damage the eyes and cause blindness. Ravikiran (proper goggles), Jyothi (projected image) and Aruna (planetarium programme) all used safe methods.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Fill in the circles in Fig. 12.18 appropriately with one of the following: Sun, Moon, Earth. (Solar eclipse diagram / Lunar eclipse diagram.)</summary>
+<p class="nw-a"><b>Ans:</b> Solar eclipse: Sun — Moon — Earth (the Moon is between the Sun and the Earth). Lunar eclipse: Sun — Earth — Moon (the Earth is between the Sun and the Moon).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>The Moon is much smaller than the Sun, yet it can block the Sun completely from our view during a total solar eclipse. Why is it possible?</summary>
+<p class="nw-a"><b>Ans:</b> Because the apparent size of an object depends on both its actual size and its distance from us. The Moon is much smaller than the Sun, but it is also much closer to the Earth, so the apparent sizes of the Moon and the Sun in the sky are similar — the Moon can appear to cover the entire Sun.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>The Indian cricket team matches in Australia are often held in December. Should they pack winter or summer clothes for their trip?</summary>
+<p class="nw-a"><b>Ans:</b> Summer clothes. Australia is in the Southern Hemisphere, where the seasons are reversed: December is summer there (when the Northern Hemisphere has winter).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Why do you think lunar eclipses can be seen from a large part of the Earth when they happen, but total solar eclipse can be seen by only a small part of the Earth?</summary>
+<p class="nw-a"><b>Ans:</b> In a lunar eclipse, the Earth's shadow falls on the Moon, and the whole Moon is in shadow — so everyone on the night side of the Earth (a large part of the Earth) can see it. In a total solar eclipse, the Moon's shadow is small and falls on only a small area of the Earth's surface, so only observers in that small area see a total solar eclipse.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>If the Earth's axis were not tilted with respect to the axis of revolution, explain what would be the effect on seasons?</summary>
+<p class="nw-a"><b>Ans:</b> There would be no seasons. Seasons occur because of the tilt of the Earth's axis and the spherical shape of the Earth: the tilt makes one hemisphere receive more intense sunlight for longer hours at one time of the year and less at another. Without the tilt, every place would receive the same amount of sunlight throughout the year, and days and nights would be equal everywhere.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>What is the difference between rotation and revolution of the Earth?</summary>
+<p class="nw-a"><b>Ans:</b> Rotation is the spinning of the Earth on its own axis (through the North and South Poles), completed in about 24 hours. Revolution is the movement of the Earth around the Sun in its orbit, completed in about 365 days and 6 hours.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Why does the Sun appear to rise in the East and set in the West?</summary>
+<p class="nw-a"><b>Ans:</b> Because the Earth rotates from West to East (anti-clockwise when viewed from above the North Pole). As our location turns into the light, we see sunrise; as it turns into darkness, we see sunset — the Sun itself only appears to move across the sky.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>What causes seasons on the Earth?</summary>
+<p class="nw-a"><b>Ans:</b> The tilt of the Earth's axis of rotation and the spherical shape of the Earth. In June the Northern Hemisphere is tilted towards the Sun, receiving more intense sunlight for more than 12 hours (summer), while in December it is tilted away (winter). The seasons are reversed in the Southern Hemisphere.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>What is a solar eclipse?</summary>
+<p class="nw-a"><b>Ans:</b> A solar eclipse occurs when the Moon comes between the Sun and the Earth and obstructs sunlight from reaching the Earth. In a total solar eclipse, the Moon's shadow falls on a small area of the Earth and it turns dark for a few minutes.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>What is a lunar eclipse, and is it safe to watch?</summary>
+<p class="nw-a"><b>Ans:</b> A lunar eclipse occurs when the Earth comes between the Sun and the Moon, blocking sunlight from reaching the Moon. In a total lunar eclipse the Moon appears dark red. Unlike a solar eclipse, a lunar eclipse can be safely watched with the naked eye. End of Chapter 12 notes — Curiosity, Class 7.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="7|Science|Curiosity|12" data-title="Earth, Moon, and the Sun">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"In Fig. 12.17, how many hours of sunlight do the North Pole and the South Pole receive during one rotation of the Earth?","a":"(The figure was only partly readable in the extracted text; this answer follows the chapter's June diagram, Fig. 12.11a.) In June, the North Pole receives sunlight for all 24 hours and the South Pole receives sunlight for 0 hours (it is in darkness for all 24 hours)."},{"q":"Fill in the blanks. (i) Stars rise in the _________ and set in the ___________. (ii) Day and night are caused by the Earth's __________________. (iii) When the Moon fully covers the Sun from our view, it is called a _____________ solar eclipse.","a":"(i) east, west. (ii) rotation. (iii) total."},{"q":"State whether True or False. (i) Lunar eclipse occurs when the Sun comes between the Earth and the Moon. (ii) Sunrise happens earlier in Gujarat than in Jharkhand. (iii) In Chennai, the longest day occurs on the summer solstice. (iv) We should watch the solar eclipse directly with our naked eye. (v) Seasons occur due to the tilt of Earth's axis of rotation and its spherical shape.","a":"(i) False — a lunar eclipse occurs when the Earth comes between the Sun and the Moon. (ii) False — sunrise happens earlier in Jharkhand (in the east) than in Gujarat (in the west), because the Earth rotates from West to East. (iii) True — the longest day occurs around the summer solstice, 21 June. (iv) False — we must never watch a solar eclipse directly with the naked eye; it can damage the eyes and cause blindness. (v) True."},{"q":"Padmashree saw the Orion constellation nearly overhead at 8 pm yesterday. When will she see Orion overhead today?","a":"About 4 minutes earlier — at about 7:56 pm today. The stars appear to rise about 4 minutes earlier each day because the Earth takes about 23 hours 56 minutes (Aryabhata's value: 23 hours 56 minutes 4.1 seconds) to complete one rotation, so the same stars return to the same position in the sky a little earlier each solar day."},{"q":"Nandhini saw a group of stars rising at midnight on 21 June. When will she see the same group of stars rising at midnight next year?","a":"On 21 June next year. The Earth completes one revolution around the Sun in about 365 days, so after one year the Earth is back in the same position in its orbit and the same stars rise at midnight on the same date."},{"q":"Abhay noticed that when it was daytime in India, his uncle who was in the USA was generally sleeping as it was night-time there. What is the reason behind this difference?","a":"The Earth's rotation from West to East causes day and night. When the side of the Earth facing India is towards the Sun (daytime in India), the side facing the USA is away from the Sun (night-time there)."},{"q":"Four friends used the following ways to see the solar eclipse. Who among them was being careless? (i) Ravikiran used a solar eclipse goggle. (ii) Jyothi used a mirror to project the Sun's image. (iii) Adithya saw the Sun directly with his eyes. (iv) Aruna attended a programme arranged by a planetarium.","a":"Adithya was being careless. Looking directly at the Sun during a solar eclipse can damage the eyes and cause blindness. Ravikiran (proper goggles), Jyothi (projected image) and Aruna (planetarium programme) all used safe methods."},{"q":"Fill in the circles in Fig. 12.18 appropriately with one of the following: Sun, Moon, Earth. (Solar eclipse diagram / Lunar eclipse diagram.)","a":"Solar eclipse: Sun — Moon — Earth (the Moon is between the Sun and the Earth). Lunar eclipse: Sun — Earth — Moon (the Earth is between the Sun and the Moon)."},{"q":"The Moon is much smaller than the Sun, yet it can block the Sun completely from our view during a total solar eclipse. Why is it possible?","a":"Because the apparent size of an object depends on both its actual size and its distance from us. The Moon is much smaller than the Sun, but it is also much closer to the Earth, so the apparent sizes of the Moon and the Sun in the sky are similar — the Moon can appear to cover the entire Sun."},{"q":"The Indian cricket team matches in Australia are often held in December. Should they pack winter or summer clothes for their trip?","a":"Summer clothes. Australia is in the Southern Hemisphere, where the seasons are reversed: December is summer there (when the Northern Hemisphere has winter)."},{"q":"Why do you think lunar eclipses can be seen from a large part of the Earth when they happen, but total solar eclipse can be seen by only a small part of the Earth?","a":"In a lunar eclipse, the Earth's shadow falls on the Moon, and the whole Moon is in shadow — so everyone on the night side of the Earth (a large part of the Earth) can see it. In a total solar eclipse, the Moon's shadow is small and falls on only a small area of the Earth's surface, so only observers in that small area see a total solar eclipse."},{"q":"If the Earth's axis were not tilted with respect to the axis of revolution, explain what would be the effect on seasons?","a":"There would be no seasons. Seasons occur because of the tilt of the Earth's axis and the spherical shape of the Earth: the tilt makes one hemisphere receive more intense sunlight for longer hours at one time of the year and less at another. Without the tilt, every place would receive the same amount of sunlight throughout the year, and days and nights would be equal everywhere."},{"q":"What is the difference between rotation and revolution of the Earth?","a":"Rotation is the spinning of the Earth on its own axis (through the North and South Poles), completed in about 24 hours. Revolution is the movement of the Earth around the Sun in its orbit, completed in about 365 days and 6 hours."},{"q":"Why does the Sun appear to rise in the East and set in the West?","a":"Because the Earth rotates from West to East (anti-clockwise when viewed from above the North Pole). As our location turns into the light, we see sunrise; as it turns into darkness, we see sunset — the Sun itself only appears to move across the sky."},{"q":"What causes seasons on the Earth?","a":"The tilt of the Earth's axis of rotation and the spherical shape of the Earth. In June the Northern Hemisphere is tilted towards the Sun, receiving more intense sunlight for more than 12 hours (summer), while in December it is tilted away (winter). The seasons are reversed in the Southern Hemisphere."},{"q":"What is a solar eclipse?","a":"A solar eclipse occurs when the Moon comes between the Sun and the Earth and obstructs sunlight from reaching the Earth. In a total solar eclipse, the Moon's shadow falls on a small area of the Earth and it turns dark for a few minutes."},{"q":"What is a lunar eclipse, and is it safe to watch?","a":"A lunar eclipse occurs when the Earth comes between the Sun and the Moon, blocking sunlight from reaching the Moon. In a total lunar eclipse the Moon appears dark red. Unlike a solar eclipse, a lunar eclipse can be safely watched with the naked eye. End of Chapter 12 notes — Curiosity, Class 7."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">12 of 12 chapters &middot; Science</span><span class="chapter-pos-bar" role="img" aria-label="12 of 12 chapters in Science"><i style="width:100%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="light-shadows-and-reflections.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 11</span><span class="pager-title">Light: Shadows and Reflections</span></a>
+          <span class="pager-card pager-card--off" style="--i:1" aria-disabled="true"><span class="pager-dir">Next &rarr;</span><span class="pager-title">End of Science — this is the last chapter</span></span>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-7/index.html">Back to Class 7 &middot; Science</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

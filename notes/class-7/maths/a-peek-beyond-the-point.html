@@ -1,0 +1,260 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="A Peek Beyond the Point — Class 7 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>A Peek Beyond the Point — Class 7 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-7/index.html">Class 7</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 7 &middot; Maths &middot; Ganita Prakash (Part 1)</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 3: A Peek Beyond the Point</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 17 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">The chapter asks what to do when a whole unit is not enough to measure something exactly. Section 3.1 (&quot;The Need for Smaller Units&quot;) shows screws measured with a ruler: one screw is 2 7/10 cm long — we go from 0 to 2 and then take seven parts of 1/10. The unit length between two consecutive numbers on the ruler is divided into 10 equal parts, and exact measures need such smaller units. Section 3.2 (&quot;A Tenth Part&quot;) explains that a pencil of length 3 4/10 units is (3 × 1) + (4 × 1/10) units, and that 10 one-tenths make one unit, so the same length is 34 one-tenths.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>When a unit is too big for an exact measurement, split it into smaller equal parts — into 10 tenths, then 10 hundredths, then 10 thousandths.</li>
+        <li>10 one-tenths = 1 unit; 10 one-hundredths = 1 tenth; 100 one-hundredths = 1 unit; 10 one-thousandths = 1 hundredth.</li>
+        <li>The decimal point separates the whole-number part from the fractional part: in 13.117, the digits after the point are tenths, hundredths and thousandths.</li>
+        <li>A decimal is read by place value: 2 7/10 cm is read &quot;two and seven-tenth centimetres&quot;.</li>
+        <li>To compare decimals, compare the most significant digits first; if they are equal, compare the next smaller place, and so on.</li>
+        <li>0.2 = 0.20 = 0.200; 4.5, 4.50 and 04.50 are equal; 4.05 and 4.050 are equal. A decimal with more digits is not necessarily greater (0.002 &lt; 0.2).</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (17)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Find the sums and differences (fractions in tenths and hundredths): (a) 3/10 + 3 4/100 (b) 9 57/100 + 2 13/100 (c) 15 64/100 + 14 36/100 (d) 7 7/100 − 4 4/100 (e) 8 6/100 − 5 3/100 (f) 12 62/100 − 9 99/100.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 3/10 + 3 4/100 = 30/100 + 304/100 = 334/100 = 3 34/100. (b) 9 57/100 + 2 13/100 = 11 70/100 = 11 7/10. (c) 15 64/100 + 14 36/100 = 30. (d) 7 7/100 − 4 4/100 = 3 3/100. (e) 8 6/100 − 5 3/100 = 3 3/100. (f) 12 62/100 − 9 99/100 = 2 63/100.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Fill in the blanks: 12 mm = ___ cm; 134 mm = ___ cm; 36 cm = ___ m; 325 cm = ___ m; 465 g = ___ kg; 2500 g = ___ kg; 99 p = ₹___; 250 p = ₹___. How many mm are there in 1 metre?</summary>
+<p class="nw-a"><b>Ans:</b> 12 mm = 1.2 cm; 134 mm = 13.4 cm; 36 cm = 0.36 m; 325 cm = 3.25 m; 465 g = 0.465 kg; 2500 g = 2.5 kg; 99 p = ₹0.99; 250 p = ₹2.50. There are 1000 mm in 1 metre, and 1 mm = 1/1000 m.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Which decimal number is greater: (a) 1.23 or 1.32 (b) 3.81 or 13.800 (c) 1.009 or 1.090?</summary>
+<p class="nw-a"><b>Ans:</b> (a) 1.32 is larger (tenths: 3 &gt; 2). (b) 13.800 is larger (units: 13 &gt; 3). (c) 1.090 is larger (hundredths: 9 &gt; 0).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Consider 0.9, 1.1, 1.01 and 1.11. Which is closest to 1? Which is closest to 1.09? Which of 3.56, 3.65 and 3.099 is closest to 4? Which of 0.8, 0.69 and 1.08 is closest to 1?</summary>
+<p class="nw-a"><b>Ans:</b> Closest to 1 is 1.01 (only 1/100 away; 0.9 is 10/100 away). Closest to 1.09 is 1.1. Closest to 4 is 3.65 (4 − 3.65 = 0.35, less than 4 − 3.56 = 0.44). Closest to 1 is 1.08 (1.08 − 1 = 0.08, less than 1 − 0.8 = 0.2).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Name the small divisions between 1 and 1.1 on the number line.</summary>
+<p class="nw-a"><b>Ans:</b> 1.01, 1.02, 1.03, 1.04, 1.05, 1.06, 1.07, 1.08, 1.09.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Which of these are the same: 4.5, 4.05, 0.405, 4.050, 4.50, 4.005, 04.50? Which is smallest and which is largest among 0.2, 0.20, 0.200, 0.02, 0.002?</summary>
+<p class="nw-a"><b>Ans:</b> 4.5, 4.50 and 04.50 are equal; 4.05 and 4.050 are equal. Among the second set, 0.2 = 0.20 = 0.200 is the largest and 0.002 is the smallest.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Find the sums: (a) 5.3 + 2.6 (b) 18 + 8.8 (c) 2.15 + 5.26 (d) 9.01 + 9.10 (e) 29.19 + 9.91 (f) 0.934 + 0.6 (g) 0.75 + 0.03 (h) 6.236 + 0.487.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 7.9 (b) 26.8 (c) 7.41 (d) 18.11 (e) 39.10 (f) 1.534 (g) 0.78 (h) 6.723. (Line up the decimal points and add place by place.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Find the differences: (a) 5.6 − 2.3 (b) 18 − 8.8 (c) 10.4 − 4.5 (d) 17 − 16.198 (e) 17 − 0.05 (f) 34.505 − 18.1 (g) 9.9 − 9.09 (h) 6.236 − 0.487.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 3.3 (b) 9.2 (c) 5.9 (d) 0.802 (e) 16.95 (f) 16.405 (g) 0.81 (h) 5.749.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Priya requires 2.7 m of cloth for her skirt and Shylaja requires 3.5 m for her kurti. What is the total cloth needed? How much longer is Shylaja's cloth than Priya's?</summary>
+<p class="nw-a"><b>Ans:</b> Total: 2.7 + 3.5 = 6.2 m. Difference: 3.5 − 2.7 = 0.8 m longer.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Continue the sequences and write the next 3 terms: 4.4, 4.8, 5.2, 5.6, 6.0, …; (a) 4.4, 4.45, 4.5, …; (b) 25.75, 26.25, 26.75, …</summary>
+<p class="nw-a"><b>Ans:</b> 4.4, 4.8, 5.2, 5.6, 6.0, 6.4, 6.8, 7.2 (adding 0.4 each time). (a) 4.55, 4.6, 4.65 (adding 0.05 each time). (b) 27.25, 27.75, 28.25 (adding 0.5 each time).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Convert the fractions into decimals: (a) 5/100 (b) 16/1000 (c) 12/10 (d) 254/1000. Convert the decimals into a sum of tenths, hundredths and thousandths: (a) 0.34 (b) 1.02 (c) 0.8 (d) 0.362.</summary>
+<p class="nw-a"><b>Ans:</b> Fractions to decimals: (a) 0.05 (b) 0.016 (c) 1.2 (d) 0.254. Decimals as sums: (a) 0.34 = (3 × 1/10) + (4 × 1/100). (b) 1.02 = 1 + (0 × 1/10) + (2 × 1/100). (c) 0.8 = 8 × 1/10. (d) 0.362 = (3 × 1/10) + (6 × 1/100) + (2 × 1/1000).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Arrange in descending order: (a) 11.01, 1.011, 1.101, 11.10, 1.01 (b) 2.567, 2.675, 2.768, 2.499, 2.698. Will a decimal number with more digits be greater than a decimal number with fewer digits?</summary>
+<p class="nw-a"><b>Ans:</b> (a) 11.10 &gt; 11.01 &gt; 1.101 &gt; 1.011 &gt; 1.01. (b) 2.768 &gt; 2.698 &gt; 2.675 &gt; 2.567 &gt; 2.499. No — more digits does not mean greater: 0.002 has more digits than 0.2 but is much smaller, and 0.2 = 0.20 = 0.200.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Write 7 3/10 as a decimal, and write 4.56 as a sum of tenths, hundredths and thousandths.</summary>
+<p class="nw-a"><b>Ans:</b> 7 3/10 = 7.3. 4.56 = 4 + (5 × 1/10) + (6 × 1/100).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Add 12.345 + 8.65. Show the place-value alignment.</summary>
+<p class="nw-a"><b>Ans:</b> Line up the points: 12.345 + 8.650 = 20.995.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Which is greater, 0.75 or 0.705? Explain by comparing place by place.</summary>
+<p class="nw-a"><b>Ans:</b> 0.75 is greater. Tenths are equal (7 = 7); hundredths: 5 &gt; 0, so 0.75 &gt; 0.705.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Convert 2.5 m into cm and mm.</summary>
+<p class="nw-a"><b>Ans:</b> 2.5 m = 250 cm = 2500 mm. (1 m = 100 cm = 1000 mm.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>A ribbon is 10.4 m long. 4.5 m is cut off. How much ribbon is left?</summary>
+<p class="nw-a"><b>Ans:</b> 10.4 − 4.5 = 5.9 m. End of Chapter 3 notes — Ganita Prakash, Class 7, Part 1.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="7|Maths|Ganita Prakash (Part 1)|3" data-title="A Peek Beyond the Point">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Find the sums and differences (fractions in tenths and hundredths): (a) 3/10 + 3 4/100 (b) 9 57/100 + 2 13/100 (c) 15 64/100 + 14 36/100 (d) 7 7/100 − 4 4/100 (e) 8 6/100 − 5 3/100 (f) 12 62/100 − 9 99/100.","a":"(a) 3/10 + 3 4/100 = 30/100 + 304/100 = 334/100 = 3 34/100. (b) 9 57/100 + 2 13/100 = 11 70/100 = 11 7/10. (c) 15 64/100 + 14 36/100 = 30. (d) 7 7/100 − 4 4/100 = 3 3/100. (e) 8 6/100 − 5 3/100 = 3 3/100. (f) 12 62/100 − 9 99/100 = 2 63/100."},{"q":"Fill in the blanks: 12 mm = ___ cm; 134 mm = ___ cm; 36 cm = ___ m; 325 cm = ___ m; 465 g = ___ kg; 2500 g = ___ kg; 99 p = ₹___; 250 p = ₹___. How many mm are there in 1 metre?","a":"12 mm = 1.2 cm; 134 mm = 13.4 cm; 36 cm = 0.36 m; 325 cm = 3.25 m; 465 g = 0.465 kg; 2500 g = 2.5 kg; 99 p = ₹0.99; 250 p = ₹2.50. There are 1000 mm in 1 metre, and 1 mm = 1/1000 m."},{"q":"Which decimal number is greater: (a) 1.23 or 1.32 (b) 3.81 or 13.800 (c) 1.009 or 1.090?","a":"(a) 1.32 is larger (tenths: 3 > 2). (b) 13.800 is larger (units: 13 > 3). (c) 1.090 is larger (hundredths: 9 > 0)."},{"q":"Consider 0.9, 1.1, 1.01 and 1.11. Which is closest to 1? Which is closest to 1.09? Which of 3.56, 3.65 and 3.099 is closest to 4? Which of 0.8, 0.69 and 1.08 is closest to 1?","a":"Closest to 1 is 1.01 (only 1/100 away; 0.9 is 10/100 away). Closest to 1.09 is 1.1. Closest to 4 is 3.65 (4 − 3.65 = 0.35, less than 4 − 3.56 = 0.44). Closest to 1 is 1.08 (1.08 − 1 = 0.08, less than 1 − 0.8 = 0.2)."},{"q":"Name the small divisions between 1 and 1.1 on the number line.","a":"1.01, 1.02, 1.03, 1.04, 1.05, 1.06, 1.07, 1.08, 1.09."},{"q":"Which of these are the same: 4.5, 4.05, 0.405, 4.050, 4.50, 4.005, 04.50? Which is smallest and which is largest among 0.2, 0.20, 0.200, 0.02, 0.002?","a":"4.5, 4.50 and 04.50 are equal; 4.05 and 4.050 are equal. Among the second set, 0.2 = 0.20 = 0.200 is the largest and 0.002 is the smallest."},{"q":"Find the sums: (a) 5.3 + 2.6 (b) 18 + 8.8 (c) 2.15 + 5.26 (d) 9.01 + 9.10 (e) 29.19 + 9.91 (f) 0.934 + 0.6 (g) 0.75 + 0.03 (h) 6.236 + 0.487.","a":"(a) 7.9 (b) 26.8 (c) 7.41 (d) 18.11 (e) 39.10 (f) 1.534 (g) 0.78 (h) 6.723. (Line up the decimal points and add place by place.)"},{"q":"Find the differences: (a) 5.6 − 2.3 (b) 18 − 8.8 (c) 10.4 − 4.5 (d) 17 − 16.198 (e) 17 − 0.05 (f) 34.505 − 18.1 (g) 9.9 − 9.09 (h) 6.236 − 0.487.","a":"(a) 3.3 (b) 9.2 (c) 5.9 (d) 0.802 (e) 16.95 (f) 16.405 (g) 0.81 (h) 5.749."},{"q":"Priya requires 2.7 m of cloth for her skirt and Shylaja requires 3.5 m for her kurti. What is the total cloth needed? How much longer is Shylaja's cloth than Priya's?","a":"Total: 2.7 + 3.5 = 6.2 m. Difference: 3.5 − 2.7 = 0.8 m longer."},{"q":"Continue the sequences and write the next 3 terms: 4.4, 4.8, 5.2, 5.6, 6.0, …; (a) 4.4, 4.45, 4.5, …; (b) 25.75, 26.25, 26.75, …","a":"4.4, 4.8, 5.2, 5.6, 6.0, 6.4, 6.8, 7.2 (adding 0.4 each time). (a) 4.55, 4.6, 4.65 (adding 0.05 each time). (b) 27.25, 27.75, 28.25 (adding 0.5 each time)."},{"q":"Convert the fractions into decimals: (a) 5/100 (b) 16/1000 (c) 12/10 (d) 254/1000. Convert the decimals into a sum of tenths, hundredths and thousandths: (a) 0.34 (b) 1.02 (c) 0.8 (d) 0.362.","a":"Fractions to decimals: (a) 0.05 (b) 0.016 (c) 1.2 (d) 0.254. Decimals as sums: (a) 0.34 = (3 × 1/10) + (4 × 1/100). (b) 1.02 = 1 + (0 × 1/10) + (2 × 1/100). (c) 0.8 = 8 × 1/10. (d) 0.362 = (3 × 1/10) + (6 × 1/100) + (2 × 1/1000)."},{"q":"Arrange in descending order: (a) 11.01, 1.011, 1.101, 11.10, 1.01 (b) 2.567, 2.675, 2.768, 2.499, 2.698. Will a decimal number with more digits be greater than a decimal number with fewer digits?","a":"(a) 11.10 > 11.01 > 1.101 > 1.011 > 1.01. (b) 2.768 > 2.698 > 2.675 > 2.567 > 2.499. No — more digits does not mean greater: 0.002 has more digits than 0.2 but is much smaller, and 0.2 = 0.20 = 0.200."},{"q":"Write 7 3/10 as a decimal, and write 4.56 as a sum of tenths, hundredths and thousandths.","a":"7 3/10 = 7.3. 4.56 = 4 + (5 × 1/10) + (6 × 1/100)."},{"q":"Add 12.345 + 8.65. Show the place-value alignment.","a":"Line up the points: 12.345 + 8.650 = 20.995."},{"q":"Which is greater, 0.75 or 0.705? Explain by comparing place by place.","a":"0.75 is greater. Tenths are equal (7 = 7); hundredths: 5 > 0, so 0.75 > 0.705."},{"q":"Convert 2.5 m into cm and mm.","a":"2.5 m = 250 cm = 2500 mm. (1 m = 100 cm = 1000 mm.)"},{"q":"A ribbon is 10.4 m long. 4.5 m is cut off. How much ribbon is left?","a":"10.4 − 4.5 = 5.9 m. End of Chapter 3 notes — Ganita Prakash, Class 7, Part 1."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">5 of 15 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="5 of 15 chapters in Maths"><i style="width:33%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="operations-with-integers.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 2</span><span class="pager-title">Operations with Integers</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="finding-common-ground.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 3</span><span class="pager-title">Finding Common Ground</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-7/index.html">Back to Class 7 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

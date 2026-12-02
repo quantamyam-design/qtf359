@@ -1,0 +1,254 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Adolescence: A Stage of Growth and Change — Class 7 Science notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Adolescence: A Stage of Growth and Change — Class 7 Science — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-7/index.html">Class 7</a><span aria-hidden="true">/</span>
+    <span>Science</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 7 &middot; Science &middot; Curiosity</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 6: Adolescence: A Stage of Growth and Change</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 15 book questions</p>
+    </div>
+    <div class="chapter-body">
+      <div class="nw-flag hf-stage"><b>Note:</b> The food-group figures in question 2 of &quot;Let Us Enhance Our Learning&quot; were not readable in the extracted text, so that answer is given from the chapter's guidance on adolescent nutrition.</div>
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">The journey of a plant begins with the germination of a seed — it becomes a sapling and matures into a young plant, growing taller, producing more leaves, flowers, fruits and new seeds. A seedling cannot produce its own seeds immediately after germination; it needs to grow and reach maturity first. Similarly, animals need to grow and reach maturity before they can reproduce. The journey of life of a human can be divided into stages — infancy, childhood, adolescence, adulthood and old age. Each person experiences these stages at their own pace, and the duration of each stage may vary. Until around 10–12 years of age, most changes are related to height and weight.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Adolescence is the period of change from childhood to adulthood, generally beginning around age 10 and usually lasting until 19.</li>
+        <li>Physical changes: increase in height, weight gain and strength, change in voice (voice box grows; Adam's apple in boys), hair in armpits and pubic region, facia</li>
+        <li>Timing, nature and extent of changes vary among individuals — this is completely normal.</li>
+        <li>Secondary sexual characteristics: features that distinguish male from female but are not directly involved in reproduction; they mark the onset of puberty.</li>
+        <li>Puberty: the stage in which the body undergoes external and internal changes to develop into an adult capable of reproduction.</li>
+        <li>Menstrual cycle: recurs generally every 28–30 days (healthy range 21–35 days); menstruation (blood discharge) lasts 3–7 days; it stops naturally usually by age</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (15)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Ramesh, an 11-year-old boy, developed a few pimples on his face. His mother told him that this is because of ongoing biological changes in his body. (i) What could be the possible reasons for the development of these pimples on his face? (ii) What can he do to get some relief from these pimples?</summary>
+<p class="nw-a"><b>Ans:</b> (i) Ramesh is entering adolescence. During adolescence there is an increase in oily secretions from the skin that can clog the skin pores and lead to infections — this skin condition is called acne, and pimples are its manifestation. (ii) He should maintain good personal hygiene — keep his face and skin clean, washing regularly — which helps protect the skin from infections. (The chapter does not prescribe medicines; if the problem is severe, he should seek guidance from elders or a doctor.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Which of the following food groups would be a better option for adolescents and why? (Figures (i) and (ii) not readable in the extracted text.)</summary>
+<p class="nw-a"><b>Ans:</b> (The two food-group figures were not readable in the extracted text.) By the chapter's guidance, the better option is the food group that gives a balanced, nutritious diet for growth — proteins and carbohydrates for growth, strength and energy, fats, vitamins and minerals, including calcium (milk, millets, curd, cheese, paneer) for bone growth and iron (spinach, kidney beans, dried fruits like raisins and figs) for formation of blood.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Unscramble the underlined word in the following sentences: (i) The discharge of blood in adolescent girls which generally occurs every 28–30 days is nstmnoiaretu. (ii) The hoarseness in the voice of adolescent boys is due to enlarged iceov xob. (iii) Secondary sexual characteristics are natural signs that the body is preparing for adulthood and mark the onset of urtypeb.</summary>
+<p class="nw-a"><b>Ans:</b> (i) menstruation. (ii) voice box. (iii) puberty. (iv) alcohol and drugs.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Shalu told her friend, &quot;Adolescence brings only physical changes, like growing taller or developing body hair.&quot; Is she correct? What would you change in this description of adolescence?</summary>
+<p class="nw-a"><b>Ans:</b> No, Shalu is not correct. Adolescence brings physical, emotional and behavioural changes, along with the development of reproductive capability. The description should add: stronger emotions and mood swings, changes in behaviour and interests, and internal changes such as the onset of the menstrual cycle in girls — all controlled mainly by hormones.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>During a discussion in the class, some of the students raised the following points. What questions would you ask them to check the correctness of these points? (i) Adolescents do not need to worry about behavioural changes. (ii) If someone tries a harmful substance once, they can stop anytime they want.</summary>
+<p class="nw-a"><b>Ans:</b> (i) &quot;Do adolescents experience mood swings and stronger emotions? Can emotions affect behaviour and choices — for example, leading to social work or to copying peers?&quot; The chapter says adolescence is marked by stronger emotions that affect behaviour, so behavioural changes do need attention and thoughtful responses. (ii) &quot;Do addictive substances create a strong urge to take them again and again?</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Adolescents sometimes experience mood swings. On some days, they feel very energetic and happy, while on other days, they may feel low. What other behavioural changes are associated with this age?</summary>
+<p class="nw-a"><b>Ans:</b> Stronger emotions than in childhood, increased sensitivity, developing deeper interest in new areas, taking up social initiatives to support the needy and disadvantaged, feeling attracted to peers and mimicking their behaviour, and spending more time interacting online. These emotions can lead to positive growth — creativity, compassion and social work — when channelled well.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>While using a toilet, Mohini noticed that used sanitary pads were scattered near the bin. She got upset and shared her feelings with her friends. They discussed the importance of menstrual hygiene and healthy sanitary habits. What menstrual hygiene and sanitary habits would you suggest to your friends?</summary>
+<p class="nw-a"><b>Ans:</b> Use sanitary pads or reusable cloth pads during menstruation; change them regularly; maintain body hygiene, particularly in the pubic region; dispose of used sanitary pads properly by wrapping them in newspaper and putting them inside a dustbin (not scattering them); wash hands; and use biodegradable pads where available. Schools and public places should have the necessary facilities, and there should be no stigma around sanitary pads.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Mary and Manoj were classmates and good friends. On turning 11, Mary developed a little bulge on the front of her neck. She visited the doctor who gave her medication and asked to take iodine-rich diet. Similarly, a bump was developed on the front of Manoj's neck when he turned 12. However, the doctor told him that it was a part of growing up.</summary>
+<p class="nw-a"><b>Ans:</b> The two bumps are different. Manoj's bump is the Adam's apple — the growth of the voice box in adolescent boys, a normal secondary sexual characteristic and a part of growing up. Mary's bulge needed medication and an iodine-rich diet, which suggests a health problem related to iodine (the chapter discusses iron and vitamin B12 deficiency as causes of blood-related problems in adolescents, and the doctor's advice points to a deficiency being corrected by diet) — unlike Manoj's normal growth, hers</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>During adolescence, the boys and girls undergo certain physical changes, a few of which are given below. (i) Change in voice (ii) Development of breasts (iii) Growth of moustache (iv) Growth of facial hair (v) Pimples on the face (vi) Growth of hair in the pubic region (vii) Growth of hair in armpits.</summary>
+<p class="nw-a"><b>Ans:</b> Observed only in boys: (i) Change in voice (hoarse voice from the growing voice box/Adam's apple), (iii) Growth of moustache, (iv) Growth of facial hair. Observed only in girls: (ii) Development of breasts. Common in boys and girls: (v) Pimples on the face, (vi) Growth of hair in the pubic region, (vii) Growth of hair in armpits.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Prepare a poster mentioning the tips for adolescents to live a healthy lifestyle.</summary>
+<p class="nw-a"><b>Ans:</b> (Poster — make your own with the points below.) Eat a balanced, nutritious diet (proteins, carbohydrates, fats, vitamins, minerals — milk, millets, pulses, green vegetables, fruits). Maintain personal hygiene and menstrual hygiene. Exercise regularly and play games. Be polite and respectful; use social media responsibly and never share personal photos with strangers. Say NO to tobacco, gutka, cigarettes, beedi, alcohol and drugs — the first time and every time.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>What is adolescence? At what ages does it generally occur?</summary>
+<p class="nw-a"><b>Ans:</b> Adolescence is the stage of development between childhood and adulthood, a period of rapid growth and development in which the body prepares for adulthood. It generally begins around the age of 10 and usually lasts until 19.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>What are secondary sexual characteristics? Give two examples.</summary>
+<p class="nw-a"><b>Ans:</b> Secondary sexual characteristics are features that help distinguish males from females but are not directly involved in the process of reproduction. Examples: change in voice and growth of facial hair in boys; development of breasts in girls.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>What is puberty?</summary>
+<p class="nw-a"><b>Ans:</b> Puberty is the stage in which the body of an adolescent undergoes external and internal changes to develop into an adult capable of reproduction.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>What is the menstrual cycle, and why is it a sign of good reproductive health?</summary>
+<p class="nw-a"><b>Ans:</b> The menstrual cycle is a natural process in adolescent girls and women that recurs generally every 28–30 days; menstruation (blood discharge) lasts 3–7 days. It is one of the signs of good reproductive health, and it stops naturally usually by the age of 45–55.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>What are hormones, and what role do they play in adolescence?</summary>
+<p class="nw-a"><b>Ans:</b> Hormones are certain chemicals produced in our bodies. They play a crucial role in regulating growth and development and the proper functioning of the body; the changes of adolescence — including menstruation and other signs of puberty — are mainly due to hormones, which are released at the right time in response to signals from the brain. Some hormones also influence mood and behaviour. End of Chapter 6 notes — Curiosity, Class 7.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="7|Science|Curiosity|6" data-title="Adolescence: A Stage of Growth and Change">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Ramesh, an 11-year-old boy, developed a few pimples on his face. His mother told him that this is because of ongoing biological changes in his body. (i) What could be the possible reasons for the development of these pimples on his face? (ii) What can he do to get some relief from these pimples?","a":"(i) Ramesh is entering adolescence. During adolescence there is an increase in oily secretions from the skin that can clog the skin pores and lead to infections — this skin condition is called acne, and pimples are its manifestation. (ii) He should maintain good personal hygiene — keep his face and skin clean, washing regularly — which helps protect the skin from infections. (The chapter does not prescribe medicines; if the problem is severe, he should seek guidance from elders or a doctor.)"},{"q":"Which of the following food groups would be a better option for adolescents and why? (Figures (i) and (ii) not readable in the extracted text.)","a":"(The two food-group figures were not readable in the extracted text.) By the chapter's guidance, the better option is the food group that gives a balanced, nutritious diet for growth — proteins and carbohydrates for growth, strength and energy, fats, vitamins and minerals, including calcium (milk, millets, curd, cheese, paneer) for bone growth and iron (spinach, kidney beans, dried fruits like raisins and figs) for formation of blood."},{"q":"Unscramble the underlined word in the following sentences: (i) The discharge of blood in adolescent girls which generally occurs every 28–30 days is nstmnoiaretu. (ii) The hoarseness in the voice of adolescent boys is due to enlarged iceov xob. (iii) Secondary sexual characteristics are natural signs that the body is preparing for adulthood and mark the onset of urtypeb.","a":"(i) menstruation. (ii) voice box. (iii) puberty. (iv) alcohol and drugs."},{"q":"Shalu told her friend, \"Adolescence brings only physical changes, like growing taller or developing body hair.\" Is she correct? What would you change in this description of adolescence?","a":"No, Shalu is not correct. Adolescence brings physical, emotional and behavioural changes, along with the development of reproductive capability. The description should add: stronger emotions and mood swings, changes in behaviour and interests, and internal changes such as the onset of the menstrual cycle in girls — all controlled mainly by hormones."},{"q":"During a discussion in the class, some of the students raised the following points. What questions would you ask them to check the correctness of these points? (i) Adolescents do not need to worry about behavioural changes. (ii) If someone tries a harmful substance once, they can stop anytime they want.","a":"(i) \"Do adolescents experience mood swings and stronger emotions? Can emotions affect behaviour and choices — for example, leading to social work or to copying peers?\" The chapter says adolescence is marked by stronger emotions that affect behaviour, so behavioural changes do need attention and thoughtful responses. (ii) \"Do addictive substances create a strong urge to take them again and again?"},{"q":"Adolescents sometimes experience mood swings. On some days, they feel very energetic and happy, while on other days, they may feel low. What other behavioural changes are associated with this age?","a":"Stronger emotions than in childhood, increased sensitivity, developing deeper interest in new areas, taking up social initiatives to support the needy and disadvantaged, feeling attracted to peers and mimicking their behaviour, and spending more time interacting online. These emotions can lead to positive growth — creativity, compassion and social work — when channelled well."},{"q":"While using a toilet, Mohini noticed that used sanitary pads were scattered near the bin. She got upset and shared her feelings with her friends. They discussed the importance of menstrual hygiene and healthy sanitary habits. What menstrual hygiene and sanitary habits would you suggest to your friends?","a":"Use sanitary pads or reusable cloth pads during menstruation; change them regularly; maintain body hygiene, particularly in the pubic region; dispose of used sanitary pads properly by wrapping them in newspaper and putting them inside a dustbin (not scattering them); wash hands; and use biodegradable pads where available. Schools and public places should have the necessary facilities, and there should be no stigma around sanitary pads."},{"q":"Mary and Manoj were classmates and good friends. On turning 11, Mary developed a little bulge on the front of her neck. She visited the doctor who gave her medication and asked to take iodine-rich diet. Similarly, a bump was developed on the front of Manoj's neck when he turned 12. However, the doctor told him that it was a part of growing up.","a":"The two bumps are different. Manoj's bump is the Adam's apple — the growth of the voice box in adolescent boys, a normal secondary sexual characteristic and a part of growing up. Mary's bulge needed medication and an iodine-rich diet, which suggests a health problem related to iodine (the chapter discusses iron and vitamin B12 deficiency as causes of blood-related problems in adolescents, and the doctor's advice points to a deficiency being corrected by diet) — unlike Manoj's normal growth, hers"},{"q":"During adolescence, the boys and girls undergo certain physical changes, a few of which are given below. (i) Change in voice (ii) Development of breasts (iii) Growth of moustache (iv) Growth of facial hair (v) Pimples on the face (vi) Growth of hair in the pubic region (vii) Growth of hair in armpits.","a":"Observed only in boys: (i) Change in voice (hoarse voice from the growing voice box/Adam's apple), (iii) Growth of moustache, (iv) Growth of facial hair. Observed only in girls: (ii) Development of breasts. Common in boys and girls: (v) Pimples on the face, (vi) Growth of hair in the pubic region, (vii) Growth of hair in armpits."},{"q":"Prepare a poster mentioning the tips for adolescents to live a healthy lifestyle.","a":"(Poster — make your own with the points below.) Eat a balanced, nutritious diet (proteins, carbohydrates, fats, vitamins, minerals — milk, millets, pulses, green vegetables, fruits). Maintain personal hygiene and menstrual hygiene. Exercise regularly and play games. Be polite and respectful; use social media responsibly and never share personal photos with strangers. Say NO to tobacco, gutka, cigarettes, beedi, alcohol and drugs — the first time and every time."},{"q":"What is adolescence? At what ages does it generally occur?","a":"Adolescence is the stage of development between childhood and adulthood, a period of rapid growth and development in which the body prepares for adulthood. It generally begins around the age of 10 and usually lasts until 19."},{"q":"What are secondary sexual characteristics? Give two examples.","a":"Secondary sexual characteristics are features that help distinguish males from females but are not directly involved in the process of reproduction. Examples: change in voice and growth of facial hair in boys; development of breasts in girls."},{"q":"What is puberty?","a":"Puberty is the stage in which the body of an adolescent undergoes external and internal changes to develop into an adult capable of reproduction."},{"q":"What is the menstrual cycle, and why is it a sign of good reproductive health?","a":"The menstrual cycle is a natural process in adolescent girls and women that recurs generally every 28–30 days; menstruation (blood discharge) lasts 3–7 days. It is one of the signs of good reproductive health, and it stops naturally usually by the age of 45–55."},{"q":"What are hormones, and what role do they play in adolescence?","a":"Hormones are certain chemicals produced in our bodies. They play a crucial role in regulating growth and development and the proper functioning of the body; the changes of adolescence — including menstruation and other signs of puberty — are mainly due to hormones, which are released at the right time in response to signals from the brain. Some hormones also influence mood and behaviour. End of Chapter 6 notes — Curiosity, Class 7."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">6 of 12 chapters &middot; Science</span><span class="chapter-pos-bar" role="img" aria-label="6 of 12 chapters in Science"><i style="width:50%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="changes-around-us-physical-and-chemical.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 5</span><span class="pager-title">Changes Around Us: Physical and Chemical</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="heat-transfer-in-nature.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 7</span><span class="pager-title">Heat Transfer in Nature</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-7/index.html">Back to Class 7 &middot; Science</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

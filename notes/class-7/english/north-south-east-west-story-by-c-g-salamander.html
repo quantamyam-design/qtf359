@@ -1,0 +1,296 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="North, South, East, West (Story by C.G. Salamander) — Class 7 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>North, South, East, West (Story by C.G. Salamander) — Class 7 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-7/index.html">Class 7</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 7 &middot; English &middot; Poorvi</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 9: North, South, East, West (Story by C.G. Salamander)</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 29 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Shaana, who lives on Rameswaram island, is travelling the length and breadth of the country with her parents (Appa and Amma), exploring the many landscapes, people and cultures of India. She shares her travel experiences through postcards that she writes to her friends back at school. 30 April — Thajiwas glacier, Kashmir (north): She is way up north at the Thajiwas glacier. The glaciers are white and blue and they have to wear four layers of clothes. Appa and Amma love it and throw snowballs at each other. But they say there was much more snow last year. Shaana likes the snow, but her hands are shaking from not wearing gloves.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Shaana lives on Rameswaram island and travels across India with her parents, Appa and Amma, writing postcards to her school friends.</li>
+        <li>Kashmir (Thajiwas glacier): white and blue glaciers, four layers of clothes, snowball fights; less snow than last year.</li>
+        <li>Himachal Pradesh: quiet, mountains from the cabin, colourful birds chirping at sunrise; &quot;bears growling&quot; in the west is really Appa snoring.</li>
+        <li>Arunachal Pradesh: far east, thick forest, treehouse, hope of seeing red pandas.</li>
+        <li>Sundarbans, West Bengal: wetlands, mangrove trees growing in seawater, crocodiles and a snake; Amma is sad about how much the place floods.</li>
+        <li>Gujarat: desert, hot and dry, sand everywhere, pretty colourful clothes; two-and-a-half days from West Bengal.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (29)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Discuss the place you have enjoyed travelling to — who you went with, how you travelled, and what you learnt from the experience.</summary>
+<p class="nw-a"><b>Ans:</b> (Personal answer — discuss with your classmates and teacher.) Example: I enjoyed travelling to the hills with my family by train. I learnt that mountains are quiet and beautiful, and that people there speak different languages.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Which State or Union Territory of India do you live in? Write: part of the country, capital, language, river(s), tourist attraction, food.</summary>
+<p class="nw-a"><b>Ans:</b> (Personal answer.) Example: I live in Maharashtra (West). Capital: Mumbai. Language: Marathi. Rivers: Godavari, Krishna. Tourist attraction: Ajanta–Ellora caves. Food: vada pav, puran poli.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Recall the names of the states which have 'Pradesh' in their names. Mention if each is in the North, East, Northeast, West, South or Centre, and a special feature of each.</summary>
+<p class="nw-a"><b>Ans:</b> Himachal Pradesh — North — mountains and snow. Arunachal Pradesh — East/Northeast — thick forests and the easternmost sunrise. Madhya Pradesh — Centre — in the heart of India. Uttar Pradesh — North — the most populous state. Andhra Pradesh — South — a long coastline.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Complete the table based on Shaana's postcards: Places Visited / Interesting Descriptions and Activities.</summary>
+<p class="nw-a"><b>Ans:</b> 1. Thajiwas glacier, Kashmir — white and blue glaciers; throwing snowballs (given). 2. Himachal Pradesh — very quiet; so many mountains from the cabin; colourful birds chirping at sunrise; bears growling in the west (really Appa snoring). 3. Arunachal Pradesh — walking through a thick forest to reach the treehouse (given). 4. Gujarat — hot, dry desert with sand everywhere; pretty, colourful clothes; two-and-a-half days from West Bengal. 5.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>(i) What feeling does Shaana most likely experience when she says, &quot;I never knew such a place existed...&quot;? A. pride B. hope C. relief D. wonder</summary>
+<p class="nw-a"><b>Ans:</b> D. wonder — she is amazed that mangrove trees can grow in seawater.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>(ii) Complete the following sentence with a suitable reason. Amma is sad about the frequent flooding in Sundarbans because ____________.</summary>
+<p class="nw-a"><b>Ans:</b> the place floods so much today — the flooding harms the wetlands, the mangroves and the people and animals living there.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>(iii) Select the evidence from the text that reflects a feeling of the speaker's slight nervousness.</summary>
+<p class="nw-a"><b>Ans:</b> &quot;I hope they don't follow us home&quot; — said after seeing crocodiles and a lonely snake while boating.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>(iv) Select the option that applies to both the Assertion and the Reason. Assertion: The speaker is missing her friends. Reason: The speaker wishes to know the well-being of her friends. A. Both the assertion and the reason are true, and the reason correctly explains the assertion. B. Both the assertion and the reason are true, but the reason does not correctly explain the assertion. C.</summary>
+<p class="nw-a"><b>Ans:</b> A. Both the assertion and the reason are true, and the reason correctly explains the assertion — she asks &quot;How is everyone? Are you missing me yet?&quot; because she is thinking of and missing her friends.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>(i) Complete the sentence with a suitable reason. The speaker chooses to stay awake because ____________________.</summary>
+<p class="nw-a"><b>Ans:</b> she just loves looking out of the window at the plateaus, hills and beaches, even though Amma and Appa are fast asleep.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>(ii) What does the speaker mean by saying, 'You won't believe how nice the plateaus look'?</summary>
+<p class="nw-a"><b>Ans:</b> She means the plateaus are amazingly beautiful — so beautiful that it is hard to believe without seeing them.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>(iii) What has been the change in the speaker's attitude towards tunnels? A. from fear to comfort B. from courage to confidence C. from doubt to clarity D. from fascination to delight</summary>
+<p class="nw-a"><b>Ans:</b> A. from fear to comfort — &quot;I used to be afraid of tunnels, but I'm not any more.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>(iv) Fill in the blanks with the correct option. The speaker's wish to share the experience of touring the plateaus with others indicates her ___________ (ability to communicate/sense of connection) as well as the value she places on ___________ (shared experiences/updating information) with her peers.</summary>
+<p class="nw-a"><b>Ans:</b> sense of connection; shared experiences.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Shaana mentions that she used to be afraid of tunnels. What could have been the most likely reason for her to be scared of tunnels?</summary>
+<p class="nw-a"><b>Ans:</b> Tunnels are dark, enclosed and noisy when a train passes through them, and you cannot see outside — a child could easily find that frightening. Travelling through many tunnels on the journey helped her overcome the fear.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Do you think Shaana's Appa and Amma enjoyed themselves, just like children do? Support your answer with evidence from the text.</summary>
+<p class="nw-a"><b>Ans:</b> Yes. In Kashmir, Appa and Amma &quot;love it here, and they like throwing snowballs at each other&quot;. While surfing near Puducherry, &quot;Amma and Appa splashed water on each other and behaved like children.&quot;</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Shaana mentions less snow in the glaciers and more flooding in the Sundarbans. Explain what these observations indicate.</summary>
+<p class="nw-a"><b>Ans:</b> They indicate climate change — the glaciers are melting (less snow than last year) and the wetlands are flooding more. Shaana is noticing the effects of a warming planet on India's landscapes.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Shaana's visits to different parts of the country highlight the diversity of India's geography. Support this statement with evidence from the text.</summary>
+<p class="nw-a"><b>Ans:</b> She visits white and blue glaciers in Kashmir, mountains in Himachal Pradesh, thick forests in Arunachal Pradesh, wetlands and mangroves in the Sundarbans, the desert in Gujarat, the Narmada river in the centre, plateaus in Goa, beaches in Chennai and Puducherry, and crosses the sea on the Pamban bridge — a different landscape in every part of the country.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>How does Shaana use language to convey her excitement, curiosity, and sometimes her fears about the places she visits?</summary>
+<p class="nw-a"><b>Ans:</b> She uses exclamations — &quot;You won't believe where I am!&quot;, &quot;Today was the best day ever!&quot; — and questions, vivid descriptions (&quot;white and blue glaciers&quot;, &quot;sand everywhere… like a beach without the sea&quot;), humour (the &quot;bears growling&quot; is Appa snoring), and honest fears (&quot;I hope they don't follow us home&quot;, &quot;I used to be afraid of tunnels&quot;).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>What might Shaana have learnt from her travels across India? How would it impact her understanding of the country?</summary>
+<p class="nw-a"><b>Ans:</b> She learnt that India is vast and diverse — different landscapes, languages, people, food and clothes in every part — yet one country. This would help her understand and respect India's unity in diversity and feel connected to people from all over the country.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>What could be the author's purpose of presenting the text in the form of postcards?</summary>
+<p class="nw-a"><b>Ans:</b> Postcards make the journey feel personal and lively, like letters to friends. Each postcard captures one place, one date and one feeling, so the reader travels along with Shaana step by step, and the story feels real and immediate.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Match the words with suitable pictures: 1. glaciers 2. treehouse 3. wetlands 4. plateaus 5. pebbles 6. rafting.</summary>
+<p class="nw-a"><b>Ans:</b> (Picture-based — do in your textbook.) Glaciers are huge masses of ice; a treehouse is a house built in a tree; wetlands are water-covered lands; plateaus are flat-topped highlands; pebbles are small smooth stones; rafting is travelling down a river in a rubber boat.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Choose the associated words from the box (blink, scary, existed, amazing, splashed, floating) for the situations. 1. In the middle of the night, the little boy heard a loud noise. He felt so afraid that he couldn't sleep. (scary — given) 2. There used to be a bookstore near my house. But it is now shifted to the town. 3.</summary>
+<p class="nw-a"><b>Ans:</b> 2. existed 3. blink 4. splashed 5. amazing 6. floating.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Circle the six words related to 'travel' in the word grid (horizontally and vertically).</summary>
+<p class="nw-a"><b>Ans:</b> BOAT, DROVE, TRAIN, WALKED, TOUR, SEA.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Read the sentences from the text and underline the subject and the verb. 1. Amma and Appa are fast asleep. 2. It's hot, dry, and there is sand everywhere. 3. There are so many hills here, and beaches too.</summary>
+<p class="nw-a"><b>Ans:</b> 1. Subject: Amma and Appa (plural) — Verb: are. 2. Subject: It — Verb: is (also &quot;there is&quot; — subject &quot;sand&quot;, verb &quot;is&quot;). 3. Subject: hills (and beaches) — Verb: are (the subject comes after the verb in a sentence beginning with 'there').</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>Choose the correct option from the words given in the brackets. 1. A pair of sunglasses _________ (is/are) essential when travelling to sunny destinations. 2. Either the tour guide or the tourists _________ (has/have) to arrive first at the meeting point. 3. The information on travel expenses _________ (is/are) useful for first-time travellers. 4.</summary>
+<p class="nw-a"><b>Ans:</b> 1. is 2. have 3. is 4. was 5. makes 6. is 7. remain 8. is 9. need 10. was.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>You will listen to a girl speak about how Agartala got its name and the importance of agar. Choose the correct option. 1. What does the word 'Agartala' mean? (i) under the agar tree (ii) beside the agar tree (iii) around the agar tree 2. Which of these is another name for agarwood trees? (i) gharuwood (ii) sandalwood (iii) rosewood 3. What kind of smell does agarwood have?</summary>
+<p class="nw-a"><b>Ans:</b> 1. (i) under the agar tree — 'agar' (a tree) + 'tala' (underneath). 2. (i) gharuwood — also called aloeswood and eaglewood. 3. (ii) woody and flowery. 4. (iii) when the tree gets infected — the tree creates a dark, sticky, sweet-smelling substance (agar oil) to protect itself. 5. (ii) perfumes and wood carvings — it is also used to make incense.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>Work in pairs and tell each other about your travel preferences (how you like to travel, what kind of trip, where you would like to go, what you like to do, when you like to travel, what kind of places, how long a trip).</summary>
+<p class="nw-a"><b>Ans:</b> Do in class — speaking activity. Use the phrases given: &quot;I prefer… to… because…&quot;, &quot;I would rather… than… because…&quot;, &quot;I like… better than… as…&quot;, &quot;Given a choice, I would go for… over… as…&quot;.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>Imagine you have to travel to your hometown to attend a family event. Write an application to the Principal requesting leave of absence (duration, reason, how you will complete your school work).</summary>
+<p class="nw-a"><b>Ans:</b> (Model application — fill in your own details.) &gt; 12, Rose Lane, Jalna, Maharashtra &gt; 15 December 20XX &gt; &gt; The Principal &gt; Sunrise Public School, Jalna &gt; Maharashtra &gt; &gt; Subject: Request for leave for 3 days &gt; &gt; Dear Madam, &gt; &gt; I am writing to request 3 days' leave with effect from 18 December to 20 December 20XX in order to attend my cousin's wedding in my hometown. &gt; &gt; I would like to assure you that I would complete all my school work and copy the class notes from my classmates on my return.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>Solve the crossword by identifying the States and Union Territories of India using the clues. Across: 2. Pangong Lake 7. Thar Desert 9. Serenity Beach 11. Hampi 12. Nagarjuna Sagar Dam 14. Thangka Paintings 15. Rann of Kutch 16. Nalanda University. Down: 1. Dampa Tiger Reserve 3. Cellular Jail 4. Double Decker Living Root Bridge 5. Dudhsagar Falls 6. Gangotri Glacier 8. Chilika Lake 10.</summary>
+<p class="nw-a"><b>Ans:</b> Across: 2. Ladakh (Pangong Lake) 7. Rajasthan (Thar Desert) 9. Puducherry (Serenity Beach) 11. Karnataka (Hampi) 12. Telangana (Nagarjuna Sagar Dam) 14. Sikkim (Thangka Paintings) 15. Gujarat (Rann of Kutch) 16. Bihar (Nalanda University). Down: 1. Mizoram (Dampa Tiger Reserve) 3. Andaman and Nicobar Islands (Cellular Jail) 4. Meghalaya (Double Decker Living Root Bridge) 5. Goa (Dudhsagar Falls) 6. Uttarakhand (Gangotri Glacier) 8. Odisha (Chilika Lake) 10. Jharkhand (Chota Nagpur Plateau) 13.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>II. Ancient places: the Kailasa cave temples of Ellora (carved out of the vertical basalt cliffs of the Sahyadri hills, on UNESCO's World Heritage list) and Rani-ki-Vav, the Queen's Stepwell at Patan, Gujarat (also on the World Heritage list). III.</summary>
+<p class="nw-a"><b>Ans:</b> Do in class / research activity. Find out about unique places in your village, region or state and share the details.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="7|English|Poorvi|9" data-title="North, South, East, West (Story by C.G. Salamander)">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Discuss the place you have enjoyed travelling to — who you went with, how you travelled, and what you learnt from the experience.","a":"(Personal answer — discuss with your classmates and teacher.) Example: I enjoyed travelling to the hills with my family by train. I learnt that mountains are quiet and beautiful, and that people there speak different languages."},{"q":"Which State or Union Territory of India do you live in? Write: part of the country, capital, language, river(s), tourist attraction, food.","a":"(Personal answer.) Example: I live in Maharashtra (West). Capital: Mumbai. Language: Marathi. Rivers: Godavari, Krishna. Tourist attraction: Ajanta–Ellora caves. Food: vada pav, puran poli."},{"q":"Recall the names of the states which have 'Pradesh' in their names. Mention if each is in the North, East, Northeast, West, South or Centre, and a special feature of each.","a":"Himachal Pradesh — North — mountains and snow. Arunachal Pradesh — East/Northeast — thick forests and the easternmost sunrise. Madhya Pradesh — Centre — in the heart of India. Uttar Pradesh — North — the most populous state. Andhra Pradesh — South — a long coastline."},{"q":"Complete the table based on Shaana's postcards: Places Visited / Interesting Descriptions and Activities.","a":"1. Thajiwas glacier, Kashmir — white and blue glaciers; throwing snowballs (given). 2. Himachal Pradesh — very quiet; so many mountains from the cabin; colourful birds chirping at sunrise; bears growling in the west (really Appa snoring). 3. Arunachal Pradesh — walking through a thick forest to reach the treehouse (given). 4. Gujarat — hot, dry desert with sand everywhere; pretty, colourful clothes; two-and-a-half days from West Bengal. 5."},{"q":"(i) What feeling does Shaana most likely experience when she says, \"I never knew such a place existed...\"? A. pride B. hope C. relief D. wonder","a":"D. wonder — she is amazed that mangrove trees can grow in seawater."},{"q":"(ii) Complete the following sentence with a suitable reason. Amma is sad about the frequent flooding in Sundarbans because ____________.","a":"the place floods so much today — the flooding harms the wetlands, the mangroves and the people and animals living there."},{"q":"(iii) Select the evidence from the text that reflects a feeling of the speaker's slight nervousness.","a":"\"I hope they don't follow us home\" — said after seeing crocodiles and a lonely snake while boating."},{"q":"(iv) Select the option that applies to both the Assertion and the Reason. Assertion: The speaker is missing her friends. Reason: The speaker wishes to know the well-being of her friends. A. Both the assertion and the reason are true, and the reason correctly explains the assertion. B. Both the assertion and the reason are true, but the reason does not correctly explain the assertion. C.","a":"A. Both the assertion and the reason are true, and the reason correctly explains the assertion — she asks \"How is everyone? Are you missing me yet?\" because she is thinking of and missing her friends."},{"q":"(i) Complete the sentence with a suitable reason. The speaker chooses to stay awake because ____________________.","a":"she just loves looking out of the window at the plateaus, hills and beaches, even though Amma and Appa are fast asleep."},{"q":"(ii) What does the speaker mean by saying, 'You won't believe how nice the plateaus look'?","a":"She means the plateaus are amazingly beautiful — so beautiful that it is hard to believe without seeing them."},{"q":"(iii) What has been the change in the speaker's attitude towards tunnels? A. from fear to comfort B. from courage to confidence C. from doubt to clarity D. from fascination to delight","a":"A. from fear to comfort — \"I used to be afraid of tunnels, but I'm not any more.\""},{"q":"(iv) Fill in the blanks with the correct option. The speaker's wish to share the experience of touring the plateaus with others indicates her ___________ (ability to communicate/sense of connection) as well as the value she places on ___________ (shared experiences/updating information) with her peers.","a":"sense of connection; shared experiences."},{"q":"Shaana mentions that she used to be afraid of tunnels. What could have been the most likely reason for her to be scared of tunnels?","a":"Tunnels are dark, enclosed and noisy when a train passes through them, and you cannot see outside — a child could easily find that frightening. Travelling through many tunnels on the journey helped her overcome the fear."},{"q":"Do you think Shaana's Appa and Amma enjoyed themselves, just like children do? Support your answer with evidence from the text.","a":"Yes. In Kashmir, Appa and Amma \"love it here, and they like throwing snowballs at each other\". While surfing near Puducherry, \"Amma and Appa splashed water on each other and behaved like children.\""},{"q":"Shaana mentions less snow in the glaciers and more flooding in the Sundarbans. Explain what these observations indicate.","a":"They indicate climate change — the glaciers are melting (less snow than last year) and the wetlands are flooding more. Shaana is noticing the effects of a warming planet on India's landscapes."},{"q":"Shaana's visits to different parts of the country highlight the diversity of India's geography. Support this statement with evidence from the text.","a":"She visits white and blue glaciers in Kashmir, mountains in Himachal Pradesh, thick forests in Arunachal Pradesh, wetlands and mangroves in the Sundarbans, the desert in Gujarat, the Narmada river in the centre, plateaus in Goa, beaches in Chennai and Puducherry, and crosses the sea on the Pamban bridge — a different landscape in every part of the country."},{"q":"How does Shaana use language to convey her excitement, curiosity, and sometimes her fears about the places she visits?","a":"She uses exclamations — \"You won't believe where I am!\", \"Today was the best day ever!\" — and questions, vivid descriptions (\"white and blue glaciers\", \"sand everywhere… like a beach without the sea\"), humour (the \"bears growling\" is Appa snoring), and honest fears (\"I hope they don't follow us home\", \"I used to be afraid of tunnels\")."},{"q":"What might Shaana have learnt from her travels across India? How would it impact her understanding of the country?","a":"She learnt that India is vast and diverse — different landscapes, languages, people, food and clothes in every part — yet one country. This would help her understand and respect India's unity in diversity and feel connected to people from all over the country."},{"q":"What could be the author's purpose of presenting the text in the form of postcards?","a":"Postcards make the journey feel personal and lively, like letters to friends. Each postcard captures one place, one date and one feeling, so the reader travels along with Shaana step by step, and the story feels real and immediate."},{"q":"Match the words with suitable pictures: 1. glaciers 2. treehouse 3. wetlands 4. plateaus 5. pebbles 6. rafting.","a":"(Picture-based — do in your textbook.) Glaciers are huge masses of ice; a treehouse is a house built in a tree; wetlands are water-covered lands; plateaus are flat-topped highlands; pebbles are small smooth stones; rafting is travelling down a river in a rubber boat."},{"q":"Choose the associated words from the box (blink, scary, existed, amazing, splashed, floating) for the situations. 1. In the middle of the night, the little boy heard a loud noise. He felt so afraid that he couldn't sleep. (scary — given) 2. There used to be a bookstore near my house. But it is now shifted to the town. 3.","a":"2. existed 3. blink 4. splashed 5. amazing 6. floating."},{"q":"Circle the six words related to 'travel' in the word grid (horizontally and vertically).","a":"BOAT, DROVE, TRAIN, WALKED, TOUR, SEA."},{"q":"Read the sentences from the text and underline the subject and the verb. 1. Amma and Appa are fast asleep. 2. It's hot, dry, and there is sand everywhere. 3. There are so many hills here, and beaches too.","a":"1. Subject: Amma and Appa (plural) — Verb: are. 2. Subject: It — Verb: is (also \"there is\" — subject \"sand\", verb \"is\"). 3. Subject: hills (and beaches) — Verb: are (the subject comes after the verb in a sentence beginning with 'there')."},{"q":"Choose the correct option from the words given in the brackets. 1. A pair of sunglasses _________ (is/are) essential when travelling to sunny destinations. 2. Either the tour guide or the tourists _________ (has/have) to arrive first at the meeting point. 3. The information on travel expenses _________ (is/are) useful for first-time travellers. 4.","a":"1. is 2. have 3. is 4. was 5. makes 6. is 7. remain 8. is 9. need 10. was."},{"q":"You will listen to a girl speak about how Agartala got its name and the importance of agar. Choose the correct option. 1. What does the word 'Agartala' mean? (i) under the agar tree (ii) beside the agar tree (iii) around the agar tree 2. Which of these is another name for agarwood trees? (i) gharuwood (ii) sandalwood (iii) rosewood 3. What kind of smell does agarwood have?","a":"1. (i) under the agar tree — 'agar' (a tree) + 'tala' (underneath). 2. (i) gharuwood — also called aloeswood and eaglewood. 3. (ii) woody and flowery. 4. (iii) when the tree gets infected — the tree creates a dark, sticky, sweet-smelling substance (agar oil) to protect itself. 5. (ii) perfumes and wood carvings — it is also used to make incense."},{"q":"Work in pairs and tell each other about your travel preferences (how you like to travel, what kind of trip, where you would like to go, what you like to do, when you like to travel, what kind of places, how long a trip).","a":"Do in class — speaking activity. Use the phrases given: \"I prefer… to… because…\", \"I would rather… than… because…\", \"I like… better than… as…\", \"Given a choice, I would go for… over… as…\"."},{"q":"Imagine you have to travel to your hometown to attend a family event. Write an application to the Principal requesting leave of absence (duration, reason, how you will complete your school work).","a":"(Model application — fill in your own details.) > 12, Rose Lane, Jalna, Maharashtra > 15 December 20XX > > The Principal > Sunrise Public School, Jalna > Maharashtra > > Subject: Request for leave for 3 days > > Dear Madam, > > I am writing to request 3 days' leave with effect from 18 December to 20 December 20XX in order to attend my cousin's wedding in my hometown. > > I would like to assure you that I would complete all my school work and copy the class notes from my classmates on my return."},{"q":"Solve the crossword by identifying the States and Union Territories of India using the clues. Across: 2. Pangong Lake 7. Thar Desert 9. Serenity Beach 11. Hampi 12. Nagarjuna Sagar Dam 14. Thangka Paintings 15. Rann of Kutch 16. Nalanda University. Down: 1. Dampa Tiger Reserve 3. Cellular Jail 4. Double Decker Living Root Bridge 5. Dudhsagar Falls 6. Gangotri Glacier 8. Chilika Lake 10.","a":"Across: 2. Ladakh (Pangong Lake) 7. Rajasthan (Thar Desert) 9. Puducherry (Serenity Beach) 11. Karnataka (Hampi) 12. Telangana (Nagarjuna Sagar Dam) 14. Sikkim (Thangka Paintings) 15. Gujarat (Rann of Kutch) 16. Bihar (Nalanda University). Down: 1. Mizoram (Dampa Tiger Reserve) 3. Andaman and Nicobar Islands (Cellular Jail) 4. Meghalaya (Double Decker Living Root Bridge) 5. Goa (Dudhsagar Falls) 6. Uttarakhand (Gangotri Glacier) 8. Odisha (Chilika Lake) 10. Jharkhand (Chota Nagpur Plateau) 13."},{"q":"II. Ancient places: the Kailasa cave temples of Ellora (carved out of the vertical basalt cliffs of the Sahyadri hills, on UNESCO's World Heritage list) and Rani-ki-Vav, the Queen's Stepwell at Patan, Gujarat (also on the World Heritage list). III.","a":"Do in class / research activity. Find out about unique places in your village, region or state and share the details."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">9 of 15 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="9 of 15 chapters in English"><i style="width:60%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="paper-boats-poem-by-rabindranath-tagore.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 8</span><span class="pager-title">Paper Boats (Poem by Rabindranath Tagore)</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="the-tunnel-story-by-ruskin-bond.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 10</span><span class="pager-title">The Tunnel (Story by Ruskin Bond)</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-7/index.html">Back to Class 7 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

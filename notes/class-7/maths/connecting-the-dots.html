@@ -1,0 +1,260 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Connecting the Dots — Class 7 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Connecting the Dots — Class 7 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-7/index.html">Class 7</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 7 &middot; Maths &middot; Ganita Prakash (Part 2)</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 5: Connecting the Dots</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 17 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">The chapter is an introduction to statistics — collecting, organising, analysing, interpreting and presenting data. Section 5.1 (&quot;Of Questions and Statements&quot;) distinguishes statistical questions from ordinary ones. A statistical question can be answered by collecting data and expects variation: &quot;How tall are Grade 7 students in our school?&quot; and &quot;Typically, are onions costlier in Yahapur or Wahapur?&quot; are statistical questions, while &quot;What is the price of a tennis ball in India?&quot; or &quot;Do you like reading?&quot; are not. A statistical statement is a claim about a phenomenon expressed in numbers, proportions or predictions.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Statistics is the study of collecting, organising, analysing, interpreting and presenting data.</li>
+        <li>A statistical question is answered by collecting data and expects variation in the answers (e.g. &quot;How tall are Grade 7 students?&quot;).</li>
+        <li>A statistical statement is a claim about a phenomenon in numerical terms, proportions or predictions.</li>
+        <li>Arithmetic mean = (sum of all values) ÷ (number of values). It is a representative value, but it is pulled towards outliers.</li>
+        <li>Median = the middle value of sorted data; if there are an even number of values, it is the average of the two middle values. It is less affected by outliers.</li>
+        <li>Mean and median are measures of central tendency — they describe the centre of the data.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (17)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Which of the following are statistical questions? (a) What is the price of a tennis ball in India? (b) How old are the dogs that live on this street? (c) What fraction of the students in your class like walking up a hill? (d) Do you like reading? (e) Approximately how many bricks are in this wall? (f) Who was the best bowler in the match yesterday?</summary>
+<p class="nw-a"><b>Ans:</b> Statistical questions: (b), (c) and (g) — each needs data to be collected and the answers vary. Not statistical: (a) (a single price), (d) (one person's answer), (e) (an estimate for one wall), (f) (a matter of opinion).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Why is &quot;Typically, are onions costlier in Yahapur or Wahapur?&quot; a statistical question?</summary>
+<p class="nw-a"><b>Ans:</b> Because onion prices vary from month to month in both towns, so one month's price cannot answer it — the whole set of prices must be collected and analysed (for example, by comparing their means or medians). In the months shown in the chapter's table, Yahapur's prices (25, 24, 26) are higher than Wahapur's (19, 17, 23).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Shreyas bounced a ball on a bat 8 times: 6, 2, 9, 5, 4, 6, 3, 5. Calculate the average number of bounces.</summary>
+<p class="nw-a"><b>Ans:</b> Sum = 6 + 2 + 9 + 5 + 4 + 6 + 3 + 5 = 40. Mean = 40 ÷ 8 = 5 bounces per attempt.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Two friends train for a 100 m race. Times in seconds over the past week — Nikhil: 17, 18, 17, 16, 19, 17, 18; Sunil: 20, 18, 18, 17, 16, 16, 17. Who on average ran quicker?</summary>
+<p class="nw-a"><b>Ans:</b> Nikhil's total = 122 s, mean = 122 ÷ 7 ≈ 17.43 s. Sunil's total = 122 s, mean = 122 ÷ 7 ≈ 17.43 s. On average they ran equally quickly — neither was quicker.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>The enrolment in a school during six consecutive years was 1555, 1670, 1750, 2013, 2040, 2126. Find the mean enrolment.</summary>
+<p class="nw-a"><b>Ans:</b> Sum = 1555 + 1670 + 1750 + 2013 + 2040 + 2126 = 11154. Mean = 11154 ÷ 6 = 1859 students per year.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Sanskruti asked her class how many domestic animals and pets each had at home. The data values are 0, 1, 0, 4, 8, 0, 0, 2, 1, 1, 5, 3, 4, 0, 0, 10, 25, 2, 2, 4 (two students were absent). Find the mean and median. How would you describe this data?</summary>
+<p class="nw-a"><b>Ans:</b> There are 20 values. Sum = 72, so mean = 72 ÷ 20 = 3.6. Sorted data: 0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 4, 4, 4, 5, 8, 10, 25. The two middle values are the 10th and 11th, both 2, so median = 2. Description: most students have 0–2 pets; the value 25 is an outlier that pulls the mean (3.6) above the median (2).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Daily water usage from a tap (litres) was: 5.6, 8, 3.09, 12.9, 6.5, 12.1, 11.3, 20.5, 7.4. (a) Can the mean or median daily usage lie between 25 and 30? (b) Can the mean or median be less than the minimum value or greater than the maximum value in a data set?</summary>
+<p class="nw-a"><b>Ans:</b> (a) No — the maximum value is 20.5 litres, so the mean and median must both be at most 20.5. (b) No — the mean and median always lie between the minimum and the maximum values of the data.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>In a Grade 5 class, the boys' heights have mean 142.94 cm and median 144 cm (range 128–158 cm); the girls' have mean 146.9 cm and median 148 cm (range 136–156 cm). The whole class has mean 144.4 cm and median 145 cm. What can you infer?</summary>
+<p class="nw-a"><b>Ans:</b> The girls are taller than the boys on average (mean 146.9 &gt; 142.94, median 148 &gt; 144). The boys' heights are more spread out, and both the tallest (158 cm) and the shortest (128 cm) students in the class are boys. For both groups mean &lt; median, showing a small influence of lower values.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>The points scored by each player in four games are: A: 14, 16, 10, 10; B: 0, 8, 6, 4; C: 8, 11, did not play, 13. (a) Find the average points per game for A. (b) To find C's mean, would you divide by 3 or by 4? Why? What about B? (c) Who is the best performer?</summary>
+<p class="nw-a"><b>Ans:</b> (a) A's total = 50; mean = 50 ÷ 4 = 12.5 points per game. (b) For C, divide by 3 — C played only 3 games, so the total of 32 points is spread over 3 games: 32 ÷ 3 ≈ 10.67. For B, divide by 4 — B played all 4 games: total 18, mean 4.5. (c) A is the best performer, with the highest average (12.5).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>The graph shows average daily daylight hours in two cities. City 1 rises to about 17–18 hours in June and falls to about 6 hours in December; City 2 falls to about 9 hours in June and rises to about 15 hours in December. What can you infer?</summary>
+<p class="nw-a"><b>Ans:</b> The two cities have opposite seasons — when one has long days, the other has short days. City 1's daylight varies more extremely (maximum about 17–18 hours, minimum about 6 hours) than City 2's (maximum about 15 hours, minimum about 9 hours). In June, City 1 has daylight for about 3/4 of the day (18 of 24 hours).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>An infographic shows the speeds of animals in air, on land and in water. (a) What is the scale used? (b) Can we say a sailfish is about 4 times faster than a humpback whale? (c) Can we say the sailfish is the fastest aquatic animal in the world?</summary>
+<p class="nw-a"><b>Ans:</b> (a) Read the scale from the graph in the textbook (the length of each bar against the speed axis). (b) Only if the bars show that ratio — compare the two bar lengths: if the sailfish's bar is about 4 times as long as the humpback whale's, the claim is justified by this data. (c) No — the infographic shows only a few animals; it cannot prove anything about animals not shown.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>What is the two-step process for reading a graph, and what does &quot;data detective&quot; work involve?</summary>
+<p class="nw-a"><b>Ans:</b> Step 1: Identify what is given — what the axes show, the scale used, and the patterns in the data. Step 2: Infer from what is given — analyse the observations and make summary and conclusion statements. As a data detective, test each claim against the data (for example, whether an organisation really launched more rockets every year, or whether a total is really in a claimed range) and let the data raise new questions to probe further.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Find the mean and median of 4, 8, 15, 16, 23, 42.</summary>
+<p class="nw-a"><b>Ans:</b> Sum = 108; mean = 108 ÷ 6 = 18. Sorted data is already in order; the two middle values are 15 and 16, so median = (15 + 16) ÷ 2 = 15.5.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>The mean of 5 numbers is 12. What is their sum?</summary>
+<p class="nw-a"><b>Ans:</b> Sum = mean × number of values = 12 × 5 = 60.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>A data set has minimum 3 and maximum 27. What is its range? Can its mean be 30?</summary>
+<p class="nw-a"><b>Ans:</b> Range = 27 − 3 = 24. No — the mean must lie between the minimum and maximum, so it cannot be 30.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>In a class, the mean height is 145 cm. A new student of height 160 cm joins. Does the mean increase or decrease?</summary>
+<p class="nw-a"><b>Ans:</b> It increases — the new value (160 cm) is above the current mean, so it pulls the mean up.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Give one example of a statistical question and one of a non-statistical question about your school.</summary>
+<p class="nw-a"><b>Ans:</b> Statistical: &quot;How many books do Grade 7 students read in a month?&quot; (answers vary; data must be collected). Non-statistical: &quot;How many classrooms are there in our school?&quot; (a single fixed number). End of Chapter 5 notes — Ganita Prakash, Class 7, Part 2.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="7|Maths|Ganita Prakash (Part 2)|5" data-title="Connecting the Dots">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Which of the following are statistical questions? (a) What is the price of a tennis ball in India? (b) How old are the dogs that live on this street? (c) What fraction of the students in your class like walking up a hill? (d) Do you like reading? (e) Approximately how many bricks are in this wall? (f) Who was the best bowler in the match yesterday?","a":"Statistical questions: (b), (c) and (g) — each needs data to be collected and the answers vary. Not statistical: (a) (a single price), (d) (one person's answer), (e) (an estimate for one wall), (f) (a matter of opinion)."},{"q":"Why is \"Typically, are onions costlier in Yahapur or Wahapur?\" a statistical question?","a":"Because onion prices vary from month to month in both towns, so one month's price cannot answer it — the whole set of prices must be collected and analysed (for example, by comparing their means or medians). In the months shown in the chapter's table, Yahapur's prices (25, 24, 26) are higher than Wahapur's (19, 17, 23)."},{"q":"Shreyas bounced a ball on a bat 8 times: 6, 2, 9, 5, 4, 6, 3, 5. Calculate the average number of bounces.","a":"Sum = 6 + 2 + 9 + 5 + 4 + 6 + 3 + 5 = 40. Mean = 40 ÷ 8 = 5 bounces per attempt."},{"q":"Two friends train for a 100 m race. Times in seconds over the past week — Nikhil: 17, 18, 17, 16, 19, 17, 18; Sunil: 20, 18, 18, 17, 16, 16, 17. Who on average ran quicker?","a":"Nikhil's total = 122 s, mean = 122 ÷ 7 ≈ 17.43 s. Sunil's total = 122 s, mean = 122 ÷ 7 ≈ 17.43 s. On average they ran equally quickly — neither was quicker."},{"q":"The enrolment in a school during six consecutive years was 1555, 1670, 1750, 2013, 2040, 2126. Find the mean enrolment.","a":"Sum = 1555 + 1670 + 1750 + 2013 + 2040 + 2126 = 11154. Mean = 11154 ÷ 6 = 1859 students per year."},{"q":"Sanskruti asked her class how many domestic animals and pets each had at home. The data values are 0, 1, 0, 4, 8, 0, 0, 2, 1, 1, 5, 3, 4, 0, 0, 10, 25, 2, 2, 4 (two students were absent). Find the mean and median. How would you describe this data?","a":"There are 20 values. Sum = 72, so mean = 72 ÷ 20 = 3.6. Sorted data: 0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 4, 4, 4, 5, 8, 10, 25. The two middle values are the 10th and 11th, both 2, so median = 2. Description: most students have 0–2 pets; the value 25 is an outlier that pulls the mean (3.6) above the median (2)."},{"q":"Daily water usage from a tap (litres) was: 5.6, 8, 3.09, 12.9, 6.5, 12.1, 11.3, 20.5, 7.4. (a) Can the mean or median daily usage lie between 25 and 30? (b) Can the mean or median be less than the minimum value or greater than the maximum value in a data set?","a":"(a) No — the maximum value is 20.5 litres, so the mean and median must both be at most 20.5. (b) No — the mean and median always lie between the minimum and the maximum values of the data."},{"q":"In a Grade 5 class, the boys' heights have mean 142.94 cm and median 144 cm (range 128–158 cm); the girls' have mean 146.9 cm and median 148 cm (range 136–156 cm). The whole class has mean 144.4 cm and median 145 cm. What can you infer?","a":"The girls are taller than the boys on average (mean 146.9 > 142.94, median 148 > 144). The boys' heights are more spread out, and both the tallest (158 cm) and the shortest (128 cm) students in the class are boys. For both groups mean \u003c median, showing a small influence of lower values."},{"q":"The points scored by each player in four games are: A: 14, 16, 10, 10; B: 0, 8, 6, 4; C: 8, 11, did not play, 13. (a) Find the average points per game for A. (b) To find C's mean, would you divide by 3 or by 4? Why? What about B? (c) Who is the best performer?","a":"(a) A's total = 50; mean = 50 ÷ 4 = 12.5 points per game. (b) For C, divide by 3 — C played only 3 games, so the total of 32 points is spread over 3 games: 32 ÷ 3 ≈ 10.67. For B, divide by 4 — B played all 4 games: total 18, mean 4.5. (c) A is the best performer, with the highest average (12.5)."},{"q":"The graph shows average daily daylight hours in two cities. City 1 rises to about 17–18 hours in June and falls to about 6 hours in December; City 2 falls to about 9 hours in June and rises to about 15 hours in December. What can you infer?","a":"The two cities have opposite seasons — when one has long days, the other has short days. City 1's daylight varies more extremely (maximum about 17–18 hours, minimum about 6 hours) than City 2's (maximum about 15 hours, minimum about 9 hours). In June, City 1 has daylight for about 3/4 of the day (18 of 24 hours)."},{"q":"An infographic shows the speeds of animals in air, on land and in water. (a) What is the scale used? (b) Can we say a sailfish is about 4 times faster than a humpback whale? (c) Can we say the sailfish is the fastest aquatic animal in the world?","a":"(a) Read the scale from the graph in the textbook (the length of each bar against the speed axis). (b) Only if the bars show that ratio — compare the two bar lengths: if the sailfish's bar is about 4 times as long as the humpback whale's, the claim is justified by this data. (c) No — the infographic shows only a few animals; it cannot prove anything about animals not shown."},{"q":"What is the two-step process for reading a graph, and what does \"data detective\" work involve?","a":"Step 1: Identify what is given — what the axes show, the scale used, and the patterns in the data. Step 2: Infer from what is given — analyse the observations and make summary and conclusion statements. As a data detective, test each claim against the data (for example, whether an organisation really launched more rockets every year, or whether a total is really in a claimed range) and let the data raise new questions to probe further."},{"q":"Find the mean and median of 4, 8, 15, 16, 23, 42.","a":"Sum = 108; mean = 108 ÷ 6 = 18. Sorted data is already in order; the two middle values are 15 and 16, so median = (15 + 16) ÷ 2 = 15.5."},{"q":"The mean of 5 numbers is 12. What is their sum?","a":"Sum = mean × number of values = 12 × 5 = 60."},{"q":"A data set has minimum 3 and maximum 27. What is its range? Can its mean be 30?","a":"Range = 27 − 3 = 24. No — the mean must lie between the minimum and maximum, so it cannot be 30."},{"q":"In a class, the mean height is 145 cm. A new student of height 160 cm joins. Does the mean increase or decrease?","a":"It increases — the new value (160 cm) is above the current mean, so it pulls the mean up."},{"q":"Give one example of a statistical question and one of a non-statistical question about your school.","a":"Statistical: \"How many books do Grade 7 students read in a month?\" (answers vary; data must be collected). Non-statistical: \"How many classrooms are there in our school?\" (a single fixed number). End of Chapter 5 notes — Ganita Prakash, Class 7, Part 2."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">10 of 15 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="10 of 15 chapters in Maths"><i style="width:67%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="parallel-and-intersecting-lines.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 5</span><span class="pager-title">Parallel and Intersecting Lines</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="number-play.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 6</span><span class="pager-title">Number Play</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-7/index.html">Back to Class 7 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

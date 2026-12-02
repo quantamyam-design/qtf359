@@ -1,0 +1,260 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Constructions and Tilings — Class 7 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Constructions and Tilings — Class 7 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-7/index.html">Class 7</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 7 &middot; Maths &middot; Ganita Prakash (Part 2)</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 6: Constructions and Tilings</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 17 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">The chapter is about exact constructions with only a ruler and compass, and about tiling. Section 6.1 (&quot;Geometric Constructions&quot;) begins with the perpendicular bisector. Given a segment XY, draw arcs of equal radius centred at X and at Y; they meet above XY at A and below it at B. The line AB passes through the midpoint of XY and is perpendicular to it — AB is the perpendicular bisector. The chapter proves this with congruence: ΔABX ≅ ΔABY by SSS (AX = AY, BX = BY, AB common), so ∠XAB = ∠YAB; then ΔAOX ≅ ΔAOY by SAS (AX = AY, AO common, included angles equal), so OX = OY and ∠AOX = ∠AOY — and since these two angles form a straight angle, each is 90°.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Bisection is dividing a line, angle or any geometrical quantity into two identical parts.</li>
+        <li>Perpendicular bisector: a line that bisects a segment and is perpendicular to it.</li>
+        <li>Any point equidistant from the endpoints X and Y of a segment lies on its perpendicular bisector. Two such points determine the bisector.</li>
+        <li>In the perpendicular bisector construction, the two arcs of one pair must have the same radius (so the intersection point is equidistant from X and Y), but the</li>
+        <li>The construction is justified by congruence: ΔABX ≅ ΔABY (SSS), then ΔAOX ≅ ΔAOY (SAS), giving OX = OY and ∠AOX = ∠AOY = 90°.</li>
+        <li>The perpendicular bisector method gives a 90° angle at a point on a line, and is more accurate than measuring with a marked scale.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (17)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>When constructing the perpendicular bisector of XY, is it necessary to have the same radius for the arcs above and below XY? Is it necessary to construct the pairs of arcs above and below XY, or can both pairs be on the same side? While constructing one pair of intersecting arcs, is it necessary to use the same radii for both of them?</summary>
+<p class="nw-a"><b>Ans:</b> No, the radius above need not equal the radius below — any point equidistant from X and Y lies on the perpendicular bisector, and two such points determine the line. Both pairs of arcs can be on the same side too, for the same reason. But within one pair, the two arcs must have the same radius: the intersection point must be at the same distance from X and from Y.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Justify why AB in Fig. 6.4 is the perpendicular bisector of XY.</summary>
+<p class="nw-a"><b>Ans:</b> Let A and B be points with AX = AY = BX = BY, and let O be where AB meets XY. First, ΔABX ≅ ΔABY by SSS (AX = AY, BX = BY, AB common), so ∠XAB = ∠YAB (corresponding parts). Then in ΔAOX and ΔAOY: AX = AY, AO is common, and ∠XAO = ∠YAO — so the triangles are congruent by SAS. Hence OX = OY (O is the midpoint) and ∠AOX = ∠AOY; since they form a straight angle (180°), each is 90°. So AB bisects XY perpendicularly.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>How can the perpendicular bisector method be used to construct a 90° angle at a given point O on a line?</summary>
+<p class="nw-a"><b>Ans:</b> Mark two points on the line at equal distances from O on either side. Construct the perpendicular bisector of the segment between them (arcs from both points, joined) — it passes through O and is perpendicular to the line, giving a 90° angle at O.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>How do you construct a 45° angle using only a ruler and compass? What is the angle between adjacent lines in the 8-petalled figure?</summary>
+<p class="nw-a"><b>Ans:</b> First construct a 90° angle (as in Q3), then bisect it — the bisector divides it into two 45° angles. In the 8-petalled figure, 360° is divided equally into 8 parts, so the angle between every pair of adjacent lines is 360° ÷ 8 = 45°.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>In angle bisection, if arcs of equal radius are drawn on the other side (as shown in the figure), will the line OC still be an angle bisector? What other angles can be made using angle bisection? Can you construct a 65.5° angle?</summary>
+<p class="nw-a"><b>Ans:</b> Yes — the point on the other side is also equidistant from the two arms of the angle, so the line through it and the vertex still bisects the angle. By repeated bisection you can make 45°, 22.5°, 11.25°, 67.5° (90° − 22.5°), 135°, and so on. No — 65.5° cannot be obtained by bisecting 90° (or its halves); it is not one of the angles reachable by this method.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Describe the steps to copy an angle using a ruler and compass.</summary>
+<p class="nw-a"><b>Ans:</b> (1) Draw an arc from the vertex A of the given angle, cutting its arms at B and C — this gives isosceles triangle ABC. (2) Draw an arc of the same radius from the new vertex X, cutting the new arm at Z. (3) Measure BC with the compass and transfer it onto the arc from Z to get Y with YZ = BC. (4) Join XY. By SSS, ΔABC ≅ ΔXYZ, so ∠X = ∠A — the angle is copied.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>How do you construct a line parallel to a given line m using only a ruler and compass?</summary>
+<p class="nw-a"><b>Ans:</b> Draw a transversal l cutting m, and choose a point B on l through which the parallel line must pass. Copy the angle that m makes with l (the corresponding angle) at B, using the angle-copying method of Q6. The new line makes the same corresponding angle with l, so it is parallel to m (equal corresponding angles ⇒ parallel lines).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Draw a line l and mark a point P outside it. Construct a perpendicular to l through P. (Hint: find a segment on l whose perpendicular bisector passes through P.)</summary>
+<p class="nw-a"><b>Ans:</b> With the compass centred at P, draw a circle (or arc) cutting l at two points, say Q and R. Then P is equidistant from Q and R, so P lies on the perpendicular bisector of QR. Construct that perpendicular bisector (arcs from Q and R) — it passes through P and is perpendicular to l.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Can six congruent equilateral triangles be placed together around a point to form a regular hexagon? Are the six triangles forming the points of the star equilateral? Why?</summary>
+<p class="nw-a"><b>Ans:</b> Yes — each equilateral triangle has a 60° angle at the centre, and 6 × 60° = 360°, so six of them fit exactly around a point and their outer edges form a regular hexagon (equal sides and equal angles). Yes, the six triangles forming the star's points are equilateral, because their angles are all 60° (the angles around the centre divide 360° into six equal parts of 60°).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Construct the 8-petalled figure and the designs in Fig. 6.5/6.6 using only a ruler and compass.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook: the 8-petalled figure is made by constructing a 90° angle, bisecting it to get 45°, and repeating the 45° angles around the point (8 × 45° = 360°), then drawing the petals on the resulting lines.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Can a 4 × 6 grid be tiled using 2 × 1 tiles? What about a 4 × 7 grid? A 5 × 7 grid?</summary>
+<p class="nw-a"><b>Ans:</b> Yes, a 4 × 6 grid (24 squares) can be tiled — for example, with 12 tiles. Yes, a 4 × 7 grid (28 squares) can also be tiled. No, a 5 × 7 grid cannot be tiled with 2 × 1 tiles: it has 35 unit squares, an odd number, and each tile covers exactly 2 squares, so the squares can never be covered exactly.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Can you think of a shape whose copies can tile the entire plane? Are there other regular polygons that can tile the plane?</summary>
+<p class="nw-a"><b>Ans:</b> Yes — squares tile the plane. Equilateral triangles and regular hexagons also tile the plane. Regular pentagons do not tile the plane (their interior angle, 108°, does not divide 360° evenly, so they leave gaps).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>What is the perpendicular bisector of a segment? How is it different from a bisector of an angle?</summary>
+<p class="nw-a"><b>Ans:</b> The perpendicular bisector of a segment is a line that cuts the segment into two equal halves at 90°. An angle bisector is a ray that cuts an angle into two equal angles — it does not have to be perpendicular to anything.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Construct (describe) a 60° angle with ruler and compass.</summary>
+<p class="nw-a"><b>Ans:</b> Draw a line and mark a point. With the compass, draw an arc from the point; then, with the same radius, draw an arc from where the first arc meets the line. The two arcs meet at a point that forms a 60° angle with the line — the three points form an equilateral triangle.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Why is the compass method for finding a midpoint more accurate than measuring with a ruler?</summary>
+<p class="nw-a"><b>Ans:</b> Measuring with a marked scale involves reading the scale and halving the length, both of which introduce errors; the compass construction is exact by the geometry of equal radii and congruence.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>A rectangle is 6 × 4 unit squares. How many 2 × 1 tiles are needed to tile it?</summary>
+<p class="nw-a"><b>Ans:</b> 24 unit squares ÷ 2 squares per tile = 12 tiles.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Can a 3 × 5 grid be tiled with 2 × 1 tiles? Why or why not?</summary>
+<p class="nw-a"><b>Ans:</b> No — it has 15 unit squares, an odd number, and each 2 × 1 tile covers 2 squares. End of Chapter 6 notes — Ganita Prakash, Class 7, Part 2.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="7|Maths|Ganita Prakash (Part 2)|6" data-title="Constructions and Tilings">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"When constructing the perpendicular bisector of XY, is it necessary to have the same radius for the arcs above and below XY? Is it necessary to construct the pairs of arcs above and below XY, or can both pairs be on the same side? While constructing one pair of intersecting arcs, is it necessary to use the same radii for both of them?","a":"No, the radius above need not equal the radius below — any point equidistant from X and Y lies on the perpendicular bisector, and two such points determine the line. Both pairs of arcs can be on the same side too, for the same reason. But within one pair, the two arcs must have the same radius: the intersection point must be at the same distance from X and from Y."},{"q":"Justify why AB in Fig. 6.4 is the perpendicular bisector of XY.","a":"Let A and B be points with AX = AY = BX = BY, and let O be where AB meets XY. First, ΔABX ≅ ΔABY by SSS (AX = AY, BX = BY, AB common), so ∠XAB = ∠YAB (corresponding parts). Then in ΔAOX and ΔAOY: AX = AY, AO is common, and ∠XAO = ∠YAO — so the triangles are congruent by SAS. Hence OX = OY (O is the midpoint) and ∠AOX = ∠AOY; since they form a straight angle (180°), each is 90°. So AB bisects XY perpendicularly."},{"q":"How can the perpendicular bisector method be used to construct a 90° angle at a given point O on a line?","a":"Mark two points on the line at equal distances from O on either side. Construct the perpendicular bisector of the segment between them (arcs from both points, joined) — it passes through O and is perpendicular to the line, giving a 90° angle at O."},{"q":"How do you construct a 45° angle using only a ruler and compass? What is the angle between adjacent lines in the 8-petalled figure?","a":"First construct a 90° angle (as in Q3), then bisect it — the bisector divides it into two 45° angles. In the 8-petalled figure, 360° is divided equally into 8 parts, so the angle between every pair of adjacent lines is 360° ÷ 8 = 45°."},{"q":"In angle bisection, if arcs of equal radius are drawn on the other side (as shown in the figure), will the line OC still be an angle bisector? What other angles can be made using angle bisection? Can you construct a 65.5° angle?","a":"Yes — the point on the other side is also equidistant from the two arms of the angle, so the line through it and the vertex still bisects the angle. By repeated bisection you can make 45°, 22.5°, 11.25°, 67.5° (90° − 22.5°), 135°, and so on. No — 65.5° cannot be obtained by bisecting 90° (or its halves); it is not one of the angles reachable by this method."},{"q":"Describe the steps to copy an angle using a ruler and compass.","a":"(1) Draw an arc from the vertex A of the given angle, cutting its arms at B and C — this gives isosceles triangle ABC. (2) Draw an arc of the same radius from the new vertex X, cutting the new arm at Z. (3) Measure BC with the compass and transfer it onto the arc from Z to get Y with YZ = BC. (4) Join XY. By SSS, ΔABC ≅ ΔXYZ, so ∠X = ∠A — the angle is copied."},{"q":"How do you construct a line parallel to a given line m using only a ruler and compass?","a":"Draw a transversal l cutting m, and choose a point B on l through which the parallel line must pass. Copy the angle that m makes with l (the corresponding angle) at B, using the angle-copying method of Q6. The new line makes the same corresponding angle with l, so it is parallel to m (equal corresponding angles ⇒ parallel lines)."},{"q":"Draw a line l and mark a point P outside it. Construct a perpendicular to l through P. (Hint: find a segment on l whose perpendicular bisector passes through P.)","a":"With the compass centred at P, draw a circle (or arc) cutting l at two points, say Q and R. Then P is equidistant from Q and R, so P lies on the perpendicular bisector of QR. Construct that perpendicular bisector (arcs from Q and R) — it passes through P and is perpendicular to l."},{"q":"Can six congruent equilateral triangles be placed together around a point to form a regular hexagon? Are the six triangles forming the points of the star equilateral? Why?","a":"Yes — each equilateral triangle has a 60° angle at the centre, and 6 × 60° = 360°, so six of them fit exactly around a point and their outer edges form a regular hexagon (equal sides and equal angles). Yes, the six triangles forming the star's points are equilateral, because their angles are all 60° (the angles around the centre divide 360° into six equal parts of 60°)."},{"q":"Construct the 8-petalled figure and the designs in Fig. 6.5/6.6 using only a ruler and compass.","a":"Do in your textbook: the 8-petalled figure is made by constructing a 90° angle, bisecting it to get 45°, and repeating the 45° angles around the point (8 × 45° = 360°), then drawing the petals on the resulting lines."},{"q":"Can a 4 × 6 grid be tiled using 2 × 1 tiles? What about a 4 × 7 grid? A 5 × 7 grid?","a":"Yes, a 4 × 6 grid (24 squares) can be tiled — for example, with 12 tiles. Yes, a 4 × 7 grid (28 squares) can also be tiled. No, a 5 × 7 grid cannot be tiled with 2 × 1 tiles: it has 35 unit squares, an odd number, and each tile covers exactly 2 squares, so the squares can never be covered exactly."},{"q":"Can you think of a shape whose copies can tile the entire plane? Are there other regular polygons that can tile the plane?","a":"Yes — squares tile the plane. Equilateral triangles and regular hexagons also tile the plane. Regular pentagons do not tile the plane (their interior angle, 108°, does not divide 360° evenly, so they leave gaps)."},{"q":"What is the perpendicular bisector of a segment? How is it different from a bisector of an angle?","a":"The perpendicular bisector of a segment is a line that cuts the segment into two equal halves at 90°. An angle bisector is a ray that cuts an angle into two equal angles — it does not have to be perpendicular to anything."},{"q":"Construct (describe) a 60° angle with ruler and compass.","a":"Draw a line and mark a point. With the compass, draw an arc from the point; then, with the same radius, draw an arc from where the first arc meets the line. The two arcs meet at a point that forms a 60° angle with the line — the three points form an equilateral triangle."},{"q":"Why is the compass method for finding a midpoint more accurate than measuring with a ruler?","a":"Measuring with a marked scale involves reading the scale and halving the length, both of which introduce errors; the compass construction is exact by the geometry of equal radii and congruence."},{"q":"A rectangle is 6 × 4 unit squares. How many 2 × 1 tiles are needed to tile it?","a":"24 unit squares ÷ 2 squares per tile = 12 tiles."},{"q":"Can a 3 × 5 grid be tiled with 2 × 1 tiles? Why or why not?","a":"No — it has 15 unit squares, an odd number, and each 2 × 1 tile covers 2 squares. End of Chapter 6 notes — Ganita Prakash, Class 7, Part 2."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">12 of 15 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="12 of 15 chapters in Maths"><i style="width:80%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="number-play.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 6</span><span class="pager-title">Number Play</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="a-tale-of-three-intersecting-lines.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 7</span><span class="pager-title">A Tale of Three Intersecting Lines</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-7/index.html">Back to Class 7 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>
