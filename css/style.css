@@ -1063,14 +1063,14 @@ a.pager-card:active{transform:scale(.99)}
    aria-invalid, which js/common.js already sets on a failed sign-in,
    so the error ring now appears on all seven login gates. ---- */
 .ui-field{display:block;font-weight:600;font-size:14px;margin:0 0 var(--space-4);color:var(--foreground)}
-.ui-field input,.ui-field select,.ui-field textarea{width:100%;box-sizing:border-box;margin-top:var(--space-2);padding:var(--space-3) var(--space-4);min-height:48px;border:1.5px solid var(--input);border-radius:var(--radius-md);background:var(--background);font-size:16px;color:var(--foreground)}
+.ui-field input,.ui-field select,.ui-field textarea{width:100%;box-sizing:border-box;margin-top:var(--space-2);padding:var(--space-3) var(--space-4);min-height:48px;border:1.5px solid var(--input);border-radius:var(--radius-md);background:var(--background);font-size:16px;color:var(--foreground);transition:border-color .14s var(--ease),box-shadow .14s var(--ease)}
 .ui-field input:focus,.ui-field select:focus,.ui-field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--muted-bg);outline:2px solid var(--primary);outline-offset:1px}
 .ui-field input[aria-invalid="true"],.ui-field select[aria-invalid="true"]{border-color:var(--destructive);box-shadow:0 0 0 3px var(--destructive-bg)}
 
 
 /* The login gate's labels are fields; same layout, same tokens. */
 .login-card label{display:block;font-weight:600;font-size:14px;margin:0 0 var(--space-4)}
-.login-card input{width:100%;box-sizing:border-box;margin-top:var(--space-2);padding:var(--space-3) var(--space-4);min-height:48px;border:1.5px solid var(--input);border-radius:var(--radius-md);background:var(--background);font-size:16px}
+.login-card input{width:100%;box-sizing:border-box;margin-top:var(--space-2);padding:var(--space-3) var(--space-4);min-height:48px;border:1.5px solid var(--input);border-radius:var(--radius-md);background:var(--background);font-size:16px;transition:border-color .14s var(--ease),box-shadow .14s var(--ease)}
 .login-card input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--muted-bg);outline:2px solid var(--primary);outline-offset:1px}
 .login-card input[aria-invalid="true"]{border-color:var(--destructive);box-shadow:0 0 0 3px var(--destructive-bg)}
 
@@ -1149,7 +1149,7 @@ html.hf-js .chapter-pager.in .pager-card{opacity:1;transform:none}
 .finder-lede{color:var(--muted);font-size:16px;line-height:1.65;max-width:62ch;margin:0 0 var(--space-4)}
 .finder-box{max-width:720px}
 .finder-label{display:block;font-size:14px;font-weight:700;color:var(--muted);margin-bottom:var(--space-2)}
-.finder-input{width:100%;box-sizing:border-box;min-height:52px;padding:var(--space-3) var(--space-4);border:1.5px solid var(--input);border-radius:var(--radius-md);background:var(--surface);font-family:var(--sans);font-size:16px;color:var(--foreground)}
+.finder-input{width:100%;box-sizing:border-box;min-height:52px;padding:var(--space-3) var(--space-4);border:1.5px solid var(--input);border-radius:var(--radius-md);background:var(--surface);font-family:var(--sans);font-size:16px;color:var(--foreground);transition:border-color .14s var(--ease),box-shadow .14s var(--ease)}
 .finder-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--muted-bg);outline:2px solid var(--primary);outline-offset:1px}
 .finder-input::placeholder{color:var(--muted)}
 .finder-chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-3) 0 0}
