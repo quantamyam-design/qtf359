@@ -150,13 +150,13 @@
     } else {
       $("mistakeList").innerHTML = list.map(function (m) {
         if (m.type === "vocab") {
-          return '<div class="mistake-item"><span class="mistake-sub">Vocabulary</span><b>' + esc(m.word) + '</b><span>Correct Hindi meaning: ' + esc(m.hindi) + "</span><span>English: " + esc(m.eng || "") + "</span></div>";
+          return '<div class="mistake-item" data-mk="'+esc(mistakeKey(m))+'"><span class="mistake-sub">Vocabulary</span><b>' + esc(m.word) + '</b><span>Correct Hindi meaning: ' + esc(m.hindi) + "</span><span>English: " + esc(m.eng || "") + "</span></div>";
         }
         if (m.opts && typeof m.a === "number") {
-          return '<div class="mistake-item"><span class="mistake-sub">' + esc(m.s || "Mock test") + ', Mock test</span><b>' + esc(m.q) + "</b><span>Correct answer: " + esc(m.opts[m.a]) + '</span><span class="mistake-why">' + esc(m.why || "") + "</span></div>";
+          return '<div class="mistake-item" data-mk="'+esc(mistakeKey(m))+'"><span class="mistake-sub">' + esc(m.s || "Mock test") + ', Mock test</span><b>' + esc(m.q) + "</b><span>Correct answer: " + esc(m.opts[m.a]) + '</span><span class="mistake-why">' + esc(m.why || "") + "</span></div>";
         }
         /* Chapter self-test shape {q, a, sub} — saved from a notes page. */
-        return '<div class="mistake-item"><span class="mistake-sub">' + esc(m.sub || "Chapter question") + '</span><b>' + esc(m.q) + "</b><span>Correct answer: " + esc(m.a || "Discuss this with your teacher. It is a personal-response question.") + "</span></div>";
+        return '<div class="mistake-item" data-mk="'+esc(mistakeKey(m))+'"><span class="mistake-sub">' + esc(m.sub || "Chapter question") + '</span><b>' + esc(m.q) + "</b><span>Correct answer: " + esc(m.a || "Discuss this with your teacher. It is a personal-response question.") + "</span></div>";
       }).join("");
     }
   }
@@ -255,7 +255,13 @@
     $("mistakeCheck").style.display = "none";
     $("mistakeNext").style.display = "";
     $("mistakeNext").textContent = mistakeIdx === mistakeRun.length - 1 ? "Finish" : "Next mistake";
-    renderMistakes();
+    /* List B #11 (motion-framer): exit animation — a cleared mistake fades/scales out for 180ms before renderMistakes() re-renders the list away. Wrong answers keep the item, so no exit. Reduced motion skips the wait. */
+    if (right) {
+      var mk = mistakeKey(mistakeRun[mistakeIdx]), target = null;
+      Array.prototype.forEach.call(document.querySelectorAll(".mistake-item"), function (el) { if (el.getAttribute("data-mk") === mk) target = el; });
+      if (target && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) { target.classList.add("mistake-exit"); setTimeout(renderMistakes, 180); }
+      else { renderMistakes(); }
+    } else { renderMistakes(); }
   }
   function selfMarkMistake(right) { if (!mistakeAnswered) afterAnswer(right); }
   function checkMistakeQ() {

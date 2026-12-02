@@ -41,6 +41,7 @@
      ring .6s, mock-bar 1s linear. Control heights stay 44px min (mobile
      tap-target rule) instead of the skill's 32-40px. */
   --ease:cubic-bezier(.25,.46,.45,.94);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
   /* Glass — classroom-paper frosted glass, never generic white */
   --glass-bg:rgba(255,253,245,.72); --glass-topbar-bg:rgba(255,253,245,.85);
   --glass-border:rgba(31,26,20,.14); --glass-blur:12px;
@@ -450,7 +451,7 @@ footer{border-top:2px solid var(--ink);padding:var(--space-8) 0 var(--space-12);
 .footer-nav a:hover::after{transform:scaleX(1)}
 .footer-note{font-size:13px;border-top:1px solid var(--line-strong);padding-top:var(--space-5)}
 footer b{color:var(--ink)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(90px);background:var(--ink);color:var(--board-text);padding:var(--space-3) var(--space-5);border-radius:999px;font-weight:600;z-index:120;transition:transform .14s var(--ease);max-width:92vw;text-align:center;font-size:14.5px;display:flex;align-items:center;gap:var(--space-2);justify-content:center;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(90px);background:var(--ink);color:var(--board-text);padding:var(--space-3) var(--space-5);border-radius:999px;font-weight:600;z-index:120;transition:transform .2s var(--ease-spring);max-width:92vw;text-align:center;font-size:14.5px;display:flex;align-items:center;gap:var(--space-2);justify-content:center;pointer-events:none}
 .toast svg{width:17px;height:17px;color:var(--board-kicker);flex-shrink:0}
 /* Mobile fix 9 — toast dismiss: a 44x44 close button; tapping anywhere on
    the toast also dismisses it (wired in js/common.js). */
@@ -808,6 +809,8 @@ a.pager-card:active{transform:scale(.99)}
 .mock-dot:disabled{opacity:.55;cursor:not-allowed}
 .mock-subs{color:var(--muted);font-size:14.5px;font-weight:600;margin:var(--space-4) 0 var(--space-3)}
 .review-item,.mistake-item{border-top:1px solid var(--line-strong);padding:var(--space-4) var(--space-1);margin-bottom:0;font-size:14.5px}
+/* List B #11 (motion-framer): exit animation (AnimatePresence) — a cleared mistake fades/scales out before renderMistakes() re-renders the list. */
+.mistake-item.mistake-exit{transition:opacity 180ms var(--ease),transform 180ms var(--ease);opacity:0;transform:translateY(-6px) scale(.98)}
 /* Run 21 (unslop-design-marcosnovo, P4): the verdict in a mock review was
    carried by the top-border colour alone (green vs amber). Now a word
    says it too — "Correct" / "Review this" — with the colour alongside. */
