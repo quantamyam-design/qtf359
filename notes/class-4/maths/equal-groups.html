@@ -1,0 +1,437 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Equal Groups — Class 4 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Equal Groups — Class 4 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-4/index.html">Class 4</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 4 &middot; Maths &middot; Maths Mela</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 9: Equal Groups</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 76 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Animals jump in equal steps, Gulabo counts petals in her garden, Radha bakes cupcakes in trays, and boats ferry people across the Cauvery. The chapter teaches multiplication and division through equal groups: multiples and common multiples, doubling, multiplying by 10s and 100s, arrays (rows × columns), and division by the partial-quotient method (taking away groups of 10s, 5s and so on). There is no separate end-of-chapter exercise in this book: the questions are the activities inside the chapter, and they are answered below.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Multiples: the frog jumps 3 steps at a time, so it touches 0, 3, 6, 9, 12, 15, 18… — the multiples of 3.</li>
+        <li>Common multiples: numbers both animals touch. Common multiples of 3 and 4 are 12, 24, 36, 48, 60… Common multiples of 6 and 8 are 24, 48, 72, 96…</li>
+        <li>Bigger jump = fewer jumps to reach the same number: to reach 48, the rabbit (6 steps) jumps 8 times, but the kangaroo (8 steps) jumps only 6 times.</li>
+        <li>Doubling always gives an even number. Double of 23 is 46; double of 32 is 64; double of 45 is 90.</li>
+        <li>Multiplying by 10s: 10 × 3 = 30, 20 × 3 = 60, 30 × 4 = 120. Multiplying by 100s: 100 × 3 = 300, 200 × 3 = 600, 500 × 4 = 2000.</li>
+        <li>Break the multiplier into 10s and ones: 18 × 4 = (10 × 4) + (8 × 4) = 40 + 32 = 72. 125 × 8 = (100 × 8) + (20 × 8) + (5 × 8) = 800 + 160 + 40 = 1000.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (76)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>The frog jumps 3 steps at a time. Which numbers will the frog touch? Will it touch 67?</summary>
+<p class="nw-a"><b>Ans:</b> The frog touches the multiples of 3: 0, 3, 6, 9, 12, 15, 18, 21… No, it will not touch 67, because 67 is not a multiple of 3.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>The squirrel jumps 4 steps at a time. Which numbers will the squirrel touch? How many times should the squirrel jump to reach 60?</summary>
+<p class="nw-a"><b>Ans:</b> The squirrel touches the multiples of 4: 0, 4, 8, 12, 16, 20… To reach 60 it must jump 60 ÷ 4 = 15 times.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>The rabbit jumps 6 steps at a time. Which numbers will the rabbit touch? What is the smallest 3-digit number on which the rabbit will land? How many times did the rabbit jump to reach this number?</summary>
+<p class="nw-a"><b>Ans:</b> The rabbit touches the multiples of 6: 0, 6, 12, 18, 24… The smallest 3-digit multiple of 6 is 102 (6 × 17). It jumped 17 times to reach it.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>The kangaroo jumps 8 steps at a time. Which numbers will the kangaroo touch? Are there numbers that both the rabbit and the kangaroo will touch?</summary>
+<p class="nw-a"><b>Ans:</b> The kangaroo touches the multiples of 8: 0, 8, 16, 24, 32… Yes — both touch the common multiples of 6 and 8: 24, 48, 72, 96…</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>To reach 48, how many times did the rabbit jump? How many times did the kangaroo jump to reach the same number? What did you observe?</summary>
+<p class="nw-a"><b>Ans:</b> The rabbit jumped 48 ÷ 6 = 8 times. The kangaroo jumped 48 ÷ 8 = 6 times. The kangaroo takes bigger jumps, so it needs fewer jumps to reach the same number.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>To reach 60, how many times did the frog jump? How many times did the rabbit jump to reach the same number? What do you observe?</summary>
+<p class="nw-a"><b>Ans:</b> The frog jumped 60 ÷ 3 = 20 times. The rabbit jumped 60 ÷ 6 = 10 times. Again, the animal with the bigger jump needs fewer jumps.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Which numbers do both the frog and the squirrel touch? A few common multiples of 3 and 4 are ________.</summary>
+<p class="nw-a"><b>Ans:</b> 12, 24, 36, 48, 60… (multiples of 12).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Which numbers do both the rabbit and the kangaroo touch? A few common multiples of 6 and 8 are ________.</summary>
+<p class="nw-a"><b>Ans:</b> 24, 48, 72, 96… (multiples of 24).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>If the cat and the rat land on the same number, the cat will catch the rat. The cat is now on 6 and the rat on 12. When the cat jumps 3 steps forward, the rat jumps 2 steps forward. Will the cat catch the rat? If yes, at which number?</summary>
+<p class="nw-a"><b>Ans:</b> Yes, at 18. The cat lands on 6, 9, 12, 15, 18… and the rat lands on 12, 14, 16, 18… — 18 is the first number both of them land on.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Find multiplication and division sentences in the number grid. Shade the sentences. How many can you find?</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — find number sentences like 3 × 4 = 12 or 20 ÷ 5 = 4 hidden in the printed grid.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Gulabo's garden has lily flowers. Each lily flower has 3 petals. How many petals are there in 12 flowers? Show how you found your answer.</summary>
+<p class="nw-a"><b>Ans:</b> 12 × 3 = 36 petals. Petals in 10 lilies: 10 × 3 = 30 petals. Petals in 2 lilies: 2 × 3 = 6 petals. Petals in 12 lilies: 30 + 6 = 36 petals.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>In a hibiscus flower there are 5 petals. Gulabo counted all the petals and found them to be 80. How many flowers did she have?</summary>
+<p class="nw-a"><b>Ans:</b> 80 ÷ 5 = 16 flowers. (5 petals = 1 flower; 10 petals = 2 flowers; 50 petals = 10 flowers; 80 petals = 16 flowers.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Gulabo plants some marigold saplings in a box as shown in the picture. There are ______ saplings in each row. There are ______ rows. How many saplings has she planted? How did you calculate it? Mathematical statement ________.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — count the saplings in each row and the number of rows in the picture, then multiply: rows × saplings in each row.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>&quot;Dailyfresh&quot; supermarket has kept boxes of strawberries in a big tray. How many boxes of strawberries does the supermarket have? There are ______ columns of strawberry boxes. There are ______ boxes in each column. There are ______ boxes in all. Mathematical statement ________.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — count the columns and the boxes in each column in the picture, then multiply.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Radha runs a bakery shop. She bakes 18 cupcakes in one tray. (a) Complete arranging the cupcakes in the two trays given below. (b) She can use two such trays in her oven at a time. How many cupcakes can she make in one attempt? (c) Today she has received a special order. She has made 108 cupcakes. How many trays has she baked? (d) She has another square baking tray.</summary>
+<p class="nw-a"><b>Ans:</b> (b) Two trays: 2 × 18 = 36 cupcakes. (c) 108 ÷ 18 = 6 trays. (d) 6 columns, 6 cupcakes in each column; multiplication statement: 6 × 6 = 36. (a) (Do in your textbook — draw the cupcakes in the trays.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Find different ways of arranging the following numbers of cupcakes in rows and columns in your notebook: 36, 8, 12, and 24.</summary>
+<p class="nw-a"><b>Ans:</b> 36 = 6 × 6 (also 9 × 4, 12 × 3). 8 = 4 × 2 (also 8 × 1). 12 = 6 × 2 (also 4 × 3). 24 = 6 × 4 (also 8 × 3, 12 × 2).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Magician Anvi pulled out 23 flowers. Abracadabra! How many flowers are there now? What magic did Anvi do?</summary>
+<p class="nw-a"><b>Ans:</b> There are 46 flowers now. Anvi doubled the flowers (23 × 2 = 46).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Complete the table: Flowers before magic: 23, 10, 51, 95, 150, 199, 425, 500. Flowers after magic: ?</summary>
+<p class="nw-a"><b>Ans:</b> After doubling: 23 → 46; 10 → 20; 51 → 102; 95 → 190; 150 → 300; 199 → 398; 425 → 850; 500 → 1000.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>(a) Double of 32 (b) Double of 14 (c) Double of 26 (d) Double of 17 (e) Double of 39 (f) Double of 45.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 64 (b) 28 (c) 52 (d) 34 (e) 78 (f) 90.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Guess what will be the ones digit of the following numbers when doubled: (a) 28 (b) 56 (c) 45 (d) 17.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 6 (28 × 2 = 56) (b) 2 (56 × 2 = 112) (c) 0 (45 × 2 = 90) (d) 4 (17 × 2 = 34).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Give examples of numbers that when doubled give the following digits in the ones place: (a) 0 (b) 2 (c) 4 (d) 6 (e) 8. Can we get 3, 5, 7, 9 as the ones digit after doubling? What do we notice about the numbers that we get after doubling? Even or Odd?</summary>
+<p class="nw-a"><b>Ans:</b> (a) 0 — e.g. 5 (5 × 2 = 10) or 10 (20). (b) 2 — e.g. 1 (1 × 2 = 2) or 6 (12). (c) 4 — e.g. 2 (2 × 2 = 4) or 7 (14). (d) 6 — e.g. 3 (3 × 2 = 6) or 8 (16). (e) 8 — e.g. 4 (4 × 2 = 8) or 9 (18). No, we can never get 3, 5, 7 or 9 as the ones digit after doubling, because doubling always gives an even number.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Fill each square in the chart by multiplying the row number by the column number (1–10 table). What do you notice about the numbers shaded in green? Why is this happening?</summary>
+<p class="nw-a"><b>Ans:</b> The numbers shaded in green are the square numbers on the diagonal: 1 × 1 = 1, 2 × 2 = 4, 3 × 3 = 9, 4 × 4 = 16, 5 × 5 = 25, 6 × 6 = 36, 7 × 7 = 49, 8 × 8 = 64, 9 × 9 = 81, 10 × 10 = 100. They are shaded because the row and column numbers are the same.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Share the patterns that you notice in the table.</summary>
+<p class="nw-a"><b>Ans:</b> (Examples:) The table is symmetrical; the products increase across each row; the last column is the 10-times table.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>Are the numbers in row 7 the same as the numbers in column 7? In general, are the numbers in a given row the same as the numbers in the corresponding column? Why does this happen?</summary>
+<p class="nw-a"><b>Ans:</b> Yes. Row 7 is 7, 14, 21, 28, 35, 42, 49, 56, 63, 70 and column 7 is the same. In general this is true for every row and column, because multiplication can be done in any order: a × b = b × a.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>Is there a row where all answers (products) are even numbers? Which rows have this property?</summary>
+<p class="nw-a"><b>Ans:</b> Yes — the even rows: 2, 4, 6, 8 and 10. Multiplying any number by an even number gives an even product.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>Is there a row having only odd numbers as products?</summary>
+<p class="nw-a"><b>Ans:</b> No. Every row has at least one even product (for example, the product with 2).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>Are there rows that have both even and odd numbers? What do you notice? Why is it so?</summary>
+<p class="nw-a"><b>Ans:</b> Yes — the odd rows: 1, 3, 5, 7 and 9. Odd × odd = odd, but odd × even = even, so odd rows have both.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>Are there more even numbers in the chart or odd numbers? How do you know?</summary>
+<p class="nw-a"><b>Ans:</b> There are more even numbers: 75 even and 25 odd. Only the odd × odd products (5 × 5 = 25 of them) are odd.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>Colour the common multiples of: (a) 2 and 3 (b) 4 and 8 (c) 7 and 9. Share your observations.</summary>
+<p class="nw-a"><b>Ans:</b> (a) Common multiples of 2 and 3: 6, 12, 18, 24… (multiples of 6). (b) Common multiples of 4 and 8: 8, 16, 24, 32… (multiples of 8). (c) Common multiples of 7 and 9: 63, 126, 189… (multiples of 63).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>Observe the pattern in the ones digits of the products in row 5. Observe the ones digit of the products in other rows also. What patterns do you notice?</summary>
+<p class="nw-a"><b>Ans:</b> Row 5 ones digits are 5, 0, 5, 0, 5, 0… — they alternate 5 and 0. In other rows the ones digits also repeat in a pattern (e.g. row 2: 2, 4, 6, 8, 0, 2, 4, 6, 8, 0).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>Here is row 8 of the chart: 8, 16, 24, 32, 40, 48, 56, 64, 72, 80. The ones digits are 8, 6, 4, 2, 0, 8, 6, 4, 2, 0. Do you see a repeating pattern? Guess the ones digit of: 11 × 8; 12 × 8; 13 × 8.</summary>
+<p class="nw-a"><b>Ans:</b> Yes — the ones digits repeat 8, 6, 4, 2, 0. 11 × 8 = 88, ones digit 8. 12 × 8 = 96, ones digit 6. 13 × 8 = 104, ones digit 4.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>In row 8, there is no number whose ones digit is 1. What other digits do not appear as the ones digit?</summary>
+<p class="nw-a"><b>Ans:</b> 3, 5, 7 and 9 also never appear. Only 8, 6, 4, 2 and 0 appear.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>Is there a row in which all the digits from 0 to 9 appear as the ones digit? Which rows have this property?</summary>
+<p class="nw-a"><b>Ans:</b> Yes — rows 1, 3, 7 and 9. (Rows whose number has no common factor with 10 except 1.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q34</span>In row 8, 0 appears as the ones digit two times (40 and 80). What numbers can go in the box? Give 5 examples of such numbers: ___ × 8 gives 0 as the ones digit.</summary>
+<p class="nw-a"><b>Ans:</b> Any multiple of 5: 5, 10, 15, 20, 25 (5 × 8 = 40, 10 × 8 = 80, 15 × 8 = 120, 20 × 8 = 160, 25 × 8 = 200).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q35</span>Is there a row in which 0 appears as the ones digit only once? Which rows have this property?</summary>
+<p class="nw-a"><b>Ans:</b> Yes — rows 1, 3, 7 and 9 (0 appears only at 10 × the row number). These are the same rows as in Q12.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q36</span>What do you notice about the answers for Questions 11 and 13?</summary>
+<p class="nw-a"><b>Ans:</b> The rows in which all digits 0–9 appear as ones digits (1, 3, 7, 9) are exactly the rows in which 0 appears only once.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q37</span>Let us count the number of wheels in tricycles. Number of wheels in 10 tricycles with 3 wheels in each is 10 × 3 = ______. Number of wheels in 20 tricycles is 20 × 3 = ______ + ______ = ______ wheels. 10 × 3 = _____; 20 × 3 = _____.</summary>
+<p class="nw-a"><b>Ans:</b> 10 × 3 = 30 wheels. 20 × 3 = 30 + 30 = 60 wheels.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q38</span>Let us count the number of wheels in cars. Number of wheels in 10 cars with 4 wheels in each is 10 × 4 = ______. Number of wheels in 30 cars is 30 × 4 = ______ + ______ + ______ = ______ wheels. 10 × 4 = _____; 30 × 4 = _____.</summary>
+<p class="nw-a"><b>Ans:</b> 10 × 4 = 40 wheels. 30 × 4 = 40 + 40 + 40 = 120 wheels.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q39</span>Solve in a similar way: (a) 10 × 6 (b) 40 × 6 (c) 10 × 8 (d) 60 × 8 (e) 6 × 8 (f) 60 × 8 (g) 4 × 6 (h) 40 × 8.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 60 (b) 240 (c) 80 (d) 480 (e) 48 (f) 480 (g) 24 (h) 320. Notice: 60 × 8 is ten times 6 × 8 (48 × 10 = 480).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q40</span>Radha is packing cupcakes in boxes of 4. She has packed 18 boxes. How many cupcakes are there in the packed boxes?</summary>
+<p class="nw-a"><b>Ans:</b> 18 × 4 = 72 cupcakes. 10 boxes: 10 × 4 = 40. 8 boxes: 8 × 4 = 32. Total: 40 + 32 = 72.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q41</span>8 bamboo rods are needed to make a bullock cart. How many bamboo rods are needed for 23 carts?</summary>
+<p class="nw-a"><b>Ans:</b> 23 × 8 = 184 rods. 20 carts: 20 × 8 = 160. 3 carts: 3 × 8 = 24. Total: 160 + 24 = 184.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q42</span>Let Us Solve 1. A flock of 25 geese and 12 sheep have gathered around a pond. Chippi the lizard sees many legs. How many legs does it see?</summary>
+<p class="nw-a"><b>Ans:</b> Geese: 25 × 2 = 50 legs. Sheep: 12 × 4 = 48 legs. Total: 50 + 48 = 98 legs.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q43</span>Let Us Solve 2. In an auditorium, 8 children are sitting in each row. There are 15 such rows. How many children are in the auditorium?</summary>
+<p class="nw-a"><b>Ans:</b> 8 × 15 = 120 children.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q44</span>Let Us Solve 3. A book shop has kept 9 books in each pile. There are 14 such piles. How many books does the shop have?</summary>
+<p class="nw-a"><b>Ans:</b> 9 × 14 = 126 books.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q45</span>Let Us Solve 4. Surya is making a patch work with beads of two colours as shown in the picture. How many beads has he used? How many each of golden colour beads and white colour beads has he used?</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — count the beads in the patchwork picture by rows and columns, and count the golden and white beads separately.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q46</span>Let Us Solve 5. For each of the following multiplication problems, make your own stories and find the product: (a) 34 × 3 (b) 75 × 5 (c) 46 × 6 (d) 50 × 9.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 102 (b) 375 (c) 276 (d) 450. (Do in your textbook — make your own story for each, e.g. &quot;There are 34 children in a class and each child has 3 pencils. How many pencils are there in all?&quot;)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q47</span>A factory has ordered 58 wheels for the small tempos that they make. Each tempo has 3 wheels. In how many tempos can they fix the wheels?</summary>
+<p class="nw-a"><b>Ans:</b> 58 ÷ 3 = 19 tempos, with 1 wheel left over. Working: 30 wheels for 10 tempos (28 left); 15 wheels for 5 tempos (13 left); 9 wheels for 3 tempos (4 left); 3 wheels for 1 tempo (1 left). Total: 10 + 5 + 3 + 1 = 19 tempos, 1 wheel left.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q48</span>A dairy farm has many cows. Chippi the lizard is surprised to see 88 legs. How many cows are there in the farm?</summary>
+<p class="nw-a"><b>Ans:</b> Each cow has 4 legs. 88 ÷ 4 = 22 cows. (Take 40 legs for 10 cows — 48 left; 40 legs for 10 more cows — 8 left; 8 legs for 2 cows — 0 left. Total: 10 + 10 + 2 = 22 cows.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q49</span>Let Us Solve 1. In a big aquarium, Jolly fish sees 72 legs of octopuses. How many octopuses are there in the aquarium?</summary>
+<p class="nw-a"><b>Ans:</b> Each octopus has 8 legs. 72 ÷ 8 = 9 octopuses.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q50</span>Let Us Solve 2. A sports store packs 4 shuttlecocks in a bigger box. They have 50 shuttlecocks. How many boxes will they need to pack all of them? Can they pack all of the shuttlecocks in the boxes? How many are left?</summary>
+<p class="nw-a"><b>Ans:</b> 50 ÷ 4 = 12 boxes with 2 shuttlecocks left over. They need 13 boxes to pack all of them (12 full boxes and 1 box with 2 shuttlecocks).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q51</span>Let Us Solve 3. Rakul Chachi has planted 75 saplings of roses. Each row has 5 saplings. How many rows of saplings has she planted?</summary>
+<p class="nw-a"><b>Ans:</b> 75 ÷ 5 = 15 rows.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q52</span>Let Us Solve 4. Make stories for the following problems and solve them: (a) 70 ÷ 5 (b) 84 ÷ 7 (c) 69 ÷ 3 (d) 93 ÷ 6.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 14 (b) 12 (c) 23 (d) 15 remainder 3. (Do in your textbook — make your own story for each.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q53</span>100 bikes with 2 people on each have 100 × 2 = ______ people. 200 bikes with 2 people on each have ______ people. 100 cars with 4 people in each have 100 × 4 = ______ people. 500 cars with 4 people in each have ______ people.</summary>
+<p class="nw-a"><b>Ans:</b> 100 × 2 = 200 people. 200 × 2 = 400 people. 100 × 4 = 400 people. 500 × 4 = 2000 people.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q54</span>500 × 4 = _____; 100 × 4 = _____; 5 × 4 = _____; 50 × 4 = _____.</summary>
+<p class="nw-a"><b>Ans:</b> 500 × 4 = 2000; 100 × 4 = 400; 5 × 4 = 20; 50 × 4 = 200.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q55</span>Observe the pattern and complete: 1 × 3, 10 × 3, 100 × 3; 2 × 3, 20 × 3, 200 × 3; 4 × 3, 40 × 3, 400 × 3; 2 × 4, 20 × 4, 200 × 4; 4 × 2, 40 × 2, 400 × 2; 8 × 1, 80 × 1, 800 × 1; 3 × 4, 30 × 4, 300 × 4; 3 × 5, 30 × 5, 300 × 5; 3 × 9, 30 × 9, 300 × 9.</summary>
+<p class="nw-a"><b>Ans:</b> 1 × 3 = 3, 10 × 3 = 30, 100 × 3 = 300. 2 × 3 = 6, 20 × 3 = 60, 200 × 3 = 600. 4 × 3 = 12, 40 × 3 = 120, 400 × 3 = 1200. 2 × 4 = 8, 20 × 4 = 80, 200 × 4 = 800. 4 × 2 = 8, 40 × 2 = 80, 400 × 2 = 800. 8 × 1 = 8, 80 × 1 = 80, 800 × 1 = 800. 3 × 4 = 12, 30 × 4 = 120, 300 × 4 = 1200. 3 × 5 = 15, 30 × 5 = 150, 300 × 5 = 1500. 3 × 9 = 27, 30 × 9 = 270, 300 × 9 = 2700.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q56</span>Big electric autorickshaws can carry 8 passengers. How many people can travel in 125 such autos in a single round?</summary>
+<p class="nw-a"><b>Ans:</b> 125 × 8 = 1000 people. 100 autos: 100 × 8 = 800. 20 autos: 20 × 8 = 160. 5 autos: 5 × 8 = 40. Total: 800 + 160 + 40 = 1000.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q57</span>Kahlu and Rabia pack 6 kulhads in a box and have packed 174 boxes for delivery. How many kulhads have they made?</summary>
+<p class="nw-a"><b>Ans:</b> 174 × 6 = 1044 kulhads. 100 boxes: 100 × 6 = 600. 70 boxes: 70 × 6 = 420. 4 boxes: 4 × 6 = 24. Total: 600 + 420 + 24 = 1044.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q58</span>Let Us Solve 1. BP Girl's school has decided to give all its students two pencils on the first day of school. It has 465 students. How many pencils does the school need to buy?</summary>
+<p class="nw-a"><b>Ans:</b> 465 × 2 = 930 pencils.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q59</span>Let Us Solve 2. 234 children of a school have decided to organise a school mela. Each child contributes ₹5 for the organisation of the mela. How much money do they collect?</summary>
+<p class="nw-a"><b>Ans:</b> 234 × 5 = ₹1170.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q60</span>Let Us Solve 3. Make stories for the following problems and solve them: (a) 439 × 4 (b) 514 × 8 (c) 356 × 5 (d) 623 × 7.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 1756 (b) 4112 (c) 1780 (d) 4361. (Do in your textbook — make your own story for each.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q61</span>9 boats have to ferry 108 people waiting along the banks of the Cauvery River. Every boat carries the same number of people. How many people should be ferried in each boat?</summary>
+<p class="nw-a"><b>Ans:</b> 108 ÷ 9 = 12 people in each boat.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q62</span>Patterns in Division: How much money will each get? (1) ₹30 shared equally among 3 children (2) ₹900 shared equally among 3 children.</summary>
+<p class="nw-a"><b>Ans:</b> (1) ₹30 ÷ 3 = ₹10 each. (2) ₹900 ÷ 3 = ₹300 each.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q63</span>Solve and observe the patterns: A: 3 ÷ 3, 30 ÷ 3, 300 ÷ 3; 9 ÷ 3, 90 ÷ 3, 900 ÷ 3; 15 ÷ 3, 150 ÷ 3, 300 ÷ 3. B: 5 ÷ 5, 50 ÷ 5, 500 ÷ 5; 8 ÷ 4, 80 ÷ 4, 800 ÷ 4; 4 ÷ 2, 20 ÷ 2, 100 ÷ 2.</summary>
+<p class="nw-a"><b>Ans:</b> A: 3 ÷ 3 = 1, 30 ÷ 3 = 10, 300 ÷ 3 = 100. 9 ÷ 3 = 3, 90 ÷ 3 = 30, 900 ÷ 3 = 300. 15 ÷ 3 = 5, 150 ÷ 3 = 50, 300 ÷ 3 = 100. B: 5 ÷ 5 = 1, 50 ÷ 5 = 10, 500 ÷ 5 = 100. 8 ÷ 4 = 2, 80 ÷ 4 = 20, 800 ÷ 4 = 200. 4 ÷ 2 = 2, 20 ÷ 2 = 10, 100 ÷ 2 = 50. Pattern: when the dividend becomes 10 times bigger, the quotient also becomes 10 times bigger.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q64</span>(1) A load carrying truck has 6 tyres. Chippi the lizard sees 60 tyres. How many trucks are there? (2) Chippi sees 80 wheels in a car parking space. How many cars are standing in the parking space? (3) Chippi sees 600 legs of ants walking towards the anthill. How many ants are there? (4) A fancy shop has packed 800 rubber bands in several packets. Each packet has 4 rubber bands.</summary>
+<p class="nw-a"><b>Ans:</b> (1) 60 ÷ 6 = 10 trucks. (2) 80 ÷ 4 = 20 cars. (3) 600 ÷ 6 = 100 ants. (4) 800 ÷ 4 = 200 packets.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q65</span>A school bus hires 7 buses to take 245 children to the transport museum. Each bus carries the same number of children. How many children are traveling in each bus?</summary>
+<p class="nw-a"><b>Ans:</b> 245 ÷ 7 = 35 children in each bus.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q66</span>The Darjeeling Himalayan Railway is fondly called the &quot;Toy Train&quot;. This train runs between New Jalpaiguri and Darjeeling and passes through Ghum, one of the highest stations in the world. It runs 88 km daily. How much distance does it travel in a week?</summary>
+<p class="nw-a"><b>Ans:</b> 88 × 7 = 616 km in a week.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q67</span>The 16 km river rafting from Shivpuri to Rishikesh in the Ganga provides the most interesting rafting opportunity. In the summer months, VentureOut company took 259 people for rafting. Each raft can take 7 people. How many rafts did it take?</summary>
+<p class="nw-a"><b>Ans:</b> 259 ÷ 7 = 37 rafts.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q68</span>Anu saves ₹45 every month by putting it in her piggy bank. (a) How much money will Anu save in 6 months? (b) She distributes the total money saved after 6 months among 6 of her friends. How much does each friend get? (c) If she decides to distribute the saved money among 3 friends after 6 months, how much money will each get?</summary>
+<p class="nw-a"><b>Ans:</b> (a) 45 × 6 = ₹270. (b) 270 ÷ 6 = ₹45 each. (c) 270 ÷ 3 = ₹90 each.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q69</span>Raju drives an auto in his village and takes people to the bus stand. He makes 8 trips in a day. Which of the following questions can be exactly calculated with the above statement? (a) How much money does he make in a day? (b) How many trips does he make in 7 days? (c) How much time does one trip take? (d) How many trips does he make in 4 weeks?</summary>
+<p class="nw-a"><b>Ans:</b> Exactly calculable: (b) 8 × 7 = 56 trips in 7 days, and (d) 8 × 28 = 224 trips in 4 weeks. Not calculable: (a) the fare per trip is not given; (c) the time per trip is not given.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q70</span>Solve: (a) 45 × 9 (b) 507 × 7 (c) 94 ÷ 4 (d) 778 ÷ 6 (e) 94 × 5 (f) 396 × 4 (g) 83 ÷ 3 (h) 635 ÷ 5.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 405 (b) 3549 (c) 23 remainder 2 (d) 129 remainder 4 (e) 470 (f) 1584 (g) 27 remainder 2 (h) 127.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q71</span>In mathematics, some statements are always true, some are sometimes true, and some are never true. Tick the appropriate column: (a) Multiplying by 10 gives 0 in the ones digit of the number. (b) Multiplying a number by 2 gives an odd number. (c) Multiplying a number by 5 gives a number with 5 in the ones digit. (d) The number immediately after an odd number is an even number.</summary>
+<p class="nw-a"><b>Ans:</b> (a) Always True. (b) Never True (doubling always gives an even number). (c) Sometimes True (5 × odd ends in 5, e.g. 5 × 3 = 15; 5 × even ends in 0, e.g. 5 × 4 = 20). (d) Always True. (e) Sometimes True (half of 12 is 6, even; half of 10 is 5, odd). (f) Never True (adding 0 does not change a number at all).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q72</span>Find the smallest 3-digit multiple of 7.</summary>
+<p class="nw-a"><b>Ans:</b> 7 × 15 = 105.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q73</span>A farmer packs 24 mangoes in each box. How many mangoes are in 15 boxes?</summary>
+<p class="nw-a"><b>Ans:</b> 24 × 15 = 360 mangoes.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q74</span>96 pencils are shared equally among 8 children. How many pencils does each child get?</summary>
+<p class="nw-a"><b>Ans:</b> 96 ÷ 8 = 12 pencils.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q75</span>What is 125 × 8? Use the break-up method.</summary>
+<p class="nw-a"><b>Ans:</b> 125 × 8 = (100 × 8) + (20 × 8) + (5 × 8) = 800 + 160 + 40 = 1000.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q76</span>Is 84 a multiple of both 6 and 7?</summary>
+<p class="nw-a"><b>Ans:</b> Yes — 84 ÷ 6 = 14 and 84 ÷ 7 = 12, so 84 is a common multiple of 6 and 7.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="4|Maths|Maths Mela|9" data-title="Equal Groups">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"The frog jumps 3 steps at a time. Which numbers will the frog touch? Will it touch 67?","a":"The frog touches the multiples of 3: 0, 3, 6, 9, 12, 15, 18, 21… No, it will not touch 67, because 67 is not a multiple of 3."},{"q":"The squirrel jumps 4 steps at a time. Which numbers will the squirrel touch? How many times should the squirrel jump to reach 60?","a":"The squirrel touches the multiples of 4: 0, 4, 8, 12, 16, 20… To reach 60 it must jump 60 ÷ 4 = 15 times."},{"q":"The rabbit jumps 6 steps at a time. Which numbers will the rabbit touch? What is the smallest 3-digit number on which the rabbit will land? How many times did the rabbit jump to reach this number?","a":"The rabbit touches the multiples of 6: 0, 6, 12, 18, 24… The smallest 3-digit multiple of 6 is 102 (6 × 17). It jumped 17 times to reach it."},{"q":"The kangaroo jumps 8 steps at a time. Which numbers will the kangaroo touch? Are there numbers that both the rabbit and the kangaroo will touch?","a":"The kangaroo touches the multiples of 8: 0, 8, 16, 24, 32… Yes — both touch the common multiples of 6 and 8: 24, 48, 72, 96…"},{"q":"To reach 48, how many times did the rabbit jump? How many times did the kangaroo jump to reach the same number? What did you observe?","a":"The rabbit jumped 48 ÷ 6 = 8 times. The kangaroo jumped 48 ÷ 8 = 6 times. The kangaroo takes bigger jumps, so it needs fewer jumps to reach the same number."},{"q":"To reach 60, how many times did the frog jump? How many times did the rabbit jump to reach the same number? What do you observe?","a":"The frog jumped 60 ÷ 3 = 20 times. The rabbit jumped 60 ÷ 6 = 10 times. Again, the animal with the bigger jump needs fewer jumps."},{"q":"Which numbers do both the frog and the squirrel touch? A few common multiples of 3 and 4 are ________.","a":"12, 24, 36, 48, 60… (multiples of 12)."},{"q":"Which numbers do both the rabbit and the kangaroo touch? A few common multiples of 6 and 8 are ________.","a":"24, 48, 72, 96… (multiples of 24)."},{"q":"If the cat and the rat land on the same number, the cat will catch the rat. The cat is now on 6 and the rat on 12. When the cat jumps 3 steps forward, the rat jumps 2 steps forward. Will the cat catch the rat? If yes, at which number?","a":"Yes, at 18. The cat lands on 6, 9, 12, 15, 18… and the rat lands on 12, 14, 16, 18… — 18 is the first number both of them land on."},{"q":"Find multiplication and division sentences in the number grid. Shade the sentences. How many can you find?","a":"(Do in your textbook — find number sentences like 3 × 4 = 12 or 20 ÷ 5 = 4 hidden in the printed grid.)"},{"q":"Gulabo's garden has lily flowers. Each lily flower has 3 petals. How many petals are there in 12 flowers? Show how you found your answer.","a":"12 × 3 = 36 petals. Petals in 10 lilies: 10 × 3 = 30 petals. Petals in 2 lilies: 2 × 3 = 6 petals. Petals in 12 lilies: 30 + 6 = 36 petals."},{"q":"In a hibiscus flower there are 5 petals. Gulabo counted all the petals and found them to be 80. How many flowers did she have?","a":"80 ÷ 5 = 16 flowers. (5 petals = 1 flower; 10 petals = 2 flowers; 50 petals = 10 flowers; 80 petals = 16 flowers.)"},{"q":"Gulabo plants some marigold saplings in a box as shown in the picture. There are ______ saplings in each row. There are ______ rows. How many saplings has she planted? How did you calculate it? Mathematical statement ________.","a":"(Do in your textbook — count the saplings in each row and the number of rows in the picture, then multiply: rows × saplings in each row.)"},{"q":"\"Dailyfresh\" supermarket has kept boxes of strawberries in a big tray. How many boxes of strawberries does the supermarket have? There are ______ columns of strawberry boxes. There are ______ boxes in each column. There are ______ boxes in all. Mathematical statement ________.","a":"(Do in your textbook — count the columns and the boxes in each column in the picture, then multiply.)"},{"q":"Radha runs a bakery shop. She bakes 18 cupcakes in one tray. (a) Complete arranging the cupcakes in the two trays given below. (b) She can use two such trays in her oven at a time. How many cupcakes can she make in one attempt? (c) Today she has received a special order. She has made 108 cupcakes. How many trays has she baked? (d) She has another square baking tray.","a":"(b) Two trays: 2 × 18 = 36 cupcakes. (c) 108 ÷ 18 = 6 trays. (d) 6 columns, 6 cupcakes in each column; multiplication statement: 6 × 6 = 36. (a) (Do in your textbook — draw the cupcakes in the trays.)"},{"q":"Find different ways of arranging the following numbers of cupcakes in rows and columns in your notebook: 36, 8, 12, and 24.","a":"36 = 6 × 6 (also 9 × 4, 12 × 3). 8 = 4 × 2 (also 8 × 1). 12 = 6 × 2 (also 4 × 3). 24 = 6 × 4 (also 8 × 3, 12 × 2)."},{"q":"Magician Anvi pulled out 23 flowers. Abracadabra! How many flowers are there now? What magic did Anvi do?","a":"There are 46 flowers now. Anvi doubled the flowers (23 × 2 = 46)."},{"q":"Complete the table: Flowers before magic: 23, 10, 51, 95, 150, 199, 425, 500. Flowers after magic: ?","a":"After doubling: 23 → 46; 10 → 20; 51 → 102; 95 → 190; 150 → 300; 199 → 398; 425 → 850; 500 → 1000."},{"q":"(a) Double of 32 (b) Double of 14 (c) Double of 26 (d) Double of 17 (e) Double of 39 (f) Double of 45.","a":"(a) 64 (b) 28 (c) 52 (d) 34 (e) 78 (f) 90."},{"q":"Guess what will be the ones digit of the following numbers when doubled: (a) 28 (b) 56 (c) 45 (d) 17.","a":"(a) 6 (28 × 2 = 56) (b) 2 (56 × 2 = 112) (c) 0 (45 × 2 = 90) (d) 4 (17 × 2 = 34)."},{"q":"Give examples of numbers that when doubled give the following digits in the ones place: (a) 0 (b) 2 (c) 4 (d) 6 (e) 8. Can we get 3, 5, 7, 9 as the ones digit after doubling? What do we notice about the numbers that we get after doubling? Even or Odd?","a":"(a) 0 — e.g. 5 (5 × 2 = 10) or 10 (20). (b) 2 — e.g. 1 (1 × 2 = 2) or 6 (12). (c) 4 — e.g. 2 (2 × 2 = 4) or 7 (14). (d) 6 — e.g. 3 (3 × 2 = 6) or 8 (16). (e) 8 — e.g. 4 (4 × 2 = 8) or 9 (18). No, we can never get 3, 5, 7 or 9 as the ones digit after doubling, because doubling always gives an even number."},{"q":"Fill each square in the chart by multiplying the row number by the column number (1–10 table). What do you notice about the numbers shaded in green? Why is this happening?","a":"The numbers shaded in green are the square numbers on the diagonal: 1 × 1 = 1, 2 × 2 = 4, 3 × 3 = 9, 4 × 4 = 16, 5 × 5 = 25, 6 × 6 = 36, 7 × 7 = 49, 8 × 8 = 64, 9 × 9 = 81, 10 × 10 = 100. They are shaded because the row and column numbers are the same."},{"q":"Share the patterns that you notice in the table.","a":"(Examples:) The table is symmetrical; the products increase across each row; the last column is the 10-times table."},{"q":"Are the numbers in row 7 the same as the numbers in column 7? In general, are the numbers in a given row the same as the numbers in the corresponding column? Why does this happen?","a":"Yes. Row 7 is 7, 14, 21, 28, 35, 42, 49, 56, 63, 70 and column 7 is the same. In general this is true for every row and column, because multiplication can be done in any order: a × b = b × a."},{"q":"Is there a row where all answers (products) are even numbers? Which rows have this property?","a":"Yes — the even rows: 2, 4, 6, 8 and 10. Multiplying any number by an even number gives an even product."},{"q":"Is there a row having only odd numbers as products?","a":"No. Every row has at least one even product (for example, the product with 2)."},{"q":"Are there rows that have both even and odd numbers? What do you notice? Why is it so?","a":"Yes — the odd rows: 1, 3, 5, 7 and 9. Odd × odd = odd, but odd × even = even, so odd rows have both."},{"q":"Are there more even numbers in the chart or odd numbers? How do you know?","a":"There are more even numbers: 75 even and 25 odd. Only the odd × odd products (5 × 5 = 25 of them) are odd."},{"q":"Colour the common multiples of: (a) 2 and 3 (b) 4 and 8 (c) 7 and 9. Share your observations.","a":"(a) Common multiples of 2 and 3: 6, 12, 18, 24… (multiples of 6). (b) Common multiples of 4 and 8: 8, 16, 24, 32… (multiples of 8). (c) Common multiples of 7 and 9: 63, 126, 189… (multiples of 63)."},{"q":"Observe the pattern in the ones digits of the products in row 5. Observe the ones digit of the products in other rows also. What patterns do you notice?","a":"Row 5 ones digits are 5, 0, 5, 0, 5, 0… — they alternate 5 and 0. In other rows the ones digits also repeat in a pattern (e.g. row 2: 2, 4, 6, 8, 0, 2, 4, 6, 8, 0)."},{"q":"Here is row 8 of the chart: 8, 16, 24, 32, 40, 48, 56, 64, 72, 80. The ones digits are 8, 6, 4, 2, 0, 8, 6, 4, 2, 0. Do you see a repeating pattern? Guess the ones digit of: 11 × 8; 12 × 8; 13 × 8.","a":"Yes — the ones digits repeat 8, 6, 4, 2, 0. 11 × 8 = 88, ones digit 8. 12 × 8 = 96, ones digit 6. 13 × 8 = 104, ones digit 4."},{"q":"In row 8, there is no number whose ones digit is 1. What other digits do not appear as the ones digit?","a":"3, 5, 7 and 9 also never appear. Only 8, 6, 4, 2 and 0 appear."},{"q":"Is there a row in which all the digits from 0 to 9 appear as the ones digit? Which rows have this property?","a":"Yes — rows 1, 3, 7 and 9. (Rows whose number has no common factor with 10 except 1.)"},{"q":"In row 8, 0 appears as the ones digit two times (40 and 80). What numbers can go in the box? Give 5 examples of such numbers: ___ × 8 gives 0 as the ones digit.","a":"Any multiple of 5: 5, 10, 15, 20, 25 (5 × 8 = 40, 10 × 8 = 80, 15 × 8 = 120, 20 × 8 = 160, 25 × 8 = 200)."},{"q":"Is there a row in which 0 appears as the ones digit only once? Which rows have this property?","a":"Yes — rows 1, 3, 7 and 9 (0 appears only at 10 × the row number). These are the same rows as in Q12."},{"q":"What do you notice about the answers for Questions 11 and 13?","a":"The rows in which all digits 0–9 appear as ones digits (1, 3, 7, 9) are exactly the rows in which 0 appears only once."},{"q":"Let us count the number of wheels in tricycles. Number of wheels in 10 tricycles with 3 wheels in each is 10 × 3 = ______. Number of wheels in 20 tricycles is 20 × 3 = ______ + ______ = ______ wheels. 10 × 3 = _____; 20 × 3 = _____.","a":"10 × 3 = 30 wheels. 20 × 3 = 30 + 30 = 60 wheels."},{"q":"Let us count the number of wheels in cars. Number of wheels in 10 cars with 4 wheels in each is 10 × 4 = ______. Number of wheels in 30 cars is 30 × 4 = ______ + ______ + ______ = ______ wheels. 10 × 4 = _____; 30 × 4 = _____.","a":"10 × 4 = 40 wheels. 30 × 4 = 40 + 40 + 40 = 120 wheels."},{"q":"Solve in a similar way: (a) 10 × 6 (b) 40 × 6 (c) 10 × 8 (d) 60 × 8 (e) 6 × 8 (f) 60 × 8 (g) 4 × 6 (h) 40 × 8.","a":"(a) 60 (b) 240 (c) 80 (d) 480 (e) 48 (f) 480 (g) 24 (h) 320. Notice: 60 × 8 is ten times 6 × 8 (48 × 10 = 480)."},{"q":"Radha is packing cupcakes in boxes of 4. She has packed 18 boxes. How many cupcakes are there in the packed boxes?","a":"18 × 4 = 72 cupcakes. 10 boxes: 10 × 4 = 40. 8 boxes: 8 × 4 = 32. Total: 40 + 32 = 72."},{"q":"8 bamboo rods are needed to make a bullock cart. How many bamboo rods are needed for 23 carts?","a":"23 × 8 = 184 rods. 20 carts: 20 × 8 = 160. 3 carts: 3 × 8 = 24. Total: 160 + 24 = 184."},{"q":"Let Us Solve 1. A flock of 25 geese and 12 sheep have gathered around a pond. Chippi the lizard sees many legs. How many legs does it see?","a":"Geese: 25 × 2 = 50 legs. Sheep: 12 × 4 = 48 legs. Total: 50 + 48 = 98 legs."},{"q":"Let Us Solve 2. In an auditorium, 8 children are sitting in each row. There are 15 such rows. How many children are in the auditorium?","a":"8 × 15 = 120 children."},{"q":"Let Us Solve 3. A book shop has kept 9 books in each pile. There are 14 such piles. How many books does the shop have?","a":"9 × 14 = 126 books."},{"q":"Let Us Solve 4. Surya is making a patch work with beads of two colours as shown in the picture. How many beads has he used? How many each of golden colour beads and white colour beads has he used?","a":"(Do in your textbook — count the beads in the patchwork picture by rows and columns, and count the golden and white beads separately.)"},{"q":"Let Us Solve 5. For each of the following multiplication problems, make your own stories and find the product: (a) 34 × 3 (b) 75 × 5 (c) 46 × 6 (d) 50 × 9.","a":"(a) 102 (b) 375 (c) 276 (d) 450. (Do in your textbook — make your own story for each, e.g. \"There are 34 children in a class and each child has 3 pencils. How many pencils are there in all?\")"},{"q":"A factory has ordered 58 wheels for the small tempos that they make. Each tempo has 3 wheels. In how many tempos can they fix the wheels?","a":"58 ÷ 3 = 19 tempos, with 1 wheel left over. Working: 30 wheels for 10 tempos (28 left); 15 wheels for 5 tempos (13 left); 9 wheels for 3 tempos (4 left); 3 wheels for 1 tempo (1 left). Total: 10 + 5 + 3 + 1 = 19 tempos, 1 wheel left."},{"q":"A dairy farm has many cows. Chippi the lizard is surprised to see 88 legs. How many cows are there in the farm?","a":"Each cow has 4 legs. 88 ÷ 4 = 22 cows. (Take 40 legs for 10 cows — 48 left; 40 legs for 10 more cows — 8 left; 8 legs for 2 cows — 0 left. Total: 10 + 10 + 2 = 22 cows.)"},{"q":"Let Us Solve 1. In a big aquarium, Jolly fish sees 72 legs of octopuses. How many octopuses are there in the aquarium?","a":"Each octopus has 8 legs. 72 ÷ 8 = 9 octopuses."},{"q":"Let Us Solve 2. A sports store packs 4 shuttlecocks in a bigger box. They have 50 shuttlecocks. How many boxes will they need to pack all of them? Can they pack all of the shuttlecocks in the boxes? How many are left?","a":"50 ÷ 4 = 12 boxes with 2 shuttlecocks left over. They need 13 boxes to pack all of them (12 full boxes and 1 box with 2 shuttlecocks)."},{"q":"Let Us Solve 3. Rakul Chachi has planted 75 saplings of roses. Each row has 5 saplings. How many rows of saplings has she planted?","a":"75 ÷ 5 = 15 rows."},{"q":"Let Us Solve 4. Make stories for the following problems and solve them: (a) 70 ÷ 5 (b) 84 ÷ 7 (c) 69 ÷ 3 (d) 93 ÷ 6.","a":"(a) 14 (b) 12 (c) 23 (d) 15 remainder 3. (Do in your textbook — make your own story for each.)"},{"q":"100 bikes with 2 people on each have 100 × 2 = ______ people. 200 bikes with 2 people on each have ______ people. 100 cars with 4 people in each have 100 × 4 = ______ people. 500 cars with 4 people in each have ______ people.","a":"100 × 2 = 200 people. 200 × 2 = 400 people. 100 × 4 = 400 people. 500 × 4 = 2000 people."},{"q":"500 × 4 = _____; 100 × 4 = _____; 5 × 4 = _____; 50 × 4 = _____.","a":"500 × 4 = 2000; 100 × 4 = 400; 5 × 4 = 20; 50 × 4 = 200."},{"q":"Observe the pattern and complete: 1 × 3, 10 × 3, 100 × 3; 2 × 3, 20 × 3, 200 × 3; 4 × 3, 40 × 3, 400 × 3; 2 × 4, 20 × 4, 200 × 4; 4 × 2, 40 × 2, 400 × 2; 8 × 1, 80 × 1, 800 × 1; 3 × 4, 30 × 4, 300 × 4; 3 × 5, 30 × 5, 300 × 5; 3 × 9, 30 × 9, 300 × 9.","a":"1 × 3 = 3, 10 × 3 = 30, 100 × 3 = 300. 2 × 3 = 6, 20 × 3 = 60, 200 × 3 = 600. 4 × 3 = 12, 40 × 3 = 120, 400 × 3 = 1200. 2 × 4 = 8, 20 × 4 = 80, 200 × 4 = 800. 4 × 2 = 8, 40 × 2 = 80, 400 × 2 = 800. 8 × 1 = 8, 80 × 1 = 80, 800 × 1 = 800. 3 × 4 = 12, 30 × 4 = 120, 300 × 4 = 1200. 3 × 5 = 15, 30 × 5 = 150, 300 × 5 = 1500. 3 × 9 = 27, 30 × 9 = 270, 300 × 9 = 2700."},{"q":"Big electric autorickshaws can carry 8 passengers. How many people can travel in 125 such autos in a single round?","a":"125 × 8 = 1000 people. 100 autos: 100 × 8 = 800. 20 autos: 20 × 8 = 160. 5 autos: 5 × 8 = 40. Total: 800 + 160 + 40 = 1000."},{"q":"Kahlu and Rabia pack 6 kulhads in a box and have packed 174 boxes for delivery. How many kulhads have they made?","a":"174 × 6 = 1044 kulhads. 100 boxes: 100 × 6 = 600. 70 boxes: 70 × 6 = 420. 4 boxes: 4 × 6 = 24. Total: 600 + 420 + 24 = 1044."},{"q":"Let Us Solve 1. BP Girl's school has decided to give all its students two pencils on the first day of school. It has 465 students. How many pencils does the school need to buy?","a":"465 × 2 = 930 pencils."},{"q":"Let Us Solve 2. 234 children of a school have decided to organise a school mela. Each child contributes ₹5 for the organisation of the mela. How much money do they collect?","a":"234 × 5 = ₹1170."},{"q":"Let Us Solve 3. Make stories for the following problems and solve them: (a) 439 × 4 (b) 514 × 8 (c) 356 × 5 (d) 623 × 7.","a":"(a) 1756 (b) 4112 (c) 1780 (d) 4361. (Do in your textbook — make your own story for each.)"},{"q":"9 boats have to ferry 108 people waiting along the banks of the Cauvery River. Every boat carries the same number of people. How many people should be ferried in each boat?","a":"108 ÷ 9 = 12 people in each boat."},{"q":"Patterns in Division: How much money will each get? (1) ₹30 shared equally among 3 children (2) ₹900 shared equally among 3 children.","a":"(1) ₹30 ÷ 3 = ₹10 each. (2) ₹900 ÷ 3 = ₹300 each."},{"q":"Solve and observe the patterns: A: 3 ÷ 3, 30 ÷ 3, 300 ÷ 3; 9 ÷ 3, 90 ÷ 3, 900 ÷ 3; 15 ÷ 3, 150 ÷ 3, 300 ÷ 3. B: 5 ÷ 5, 50 ÷ 5, 500 ÷ 5; 8 ÷ 4, 80 ÷ 4, 800 ÷ 4; 4 ÷ 2, 20 ÷ 2, 100 ÷ 2.","a":"A: 3 ÷ 3 = 1, 30 ÷ 3 = 10, 300 ÷ 3 = 100. 9 ÷ 3 = 3, 90 ÷ 3 = 30, 900 ÷ 3 = 300. 15 ÷ 3 = 5, 150 ÷ 3 = 50, 300 ÷ 3 = 100. B: 5 ÷ 5 = 1, 50 ÷ 5 = 10, 500 ÷ 5 = 100. 8 ÷ 4 = 2, 80 ÷ 4 = 20, 800 ÷ 4 = 200. 4 ÷ 2 = 2, 20 ÷ 2 = 10, 100 ÷ 2 = 50. Pattern: when the dividend becomes 10 times bigger, the quotient also becomes 10 times bigger."},{"q":"(1) A load carrying truck has 6 tyres. Chippi the lizard sees 60 tyres. How many trucks are there? (2) Chippi sees 80 wheels in a car parking space. How many cars are standing in the parking space? (3) Chippi sees 600 legs of ants walking towards the anthill. How many ants are there? (4) A fancy shop has packed 800 rubber bands in several packets. Each packet has 4 rubber bands.","a":"(1) 60 ÷ 6 = 10 trucks. (2) 80 ÷ 4 = 20 cars. (3) 600 ÷ 6 = 100 ants. (4) 800 ÷ 4 = 200 packets."},{"q":"A school bus hires 7 buses to take 245 children to the transport museum. Each bus carries the same number of children. How many children are traveling in each bus?","a":"245 ÷ 7 = 35 children in each bus."},{"q":"The Darjeeling Himalayan Railway is fondly called the \"Toy Train\". This train runs between New Jalpaiguri and Darjeeling and passes through Ghum, one of the highest stations in the world. It runs 88 km daily. How much distance does it travel in a week?","a":"88 × 7 = 616 km in a week."},{"q":"The 16 km river rafting from Shivpuri to Rishikesh in the Ganga provides the most interesting rafting opportunity. In the summer months, VentureOut company took 259 people for rafting. Each raft can take 7 people. How many rafts did it take?","a":"259 ÷ 7 = 37 rafts."},{"q":"Anu saves ₹45 every month by putting it in her piggy bank. (a) How much money will Anu save in 6 months? (b) She distributes the total money saved after 6 months among 6 of her friends. How much does each friend get? (c) If she decides to distribute the saved money among 3 friends after 6 months, how much money will each get?","a":"(a) 45 × 6 = ₹270. (b) 270 ÷ 6 = ₹45 each. (c) 270 ÷ 3 = ₹90 each."},{"q":"Raju drives an auto in his village and takes people to the bus stand. He makes 8 trips in a day. Which of the following questions can be exactly calculated with the above statement? (a) How much money does he make in a day? (b) How many trips does he make in 7 days? (c) How much time does one trip take? (d) How many trips does he make in 4 weeks?","a":"Exactly calculable: (b) 8 × 7 = 56 trips in 7 days, and (d) 8 × 28 = 224 trips in 4 weeks. Not calculable: (a) the fare per trip is not given; (c) the time per trip is not given."},{"q":"Solve: (a) 45 × 9 (b) 507 × 7 (c) 94 ÷ 4 (d) 778 ÷ 6 (e) 94 × 5 (f) 396 × 4 (g) 83 ÷ 3 (h) 635 ÷ 5.","a":"(a) 405 (b) 3549 (c) 23 remainder 2 (d) 129 remainder 4 (e) 470 (f) 1584 (g) 27 remainder 2 (h) 127."},{"q":"In mathematics, some statements are always true, some are sometimes true, and some are never true. Tick the appropriate column: (a) Multiplying by 10 gives 0 in the ones digit of the number. (b) Multiplying a number by 2 gives an odd number. (c) Multiplying a number by 5 gives a number with 5 in the ones digit. (d) The number immediately after an odd number is an even number.","a":"(a) Always True. (b) Never True (doubling always gives an even number). (c) Sometimes True (5 × odd ends in 5, e.g. 5 × 3 = 15; 5 × even ends in 0, e.g. 5 × 4 = 20). (d) Always True. (e) Sometimes True (half of 12 is 6, even; half of 10 is 5, odd). (f) Never True (adding 0 does not change a number at all)."},{"q":"Find the smallest 3-digit multiple of 7.","a":"7 × 15 = 105."},{"q":"A farmer packs 24 mangoes in each box. How many mangoes are in 15 boxes?","a":"24 × 15 = 360 mangoes."},{"q":"96 pencils are shared equally among 8 children. How many pencils does each child get?","a":"96 ÷ 8 = 12 pencils."},{"q":"What is 125 × 8? Use the break-up method.","a":"125 × 8 = (100 × 8) + (20 × 8) + (5 × 8) = 800 + 160 + 40 = 1000."},{"q":"Is 84 a multiple of both 6 and 7?","a":"Yes — 84 ÷ 6 = 14 and 84 ÷ 7 = 12, so 84 is a common multiple of 6 and 7."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">9 of 14 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="9 of 14 chapters in Maths"><i style="width:64%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="weigh-it-pour-it.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 8</span><span class="pager-title">Weigh It, Pour It</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="elephants-tigers-and-leopards.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 10</span><span class="pager-title">Elephants, Tigers, and Leopards</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-4/index.html">Back to Class 4 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

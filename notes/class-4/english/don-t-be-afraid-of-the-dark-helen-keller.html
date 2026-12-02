@@ -1,0 +1,263 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Don't be Afraid of the Dark • Helen Keller — Class 4 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Don't be Afraid of the Dark • Helen Keller — Class 4 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-4/index.html">Class 4</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 4 &middot; English &middot; Marigold</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 5: Don't be Afraid of the Dark • Helen Keller</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 18 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">The poet tells a little child not to be afraid of the dark. The earth must rest when the day is done. The sun may be harsh, but moonlight is never harsh, and the stars will shine for ever and ever. Be friends with the Night — there is nothing to fear. Just let your thoughts travel to friends far and near. By day it seems our troubles will not cease, but at night, late at night, the world is at peace. It was the summer of 1880. A healthy baby girl was born in a small town in Alabama (USA). Her parents loved her dearly and named her Helen Keller. One day the baby became ill; her fever stayed high day after day.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Compound words — two words joined to make one: moon + light = moonlight; break + fast = breakfast; good + night = goodnight; day + break = daybreak; water + fal</li>
+        <li>Opposites from the poem — enemies ↔ friends; night ↔ day; gentle ↔ harsh; start ↔ end (cease). Find the word in the poem that is the opposite of each.</li>
+        <li>Contractions (short forms) — won't = will not; didn't = did not; shouldn't = should not; wouldn't = would not; couldn't = could not; mustn't = must not.</li>
+        <li>Homophones (words that sound the same but mean different things) — two/too; one/won; dear/deer; sun/son. Choose the right word in each sentence.</li>
+        <li>Joining sentences with but — Helen lived after her illness, but she could not see or hear. (See the matching exercise in the Q&amp;A.)</li>
+        <li>Words of frequency — always, often, sometimes, never: &quot;Her clothes were always dirty. She was often angry. Sometimes she lay on the floor.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (18)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>What is the poem about?</summary>
+<p class="nw-a"><b>Ans:</b> The poem is about not being afraid of the dark. It tells a little child that the night is peaceful and friendly, and there is nothing to fear in the dark.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>What happens when the day is over?</summary>
+<p class="nw-a"><b>Ans:</b> When the day is over, the earth rests, the sun goes away, the moonlight comes and the stars shine.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>What does the earth do when the day is over?</summary>
+<p class="nw-a"><b>Ans:</b> The earth rests when the day is over.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>What does the poet want us to do at night?</summary>
+<p class="nw-a"><b>Ans:</b> The poet wants us to be friends with the Night and let our thoughts travel to friends far and near — to think of our friends instead of being afraid.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Are these sentences TRUE or FALSE? (a) The poet tells the child to be afraid when it is dark. (b) The poet says that stars will always shine at night. (c) The poet tells the child to think of friends after it is dark.</summary>
+<p class="nw-a"><b>Ans:</b> (a) FALSE — the poet tells the child not to be afraid. (b) TRUE — the stars will be shining forever and ever. (c) TRUE — let your thoughts travel to friends far and near.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>What is the word that starts with t, rhymes with cease, and means to playfully make fun of?</summary>
+<p class="nw-a"><b>Ans:</b> Tease (tease rhymes with cease).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>What is the word that starts with c, rhymes with near and fear, and means easy to see, hear and understand?</summary>
+<p class="nw-a"><b>Ans:</b> Clear (clear rhymes with near and fear).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>&quot;Something is wrong,&quot; said Helen's mother. What was wrong with Helen?</summary>
+<p class="nw-a"><b>Ans:</b> Helen could not see or hear. She had lost her sight and hearing after her illness as a baby.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Although Helen could not hear or see, what kind of girl was she?</summary>
+<p class="nw-a"><b>Ans:</b> She was a bright, intelligent little girl.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Who agreed to help Helen?</summary>
+<p class="nw-a"><b>Ans:</b> Miss Sullivan, a young teacher, agreed to help Helen.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>How did Miss Sullivan help Helen?</summary>
+<p class="nw-a"><b>Ans:</b> Miss Sullivan gave Helen a doll and spelt words with her fingers into Helen's hand using special hand signs. She was strict but kind and spelt many words on Helen's hand, day and night, to make her understand.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>What did Helen learn when the teacher put her hand into running water?</summary>
+<p class="nw-a"><b>Ans:</b> When her teacher put her hand into running water and spelt W-A-T-E-R, Helen suddenly understood that W-A-T-E-R meant something wet, running over her hand.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>What was the most important thing that Helen finally understood?</summary>
+<p class="nw-a"><b>Ans:</b> Helen understood that words were the most important things in the world — words would tell her everything she wanted to know.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>When and where was Helen Keller born?</summary>
+<p class="nw-a"><b>Ans:</b> Helen Keller was born in the summer of 1880, in a small town in Alabama.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>What happened to Helen when she was a baby?</summary>
+<p class="nw-a"><b>Ans:</b> She became ill with a high fever that stayed for days. She lived, but after the illness she could neither see nor hear.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>What was the first word Helen understood, and how?</summary>
+<p class="nw-a"><b>Ans:</b> The word was &quot;water&quot;. Miss Sullivan put Helen's hand into running water and spelt W-A-T-E-R into her hand, and Helen understood that the word meant the wet water running over her hand.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Write the full forms of: won't, can't, don't, isn't.</summary>
+<p class="nw-a"><b>Ans:</b> won't = will not; can't = cannot; don't = do not; isn't = is not.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Make two compound words of your own and use them in sentences.</summary>
+<p class="nw-a"><b>Ans:</b> (Examples:) sunlight — &quot;The sunlight comes through the window.&quot; football — &quot;We play football in the evening.&quot;</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="4|English|Marigold|5" data-title="Don't be Afraid of the Dark • Helen Keller">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"What is the poem about?","a":"The poem is about not being afraid of the dark. It tells a little child that the night is peaceful and friendly, and there is nothing to fear in the dark."},{"q":"What happens when the day is over?","a":"When the day is over, the earth rests, the sun goes away, the moonlight comes and the stars shine."},{"q":"What does the earth do when the day is over?","a":"The earth rests when the day is over."},{"q":"What does the poet want us to do at night?","a":"The poet wants us to be friends with the Night and let our thoughts travel to friends far and near — to think of our friends instead of being afraid."},{"q":"Are these sentences TRUE or FALSE? (a) The poet tells the child to be afraid when it is dark. (b) The poet says that stars will always shine at night. (c) The poet tells the child to think of friends after it is dark.","a":"(a) FALSE — the poet tells the child not to be afraid. (b) TRUE — the stars will be shining forever and ever. (c) TRUE — let your thoughts travel to friends far and near."},{"q":"What is the word that starts with t, rhymes with cease, and means to playfully make fun of?","a":"Tease (tease rhymes with cease)."},{"q":"What is the word that starts with c, rhymes with near and fear, and means easy to see, hear and understand?","a":"Clear (clear rhymes with near and fear)."},{"q":"\"Something is wrong,\" said Helen's mother. What was wrong with Helen?","a":"Helen could not see or hear. She had lost her sight and hearing after her illness as a baby."},{"q":"Although Helen could not hear or see, what kind of girl was she?","a":"She was a bright, intelligent little girl."},{"q":"Who agreed to help Helen?","a":"Miss Sullivan, a young teacher, agreed to help Helen."},{"q":"How did Miss Sullivan help Helen?","a":"Miss Sullivan gave Helen a doll and spelt words with her fingers into Helen's hand using special hand signs. She was strict but kind and spelt many words on Helen's hand, day and night, to make her understand."},{"q":"What did Helen learn when the teacher put her hand into running water?","a":"When her teacher put her hand into running water and spelt W-A-T-E-R, Helen suddenly understood that W-A-T-E-R meant something wet, running over her hand."},{"q":"What was the most important thing that Helen finally understood?","a":"Helen understood that words were the most important things in the world — words would tell her everything she wanted to know."},{"q":"When and where was Helen Keller born?","a":"Helen Keller was born in the summer of 1880, in a small town in Alabama."},{"q":"What happened to Helen when she was a baby?","a":"She became ill with a high fever that stayed for days. She lived, but after the illness she could neither see nor hear."},{"q":"What was the first word Helen understood, and how?","a":"The word was \"water\". Miss Sullivan put Helen's hand into running water and spelt W-A-T-E-R into her hand, and Helen understood that the word meant the wet water running over her hand."},{"q":"Write the full forms of: won't, can't, don't, isn't.","a":"won't = will not; can't = cannot; don't = do not; isn't = is not."},{"q":"Make two compound words of your own and use them in sentences.","a":"(Examples:) sunlight — \"The sunlight comes through the window.\" football — \"We play football in the evening.\""}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">10 of 21 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="10 of 21 chapters in English"><i style="width:48%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="the-old-stag.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 5</span><span class="pager-title">The Old Stag</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="braille.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 6</span><span class="pager-title">Braille</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-4/index.html">Back to Class 4 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

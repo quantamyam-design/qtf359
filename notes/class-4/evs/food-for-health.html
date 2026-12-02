@@ -1,0 +1,296 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Food for Health — Class 4 EVS notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Food for Health — Class 4 EVS — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-4/index.html">Class 4</a><span aria-hidden="true">/</span>
+    <span>EVS</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 4 &middot; EVS &middot; Our Wondrous World</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 5: Food for Health</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 29 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">The school holds a food festival: stalls display fresh fruits and vegetables, sprouts, dhokla, litti-chowkha, dal-baati-churma, bajre-ki-khichdi, chhena-poda, kadhi-pakoda, ker-sangri, siddu, roasted corn, spicy chutney, hot dosa, crispy vada, jowar upma, ragi laddu and much more. At the &quot;Mystery Masala&quot; stall the children taste Ugadi Pachadi, a traditional food of Andhra Pradesh, Karnataka and Telangana made with six tastes — sweet (meetha), sour (khatta), salty (namkeen), pungent (teekha), bitter (karva) and astringent (kasaila). In Ayurveda these six tastes are called &quot;shad rasa&quot;, and eating balanced food containing all six is good for health.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>The six tastes (shad rasa): sweet — jaggery; sour — tamarind; salty — salt; pungent — green chilli; bitter — neem; astringent — raw mango.</li>
+        <li>Ugadi Pachadi is a traditional food of Andhra Pradesh, Karnataka and Telangana. It has all six tastes blended in the right measure.</li>
+        <li>Millets are rich sources of nutrients: jowar and bajra roti are eaten in winters, jau (barley) roti in summers; also ragi (ragi laddu, ragi roti).</li>
+        <li>Food groups:</li>
+        <li>Energy-giving foods: rice, potato, wheat, maize, banana, apple, sweet potato, honey, millets; butter, ghee and oil also give energy.</li>
+        <li>Body-building foods: pulses, legumes, soybeans, chickpeas, peanuts, tofu, milk, cheese, beans, almonds, walnuts, eggs, meat, fish — they help us grow, build mus</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (29)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>If you had to organise a food festival in your school, which dishes would you like to include? Make a list.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — make your own list. The book's festival had: fresh fruits and vegetables, sprouts, dhokla, litti-chowkha, dal-baati-churma, bajre-ki-khichdi, chhena-poda, kadhi-pakoda, ker-sangri, siddu, roasted corn, spicy chutney, hot dosa, crispy vada, jowar upma, ragi laddu and much more.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>What is Ugadi Pachadi? Which six tastes does it have?</summary>
+<p class="nw-a"><b>Ans:</b> Ugadi Pachadi is a traditional food of Andhra Pradesh, Karnataka and Telangana. It is made with six taste elements: sweet (meetha), sour (khatta), salty (namkeen), pungent (teekha), bitter (karva) and astringent (kasaila). When all these tastes are blended in the right measure, it is more enjoyable.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Think of at least five ingredients or food items that match each of the six tastes. (Examples: sweet — jaggery; sour — tamarind; salty — salt; pungent — green chilli; bitter — neem; astringent — raw mango.)</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — write five for each taste. Examples: sweet — jaggery, sugar, honey, banana, mango; sour — tamarind, lemon, curd, raw mango, vinegar; salty — salt, pickles, papad, chips, salted nuts; pungent — green chilli, red chilli, black pepper, ginger, mustard; bitter — neem, bitter gourd (karela), fenugreek (methi), coffee, dark chocolate; astringent — raw mango, raw banana, pomegranate, tea, amla.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Discuss in small groups and identify food items having at least three different tastes.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — discuss in your group. Examples: chutney (sweet, sour, salty, pungent), pickle (sour, salty, pungent), chaat (sweet, sour, salty, pungent), sambhar (sour, salty, pungent).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>What is &quot;shad rasa&quot;?</summary>
+<p class="nw-a"><b>Ans:</b> In Ayurveda, the six tastes — sweet, sour, salty, pungent, bitter and astringent — are known as &quot;shad rasa&quot;. Ayurveda suggests that eating balanced food containing shad rasa is good for health.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>What are millets? Give examples. Why are they called super food?</summary>
+<p class="nw-a"><b>Ans:</b> Millets are small grains like jowar, bajra, ragi and jau (barley). They are called super food because they are rich sources of nutrients. Surbhi's grandmother used to eat jowar and bajra roti in winters and jau roti during summers.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Find out more about a millet-based food prepared at your home.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — ask at home (for example: jowar roti, bajra khichdi, ragi laddu, jowar upma) and write about it.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Why do we need to eat different kinds of food items?</summary>
+<p class="nw-a"><b>Ans:</b> Our body needs a variety of foods to stay healthy, energetic and strong. No single food contains all the nutrients our bodies need, so we must eat foods from all three groups for balanced growth.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>What will happen if we eat food from a single group of foods every day?</summary>
+<p class="nw-a"><b>Ans:</b> Our body will not get all the nutrients it needs. We may become weak, fall ill easily, or not grow properly. That is why we must eat a balanced diet with all three food groups.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Name the three food groups and give examples of each.</summary>
+<p class="nw-a"><b>Ans:</b> (1) Energy-giving foods — rice, potato, wheat, maize, banana, apple, sweet potato, honey, millets, butter, ghee, oil. (2) Body-building foods — pulses, legumes, soybeans, chickpeas, peanuts, tofu, milk, cheese, beans, almonds, walnuts, eggs, meat, fish. (3) Protective foods — carrot, orange, lemon, papaya, spinach, cabbage, guava, amla, tomato and other fruits and vegetables.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Can you name a few more junk food items?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — write your own list. Examples: soft drinks, chips, bread pakoda, burgers, pizza, instant noodles, chocolates, candies, fried snacks, packaged namkeen.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Why should we avoid eating junk food?</summary>
+<p class="nw-a"><b>Ans:</b> Junk food contains high amounts of oil, salt and sugar and is not healthy if eaten regularly and in large quantities. It can make us overweight, damage our teeth and make us fall ill. Fresh home-cooked food is better.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>List the junk food items that you will avoid.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — write your own list.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Make a Food Diary for a week: write down what you eat for breakfast, lunch and dinner each day. Circle the healthy food items and put an &quot;X&quot; for the unhealthy ones. Identify the food groups missing in your daily routine.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — keep the diary for a week. The book gives Day 1 breakfast as an example: Idli, Sambhar, Chutney. Discuss with your parents how to include the missing food groups.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>What is a balanced food plate?</summary>
+<p class="nw-a"><b>Ans:</b> A balanced plate includes food in the right quantities from all three food groups — protective foods (fruits and vegetables) the most, followed by body-building foods and some energy-providing foods. This helps us keep healthy, active and happy.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Find out a &quot;food thali&quot; from your region and list its food items.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — ask at home and list the thali of your region.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Why is water important for our health?</summary>
+<p class="nw-a"><b>Ans:</b> Water helps in digesting food, keeps our skin and body healthy, and removes waste from our body through urine, sweat and faeces. Water-rich fruits like watermelon and cucumber also help maintain water in our body. Drinking sufficient water should be part of our healthy habits.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Identify different methods used to cook the food items: idli, dosa, rice, sambhar, papad, kheer, samosa, peda, gulab jamun. (Methods: boiling, steaming, frying, roasting, grilling, baking. Example: idiyappam is steamed.)</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — ask your family and fill in the table. Common answers: idli — steaming; dosa — frying/roasting (on a griddle); rice — boiling; sambhar — boiling; papad — roasting/frying; kheer — boiling; samosa — frying; peda — boiling (milk is boiled, then set); gulab jamun — frying (then soaked in syrup). Some foods like fruit chaat and vegetable salads can be eaten without cooking.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Do you help in cooking at home? Do you think all family members should know how to cook? Why?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — write your own answer. Example: Yes, everyone should know how to cook, because cooking is a basic life skill — it helps us eat healthy food, take care of ourselves, and help our family.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>What is a chef? What is a solar cooker?</summary>
+<p class="nw-a"><b>Ans:</b> A chef is a professional cook who is skilled in all aspects of food preparation; the term &quot;chef&quot; in French means the director or head of the kitchen. A solar cooker cooks food using sunlight instead of fire from a gas stove or heat from electricity; it does not pollute the environment by producing smoke or ash.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Make a food collage with three sections: energy-giving foods, body-building foods and protective foods.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — cut out pictures of food items from old magazines and newspapers and paste them in the three sections.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Check the label: pick up any packaged food item from your kitchen. Note down the expiry date and two main ingredients. Why is it important to check labels before buying or eating packaged food?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — check a real packet at home. The book's example is honey: net weight 400 g, packed on 08.03.2025, best before 07.03.2026. It is important to check labels because expired food can make us ill, and the ingredients tell us whether the food is healthy (too much sugar, salt or oil) or whether it contains something we are allergic to.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Organise a food festival at school with home-made food.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — organise it with your classmates and parents.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>Find and circle the words related to food in the word grid.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — circle the food words in the grid printed in the book (for example: mango, water, tomato, etc.).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>Name the three food groups and one food from each group.</summary>
+<p class="nw-a"><b>Ans:</b> (1) Energy-giving — rice. (2) Body-building — milk. (3) Protective — carrot.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>What are the six tastes of shad rasa? Give one example of each.</summary>
+<p class="nw-a"><b>Ans:</b> Sweet — jaggery; sour — tamarind; salty — salt; pungent — green chilli; bitter — neem; astringent — raw mango.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>Why is junk food unhealthy?</summary>
+<p class="nw-a"><b>Ans:</b> Junk food contains high amounts of oil, salt and sugar, and if eaten regularly and in large quantities it can make us overweight and ill. Fresh home-cooked food is better.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>Why is water an important part of our diet?</summary>
+<p class="nw-a"><b>Ans:</b> Water helps digest food, keeps our skin and body healthy, and removes waste from our body through urine, sweat and faeces.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>A balanced food plate has the most of which food group?</summary>
+<p class="nw-a"><b>Ans:</b> Protective foods (fruits and vegetables) — the most, followed by body-building foods and some energy-providing foods.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="4|EVS|Our Wondrous World|5" data-title="Food for Health">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"If you had to organise a food festival in your school, which dishes would you like to include? Make a list.","a":"Do in your textbook — make your own list. The book's festival had: fresh fruits and vegetables, sprouts, dhokla, litti-chowkha, dal-baati-churma, bajre-ki-khichdi, chhena-poda, kadhi-pakoda, ker-sangri, siddu, roasted corn, spicy chutney, hot dosa, crispy vada, jowar upma, ragi laddu and much more."},{"q":"What is Ugadi Pachadi? Which six tastes does it have?","a":"Ugadi Pachadi is a traditional food of Andhra Pradesh, Karnataka and Telangana. It is made with six taste elements: sweet (meetha), sour (khatta), salty (namkeen), pungent (teekha), bitter (karva) and astringent (kasaila). When all these tastes are blended in the right measure, it is more enjoyable."},{"q":"Think of at least five ingredients or food items that match each of the six tastes. (Examples: sweet — jaggery; sour — tamarind; salty — salt; pungent — green chilli; bitter — neem; astringent — raw mango.)","a":"Do in your textbook — write five for each taste. Examples: sweet — jaggery, sugar, honey, banana, mango; sour — tamarind, lemon, curd, raw mango, vinegar; salty — salt, pickles, papad, chips, salted nuts; pungent — green chilli, red chilli, black pepper, ginger, mustard; bitter — neem, bitter gourd (karela), fenugreek (methi), coffee, dark chocolate; astringent — raw mango, raw banana, pomegranate, tea, amla."},{"q":"Discuss in small groups and identify food items having at least three different tastes.","a":"Do in your textbook — discuss in your group. Examples: chutney (sweet, sour, salty, pungent), pickle (sour, salty, pungent), chaat (sweet, sour, salty, pungent), sambhar (sour, salty, pungent)."},{"q":"What is \"shad rasa\"?","a":"In Ayurveda, the six tastes — sweet, sour, salty, pungent, bitter and astringent — are known as \"shad rasa\". Ayurveda suggests that eating balanced food containing shad rasa is good for health."},{"q":"What are millets? Give examples. Why are they called super food?","a":"Millets are small grains like jowar, bajra, ragi and jau (barley). They are called super food because they are rich sources of nutrients. Surbhi's grandmother used to eat jowar and bajra roti in winters and jau roti during summers."},{"q":"Find out more about a millet-based food prepared at your home.","a":"Do in your textbook — ask at home (for example: jowar roti, bajra khichdi, ragi laddu, jowar upma) and write about it."},{"q":"Why do we need to eat different kinds of food items?","a":"Our body needs a variety of foods to stay healthy, energetic and strong. No single food contains all the nutrients our bodies need, so we must eat foods from all three groups for balanced growth."},{"q":"What will happen if we eat food from a single group of foods every day?","a":"Our body will not get all the nutrients it needs. We may become weak, fall ill easily, or not grow properly. That is why we must eat a balanced diet with all three food groups."},{"q":"Name the three food groups and give examples of each.","a":"(1) Energy-giving foods — rice, potato, wheat, maize, banana, apple, sweet potato, honey, millets, butter, ghee, oil. (2) Body-building foods — pulses, legumes, soybeans, chickpeas, peanuts, tofu, milk, cheese, beans, almonds, walnuts, eggs, meat, fish. (3) Protective foods — carrot, orange, lemon, papaya, spinach, cabbage, guava, amla, tomato and other fruits and vegetables."},{"q":"Can you name a few more junk food items?","a":"Do in your textbook — write your own list. Examples: soft drinks, chips, bread pakoda, burgers, pizza, instant noodles, chocolates, candies, fried snacks, packaged namkeen."},{"q":"Why should we avoid eating junk food?","a":"Junk food contains high amounts of oil, salt and sugar and is not healthy if eaten regularly and in large quantities. It can make us overweight, damage our teeth and make us fall ill. Fresh home-cooked food is better."},{"q":"List the junk food items that you will avoid.","a":"Do in your textbook — write your own list."},{"q":"Make a Food Diary for a week: write down what you eat for breakfast, lunch and dinner each day. Circle the healthy food items and put an \"X\" for the unhealthy ones. Identify the food groups missing in your daily routine.","a":"Do in your textbook — keep the diary for a week. The book gives Day 1 breakfast as an example: Idli, Sambhar, Chutney. Discuss with your parents how to include the missing food groups."},{"q":"What is a balanced food plate?","a":"A balanced plate includes food in the right quantities from all three food groups — protective foods (fruits and vegetables) the most, followed by body-building foods and some energy-providing foods. This helps us keep healthy, active and happy."},{"q":"Find out a \"food thali\" from your region and list its food items.","a":"Do in your textbook — ask at home and list the thali of your region."},{"q":"Why is water important for our health?","a":"Water helps in digesting food, keeps our skin and body healthy, and removes waste from our body through urine, sweat and faeces. Water-rich fruits like watermelon and cucumber also help maintain water in our body. Drinking sufficient water should be part of our healthy habits."},{"q":"Identify different methods used to cook the food items: idli, dosa, rice, sambhar, papad, kheer, samosa, peda, gulab jamun. (Methods: boiling, steaming, frying, roasting, grilling, baking. Example: idiyappam is steamed.)","a":"Do in your textbook — ask your family and fill in the table. Common answers: idli — steaming; dosa — frying/roasting (on a griddle); rice — boiling; sambhar — boiling; papad — roasting/frying; kheer — boiling; samosa — frying; peda — boiling (milk is boiled, then set); gulab jamun — frying (then soaked in syrup). Some foods like fruit chaat and vegetable salads can be eaten without cooking."},{"q":"Do you help in cooking at home? Do you think all family members should know how to cook? Why?","a":"Do in your textbook — write your own answer. Example: Yes, everyone should know how to cook, because cooking is a basic life skill — it helps us eat healthy food, take care of ourselves, and help our family."},{"q":"What is a chef? What is a solar cooker?","a":"A chef is a professional cook who is skilled in all aspects of food preparation; the term \"chef\" in French means the director or head of the kitchen. A solar cooker cooks food using sunlight instead of fire from a gas stove or heat from electricity; it does not pollute the environment by producing smoke or ash."},{"q":"Make a food collage with three sections: energy-giving foods, body-building foods and protective foods.","a":"Do in your textbook — cut out pictures of food items from old magazines and newspapers and paste them in the three sections."},{"q":"Check the label: pick up any packaged food item from your kitchen. Note down the expiry date and two main ingredients. Why is it important to check labels before buying or eating packaged food?","a":"Do in your textbook — check a real packet at home. The book's example is honey: net weight 400 g, packed on 08.03.2025, best before 07.03.2026. It is important to check labels because expired food can make us ill, and the ingredients tell us whether the food is healthy (too much sugar, salt or oil) or whether it contains something we are allergic to."},{"q":"Organise a food festival at school with home-made food.","a":"Do in your textbook — organise it with your classmates and parents."},{"q":"Find and circle the words related to food in the word grid.","a":"Do in your textbook — circle the food words in the grid printed in the book (for example: mango, water, tomato, etc.)."},{"q":"Name the three food groups and one food from each group.","a":"(1) Energy-giving — rice. (2) Body-building — milk. (3) Protective — carrot."},{"q":"What are the six tastes of shad rasa? Give one example of each.","a":"Sweet — jaggery; sour — tamarind; salty — salt; pungent — green chilli; bitter — neem; astringent — raw mango."},{"q":"Why is junk food unhealthy?","a":"Junk food contains high amounts of oil, salt and sugar, and if eaten regularly and in large quantities it can make us overweight and ill. Fresh home-cooked food is better."},{"q":"Why is water an important part of our diet?","a":"Water helps digest food, keeps our skin and body healthy, and removes waste from our body through urine, sweat and faeces."},{"q":"A balanced food plate has the most of which food group?","a":"Protective foods (fruits and vegetables) — the most, followed by body-building foods and some energy-providing foods."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">5 of 10 chapters &middot; EVS</span><span class="chapter-pos-bar" role="img" aria-label="5 of 10 chapters in EVS"><i style="width:50%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="growing-up-with-nature.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 4</span><span class="pager-title">Growing up with Nature</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="happy-and-healthy-living.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 6</span><span class="pager-title">Happy and Healthy Living</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-4/index.html">Back to Class 4 &middot; EVS</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

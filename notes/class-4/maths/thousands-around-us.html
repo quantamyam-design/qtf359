@@ -1,0 +1,335 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Thousands Around Us — Class 4 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Thousands Around Us — Class 4 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-4/index.html">Class 4</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 4 &middot; Maths &middot; Maths Mela</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 4: Thousands Around Us</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 42 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Jaspreet and Gulnaz organise a langar (community lunch) at their neighbourhood Gurudwara and expect around 1,000 people. The chapter teaches numbers beyond 999: the thousands place, place value up to 4-digit numbers, grouping and regrouping (10 ones = 1 ten, 10 tens = 1 hundred, 10 hundreds = 1 thousand), expanded form, comparing and ordering 4-digit numbers, and numbers on a number line. There is no separate end-of-chapter exercise in this book: the questions are the activities inside the chapter, and they are answered below.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>The Indian system of writing numbers was discovered in India around 2,000 years ago and is now used around the world.</li>
+        <li>10 Ones = 1 Ten = 10. 10 Tens = 1 Hundred = 100. 10 Hundreds = 1 Thousand = 1000.</li>
+        <li>Place value (right to left): Ones, Tens, Hundreds, Thousands. Example: 1001 = 1 Thousand + 0 Hundreds + 0 Tens + 1 One = one thousand one.</li>
+        <li>0 is a place-holder. Ram wrote 7 Thousand 0 Hundreds 2 Tens 4 Ones as 724 — that is wrong; the correct number is 7024.</li>
+        <li>To compare 4-digit numbers, compare the thousands first; if they are equal, compare the hundreds, then tens, then ones.</li>
+        <li>Numbers strictly between 700 and 800 (excluding 700 and 800) are 99 in number. Numbers strictly between 7000 and 8000 are 999 in number.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (42)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>The donations are shown in the table. Write the number in each case.</summary>
+<p class="nw-a"><b>Ans:</b> 4 Ones + 7 Tens = 47. 100 − 7 = 93. Twelve = 12. 10 + 10 + 10 + 10 + 10 = 50. Ten more than three hundred twelve = 322. (Do in your textbook — the other donation quantities are shown as pictures/blocks in the table.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Jaspreet and Gulnaz record the number of people who came for the community lunch at different times (52 people, 145 people, 325 people, 508 people). Write the time and draw the number of people at different time slots using HTO blocks. The time slot when the most number of people came for lunch is ________. The time slot when the least number of people came for lunch is ________.</summary>
+<p class="nw-a"><b>Ans:</b> The numbers of people are 52, 145, 325 and 508. The most is 508 and the least is 52. (Do in your textbook — the time slots are in the picture, and the HTO-block drawings are to be made in the book.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>(a) Make 3-digit numbers using the digits 3 and 7. Write the numbers in the boxes. Circle the smallest and cross out the largest.</summary>
+<p class="nw-a"><b>Ans:</b> The numbers are 333, 337, 373, 377, 733, 737, 773, 777. Smallest: 333. Largest: 777.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>(b) Make six 3-digit numbers using the digits 3, 5, 0, 8 such that all numbers are less than 550. You can repeat the digits. (c) Mark the numbers you made in 1(b) on the number line.</summary>
+<p class="nw-a"><b>Ans:</b> (Examples — any six numbers below 550 are correct:) 305, 308, 330, 335, 350, 380. (Do in your textbook for marking them on the number line.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Fill in the blanks with appropriate numbers (number patterns).</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — the exact sequences are in the printed number patterns.) Look for the counting pattern in each row: some rows count by 1s (e.g. 787, 788, 789…), some by 5s or 10s (e.g. 328, 338, 348… counts by 10s) and some by 100s (e.g. 367, 467, 567…).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>How many people came for the community lunch? Fill in the blanks with appropriate numbers (1000th person, 1001, 1002…).</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — add up the numbers of people from the counting chart on page 43.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Identify the range of numbers most suitable for each situation: number of children in your village; number of teachers in your school; number of tables in your classroom; number of books in your library; number of leaves in a plant; number of pages in your maths textbook; number of ants in an anthill; number of books in your classroom; number of fingers in your classroom; number of leaves in a tre</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — think about each situation and choose the sensible range.) As a guide: number of fingers in your classroom — more than 1000 (every child has 10 fingers); number of leaves in a tree — more than 1000; number of ants in an anthill — more than 1000; number of teachers in your school — 10 to 50; number of tables in your classroom — 10 to 50; number of pages in your maths textbook — 200 to 500; number of books in your library — 500 to 1000 or more than 1000.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Identify things around you that are more than 1000 in number.</summary>
+<p class="nw-a"><b>Ans:</b> (Examples:) grains of rice in a bag, leaves on a big tree, pages in all the books in the school library, people in a big village, bricks in a school building.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>(a) We are at 900. How much more to make 1000? 900 + ____ = 1000</summary>
+<p class="nw-a"><b>Ans:</b> 100. 900 + 100 = 1000.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>(b) Mark 800. How much more to make 1000? 800 + ____ = 1000</summary>
+<p class="nw-a"><b>Ans:</b> 200. 800 + 200 = 1000.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>(c) Mark 850. How much more to 1000? 850 + ____ = 1000</summary>
+<p class="nw-a"><b>Ans:</b> 150. 850 + 150 = 1000.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>(d) Mark 760. How much more to 1000? 760 + ____ = 1000</summary>
+<p class="nw-a"><b>Ans:</b> 240. 760 + 240 = 1000.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>(e) Mark 400. How much less is 400 than 1000? 1000 − ____ = 400</summary>
+<p class="nw-a"><b>Ans:</b> 600. 400 is 600 less than 1000.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>(f) Complete the addition facts leading to 1000.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — the pairs of numbers are in the printed picture.) The rule is: the two numbers in each pair must add up to 1000 (e.g. 670 + 330 = 1000; 895 + 105 = 1000; 980 + 20 = 1000).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Circle as many groups of 10 Ones or 10 Tens as possible. Write the final number.</summary>
+<p class="nw-a"><b>Ans:</b> 30 + 4 = 34 (3 Tens + 4 Ones). 200 + 50 = 250 (2 Hundreds + 5 Tens + 0 Ones). (Do in your textbook for the remaining pictures — group the ones into tens and the tens into hundreds, then write the number.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Circle groups of ten 1s, 10s, and 100s as many times as required in each picture. Fill in the empty boxes.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 14 Ones = 1 Ten + 4 Ones = 14. (b) 23 Ones = 2 Tens + 3 Ones = 23. (c) 1 Ten and 27 Ones = 3 Tens + 7 Ones = 37. (d) 10 Tens and 6 Ones = 1 Hundred + 0 Tens + 6 Ones = 106. (e) 11 Tens and 14 Ones = 1 Hundred + 2 Tens + 4 Ones = 124. (f) 1 Hundred, 12 Tens and 14 Ones = 2 Hundreds + 3 Tens + 4 Ones = 234.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Let Us Solve — identify and write the numbers: (a) 45 Ones (b) 39 Ones (c) 35 Tens (d) 86 Tens (e) 10 Tens and 1 One (f) 15 Tens and 23 Ones (g) 34 Tens and 12 Ones (h) 19 Tens and 10 Ones (i) 2 Hundreds, 13 Tens and 7 Ones.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 45 (b) 39 (c) 350 (d) 860 (e) 101 (f) 173 (g) 352 (h) 200 (i) 337.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Look at the table and fill in the blanks (tokens, expanded form, Th, H, T, O, number, number name).</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — the token pictures are in the printed tables.) Examples from the table: 1001 = 1000 + 1 = 1 Thousand + 0 Hundreds + 0 Tens + 1 One = one thousand one. 1002, 1003, 1005, 1100 (= 1000 + 100 = one thousand one hundred), 1038 and 3019 (= 3000 + 0 + 10 + 9) appear in the table.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Write the numbers in a sequence — forward and backward as indicated: (a) 1027, 1028… (b) 2008, 2009… (c) 4892, 4893… (d) 8002, 8003…</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — continue each sequence forwards or backwards as the arrows in the book show.) Forward from 1027: 1027, 1028, 1029, 1030, 1031…; backward from 2009: 2009, 2008, 2007, 2006…</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Let Us Play — place value slider: (a) 1895 — increase the number by 1 (b) 2785 — increase the number by 10 (c) 3369 — decrease the number by 2 (d) 5648 — decrease the number by 10 (e) 6487 — increase the number by 20.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 1896 (b) 2795 (c) 3367 (d) 5638 (e) 6507.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Let Us Think: (1) Ram wrote 7 Thousand 0 Hundreds 2 Tens 4 Ones as 724. Is this correct? Write the correct number. (2) Richa wrote 5 Thousand 6 Hundreds 0 Tens 3 Ones as 563. Is this correct? Write the correct number.</summary>
+<p class="nw-a"><b>Ans:</b> (1) No. The correct number is 7024 — the 0 in the hundreds place must be written. (2) No. The correct number is 5603 — the 0 in the tens place must be written.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Which of these numbers lie between 2226 and 3226? Circle the correct answers: 3316, 3236, 2236, 2216, 3126, 3216.</summary>
+<p class="nw-a"><b>Ans:</b> 2236, 3126, 3216. (3316 and 3236 are bigger than 3226; 2216 is smaller than 2226.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>(a) 1001 and 1038 are marked on the number line. Try to mark 1043, 1069, and 1084 on the same number line. (b) Mark 2025, 2080, 2175, 2245, 2295, 2310, 2390, 2430, 2460. (c) Mark 5512, 5548, 5590, 5636, 5673, 5695. (d) Mark 8679, 8990, 8923, 8763.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — mark each number at its correct place on the printed number lines.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>Use the arrow cards to make different numbers. 3452 is made up of the cards 3000, 400, 50 and 2. The expanded form of 3452 is 3000 + 400 + 50 + 2. In words, 3452 is three thousand four hundred fifty two. What cards are used to make 4085? Write it in expanded form and in words.</summary>
+<p class="nw-a"><b>Ans:</b> 4085 is made with the cards 4000, 80 and 5 (there is no hundreds card because the hundreds digit is 0). Expanded form: 4000 + 80 + 5. In words: four thousand eighty five.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>Find Me! Read aloud the numbers and locate them in the grid: (1) The number 3782. (2) Two thousand five hundred and seventy six. (3) A 4-digit number with all digits the same. (4) The smallest 4-digit number in this table. (5) The largest 4-digit number in this table. (6) A number more than 5000 and less than 5200. (7) A number between 5600 and 6300.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — find the numbers in the printed grid.) (2) Two thousand five hundred and seventy six = 2576.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>Use tokens of 1s, 10s, 100s, 1000s to identify the numbers and write them in the table: (a) 6 Tens and 22 Ones (b) 4 Tens and 12 Ones (c) 3 Hundreds, 14 Tens, and 8 Ones (d) 12 Hundreds, 18 Tens, and 2 Ones (e) 1 Thousand, 5 Hundreds, 10 Tens, and 17 Ones.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 82 (given in the book: 0 Th, 0 H, 8 T, 2 O). (b) 52 (c) 448 (d) 1382 (e) 1617.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>2A. Circle the number that is bigger: 30 or 300; 6000 or 600; 6000 or 3000. 2B. Circle the number that is smaller: 2 Ones or 2 Hundreds; 5 Tens or 2 Thousands; 7 Tens or 4 Hundreds.</summary>
+<p class="nw-a"><b>Ans:</b> 2A — bigger: 300; 6000; 6000. 2B — smaller: 2 Ones; 5 Tens; 7 Tens.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>Jaspreet and Gulnaz keep a record of the number of plates used in the Gurudwara every month. Use the signs &lt; and &gt; to find the month when a larger number of plates were used. February: 1213; March: 2121.</summary>
+<p class="nw-a"><b>Ans:</b> 2121 &gt; 1213, so March used more plates than February. (Do in your textbook for September, October, November and December — the numbers are shown as token pictures.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>Compare 3012 and 3102 using &lt; and &gt;. Why is 3102 bigger than 3012? Describe how you decided which number is the bigger one. Which position (Th, H, T, O) helped you to decide this?</summary>
+<p class="nw-a"><b>Ans:</b> 3012 &lt; 3102. Both have 3 thousands, but 3102 has 1 hundred while 3012 has 0 hundreds, so the Hundreds position decides it.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>Let Us Do 1. Compare the following pairs of numbers using &lt; and &gt;: (a) 2190 ___ 2910 (b) 7087 ___ 7088 (c) 1009 ___ 9001 (d) 982 ___ 1024.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 2190 &lt; 2910 (b) 7087 &lt; 7088 (c) 1009 &lt; 9001 (d) 982 &lt; 1024.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>Let Us Do 2. Order the prices of the following objects from smallest to biggest (increasing order): ₹1986, ₹1099, ₹1899.</summary>
+<p class="nw-a"><b>Ans:</b> ₹1099 &lt; ₹1899 &lt; ₹1986.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>Let Us Do 3. The following women international cricketers have played 200 ODIs. Arrange the runs scored by them in increasing order (from lowest to highest): Debbie Hockley 4064; Suzie Bates 5114; Karen Rolton 4814; Mithali Raj 7805; Charlotte 6002.</summary>
+<p class="nw-a"><b>Ans:</b> Debbie Hockley 4064 &lt; Karen Rolton 4814 &lt; Suzie Bates 5114 &lt; Charlotte 6002 &lt; Mithali Raj 7805.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>Let Us Do 4. Arrange the following mountain ranges in decreasing order of height (from highest to lowest): Kangchenjunga 8586 m; Mullayanagiri 1930 m; Chaukhamba I 7138 m; Bailadila Range 1276 m; Nanda Devi 7816 m; K2 8611 m; Kalsubai 1646 m.</summary>
+<p class="nw-a"><b>Ans:</b> K2 8611 m &gt; Kangchenjunga 8586 m &gt; Nanda Devi 7816 m &gt; Chaukhamba I 7138 m &gt; Mullayanagiri 1930 m &gt; Kalsubai 1646 m &gt; Bailadila Range 1276 m.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q34</span>Let Us Do 5. Use the signs &lt;, =, &gt; to compare: (a) 2 Tens + 4 Thousands + 3 Hundreds ___ 2043 (b) 2 Tens + 4 Thousands + 3 Hundreds ___ 4320 (c) 2 Thousands + 9 Hundreds + 9 Tens + 9 Ones ___ 3000 (d) 15 Ones + 9 Tens + 3 Hundreds ___ 1593 (e) 5000 + 30 + 4 ___ 5034 (f) 5000 + 300 + 4 ___ 5340.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 4320 &gt; 2043 (b) 4320 = 4320 (c) 2999 &lt; 3000 (d) 405 &lt; 1593 (e) 5034 = 5034 (f) 5304 &lt; 5340.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q35</span>Let Us Do 6. Fill the blanks with digits 0–9 such that the numbers meet the condition: (a) 7__ __3 &lt; 768__ (b) 853__ &lt; 8__3__ (c) __2__1 &lt; 5__2__.</summary>
+<p class="nw-a"><b>Ans:</b> (Examples — many answers are correct:) (a) 7593 &lt; 7680. (b) 8530 &lt; 8631. (c) 4211 &lt; 5320.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q36</span>Challenge! There are 99 numbers strictly between 700 and 800 excluding 700 and 800. How many numbers are there strictly between 7000 and 8000? Circle the correct answer: 900 / 999 / 1000.</summary>
+<p class="nw-a"><b>Ans:</b> 999 (the numbers 7001 to 7999).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q37</span>Let Us Explore: Make as many four-digit numbers as possible using the digits 2, 3, 4, 7 without repetition. There are 24 different numbers possible. Find as many as you can and arrange the numbers in decreasing order.</summary>
+<p class="nw-a"><b>Ans:</b> All 24 numbers in decreasing order: 7432, 7423, 7342, 7324, 7243, 7234, 4732, 4723, 4372, 4327, 4273, 4237, 3742, 3724, 3472, 3427, 3274, 3247, 2743, 2734, 2473, 2437, 2374, 2347.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q38</span>Write 4,706 in expanded form and in words.</summary>
+<p class="nw-a"><b>Ans:</b> Expanded form: 4000 + 700 + 0 + 6. In words: four thousand seven hundred six.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q39</span>Which is bigger: 5,089 or 5,809? Why?</summary>
+<p class="nw-a"><b>Ans:</b> 5,809 is bigger — both have 5 thousands, but 5,809 has 8 hundreds while 5,089 has 0 hundreds.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q40</span>How many hundreds make one thousand?</summary>
+<p class="nw-a"><b>Ans:</b> 10 hundreds make one thousand.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q41</span>Write the smallest and the largest 4-digit numbers using the digits 1, 0, 5, 9 without repetition.</summary>
+<p class="nw-a"><b>Ans:</b> Smallest: 1059. Largest: 9510.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q42</span>Arrange in increasing order: 3,210; 3,021; 3,201; 3,012.</summary>
+<p class="nw-a"><b>Ans:</b> 3,012 &lt; 3,021 &lt; 3,201 &lt; 3,210.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="4|Maths|Maths Mela|4" data-title="Thousands Around Us">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"The donations are shown in the table. Write the number in each case.","a":"4 Ones + 7 Tens = 47. 100 − 7 = 93. Twelve = 12. 10 + 10 + 10 + 10 + 10 = 50. Ten more than three hundred twelve = 322. (Do in your textbook — the other donation quantities are shown as pictures/blocks in the table.)"},{"q":"Jaspreet and Gulnaz record the number of people who came for the community lunch at different times (52 people, 145 people, 325 people, 508 people). Write the time and draw the number of people at different time slots using HTO blocks. The time slot when the most number of people came for lunch is ________. The time slot when the least number of people came for lunch is ________.","a":"The numbers of people are 52, 145, 325 and 508. The most is 508 and the least is 52. (Do in your textbook — the time slots are in the picture, and the HTO-block drawings are to be made in the book.)"},{"q":"(a) Make 3-digit numbers using the digits 3 and 7. Write the numbers in the boxes. Circle the smallest and cross out the largest.","a":"The numbers are 333, 337, 373, 377, 733, 737, 773, 777. Smallest: 333. Largest: 777."},{"q":"(b) Make six 3-digit numbers using the digits 3, 5, 0, 8 such that all numbers are less than 550. You can repeat the digits. (c) Mark the numbers you made in 1(b) on the number line.","a":"(Examples — any six numbers below 550 are correct:) 305, 308, 330, 335, 350, 380. (Do in your textbook for marking them on the number line.)"},{"q":"Fill in the blanks with appropriate numbers (number patterns).","a":"(Do in your textbook — the exact sequences are in the printed number patterns.) Look for the counting pattern in each row: some rows count by 1s (e.g. 787, 788, 789…), some by 5s or 10s (e.g. 328, 338, 348… counts by 10s) and some by 100s (e.g. 367, 467, 567…)."},{"q":"How many people came for the community lunch? Fill in the blanks with appropriate numbers (1000th person, 1001, 1002…).","a":"(Do in your textbook — add up the numbers of people from the counting chart on page 43.)"},{"q":"Identify the range of numbers most suitable for each situation: number of children in your village; number of teachers in your school; number of tables in your classroom; number of books in your library; number of leaves in a plant; number of pages in your maths textbook; number of ants in an anthill; number of books in your classroom; number of fingers in your classroom; number of leaves in a tre","a":"(Do in your textbook — think about each situation and choose the sensible range.) As a guide: number of fingers in your classroom — more than 1000 (every child has 10 fingers); number of leaves in a tree — more than 1000; number of ants in an anthill — more than 1000; number of teachers in your school — 10 to 50; number of tables in your classroom — 10 to 50; number of pages in your maths textbook — 200 to 500; number of books in your library — 500 to 1000 or more than 1000."},{"q":"Identify things around you that are more than 1000 in number.","a":"(Examples:) grains of rice in a bag, leaves on a big tree, pages in all the books in the school library, people in a big village, bricks in a school building."},{"q":"(a) We are at 900. How much more to make 1000? 900 + ____ = 1000","a":"100. 900 + 100 = 1000."},{"q":"(b) Mark 800. How much more to make 1000? 800 + ____ = 1000","a":"200. 800 + 200 = 1000."},{"q":"(c) Mark 850. How much more to 1000? 850 + ____ = 1000","a":"150. 850 + 150 = 1000."},{"q":"(d) Mark 760. How much more to 1000? 760 + ____ = 1000","a":"240. 760 + 240 = 1000."},{"q":"(e) Mark 400. How much less is 400 than 1000? 1000 − ____ = 400","a":"600. 400 is 600 less than 1000."},{"q":"(f) Complete the addition facts leading to 1000.","a":"(Do in your textbook — the pairs of numbers are in the printed picture.) The rule is: the two numbers in each pair must add up to 1000 (e.g. 670 + 330 = 1000; 895 + 105 = 1000; 980 + 20 = 1000)."},{"q":"Circle as many groups of 10 Ones or 10 Tens as possible. Write the final number.","a":"30 + 4 = 34 (3 Tens + 4 Ones). 200 + 50 = 250 (2 Hundreds + 5 Tens + 0 Ones). (Do in your textbook for the remaining pictures — group the ones into tens and the tens into hundreds, then write the number.)"},{"q":"Circle groups of ten 1s, 10s, and 100s as many times as required in each picture. Fill in the empty boxes.","a":"(a) 14 Ones = 1 Ten + 4 Ones = 14. (b) 23 Ones = 2 Tens + 3 Ones = 23. (c) 1 Ten and 27 Ones = 3 Tens + 7 Ones = 37. (d) 10 Tens and 6 Ones = 1 Hundred + 0 Tens + 6 Ones = 106. (e) 11 Tens and 14 Ones = 1 Hundred + 2 Tens + 4 Ones = 124. (f) 1 Hundred, 12 Tens and 14 Ones = 2 Hundreds + 3 Tens + 4 Ones = 234."},{"q":"Let Us Solve — identify and write the numbers: (a) 45 Ones (b) 39 Ones (c) 35 Tens (d) 86 Tens (e) 10 Tens and 1 One (f) 15 Tens and 23 Ones (g) 34 Tens and 12 Ones (h) 19 Tens and 10 Ones (i) 2 Hundreds, 13 Tens and 7 Ones.","a":"(a) 45 (b) 39 (c) 350 (d) 860 (e) 101 (f) 173 (g) 352 (h) 200 (i) 337."},{"q":"Look at the table and fill in the blanks (tokens, expanded form, Th, H, T, O, number, number name).","a":"(Do in your textbook — the token pictures are in the printed tables.) Examples from the table: 1001 = 1000 + 1 = 1 Thousand + 0 Hundreds + 0 Tens + 1 One = one thousand one. 1002, 1003, 1005, 1100 (= 1000 + 100 = one thousand one hundred), 1038 and 3019 (= 3000 + 0 + 10 + 9) appear in the table."},{"q":"Write the numbers in a sequence — forward and backward as indicated: (a) 1027, 1028… (b) 2008, 2009… (c) 4892, 4893… (d) 8002, 8003…","a":"(Do in your textbook — continue each sequence forwards or backwards as the arrows in the book show.) Forward from 1027: 1027, 1028, 1029, 1030, 1031…; backward from 2009: 2009, 2008, 2007, 2006…"},{"q":"Let Us Play — place value slider: (a) 1895 — increase the number by 1 (b) 2785 — increase the number by 10 (c) 3369 — decrease the number by 2 (d) 5648 — decrease the number by 10 (e) 6487 — increase the number by 20.","a":"(a) 1896 (b) 2795 (c) 3367 (d) 5638 (e) 6507."},{"q":"Let Us Think: (1) Ram wrote 7 Thousand 0 Hundreds 2 Tens 4 Ones as 724. Is this correct? Write the correct number. (2) Richa wrote 5 Thousand 6 Hundreds 0 Tens 3 Ones as 563. Is this correct? Write the correct number.","a":"(1) No. The correct number is 7024 — the 0 in the hundreds place must be written. (2) No. The correct number is 5603 — the 0 in the tens place must be written."},{"q":"Which of these numbers lie between 2226 and 3226? Circle the correct answers: 3316, 3236, 2236, 2216, 3126, 3216.","a":"2236, 3126, 3216. (3316 and 3236 are bigger than 3226; 2216 is smaller than 2226.)"},{"q":"(a) 1001 and 1038 are marked on the number line. Try to mark 1043, 1069, and 1084 on the same number line. (b) Mark 2025, 2080, 2175, 2245, 2295, 2310, 2390, 2430, 2460. (c) Mark 5512, 5548, 5590, 5636, 5673, 5695. (d) Mark 8679, 8990, 8923, 8763.","a":"(Do in your textbook — mark each number at its correct place on the printed number lines.)"},{"q":"Use the arrow cards to make different numbers. 3452 is made up of the cards 3000, 400, 50 and 2. The expanded form of 3452 is 3000 + 400 + 50 + 2. In words, 3452 is three thousand four hundred fifty two. What cards are used to make 4085? Write it in expanded form and in words.","a":"4085 is made with the cards 4000, 80 and 5 (there is no hundreds card because the hundreds digit is 0). Expanded form: 4000 + 80 + 5. In words: four thousand eighty five."},{"q":"Find Me! Read aloud the numbers and locate them in the grid: (1) The number 3782. (2) Two thousand five hundred and seventy six. (3) A 4-digit number with all digits the same. (4) The smallest 4-digit number in this table. (5) The largest 4-digit number in this table. (6) A number more than 5000 and less than 5200. (7) A number between 5600 and 6300.","a":"(Do in your textbook — find the numbers in the printed grid.) (2) Two thousand five hundred and seventy six = 2576."},{"q":"Use tokens of 1s, 10s, 100s, 1000s to identify the numbers and write them in the table: (a) 6 Tens and 22 Ones (b) 4 Tens and 12 Ones (c) 3 Hundreds, 14 Tens, and 8 Ones (d) 12 Hundreds, 18 Tens, and 2 Ones (e) 1 Thousand, 5 Hundreds, 10 Tens, and 17 Ones.","a":"(a) 82 (given in the book: 0 Th, 0 H, 8 T, 2 O). (b) 52 (c) 448 (d) 1382 (e) 1617."},{"q":"2A. Circle the number that is bigger: 30 or 300; 6000 or 600; 6000 or 3000. 2B. Circle the number that is smaller: 2 Ones or 2 Hundreds; 5 Tens or 2 Thousands; 7 Tens or 4 Hundreds.","a":"2A — bigger: 300; 6000; 6000. 2B — smaller: 2 Ones; 5 Tens; 7 Tens."},{"q":"Jaspreet and Gulnaz keep a record of the number of plates used in the Gurudwara every month. Use the signs \u003c and > to find the month when a larger number of plates were used. February: 1213; March: 2121.","a":"2121 > 1213, so March used more plates than February. (Do in your textbook for September, October, November and December — the numbers are shown as token pictures.)"},{"q":"Compare 3012 and 3102 using \u003c and >. Why is 3102 bigger than 3012? Describe how you decided which number is the bigger one. Which position (Th, H, T, O) helped you to decide this?","a":"3012 \u003c 3102. Both have 3 thousands, but 3102 has 1 hundred while 3012 has 0 hundreds, so the Hundreds position decides it."},{"q":"Let Us Do 1. Compare the following pairs of numbers using \u003c and >: (a) 2190 ___ 2910 (b) 7087 ___ 7088 (c) 1009 ___ 9001 (d) 982 ___ 1024.","a":"(a) 2190 \u003c 2910 (b) 7087 \u003c 7088 (c) 1009 \u003c 9001 (d) 982 \u003c 1024."},{"q":"Let Us Do 2. Order the prices of the following objects from smallest to biggest (increasing order): ₹1986, ₹1099, ₹1899.","a":"₹1099 \u003c ₹1899 \u003c ₹1986."},{"q":"Let Us Do 3. The following women international cricketers have played 200 ODIs. Arrange the runs scored by them in increasing order (from lowest to highest): Debbie Hockley 4064; Suzie Bates 5114; Karen Rolton 4814; Mithali Raj 7805; Charlotte 6002.","a":"Debbie Hockley 4064 \u003c Karen Rolton 4814 \u003c Suzie Bates 5114 \u003c Charlotte 6002 \u003c Mithali Raj 7805."},{"q":"Let Us Do 4. Arrange the following mountain ranges in decreasing order of height (from highest to lowest): Kangchenjunga 8586 m; Mullayanagiri 1930 m; Chaukhamba I 7138 m; Bailadila Range 1276 m; Nanda Devi 7816 m; K2 8611 m; Kalsubai 1646 m.","a":"K2 8611 m > Kangchenjunga 8586 m > Nanda Devi 7816 m > Chaukhamba I 7138 m > Mullayanagiri 1930 m > Kalsubai 1646 m > Bailadila Range 1276 m."},{"q":"Let Us Do 5. Use the signs \u003c, =, > to compare: (a) 2 Tens + 4 Thousands + 3 Hundreds ___ 2043 (b) 2 Tens + 4 Thousands + 3 Hundreds ___ 4320 (c) 2 Thousands + 9 Hundreds + 9 Tens + 9 Ones ___ 3000 (d) 15 Ones + 9 Tens + 3 Hundreds ___ 1593 (e) 5000 + 30 + 4 ___ 5034 (f) 5000 + 300 + 4 ___ 5340.","a":"(a) 4320 > 2043 (b) 4320 = 4320 (c) 2999 \u003c 3000 (d) 405 \u003c 1593 (e) 5034 = 5034 (f) 5304 \u003c 5340."},{"q":"Let Us Do 6. Fill the blanks with digits 0–9 such that the numbers meet the condition: (a) 7__ __3 \u003c 768__ (b) 853__ \u003c 8__3__ (c) __2__1 \u003c 5__2__.","a":"(Examples — many answers are correct:) (a) 7593 \u003c 7680. (b) 8530 \u003c 8631. (c) 4211 \u003c 5320."},{"q":"Challenge! There are 99 numbers strictly between 700 and 800 excluding 700 and 800. How many numbers are there strictly between 7000 and 8000? Circle the correct answer: 900 / 999 / 1000.","a":"999 (the numbers 7001 to 7999)."},{"q":"Let Us Explore: Make as many four-digit numbers as possible using the digits 2, 3, 4, 7 without repetition. There are 24 different numbers possible. Find as many as you can and arrange the numbers in decreasing order.","a":"All 24 numbers in decreasing order: 7432, 7423, 7342, 7324, 7243, 7234, 4732, 4723, 4372, 4327, 4273, 4237, 3742, 3724, 3472, 3427, 3274, 3247, 2743, 2734, 2473, 2437, 2374, 2347."},{"q":"Write 4,706 in expanded form and in words.","a":"Expanded form: 4000 + 700 + 0 + 6. In words: four thousand seven hundred six."},{"q":"Which is bigger: 5,089 or 5,809? Why?","a":"5,809 is bigger — both have 5 thousands, but 5,809 has 8 hundreds while 5,089 has 0 hundreds."},{"q":"How many hundreds make one thousand?","a":"10 hundreds make one thousand."},{"q":"Write the smallest and the largest 4-digit numbers using the digits 1, 0, 5, 9 without repetition.","a":"Smallest: 1059. Largest: 9510."},{"q":"Arrange in increasing order: 3,210; 3,021; 3,201; 3,012.","a":"3,012 \u003c 3,021 \u003c 3,201 \u003c 3,210."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">4 of 14 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="4 of 14 chapters in Maths"><i style="width:29%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="pattern-around-us.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 3</span><span class="pager-title">Pattern Around Us</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="sharing-and-measuring.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 5</span><span class="pager-title">Sharing and Measuring</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-4/index.html">Back to Class 4 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

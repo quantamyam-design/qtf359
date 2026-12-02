@@ -1,0 +1,338 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Elephants, Tigers, and Leopards — Class 4 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Elephants, Tigers, and Leopards — Class 4 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-4/index.html">Class 4</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 4 &middot; Maths &middot; Maths Mela</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 10: Elephants, Tigers, and Leopards</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 43 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">India is home to elephants, tigers and leopards — 3/4 of the world's tiger population and 3/5 of the Asiatic elephant population live in India. The chapter uses real wildlife numbers from Karnataka, Kerala, Madhya Pradesh, Maharashtra, Uttarakhand, Assam and Kaziranga National Park to practise addition and subtraction of 4-digit numbers, estimating, and quick mental strategies (subtract 100 then add 1, and so on). It also has a NIM game, an addition chart, and a &quot;reverse and add&quot; number puzzle. There is no separate end-of-chapter exercise in this book: the questions are the activities inside the chapter, and they are answered below.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>3/4 of the world's tiger population and 3/5 of the Asiatic elephant population are in India.</li>
+        <li>NIM game (target 10, add 1 or 2 each time): the winning numbers are 1, 4, 7, 10 — if you land on 4 and then on 7, you are sure to reach 10 first.</li>
+        <li>In the addition chart (0–12), the number 9 appears 10 times (0+9, 1+8, 2+7, …, 9+0). Every row and column has both even and odd numbers.</li>
+        <li>Reverse and add: adding a 2-digit number to its reverse always gives a multiple of 11 (e.g. 27 + 72 = 99; 59 + 95 = 154).</li>
+        <li>Quick strategies: 8787 − 99 = 8787 − 100 + 1 = 8688. 4990 + 310 = 5300. 260 + 240 = 500.</li>
+        <li>If you know 139 + 175 = 314, then 314 − 175 = 139. If 845 − 394 = 451, then 845 − 395 = 450 (subtracting 1 more gives 1 less).</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (43)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Can you win the game if (a) the other player has reached the total of 6 and it is your turn? (b) the other player has reached the total of 7 and it is your turn? (c) the other player has reached the total of 8 and it is your turn?</summary>
+<p class="nw-a"><b>Ans:</b> (a) Yes. Add 1 to reach 7. Then whatever the other player adds (1 or 2), you can reach 10 on your next turn. (b) No. The other player is already on 7 — the winning number — so they will reach 10 first. (c) Yes. Add 2 and reach 10 at once — you win immediately.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Play the game to reach other target numbers (like 10, 11, or 12) by adding 1 or 2 each time. Can you find a number in each case when you are sure that you can win?</summary>
+<p class="nw-a"><b>Ans:</b> For target 10, land on 7 (and before that, 4 and 1). For target 11, land on 8 (and before that, 5 and 2). For target 12, land on 9 (and before that, 6 and 3). The winning numbers are always 3 less than the target, then 3 less again, and so on.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Identify some patterns in the table.</summary>
+<p class="nw-a"><b>Ans:</b> (Examples:) Each row increases by 1 across; each column increases by 1 down; the table is symmetrical — the number in row a, column b is the same as in row b, column a.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Observe the cells where the number 9 appears in the table. How many times do you see number 9? What about other numbers?</summary>
+<p class="nw-a"><b>Ans:</b> The number 9 appears 10 times (0+9, 1+8, 2+7, 3+6, 4+5, 5+4, 6+3, 7+2, 8+1, 9+0). In this 0–12 chart, the number n appears n+1 times (up to 12), then fewer times after that.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Are there any rows or columns that contain only even numbers or only odd numbers? Explain your observation.</summary>
+<p class="nw-a"><b>Ans:</b> No. Every row and column alternates even and odd numbers, because adding 1 each time changes even to odd and odd to even.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Look at the window frame highlighted in red colour in the table. (a) Find the sum of the two numbers in each row. (b) Find the sum of the two numbers in each column. What do you notice? (c) Now, find the sum of the numbers in each of the two diagonals marked by arrows. What do you notice? (d) Now, put the red window frame in other places and find the sums as above. What do you notice?</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — the exact numbers depend on where the red frame is in the printed table.) What you will notice in any 2 × 2 window of the addition chart is that the two row-sums are equal to each other, the two column-sums are equal to each other, and the two diagonal sums are equal — because in an addition table, the numbers in a 2 × 2 block are a, a+1, a+1, a+2.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Identify some patterns and relationships among the numbers in the blue window frame.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — look for the same equal-sum patterns in the blue frame, and for how the numbers increase across rows and down columns.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>(a) Take a 2-digit number say, 27. Reverse its digits (72). Add them (99). Repeat for different 2-digit numbers.</summary>
+<p class="nw-a"><b>Ans:</b> 27 + 72 = 99. (Examples:) 14 + 41 = 55; 36 + 63 = 99; 48 + 84 = 132.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>(b) What sums can we get when we add a 2-digit number with its reverse?</summary>
+<p class="nw-a"><b>Ans:</b> The sums are always multiples of 11: 22, 33, 44, 55, 66, 77, 88, 99, 110, 121, 132, 143, 154, 165, 176, 187, 198. (Because if the digits are a and b, the sum is 11 × (a + b).)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>(c) List down all numbers which when added to their reverse give (i) 55 (ii) 88.</summary>
+<p class="nw-a"><b>Ans:</b> (i) 55: digit sum 5 — 14, 23, 32, 41, 50. (ii) 88: digit sum 8 — 17, 26, 35, 44, 53, 62, 71, 80.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>(d) Can we get a 3-digit sum? What is the smallest 3-digit sum that we can get?</summary>
+<p class="nw-a"><b>Ans:</b> Yes. The smallest 3-digit sum is 121 — for example, 29 + 92 = 121, 38 + 83 = 121, 47 + 74 = 121, 56 + 65 = 121.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Fill in the blanks with appropriate numbers: (a) 2540, 2590, 2540… (b) 354, 1354… (c) 7645, 7670, 7745…</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — find the pattern in each printed number sequence and continue it.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>The population of elephants in Karnataka is 6049 and in Kerala is 3054. How many total elephants are there in these two states?</summary>
+<p class="nw-a"><b>Ans:</b> 6049 + 3054 = 9103 elephants.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>The highest number of leopards are found in three states. Gujarat has 1355, Karnataka has 1131 and Madhya Pradesh has 1817. How many total leopards are there in these states?</summary>
+<p class="nw-a"><b>Ans:</b> 1355 + 1131 + 1817 = 4303 leopards.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Maharashtra has 444 tigers. Madhya Pradesh has 341 more tigers than Maharashtra. Uttarakhand has 116 tigers more than Maharashtra. (a) How many tigers does Madhya Pradesh have? (b) How many tigers does Uttarakhand have? (c) How many tigers do Madhya Pradesh and Uttarakhand have together? (d) How many tigers are there in total across the three states?</summary>
+<p class="nw-a"><b>Ans:</b> (a) Madhya Pradesh: 444 + 341 = 785 tigers. (b) Uttarakhand: 444 + 116 = 560 tigers. (c) Together: 785 + 560 = 1345 tigers. (d) Total across the three states: 444 + 785 + 560 = 1789 tigers.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Assam has 5719 elephants. It has 3965 more elephants than Meghalaya. How many elephants are there in Meghalaya?</summary>
+<p class="nw-a"><b>Ans:</b> 5719 − 3965 = 1754 elephants in Meghalaya.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>The population of leopards as per the 2022 census was 8820 in the Central India and the Eastern Ghats. It had increased by 749 in comparison to the number of leopards in 2018 in the same region. How many leopards were there in 2018?</summary>
+<p class="nw-a"><b>Ans:</b> 8820 − 749 = 8071 leopards in 2018.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Write the number of animals on this map based on the data from the problems in the previous pages.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — write on the map: Elephants — Karnataka 6049, Kerala 3054, Assam 5719, Meghalaya 1754; Tigers — Maharashtra 444, Madhya Pradesh 785, Uttarakhand 560; Leopards — Gujarat 1355, Karnataka 1131, Madhya Pradesh 1817.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>The board in the ticket office in the Kaziranga National Park shows: December 8591 visitors; November 6415 visitors; October ?. (a) How many more visitors came in December than in November? (b) The number of visitors in November is 1587 more than October. How many visitors were there in October?</summary>
+<p class="nw-a"><b>Ans:</b> (a) 8591 − 6415 = 2176 more visitors in December. (b) 6415 − 1587 = 4828 visitors in October.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>(a) The number of bottles of guava juice is 759 more than the number of bottles of pineapple juice. Find the number of bottles of guava juice.</summary>
+<p class="nw-a"><b>Ans:</b> 1348 + 759 = 2107 bottles of guava juice.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>(b) The number of bottles of orange juice is 1257 more than the number of bottles of guava juice and 1417 less than the number of bottles of passion fruit juice. How many bottles of orange juice are made in a month?</summary>
+<p class="nw-a"><b>Ans:</b> 2107 + 1257 = 3364 bottles. (Check: 4781 − 1417 = 3364. ✓)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>(c) Is the total number of bottles of guava juice and orange juice more or less than the number of bottles of passion fruit juice? How much more or less?</summary>
+<p class="nw-a"><b>Ans:</b> Guava + Orange = 2107 + 3364 = 5471 bottles. That is more than the passion fruit juice (4781) by 5471 − 4781 = 690 bottles.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>(a) The number of buses is 253 more than the number of jeeps. How many buses are there in the town?</summary>
+<p class="nw-a"><b>Ans:</b> 6304 + 253 = 6557 buses.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>(b) The number of tractors is 5247 less than the number of buses. How many tractors are in the town?</summary>
+<p class="nw-a"><b>Ans:</b> 6557 − 5247 = 1310 tractors.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>(c) The number of taxis is 1579 more than the number of tractors. How many taxis are there?</summary>
+<p class="nw-a"><b>Ans:</b> 1310 + 1579 = 2889 taxis.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>(d) Arrange the numbers of each type of vehicle from lowest to highest.</summary>
+<p class="nw-a"><b>Ans:</b> Tractors 1310 &lt; Taxis 2889 &lt; Jeeps 6304 &lt; Buses 6557.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>Solve: (a) 1459 + 476 (b) 3863 + 4188 (c) 5017 + 899 (d) 4285 + 2132 (e) 3158 + 1052 (f) 7293 − 2819 (g) 3105 − 1223 (h) 8006 − 5567 (i) 5000 − 4124 (j) 9018 − 487.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 1935 (b) 8051 (c) 5916 (d) 6417 (e) 4210 (f) 4474 (g) 1882 (h) 2439 (i) 876 (j) 8531.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>Raju deposits ₹2045. Help him fill the deposit slip. (The book shows: 500 × 3 = 1500; 100 × 3 = 300; 50 × 2 = ____; 10 × 14 = ____; 5 × 1 = ____; 2 × 0 = ____; 1 × 0 = ____.)</summary>
+<p class="nw-a"><b>Ans:</b> 50 × 2 = 100; 10 × 14 = 140; 5 × 1 = 5; 2 × 0 = 0; 1 × 0 = 0. Total notes/coins: 3 + 3 + 2 + 14 + 1 = 23. Total amount: 1500 + 300 + 100 + 140 + 5 = ₹2045. In words: two thousand forty five rupees.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>Rani deposits ₹3578. Fill her deposit slip.</summary>
+<p class="nw-a"><b>Ans:</b> (One possible combination:) 500 × 7 = 3500; 100 × 0 = 0; 50 × 1 = 50; 10 × 2 = 20; 5 × 1 = 5; 2 × 1 = 2; 1 × 1 = 1. Total: 3500 + 50 + 20 + 5 + 2 + 1 = ₹3578. In words: three thousand five hundred seventy eight rupees.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>Roja deposits ₹1240. Fill her deposit slip.</summary>
+<p class="nw-a"><b>Ans:</b> (One possible combination:) 500 × 2 = 1000; 100 × 2 = 200; 50 × 0 = 0; 10 × 4 = 40; 5 × 0 = 0; 2 × 0 = 0; 1 × 0 = 0. Total: 1000 + 200 + 40 = ₹1240. In words: one thousand two hundred forty rupees.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>Solve: (a) 3695 + 4208 (b) 2507 + 6847 (c) 6352 − 3521 (d) 8803 − 5726.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 7903 (b) 9354 (c) 2831 (d) 3077.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>Arrange the following in columns and solve in your notebook: (a) 3683 − 971 (b) 8432 − 46 (c) 4011 − 3666 (d) 5203 − 2745 (e) 1465 + 632 (f) 3567 + 77 (g) 8263 + 3737 (h) 5429 + 3287.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 2712 (b) 8386 (c) 345 (d) 2458 (e) 2097 (f) 3644 (g) 12000 (h) 8716.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>Find easy ways to solve: (a) 8787 − 99 (b) 4596 + 104 (c) 3459 + 21 (d) 5010 + 95 (e) 4990 + 310 (f) 7844 − 15 (g) 260 + 240 (h) 1575 − 125 (i) 3999 + 290.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 8688 (8787 − 100 + 1) (b) 4700 (4596 + 100 + 4) (c) 3480 (d) 5105 (e) 5300 (f) 7829 (g) 500 (h) 1450 (i) 4289 (3999 + 300 − 10).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q34</span>Use the signs &lt;, =, &gt; as appropriate to compare the following without actually calculating: 54 + 97 ___ 54 + 90; 84 − 68 ___ 90 − 68; 76 + 85 ___ 80 + 86; 73 − 54 ___ 73 − 56.</summary>
+<p class="nw-a"><b>Ans:</b> 54 + 97 &gt; 54 + 90 (97 &gt; 90). 84 − 68 &lt; 90 − 68 (84 &lt; 90). 76 + 85 &lt; 80 + 86 (161 &lt; 166). 73 − 54 &gt; 73 − 56 (subtracting a smaller number leaves more).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q35</span>Use the given information to find the values: 139 + 175 = 314, so 314 − 175 = ____; 845 − 394 = 451, so 845 − 395 = ____; 354 + 167 = 521, so 354 + 168 = ____; 456 + 209 = 665, so 446 + 219 = ____.</summary>
+<p class="nw-a"><b>Ans:</b> 314 − 175 = 139. 845 − 395 = 450. 354 + 168 = 522. 446 + 219 = 665 (446 is 10 less than 456, and 219 is 10 more than 209, so the sum stays the same).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q36</span>Add: (a) 2783 + 378 (b) 8948 + 97 (c) 7006 + 367 (d) 8009 + 485 (e) 6062 + 3809 (f) 3792 + 2688 (g) 4999 + 3888 (h) 5005 + 4895 (i) 5768 + 4053 (j) 3480 + 479.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 3161 (b) 9045 (c) 7373 (d) 8494 (e) 9871 (f) 6480 (g) 8887 (h) 9900 (i) 9821 (j) 3959.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q37</span>Subtract: (a) 4456 − 2768 (b) 5300 − 467 (c) 8067 − 4546 (d) 5302 − 1034 (e) 8004 − 3107 (f) 3400 − 897 (g) 9382 − 4857 (h) 7561 − 2933 (i) 6478 − 5986 (j) 3444 − 2555.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 1688 (b) 4833 (c) 3521 (d) 4268 (e) 4897 (f) 2503 (g) 4525 (h) 4628 (i) 492 (j) 889.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q38</span>Fill the squares with the numbers 1–9. The difference between any two neighbouring squares (connected by a line) must be odd. Can you find other ways to fill the squares? Can you do the same thing such that the difference between any two neighbouring squares is even?</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — fill the squares so that odd and even numbers alternate next to each other: the difference of an odd and an even number is always odd.) Making all neighbouring differences even is not possible with the numbers 1–9, because an even difference needs both neighbours to be odd or both to be even, and you cannot arrange 5 odd and 4 even numbers that way.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q39</span>Kaziranga had 6415 visitors in November and 8591 in December. How many visitors came in the two months together?</summary>
+<p class="nw-a"><b>Ans:</b> 6415 + 8591 = 15,006 visitors.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q40</span>What is 73 + 27 reversed (72 + 37)? Which is bigger?</summary>
+<p class="nw-a"><b>Ans:</b> 73 + 27 = 100; reversed: 37 + 72 = 109. The reversed sum is bigger by 9. (In general, reversing changes the sum unless the digits are equal.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q41</span>Find the missing number: 4,586 + ____ = 7,000.</summary>
+<p class="nw-a"><b>Ans:</b> 7000 − 4586 = 2414.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q42</span>A tiger reserve has 1,250 tigers. 375 more tigers are counted the next year. How many tigers are there now?</summary>
+<p class="nw-a"><b>Ans:</b> 1250 + 375 = 1625 tigers.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q43</span>Which is greater: 6,789 − 1,234 or 6,789 − 1,243? Why?</summary>
+<p class="nw-a"><b>Ans:</b> 6,789 − 1,234 is greater — subtracting a smaller number leaves a bigger answer.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="4|Maths|Maths Mela|10" data-title="Elephants, Tigers, and Leopards">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Can you win the game if (a) the other player has reached the total of 6 and it is your turn? (b) the other player has reached the total of 7 and it is your turn? (c) the other player has reached the total of 8 and it is your turn?","a":"(a) Yes. Add 1 to reach 7. Then whatever the other player adds (1 or 2), you can reach 10 on your next turn. (b) No. The other player is already on 7 — the winning number — so they will reach 10 first. (c) Yes. Add 2 and reach 10 at once — you win immediately."},{"q":"Play the game to reach other target numbers (like 10, 11, or 12) by adding 1 or 2 each time. Can you find a number in each case when you are sure that you can win?","a":"For target 10, land on 7 (and before that, 4 and 1). For target 11, land on 8 (and before that, 5 and 2). For target 12, land on 9 (and before that, 6 and 3). The winning numbers are always 3 less than the target, then 3 less again, and so on."},{"q":"Identify some patterns in the table.","a":"(Examples:) Each row increases by 1 across; each column increases by 1 down; the table is symmetrical — the number in row a, column b is the same as in row b, column a."},{"q":"Observe the cells where the number 9 appears in the table. How many times do you see number 9? What about other numbers?","a":"The number 9 appears 10 times (0+9, 1+8, 2+7, 3+6, 4+5, 5+4, 6+3, 7+2, 8+1, 9+0). In this 0–12 chart, the number n appears n+1 times (up to 12), then fewer times after that."},{"q":"Are there any rows or columns that contain only even numbers or only odd numbers? Explain your observation.","a":"No. Every row and column alternates even and odd numbers, because adding 1 each time changes even to odd and odd to even."},{"q":"Look at the window frame highlighted in red colour in the table. (a) Find the sum of the two numbers in each row. (b) Find the sum of the two numbers in each column. What do you notice? (c) Now, find the sum of the numbers in each of the two diagonals marked by arrows. What do you notice? (d) Now, put the red window frame in other places and find the sums as above. What do you notice?","a":"(Do in your textbook — the exact numbers depend on where the red frame is in the printed table.) What you will notice in any 2 × 2 window of the addition chart is that the two row-sums are equal to each other, the two column-sums are equal to each other, and the two diagonal sums are equal — because in an addition table, the numbers in a 2 × 2 block are a, a+1, a+1, a+2."},{"q":"Identify some patterns and relationships among the numbers in the blue window frame.","a":"(Do in your textbook — look for the same equal-sum patterns in the blue frame, and for how the numbers increase across rows and down columns.)"},{"q":"(a) Take a 2-digit number say, 27. Reverse its digits (72). Add them (99). Repeat for different 2-digit numbers.","a":"27 + 72 = 99. (Examples:) 14 + 41 = 55; 36 + 63 = 99; 48 + 84 = 132."},{"q":"(b) What sums can we get when we add a 2-digit number with its reverse?","a":"The sums are always multiples of 11: 22, 33, 44, 55, 66, 77, 88, 99, 110, 121, 132, 143, 154, 165, 176, 187, 198. (Because if the digits are a and b, the sum is 11 × (a + b).)"},{"q":"(c) List down all numbers which when added to their reverse give (i) 55 (ii) 88.","a":"(i) 55: digit sum 5 — 14, 23, 32, 41, 50. (ii) 88: digit sum 8 — 17, 26, 35, 44, 53, 62, 71, 80."},{"q":"(d) Can we get a 3-digit sum? What is the smallest 3-digit sum that we can get?","a":"Yes. The smallest 3-digit sum is 121 — for example, 29 + 92 = 121, 38 + 83 = 121, 47 + 74 = 121, 56 + 65 = 121."},{"q":"Fill in the blanks with appropriate numbers: (a) 2540, 2590, 2540… (b) 354, 1354… (c) 7645, 7670, 7745…","a":"(Do in your textbook — find the pattern in each printed number sequence and continue it.)"},{"q":"The population of elephants in Karnataka is 6049 and in Kerala is 3054. How many total elephants are there in these two states?","a":"6049 + 3054 = 9103 elephants."},{"q":"The highest number of leopards are found in three states. Gujarat has 1355, Karnataka has 1131 and Madhya Pradesh has 1817. How many total leopards are there in these states?","a":"1355 + 1131 + 1817 = 4303 leopards."},{"q":"Maharashtra has 444 tigers. Madhya Pradesh has 341 more tigers than Maharashtra. Uttarakhand has 116 tigers more than Maharashtra. (a) How many tigers does Madhya Pradesh have? (b) How many tigers does Uttarakhand have? (c) How many tigers do Madhya Pradesh and Uttarakhand have together? (d) How many tigers are there in total across the three states?","a":"(a) Madhya Pradesh: 444 + 341 = 785 tigers. (b) Uttarakhand: 444 + 116 = 560 tigers. (c) Together: 785 + 560 = 1345 tigers. (d) Total across the three states: 444 + 785 + 560 = 1789 tigers."},{"q":"Assam has 5719 elephants. It has 3965 more elephants than Meghalaya. How many elephants are there in Meghalaya?","a":"5719 − 3965 = 1754 elephants in Meghalaya."},{"q":"The population of leopards as per the 2022 census was 8820 in the Central India and the Eastern Ghats. It had increased by 749 in comparison to the number of leopards in 2018 in the same region. How many leopards were there in 2018?","a":"8820 − 749 = 8071 leopards in 2018."},{"q":"Write the number of animals on this map based on the data from the problems in the previous pages.","a":"(Do in your textbook — write on the map: Elephants — Karnataka 6049, Kerala 3054, Assam 5719, Meghalaya 1754; Tigers — Maharashtra 444, Madhya Pradesh 785, Uttarakhand 560; Leopards — Gujarat 1355, Karnataka 1131, Madhya Pradesh 1817.)"},{"q":"The board in the ticket office in the Kaziranga National Park shows: December 8591 visitors; November 6415 visitors; October ?. (a) How many more visitors came in December than in November? (b) The number of visitors in November is 1587 more than October. How many visitors were there in October?","a":"(a) 8591 − 6415 = 2176 more visitors in December. (b) 6415 − 1587 = 4828 visitors in October."},{"q":"(a) The number of bottles of guava juice is 759 more than the number of bottles of pineapple juice. Find the number of bottles of guava juice.","a":"1348 + 759 = 2107 bottles of guava juice."},{"q":"(b) The number of bottles of orange juice is 1257 more than the number of bottles of guava juice and 1417 less than the number of bottles of passion fruit juice. How many bottles of orange juice are made in a month?","a":"2107 + 1257 = 3364 bottles. (Check: 4781 − 1417 = 3364. ✓)"},{"q":"(c) Is the total number of bottles of guava juice and orange juice more or less than the number of bottles of passion fruit juice? How much more or less?","a":"Guava + Orange = 2107 + 3364 = 5471 bottles. That is more than the passion fruit juice (4781) by 5471 − 4781 = 690 bottles."},{"q":"(a) The number of buses is 253 more than the number of jeeps. How many buses are there in the town?","a":"6304 + 253 = 6557 buses."},{"q":"(b) The number of tractors is 5247 less than the number of buses. How many tractors are in the town?","a":"6557 − 5247 = 1310 tractors."},{"q":"(c) The number of taxis is 1579 more than the number of tractors. How many taxis are there?","a":"1310 + 1579 = 2889 taxis."},{"q":"(d) Arrange the numbers of each type of vehicle from lowest to highest.","a":"Tractors 1310 \u003c Taxis 2889 \u003c Jeeps 6304 \u003c Buses 6557."},{"q":"Solve: (a) 1459 + 476 (b) 3863 + 4188 (c) 5017 + 899 (d) 4285 + 2132 (e) 3158 + 1052 (f) 7293 − 2819 (g) 3105 − 1223 (h) 8006 − 5567 (i) 5000 − 4124 (j) 9018 − 487.","a":"(a) 1935 (b) 8051 (c) 5916 (d) 6417 (e) 4210 (f) 4474 (g) 1882 (h) 2439 (i) 876 (j) 8531."},{"q":"Raju deposits ₹2045. Help him fill the deposit slip. (The book shows: 500 × 3 = 1500; 100 × 3 = 300; 50 × 2 = ____; 10 × 14 = ____; 5 × 1 = ____; 2 × 0 = ____; 1 × 0 = ____.)","a":"50 × 2 = 100; 10 × 14 = 140; 5 × 1 = 5; 2 × 0 = 0; 1 × 0 = 0. Total notes/coins: 3 + 3 + 2 + 14 + 1 = 23. Total amount: 1500 + 300 + 100 + 140 + 5 = ₹2045. In words: two thousand forty five rupees."},{"q":"Rani deposits ₹3578. Fill her deposit slip.","a":"(One possible combination:) 500 × 7 = 3500; 100 × 0 = 0; 50 × 1 = 50; 10 × 2 = 20; 5 × 1 = 5; 2 × 1 = 2; 1 × 1 = 1. Total: 3500 + 50 + 20 + 5 + 2 + 1 = ₹3578. In words: three thousand five hundred seventy eight rupees."},{"q":"Roja deposits ₹1240. Fill her deposit slip.","a":"(One possible combination:) 500 × 2 = 1000; 100 × 2 = 200; 50 × 0 = 0; 10 × 4 = 40; 5 × 0 = 0; 2 × 0 = 0; 1 × 0 = 0. Total: 1000 + 200 + 40 = ₹1240. In words: one thousand two hundred forty rupees."},{"q":"Solve: (a) 3695 + 4208 (b) 2507 + 6847 (c) 6352 − 3521 (d) 8803 − 5726.","a":"(a) 7903 (b) 9354 (c) 2831 (d) 3077."},{"q":"Arrange the following in columns and solve in your notebook: (a) 3683 − 971 (b) 8432 − 46 (c) 4011 − 3666 (d) 5203 − 2745 (e) 1465 + 632 (f) 3567 + 77 (g) 8263 + 3737 (h) 5429 + 3287.","a":"(a) 2712 (b) 8386 (c) 345 (d) 2458 (e) 2097 (f) 3644 (g) 12000 (h) 8716."},{"q":"Find easy ways to solve: (a) 8787 − 99 (b) 4596 + 104 (c) 3459 + 21 (d) 5010 + 95 (e) 4990 + 310 (f) 7844 − 15 (g) 260 + 240 (h) 1575 − 125 (i) 3999 + 290.","a":"(a) 8688 (8787 − 100 + 1) (b) 4700 (4596 + 100 + 4) (c) 3480 (d) 5105 (e) 5300 (f) 7829 (g) 500 (h) 1450 (i) 4289 (3999 + 300 − 10)."},{"q":"Use the signs \u003c, =, > as appropriate to compare the following without actually calculating: 54 + 97 ___ 54 + 90; 84 − 68 ___ 90 − 68; 76 + 85 ___ 80 + 86; 73 − 54 ___ 73 − 56.","a":"54 + 97 > 54 + 90 (97 > 90). 84 − 68 \u003c 90 − 68 (84 \u003c 90). 76 + 85 \u003c 80 + 86 (161 \u003c 166). 73 − 54 > 73 − 56 (subtracting a smaller number leaves more)."},{"q":"Use the given information to find the values: 139 + 175 = 314, so 314 − 175 = ____; 845 − 394 = 451, so 845 − 395 = ____; 354 + 167 = 521, so 354 + 168 = ____; 456 + 209 = 665, so 446 + 219 = ____.","a":"314 − 175 = 139. 845 − 395 = 450. 354 + 168 = 522. 446 + 219 = 665 (446 is 10 less than 456, and 219 is 10 more than 209, so the sum stays the same)."},{"q":"Add: (a) 2783 + 378 (b) 8948 + 97 (c) 7006 + 367 (d) 8009 + 485 (e) 6062 + 3809 (f) 3792 + 2688 (g) 4999 + 3888 (h) 5005 + 4895 (i) 5768 + 4053 (j) 3480 + 479.","a":"(a) 3161 (b) 9045 (c) 7373 (d) 8494 (e) 9871 (f) 6480 (g) 8887 (h) 9900 (i) 9821 (j) 3959."},{"q":"Subtract: (a) 4456 − 2768 (b) 5300 − 467 (c) 8067 − 4546 (d) 5302 − 1034 (e) 8004 − 3107 (f) 3400 − 897 (g) 9382 − 4857 (h) 7561 − 2933 (i) 6478 − 5986 (j) 3444 − 2555.","a":"(a) 1688 (b) 4833 (c) 3521 (d) 4268 (e) 4897 (f) 2503 (g) 4525 (h) 4628 (i) 492 (j) 889."},{"q":"Fill the squares with the numbers 1–9. The difference between any two neighbouring squares (connected by a line) must be odd. Can you find other ways to fill the squares? Can you do the same thing such that the difference between any two neighbouring squares is even?","a":"(Do in your textbook — fill the squares so that odd and even numbers alternate next to each other: the difference of an odd and an even number is always odd.) Making all neighbouring differences even is not possible with the numbers 1–9, because an even difference needs both neighbours to be odd or both to be even, and you cannot arrange 5 odd and 4 even numbers that way."},{"q":"Kaziranga had 6415 visitors in November and 8591 in December. How many visitors came in the two months together?","a":"6415 + 8591 = 15,006 visitors."},{"q":"What is 73 + 27 reversed (72 + 37)? Which is bigger?","a":"73 + 27 = 100; reversed: 37 + 72 = 109. The reversed sum is bigger by 9. (In general, reversing changes the sum unless the digits are equal.)"},{"q":"Find the missing number: 4,586 + ____ = 7,000.","a":"7000 − 4586 = 2414."},{"q":"A tiger reserve has 1,250 tigers. 375 more tigers are counted the next year. How many tigers are there now?","a":"1250 + 375 = 1625 tigers."},{"q":"Which is greater: 6,789 − 1,234 or 6,789 − 1,243? Why?","a":"6,789 − 1,234 is greater — subtracting a smaller number leaves a bigger answer."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">10 of 14 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="10 of 14 chapters in Maths"><i style="width:71%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="equal-groups.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 9</span><span class="pager-title">Equal Groups</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="fun-with-symmetry.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 11</span><span class="pager-title">Fun with Symmetry</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-4/index.html">Back to Class 4 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

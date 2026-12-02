@@ -1,0 +1,323 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Exploring Our Neighbourhood — Class 4 EVS notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Exploring Our Neighbourhood — Class 4 EVS — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-4/index.html">Class 4</a><span aria-hidden="true">/</span>
+    <span>EVS</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 4 &middot; EVS &middot; Our Wondrous World</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 2: Exploring Our Neighbourhood</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 38 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Navya walks home from school with her grandfather (Dada ji) along the market route, and on the way she discovers her neighbourhood: the post office and postbox, the metro train and flyovers, a hospital holding an eye check-up camp, and a bank with an ATM. The chapter shows how communication has changed over time — from drumbeats and carvings on rocks, to letters carried by messengers and pigeons, to the postal service, then the telephone, radio and television, and today mobile phones and the internet. It also shows how transport has changed, and how banks keep money safe and help us save for the future.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>How a letter travels: you drop it in a postbox → the postman takes it to the post office → the post office sorts letters by region → they are sent to their dest</li>
+        <li>Communication through time: long ago — drumbeats and carvings on rocks; later — letters carried by messengers and pigeons; much later — the postal service (lett</li>
+        <li>In Dada ji's young days there were no mobile phones. People wrote letters, and a reply could take weeks.</li>
+        <li>Transport today: metro trains travel very fast; flyovers are high roads that let vehicles move above busy roads and crossings, saving travellers' time.</li>
+        <li>Development has a cost: many animals, birds and trees that used to be around are no longer there because of all these changes.</li>
+        <li>Hospital: people come when they are unwell. The hospital in the chapter organised an eye check-up camp.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (38)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Write a letter to a friend and post it.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — write a letter to a friend, put it in an envelope with a stamp, and drop it in a postbox.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Have you or your family members ever sent or received a letter or a parcel?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — ask your family and write your answer.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>How does the post office help people stay connected with each other?</summary>
+<p class="nw-a"><b>Ans:</b> The post office carries letters, parcels and important documents from one place to another. It sorts letters by region and sends them to their destinations, so people far away can write to each other and stay in touch.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>How did people communicate long ago, and how has it changed?</summary>
+<p class="nw-a"><b>Ans:</b> Long ago people used drumbeats and carvings on rocks. Later they sent letters carried by messengers and pigeons. Then came the postal service, and later the telephone, radio and television. Today we use mobile phones and the internet to connect with anyone, anywhere, in seconds.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Discuss with elders how they communicated when they were your age. Compare with how you communicate today (type, speed, frequency, language, challenges).</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — interview an elder and fill in the table. The book gives one example: type of communication in earlier times — letter, telegram; in present times — internet, social media, text message. In general: earlier communication was slower (letters took days or weeks), less frequent, and mostly in the local language; today it is instant, very frequent, and uses many languages — but it also spreads wrong information quickly.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Letters took a long time to reach people. How do you think it affected communication between people in the past?</summary>
+<p class="nw-a"><b>Ans:</b> People got news very late, could not get quick replies, and had to wait weeks for an answer. So people wrote less often and planned more carefully.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>How is it different from the way people communicate now?</summary>
+<p class="nw-a"><b>Ans:</b> Now messages, calls and video calls reach in seconds, so we can talk to anyone any time and share news immediately.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Today quick messages make sharing news easier, but sometimes wrong information spreads very quickly too. How can we ensure the news we share is true?</summary>
+<p class="nw-a"><b>Ans:</b> Check the news before sharing it — ask an elder or a teacher, check a trusted source (newspaper, official website), and do not forward a message just because someone sent it to you.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Which mode of transportation do you use the most?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — write the transport you use most (for example: school bus, e-rickshaw, cycle, metro, walking).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Can you identify the structures in the pictures and explain how they have made travel faster and connectivity better?</summary>
+<p class="nw-a"><b>Ans:</b> The pictures show a metro train and flyovers. Metro trains travel very fast, and flyovers let vehicles move above busy roads and crossings, so travellers save time and reach places faster.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>How did your parents and grandparents go to school or other places when they were your age? Is it different from how you travel today?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — ask your parents and grandparents and write it down. In general, earlier people mostly walked or cycled to school; today children often go by school bus, e-rickshaw, car or metro.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>What is a hospital? Why were so many people going to the hospital in the chapter?</summary>
+<p class="nw-a"><b>Ans:</b> A hospital is a place where people go when they are unwell. Many people were going there because the hospital was organising an eye check-up camp. (Dada ji had brought Navya's grandmother there for an eye operation a few years ago, and the doctors helped her see better.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>List the people who work at a hospital or a health centre and write down their roles. (Doctor — treats patients and prescribes medicines.)</summary>
+<p class="nw-a"><b>Ans:</b> Doctor — treats patients and prescribes medicines. Nurse — looks after patients and helps the doctor. Pharmacist — gives medicines. Lab technician — tests blood and other samples. Ward helper — keeps the wards clean and helps patients. Ambulance driver — brings sick people to the hospital. Receptionist — registers patients.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>What is an ATM?</summary>
+<p class="nw-a"><b>Ans:</b> ATM stands for Automated Teller Machine. It is a machine that helps us take out money from our bank account any time we need it.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Why do we keep our money in the bank?</summary>
+<p class="nw-a"><b>Ans:</b> Banks keep money safe, and they help us save money for our future needs.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>How did people send money in the old days, and how do they send it now?</summary>
+<p class="nw-a"><b>Ans:</b> In the old days people visited the bank and waited in long queues, and used Money Orders to send money through the post office. Now we can send money online on a mobile phone within seconds.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>If you had to send money to someone, which method would you choose — using a phone, Money Order or some other mode? Why?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — write your own answer. Example: I would use a phone, because it is fast (money reaches in seconds) and I do not have to go anywhere or wait in a queue.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>If you get pocket money, do you save it? If yes, where do you put your savings?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — write your own answer. Example: Yes, I keep my savings in a piggy bank at home (or in a bank account with my parents' help).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Why is it important to save money?</summary>
+<p class="nw-a"><b>Ans:</b> Saving money helps us buy something big later, pay for things we need in the future, and be ready for emergencies.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>What are some things you could do to save more money?</summary>
+<p class="nw-a"><b>Ans:</b> Spend less on things you do not need (extra snacks, toys); keep a part of your pocket money aside every time; use a piggy bank; plan what to buy before going to the market.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Ask a family member to show you their bank passbook. What important things are written on its first page?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — look at a real passbook with a family member. The book's example passbook shows: CIF number, account number, IFSC code, customer name, address, date of birth, e-mail, PAN number, opening date, mobile number, branch code, branch location and branch e-mail.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Visit a bank in your locality (or ask your elders how it works). (a) Other than saving money, what else do people use banks for? (b) What is an ATM and how does it help people?</summary>
+<p class="nw-a"><b>Ans:</b> (a) People use banks to keep money safe, take loans (for a house, education or business), send money to others, and pay bills. (b) An ATM (Automated Teller Machine) lets people take out money from their account any time, even when the bank is closed.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Take an Indian currency note. Look at it closely: (a) What is the value of the note? (b) How many languages do you see on the note? (c) What pictures or symbols are there on the note?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — look at a real note. For example, a ₹100 note shows the value &quot;100&quot;, has the denomination written in 17 languages on the language panel (Hindi and English on the front, 15 more on the back), and carries the picture of Mahatma Gandhi on the front and the Rani ki Vav stepwell on the back (the exact pictures depend on the note's value).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>What was the barter system? Why was money invented?</summary>
+<p class="nw-a"><b>Ans:</b> Long ago people exchanged goods for goods without money — for example, a farmer exchanged wheat for milk from a shepherd. Finding the right trade partner and the right exchange value was not always easy, so money was invented to make exchanges simple.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>On a map, which direction is shown up, down, right and left? How did Navya find east?</summary>
+<p class="nw-a"><b>Ans:</b> On a map, North is up, South is down, East is on the right, West is on the left. Navya found east from the rising sun (the sun rises in the east).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>Look at the picture of Navya's neighbourhood and write down the places in the North, East, West and South of her home.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — read the places off the picture printed in the book.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>Imagine your school at the centre. Name the buildings or areas near your school and write the direction they are in.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — use your own school and its surroundings.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>Imagine you are giving directions to a friend to visit your favourite place near your school. Explain it using directions (left, right, forward, backward) and landmarks.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — write your own directions, naming a landmark (for example: &quot;Go straight from the school gate, turn right at the big banyan tree, and the library is on your left&quot;).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>Draw a map showing the route from your school to the public library (or any place near your school). Mark landmarks like parks, shops, hospitals and bus stops.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — draw the map with North at the top.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>You have ₹100 to use in a month. Plan how to spend and save wisely (stationery, snacks, toys, savings).</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — make your own budget table. Example: Savings ₹40 (piggy bank), stationery ₹30, snacks ₹20, toys ₹10. Saving helps you buy something big later or be ready for a need.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>Your group is in charge of making your neighbourhood better. What new services or facilities would you add or improve? How would these changes help everyone?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — discuss in your group. Examples: more dustbins and street lights, a clean park with swings, a public library, clean drinking water taps.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>List the people in your neighbourhood who helped the community during COVID-19. How did they make the community safer, and why is it important to thank them?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — ask elders and list people such as doctors, nurses, garbage collectors, shopkeepers and teachers. They kept people healthy, kept the neighbourhood clean, and made sure food and medicines were available. We should thank them because they risked their own safety to help others.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>List the people involved and vehicles used in each of these services: Police Station, Hospital, Fire Station, Post Office, Library. (Example: Police Station — police officers, constables, patrolling jeep.)</summary>
+<p class="nw-a"><b>Ans:</b> Police Station — police officers, constables; patrolling jeep. Hospital — doctors, nurses, ambulance drivers; ambulance. Fire Station — firefighters; fire engine (fire tender). Post Office — postman, postwoman, postmaster; mail van. Library — librarian; (no vehicle — books are kept and read in the library).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q34</span>How does a letter posted in a postbox reach the person it is addressed to?</summary>
+<p class="nw-a"><b>Ans:</b> The postman collects it from the postbox and takes it to the post office. The post office sorts letters by region and sends them to the destination post office, from where a postman delivers it to the address.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q35</span>Name three ways people communicated in the past and three ways they communicate today.</summary>
+<p class="nw-a"><b>Ans:</b> Past: drumbeats, letters carried by messengers/pigeons, telegram. Today: mobile phone calls, text messages, video calls / internet.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q36</span>What is the full form of ATM? Why is it useful?</summary>
+<p class="nw-a"><b>Ans:</b> ATM = Automated Teller Machine. It is useful because it lets us take out money from our bank account any time, even when the bank is closed.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q37</span>On a map, if the school is to the north of your house, in which direction is your house from the school?</summary>
+<p class="nw-a"><b>Ans:</b> South — opposite directions: if the school is north of the house, the house is south of the school.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q38</span>Why is it important to save money? Give two reasons.</summary>
+<p class="nw-a"><b>Ans:</b> (1) Saved money helps us buy something big or useful in the future. (2) It keeps us ready for emergencies and future needs, like education or medical care.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="4|EVS|Our Wondrous World|2" data-title="Exploring Our Neighbourhood">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Write a letter to a friend and post it.","a":"Do in your textbook — write a letter to a friend, put it in an envelope with a stamp, and drop it in a postbox."},{"q":"Have you or your family members ever sent or received a letter or a parcel?","a":"Do in your textbook — ask your family and write your answer."},{"q":"How does the post office help people stay connected with each other?","a":"The post office carries letters, parcels and important documents from one place to another. It sorts letters by region and sends them to their destinations, so people far away can write to each other and stay in touch."},{"q":"How did people communicate long ago, and how has it changed?","a":"Long ago people used drumbeats and carvings on rocks. Later they sent letters carried by messengers and pigeons. Then came the postal service, and later the telephone, radio and television. Today we use mobile phones and the internet to connect with anyone, anywhere, in seconds."},{"q":"Discuss with elders how they communicated when they were your age. Compare with how you communicate today (type, speed, frequency, language, challenges).","a":"Do in your textbook — interview an elder and fill in the table. The book gives one example: type of communication in earlier times — letter, telegram; in present times — internet, social media, text message. In general: earlier communication was slower (letters took days or weeks), less frequent, and mostly in the local language; today it is instant, very frequent, and uses many languages — but it also spreads wrong information quickly."},{"q":"Letters took a long time to reach people. How do you think it affected communication between people in the past?","a":"People got news very late, could not get quick replies, and had to wait weeks for an answer. So people wrote less often and planned more carefully."},{"q":"How is it different from the way people communicate now?","a":"Now messages, calls and video calls reach in seconds, so we can talk to anyone any time and share news immediately."},{"q":"Today quick messages make sharing news easier, but sometimes wrong information spreads very quickly too. How can we ensure the news we share is true?","a":"Check the news before sharing it — ask an elder or a teacher, check a trusted source (newspaper, official website), and do not forward a message just because someone sent it to you."},{"q":"Which mode of transportation do you use the most?","a":"Do in your textbook — write the transport you use most (for example: school bus, e-rickshaw, cycle, metro, walking)."},{"q":"Can you identify the structures in the pictures and explain how they have made travel faster and connectivity better?","a":"The pictures show a metro train and flyovers. Metro trains travel very fast, and flyovers let vehicles move above busy roads and crossings, so travellers save time and reach places faster."},{"q":"How did your parents and grandparents go to school or other places when they were your age? Is it different from how you travel today?","a":"Do in your textbook — ask your parents and grandparents and write it down. In general, earlier people mostly walked or cycled to school; today children often go by school bus, e-rickshaw, car or metro."},{"q":"What is a hospital? Why were so many people going to the hospital in the chapter?","a":"A hospital is a place where people go when they are unwell. Many people were going there because the hospital was organising an eye check-up camp. (Dada ji had brought Navya's grandmother there for an eye operation a few years ago, and the doctors helped her see better.)"},{"q":"List the people who work at a hospital or a health centre and write down their roles. (Doctor — treats patients and prescribes medicines.)","a":"Doctor — treats patients and prescribes medicines. Nurse — looks after patients and helps the doctor. Pharmacist — gives medicines. Lab technician — tests blood and other samples. Ward helper — keeps the wards clean and helps patients. Ambulance driver — brings sick people to the hospital. Receptionist — registers patients."},{"q":"What is an ATM?","a":"ATM stands for Automated Teller Machine. It is a machine that helps us take out money from our bank account any time we need it."},{"q":"Why do we keep our money in the bank?","a":"Banks keep money safe, and they help us save money for our future needs."},{"q":"How did people send money in the old days, and how do they send it now?","a":"In the old days people visited the bank and waited in long queues, and used Money Orders to send money through the post office. Now we can send money online on a mobile phone within seconds."},{"q":"If you had to send money to someone, which method would you choose — using a phone, Money Order or some other mode? Why?","a":"Do in your textbook — write your own answer. Example: I would use a phone, because it is fast (money reaches in seconds) and I do not have to go anywhere or wait in a queue."},{"q":"If you get pocket money, do you save it? If yes, where do you put your savings?","a":"Do in your textbook — write your own answer. Example: Yes, I keep my savings in a piggy bank at home (or in a bank account with my parents' help)."},{"q":"Why is it important to save money?","a":"Saving money helps us buy something big later, pay for things we need in the future, and be ready for emergencies."},{"q":"What are some things you could do to save more money?","a":"Spend less on things you do not need (extra snacks, toys); keep a part of your pocket money aside every time; use a piggy bank; plan what to buy before going to the market."},{"q":"Ask a family member to show you their bank passbook. What important things are written on its first page?","a":"Do in your textbook — look at a real passbook with a family member. The book's example passbook shows: CIF number, account number, IFSC code, customer name, address, date of birth, e-mail, PAN number, opening date, mobile number, branch code, branch location and branch e-mail."},{"q":"Visit a bank in your locality (or ask your elders how it works). (a) Other than saving money, what else do people use banks for? (b) What is an ATM and how does it help people?","a":"(a) People use banks to keep money safe, take loans (for a house, education or business), send money to others, and pay bills. (b) An ATM (Automated Teller Machine) lets people take out money from their account any time, even when the bank is closed."},{"q":"Take an Indian currency note. Look at it closely: (a) What is the value of the note? (b) How many languages do you see on the note? (c) What pictures or symbols are there on the note?","a":"Do in your textbook — look at a real note. For example, a ₹100 note shows the value \"100\", has the denomination written in 17 languages on the language panel (Hindi and English on the front, 15 more on the back), and carries the picture of Mahatma Gandhi on the front and the Rani ki Vav stepwell on the back (the exact pictures depend on the note's value)."},{"q":"What was the barter system? Why was money invented?","a":"Long ago people exchanged goods for goods without money — for example, a farmer exchanged wheat for milk from a shepherd. Finding the right trade partner and the right exchange value was not always easy, so money was invented to make exchanges simple."},{"q":"On a map, which direction is shown up, down, right and left? How did Navya find east?","a":"On a map, North is up, South is down, East is on the right, West is on the left. Navya found east from the rising sun (the sun rises in the east)."},{"q":"Look at the picture of Navya's neighbourhood and write down the places in the North, East, West and South of her home.","a":"Do in your textbook — read the places off the picture printed in the book."},{"q":"Imagine your school at the centre. Name the buildings or areas near your school and write the direction they are in.","a":"Do in your textbook — use your own school and its surroundings."},{"q":"Imagine you are giving directions to a friend to visit your favourite place near your school. Explain it using directions (left, right, forward, backward) and landmarks.","a":"Do in your textbook — write your own directions, naming a landmark (for example: \"Go straight from the school gate, turn right at the big banyan tree, and the library is on your left\")."},{"q":"Draw a map showing the route from your school to the public library (or any place near your school). Mark landmarks like parks, shops, hospitals and bus stops.","a":"Do in your textbook — draw the map with North at the top."},{"q":"You have ₹100 to use in a month. Plan how to spend and save wisely (stationery, snacks, toys, savings).","a":"Do in your textbook — make your own budget table. Example: Savings ₹40 (piggy bank), stationery ₹30, snacks ₹20, toys ₹10. Saving helps you buy something big later or be ready for a need."},{"q":"Your group is in charge of making your neighbourhood better. What new services or facilities would you add or improve? How would these changes help everyone?","a":"Do in your textbook — discuss in your group. Examples: more dustbins and street lights, a clean park with swings, a public library, clean drinking water taps."},{"q":"List the people in your neighbourhood who helped the community during COVID-19. How did they make the community safer, and why is it important to thank them?","a":"Do in your textbook — ask elders and list people such as doctors, nurses, garbage collectors, shopkeepers and teachers. They kept people healthy, kept the neighbourhood clean, and made sure food and medicines were available. We should thank them because they risked their own safety to help others."},{"q":"List the people involved and vehicles used in each of these services: Police Station, Hospital, Fire Station, Post Office, Library. (Example: Police Station — police officers, constables, patrolling jeep.)","a":"Police Station — police officers, constables; patrolling jeep. Hospital — doctors, nurses, ambulance drivers; ambulance. Fire Station — firefighters; fire engine (fire tender). Post Office — postman, postwoman, postmaster; mail van. Library — librarian; (no vehicle — books are kept and read in the library)."},{"q":"How does a letter posted in a postbox reach the person it is addressed to?","a":"The postman collects it from the postbox and takes it to the post office. The post office sorts letters by region and sends them to the destination post office, from where a postman delivers it to the address."},{"q":"Name three ways people communicated in the past and three ways they communicate today.","a":"Past: drumbeats, letters carried by messengers/pigeons, telegram. Today: mobile phone calls, text messages, video calls / internet."},{"q":"What is the full form of ATM? Why is it useful?","a":"ATM = Automated Teller Machine. It is useful because it lets us take out money from our bank account any time, even when the bank is closed."},{"q":"On a map, if the school is to the north of your house, in which direction is your house from the school?","a":"South — opposite directions: if the school is north of the house, the house is south of the school."},{"q":"Why is it important to save money? Give two reasons.","a":"(1) Saved money helps us buy something big or useful in the future. (2) It keeps us ready for emergencies and future needs, like education or medical care."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">2 of 10 chapters &middot; EVS</span><span class="chapter-pos-bar" role="img" aria-label="2 of 10 chapters in EVS"><i style="width:20%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="living-together.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 1</span><span class="pager-title">Living Together</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="nature-trail.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 3</span><span class="pager-title">Nature Trail</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-4/index.html">Back to Class 4 &middot; EVS</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

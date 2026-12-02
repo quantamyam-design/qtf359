@@ -1,0 +1,353 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="The Transport Museum — Class 4 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>The Transport Museum — Class 4 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-4/index.html">Class 4</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 4 &middot; Maths &middot; Maths Mela</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 13: The Transport Museum</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 48 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">This chapter is about multiplication and division with bigger numbers — multiplying and dividing by 10 and 100, multiplying two-digit numbers, and using multiplication and division to solve real problems about transport: buses, trains (the Punjab Mail, the Vande Bharat), toy trains, snake boats (Vallam Kali), aeroplanes and a trip to Goa. The main tricks are: multiplying by 10 just adds a zero (14 × 10 = 140), multiplying by 100 adds two zeroes (14 × 100 = 1400), and a big multiplication can be split into easy parts (5 × 15 = 5 × 10 + 5 × 5 = 50 + 25 = 75).</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Multiplying by 10: just write a 0 at the end.</li>
+        <li>Multiplying by 100: just write 00 at the end.</li>
+        <li>Splitting to multiply: break one number into easy parts. 5 × 15 = 5 × 10 + 5 × 5 = 50 + 25 = 75. 3 × 14 = 3 × 7 + 3 × 7 = 21 + 21 = 42.</li>
+        <li>Times-15 minus times-5 = times-10: the times-15 table is 15, 30, 45, 60, 75, 90, 105, 120, 135, 150; the times-5 table is 5, 10, 15, 20, 25, 30, 35, 40, 45, 50;</li>
+        <li>Dividing by 10: drop a zero. 60 ÷ 10 = 6, 600 ÷ 10 = 60, 40 ÷ 10 = 4, 400 ÷ 10 = 40, 870 ÷ 10 = 87. Dividing by 100: drop two zeroes.</li>
+        <li>Remainders: 125 ÷ 15 = 8 remainder 5; 324 ÷ 14 = 23 remainder 2. When real people are left over, you need one more group: 324 children need 24 coaches.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (48)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Solve the Mystery Matrix.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — this is a picture grid puzzle; the numbers must be read off the printed grid.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>How many tens are there in 2 × 10, 5 × 10, 8 × 10 and 10 × 10?</summary>
+<p class="nw-a"><b>Ans:</b> 2 × 10 = 2 tens = 20; 5 × 10 = 5 tens = 50; 8 × 10 = 8 tens = 80; 10 × 10 = 10 tens = 100.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>A group of children arranges pebbles in 5 rows of 15. How many pebbles are there?</summary>
+<p class="nw-a"><b>Ans:</b> 5 × 15 = 5 × 10 + 5 × 5 = 50 + 25 = 75 pebbles.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Write the times-15 table (up to 10 × 15) and the times-5 table. What do you get when you subtract the times-5 table from the times-15 table?</summary>
+<p class="nw-a"><b>Ans:</b> Times-15: 15, 30, 45, 60, 75, 90, 105, 120, 135, 150. Times-5: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50. Subtracting: 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 — the times-10 table. (15 − 5 = 10, and every step is 10 times the number.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Use splitting to find 3 × 14 and 6 × 14.</summary>
+<p class="nw-a"><b>Ans:</b> 3 × 14 = 3 × 7 + 3 × 7 = 21 + 21 = 42. 6 × 14 = 6 × 7 + 6 × 7 = 42 + 42 = 84.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Find 15 × 10, 16 × 10, 19 × 10 and 20 × 10. What is 10 × 10? What is double of that?</summary>
+<p class="nw-a"><b>Ans:</b> 15 × 10 = 150 (15 tens); 16 × 10 = 160; 19 × 10 = 190; 20 × 10 = 200. 10 × 10 = 100, and double of 100 is 200.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Find 30 × 10, 40 × 10, 50 × 10, 60 × 10, 70 × 10 and 80 × 10.</summary>
+<p class="nw-a"><b>Ans:</b> 30 × 10 = 300; 40 × 10 = 400; 50 × 10 = 500; 60 × 10 = 600; 70 × 10 = 700; 80 × 10 = 800.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>26 tempo travellers are carrying 10 passengers each. How many passengers is that?</summary>
+<p class="nw-a"><b>Ans:</b> 26 × 10 = 260 passengers.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>Find 21 × 10, 42 × 10, 65 × 10, 38 × 10, 53 × 10 and 87 × 10.</summary>
+<p class="nw-a"><b>Ans:</b> 21 × 10 = 210; 42 × 10 = 420; 65 × 10 = 650; 38 × 10 = 380; 53 × 10 = 530; 87 × 10 = 870.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>12 buses carry 20 people each. How many people is that?</summary>
+<p class="nw-a"><b>Ans:</b> 12 × 20 = 240 people.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Find 24 × 40, 50 × 60, 13 × 30, 43 × 60 and 70 × 80.</summary>
+<p class="nw-a"><b>Ans:</b> 24 × 40 = 960; 50 × 60 = 3000; 13 × 30 = 390; 43 × 60 = 2580; 70 × 80 = 5600.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>A toy train has 15 coaches with 14 children in each coach. How many children are there?</summary>
+<p class="nw-a"><b>Ans:</b> 15 × 14 = 210 children.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>How many coaches are needed for 324 children if each coach holds 14 children?</summary>
+<p class="nw-a"><b>Ans:</b> 324 ÷ 14 = 23 remainder 2. So 23 coaches hold 322 children, and the remaining 2 children need one more coach — 24 coaches in all.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>a) 25 × 34; b) 16 × 43; c) 68 × 12; d) 39 × 13.</summary>
+<p class="nw-a"><b>Ans:</b> a) 25 × 34 = 850; b) 16 × 43 = 688; c) 68 × 12 = 816; d) 39 × 13 = 507.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>e) 125 ÷ 15; f) 94 ÷ 11; g) 440 ÷ 22; h) 508 ÷ 18.</summary>
+<p class="nw-a"><b>Ans:</b> e) 125 ÷ 15 = 8 remainder 5; f) 94 ÷ 11 = 8 remainder 6; g) 440 ÷ 22 = 20; h) 508 ÷ 18 = 28 remainder 4.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Find 3 × 100, 5 × 100, 8 × 100 and 10 × 100.</summary>
+<p class="nw-a"><b>Ans:</b> 3 × 100 = 3 hundreds = 300; 5 × 100 = 500; 8 × 100 = 800; 10 × 100 = 1000.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Find 11 × 100, 12 × 100, 15 × 100, 20 × 100, 27 × 100 and 70 × 100.</summary>
+<p class="nw-a"><b>Ans:</b> 11 × 100 = 1100; 12 × 100 = 1200; 15 × 100 = 1500; 20 × 100 = 2000; 27 × 100 = 2700; 70 × 100 = 7000.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Find 30 × 100, 40 × 100, 50 × 100, 24 × 100, 53 × 100 and 19 × 100.</summary>
+<p class="nw-a"><b>Ans:</b> 30 × 100 = 3000; 40 × 100 = 4000; 50 × 100 = 5000; 24 × 100 = 2400; 53 × 100 = 5300; 19 × 100 = 1900.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Find 80 × 50 and 40 × 50.</summary>
+<p class="nw-a"><b>Ans:</b> 80 × 50 = 4000; 40 × 50 = 2000.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Find 11 × 200. Also find 11 × 100, 22 × 100, 22 × 200, 18 × 100, 5 × 500, 15 × 200, 14 × 300, 23 × 200 and 7 × 800.</summary>
+<p class="nw-a"><b>Ans:</b> 11 × 200 = 2200. 11 × 100 = 1100; 22 × 100 = 2200; 22 × 200 = 4400; 18 × 100 = 1800; 5 × 500 = 2500; 15 × 200 = 3000; 14 × 300 = 4200; 23 × 200 = 4600; 7 × 800 = 5600.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Work out Set A: 14 × 100, 14 × 10, 14 × 1; 14 × 500, 14 × 50, 14 × 5; 7 × 500, 7 × 50, 7 × 5; 7 × 250, 7 × 25, 7 × 10.</summary>
+<p class="nw-a"><b>Ans:</b> 14 × 100 = 1400, 14 × 10 = 140, 14 × 1 = 14; 14 × 500 = 7000, 14 × 50 = 700, 14 × 5 = 70; 7 × 500 = 3500, 7 × 50 = 350, 7 × 5 = 35; 7 × 250 = 1750, 7 × 25 = 175, 7 × 10 = 70.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Work out Set B: 30 × 100, 30 × 10, 30 × 1; 30 × 200, 30 × 20, 30 × 2; 15 × 100, 15 × 10, 15 × 1; 15 × 200, 15 × 20, 15 × 2.</summary>
+<p class="nw-a"><b>Ans:</b> 30 × 100 = 3000, 30 × 10 = 300, 30 × 1 = 30; 30 × 200 = 6000, 30 × 20 = 600, 30 × 2 = 60; 15 × 100 = 1500, 15 × 10 = 150, 15 × 1 = 15; 15 × 200 = 3000, 15 × 20 = 300, 15 × 2 = 30.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Work out Set C: 44 × 10, 22 × 20, 16 × 100, 4 × 400. What do you notice?</summary>
+<p class="nw-a"><b>Ans:</b> 44 × 10 = 440; 22 × 20 = 440; 16 × 100 = 1600; 4 × 400 = 1600. The pairs give the same answer — 44 × 10 = 22 × 20 and 16 × 100 = 4 × 400 — because halving one number and doubling the other does not change the product.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>64 aeroplane flights carry 152 people each. How many people is that?</summary>
+<p class="nw-a"><b>Ans:</b> 64 × 152 = 9,728 people.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>960 people have to travel in snake boats that carry 64 people each. How many boats are needed?</summary>
+<p class="nw-a"><b>Ans:</b> 960 ÷ 64 = 15 boats.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>a) 237 × 28; b) 140 × 16; c) 389 × 57; d) 807 ÷ 24; e) 692 ÷ 33; f) 996 ÷ 45.</summary>
+<p class="nw-a"><b>Ans:</b> a) 237 × 28 = 6,636; b) 140 × 16 = 2,240; c) 389 × 57 = 22,173; d) 807 ÷ 24 = 33 remainder 15; e) 692 ÷ 33 = 20 remainder 32; f) 996 ÷ 45 = 22 remainder 6.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>A farmer packs rice in sacks. How many sacks for 60 kg in 10 kg sacks? For 600 kg in 10 kg sacks? For 600 kg in 100 kg sacks?</summary>
+<p class="nw-a"><b>Ans:</b> 60 ÷ 10 = 6 sacks; 600 ÷ 10 = 60 sacks; 600 ÷ 100 = 6 sacks.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>Find 40 ÷ 10, 400 ÷ 10, 400 ÷ 100; 4 ÷ 2, 40 ÷ 20, 400 ÷ 200; 400 ÷ 2, 400 ÷ 20, 400 ÷ 200.</summary>
+<p class="nw-a"><b>Ans:</b> 40 ÷ 10 = 4; 400 ÷ 10 = 40; 400 ÷ 100 = 4. 4 ÷ 2 = 2; 40 ÷ 20 = 2; 400 ÷ 200 = 2. 400 ÷ 2 = 200; 400 ÷ 20 = 20; 400 ÷ 200 = 2.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>Manku has 870 bananas to pack in bunches of 10. How many bunches?</summary>
+<p class="nw-a"><b>Ans:</b> 870 ÷ 10 = 87 bunches.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>Rukhma Bi has ₹1000 to give equally to her 10 grandchildren. How much does each get?</summary>
+<p class="nw-a"><b>Ans:</b> 1000 ÷ 10 = ₹100 each.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>The Punjab Mail made its first journey on 12 October 1912. It had 6 coaches, and 3 of the coaches together carried 96 passengers. a) How many people were there in each of these 3 coaches? b) If the train now has 24 coaches with 72 people in each, how many people travel in it?</summary>
+<p class="nw-a"><b>Ans:</b> a) 96 ÷ 3 = 32 people per coach. b) 24 × 72 = 1,728 people.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>Amala, her 35 classmates and 6 teachers go to Goa. The bus has 15 seats on the lower deck and 10 on the upper deck, and 2 people sit on each seat. a) Are there enough seats for everyone? b) Each child's ticket costs ₹359. What is the total cost of the children's tickets? c) Each teacher's ticket costs ₹899. What is the total cost of the teachers' tickets?</summary>
+<p class="nw-a"><b>Ans:</b> a) There are 36 children + 6 teachers = 42 people. The bus has 15 + 10 = 25 seats × 2 = 50 places, and they need 42 ÷ 2 = 21 seats — yes, there are enough seats. b) 36 × ₹359 = ₹12,924. c) 6 × ₹899 = ₹5,394.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>A worker makes 125 bricks a day. a) How many bricks does she make in a month of 30 days? b) If she is paid ₹9 per brick, how much does she earn in that month?</summary>
+<p class="nw-a"><b>Ans:</b> a) 125 × 30 = 3,750 bricks. b) 3,750 × ₹9 = ₹33,750.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q34</span>Eight people go to Chilika. The bus fare is ₹60 per person and the boat costs ₹1,200. What is the total cost, and how much is that per person?</summary>
+<p class="nw-a"><b>Ans:</b> Bus: 8 × ₹60 = ₹480. Boat: ₹1,200. Total = 480 + 1,200 = ₹1,680. Per person: 1,680 ÷ 8 = ₹210.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q35</span>Find the hidden words in the word search.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — this needs the printed word-search grid.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q36</span>a) 35 × 76; b) 267 × 38; c) 498 × 9; d) 89 × 42; e) 55 × 23; f) 345 × 17; g) 66 × 22; h) 704 × 11; i) 319 × 26.</summary>
+<p class="nw-a"><b>Ans:</b> a) 35 × 76 = 2,660; b) 267 × 38 = 10,146; c) 498 × 9 = 4,482; d) 89 × 42 = 3,738; e) 55 × 23 = 1,265; f) 345 × 17 = 5,865; g) 66 × 22 = 1,452; h) 704 × 11 = 7,744; i) 319 × 26 = 8,294.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q37</span>j) 459 ÷ 3; k) 774 ÷ 18; l) 864 ÷ 26; m) 304 ÷ 12; n) 670 ÷ 9; o) 584 ÷ 25; p) 900 ÷ 15; q) 658 ÷ 32; r) 974 ÷ 9.</summary>
+<p class="nw-a"><b>Ans:</b> j) 459 ÷ 3 = 153; k) 774 ÷ 18 = 43; l) 864 ÷ 26 = 33 remainder 6; m) 304 ÷ 12 = 25 remainder 4; n) 670 ÷ 9 = 74 remainder 4; o) 584 ÷ 25 = 23 remainder 9; p) 900 ÷ 15 = 60; q) 658 ÷ 32 = 20 remainder 18; r) 974 ÷ 9 = 108 remainder 2.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q38</span>A ticket costs ₹750. How many notes or coins does each child need, and how much change do they get? Bujji has ₹200 notes, Munna has ₹50 notes, Balu has ₹20 notes, Chinnu has ₹5 coins, Sansu has ₹2 coins.</summary>
+<p class="nw-a"><b>Ans:</b> Bujji: 750 ÷ 200 = 3 remainder 150, so 4 notes of ₹200 (₹800) and ₹50 change. Munna: 750 ÷ 50 = 15 notes of ₹50, exactly, no change. Balu: 750 ÷ 20 = 37 remainder 10, so 38 notes of ₹20 (₹760) and ₹10 change. Chinnu: 750 ÷ 5 = 150 coins of ₹5, exactly, no change. Sansu: 750 ÷ 2 = 375 coins of ₹2, exactly, no change.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q39</span>Who gets no change?</summary>
+<p class="nw-a"><b>Ans:</b> Munna, Chinnu and Sansu get no change — ₹750 divides exactly by 50, 5 and 2.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q40</span>Chinnu has to count 150 coins of ₹5. Will that take a long time?</summary>
+<p class="nw-a"><b>Ans:</b> Yes — counting 150 coins one by one takes a long time. It is quicker to make groups of 10 coins (₹50 each) and count the groups: 15 groups of 10 = 150 coins.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q41</span>Find 12 × 13, 11 × 14, 13 × 13 and 11 × 12. What pattern do you see?</summary>
+<p class="nw-a"><b>Ans:</b> 12 × 13 = 156; 11 × 14 = 154; 13 × 13 = 169; 11 × 12 = 132. The pattern: for (10 + a) × (10 + b), the answer is 100 + 10 × (a + b) + a × b. For example 12 × 13: 1, then 2 + 3 = 5, then 2 × 3 = 6 → 156.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q42</span>Use the pattern to make 5 more multiplications like these and find their answers.</summary>
+<p class="nw-a"><b>Ans:</b> 12 × 14 = 168 (1, 2 + 4 = 6, 2 × 4 = 8); 13 × 12 = 156 (1, 3 + 2 = 5, 3 × 2 = 6); 11 × 15 = 165 (1, 1 + 5 = 6, 1 × 5 = 5); 12 × 12 = 144 (1, 2 + 2 = 4, 2 × 2 = 4); 13 × 14 = 182 (1, 3 + 4 = 7, 3 × 4 = 12 — here the last part is 12, so carry 1: 100 + 70 + 12 = 182).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q43</span>Match each vehicle with how many people it can carry: 75 cycles, 52 autos, 103 cars, 20 minibuses, 30 aeroplanes, 15 train sleeper coaches; numbers: 400, 75, 4560, 156, 864, 412.</summary>
+<p class="nw-a"><b>Ans:</b> 75 cycles × 1 person = 75. 52 autos × 3 people = 156. 103 cars × 4 people = 412. 20 minibuses × 20 people = 400. 30 aeroplanes × 152 people = 4560. The last pair (15 train sleeper coaches ↔ 864) does not divide evenly (864 ÷ 15 = 57 remainder 9), so check the numbers in your textbook before writing the answer for the train coaches.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q44</span>Find 45 × 10 and 45 × 100. What is the difference between the two answers?</summary>
+<p class="nw-a"><b>Ans:</b> 45 × 10 = 450; 45 × 100 = 4,500. The difference is 4,500 − 450 = 4,050.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q45</span>A bus carries 48 people. How many people do 25 such buses carry?</summary>
+<p class="nw-a"><b>Ans:</b> 25 × 48 = 1,200 people.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q46</span>945 books are packed in boxes of 15 books each. How many boxes are needed? Is there any remainder?</summary>
+<p class="nw-a"><b>Ans:</b> 945 ÷ 15 = 63 boxes, with no remainder (15 × 63 = 945).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q47</span>Use splitting to find 7 × 16.</summary>
+<p class="nw-a"><b>Ans:</b> 7 × 16 = 7 × 10 + 7 × 6 = 70 + 42 = 112.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q48</span>A school hires 18 vans, each carrying 24 children. The school has 420 children going on a trip. Are 18 vans enough?</summary>
+<p class="nw-a"><b>Ans:</b> 18 × 24 = 432 places. Yes — 432 is more than 420, so there are 12 spare places.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="4|Maths|Maths Mela|13" data-title="The Transport Museum">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Solve the Mystery Matrix.","a":"Do in your textbook — this is a picture grid puzzle; the numbers must be read off the printed grid."},{"q":"How many tens are there in 2 × 10, 5 × 10, 8 × 10 and 10 × 10?","a":"2 × 10 = 2 tens = 20; 5 × 10 = 5 tens = 50; 8 × 10 = 8 tens = 80; 10 × 10 = 10 tens = 100."},{"q":"A group of children arranges pebbles in 5 rows of 15. How many pebbles are there?","a":"5 × 15 = 5 × 10 + 5 × 5 = 50 + 25 = 75 pebbles."},{"q":"Write the times-15 table (up to 10 × 15) and the times-5 table. What do you get when you subtract the times-5 table from the times-15 table?","a":"Times-15: 15, 30, 45, 60, 75, 90, 105, 120, 135, 150. Times-5: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50. Subtracting: 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 — the times-10 table. (15 − 5 = 10, and every step is 10 times the number.)"},{"q":"Use splitting to find 3 × 14 and 6 × 14.","a":"3 × 14 = 3 × 7 + 3 × 7 = 21 + 21 = 42. 6 × 14 = 6 × 7 + 6 × 7 = 42 + 42 = 84."},{"q":"Find 15 × 10, 16 × 10, 19 × 10 and 20 × 10. What is 10 × 10? What is double of that?","a":"15 × 10 = 150 (15 tens); 16 × 10 = 160; 19 × 10 = 190; 20 × 10 = 200. 10 × 10 = 100, and double of 100 is 200."},{"q":"Find 30 × 10, 40 × 10, 50 × 10, 60 × 10, 70 × 10 and 80 × 10.","a":"30 × 10 = 300; 40 × 10 = 400; 50 × 10 = 500; 60 × 10 = 600; 70 × 10 = 700; 80 × 10 = 800."},{"q":"26 tempo travellers are carrying 10 passengers each. How many passengers is that?","a":"26 × 10 = 260 passengers."},{"q":"Find 21 × 10, 42 × 10, 65 × 10, 38 × 10, 53 × 10 and 87 × 10.","a":"21 × 10 = 210; 42 × 10 = 420; 65 × 10 = 650; 38 × 10 = 380; 53 × 10 = 530; 87 × 10 = 870."},{"q":"12 buses carry 20 people each. How many people is that?","a":"12 × 20 = 240 people."},{"q":"Find 24 × 40, 50 × 60, 13 × 30, 43 × 60 and 70 × 80.","a":"24 × 40 = 960; 50 × 60 = 3000; 13 × 30 = 390; 43 × 60 = 2580; 70 × 80 = 5600."},{"q":"A toy train has 15 coaches with 14 children in each coach. How many children are there?","a":"15 × 14 = 210 children."},{"q":"How many coaches are needed for 324 children if each coach holds 14 children?","a":"324 ÷ 14 = 23 remainder 2. So 23 coaches hold 322 children, and the remaining 2 children need one more coach — 24 coaches in all."},{"q":"a) 25 × 34; b) 16 × 43; c) 68 × 12; d) 39 × 13.","a":"a) 25 × 34 = 850; b) 16 × 43 = 688; c) 68 × 12 = 816; d) 39 × 13 = 507."},{"q":"e) 125 ÷ 15; f) 94 ÷ 11; g) 440 ÷ 22; h) 508 ÷ 18.","a":"e) 125 ÷ 15 = 8 remainder 5; f) 94 ÷ 11 = 8 remainder 6; g) 440 ÷ 22 = 20; h) 508 ÷ 18 = 28 remainder 4."},{"q":"Find 3 × 100, 5 × 100, 8 × 100 and 10 × 100.","a":"3 × 100 = 3 hundreds = 300; 5 × 100 = 500; 8 × 100 = 800; 10 × 100 = 1000."},{"q":"Find 11 × 100, 12 × 100, 15 × 100, 20 × 100, 27 × 100 and 70 × 100.","a":"11 × 100 = 1100; 12 × 100 = 1200; 15 × 100 = 1500; 20 × 100 = 2000; 27 × 100 = 2700; 70 × 100 = 7000."},{"q":"Find 30 × 100, 40 × 100, 50 × 100, 24 × 100, 53 × 100 and 19 × 100.","a":"30 × 100 = 3000; 40 × 100 = 4000; 50 × 100 = 5000; 24 × 100 = 2400; 53 × 100 = 5300; 19 × 100 = 1900."},{"q":"Find 80 × 50 and 40 × 50.","a":"80 × 50 = 4000; 40 × 50 = 2000."},{"q":"Find 11 × 200. Also find 11 × 100, 22 × 100, 22 × 200, 18 × 100, 5 × 500, 15 × 200, 14 × 300, 23 × 200 and 7 × 800.","a":"11 × 200 = 2200. 11 × 100 = 1100; 22 × 100 = 2200; 22 × 200 = 4400; 18 × 100 = 1800; 5 × 500 = 2500; 15 × 200 = 3000; 14 × 300 = 4200; 23 × 200 = 4600; 7 × 800 = 5600."},{"q":"Work out Set A: 14 × 100, 14 × 10, 14 × 1; 14 × 500, 14 × 50, 14 × 5; 7 × 500, 7 × 50, 7 × 5; 7 × 250, 7 × 25, 7 × 10.","a":"14 × 100 = 1400, 14 × 10 = 140, 14 × 1 = 14; 14 × 500 = 7000, 14 × 50 = 700, 14 × 5 = 70; 7 × 500 = 3500, 7 × 50 = 350, 7 × 5 = 35; 7 × 250 = 1750, 7 × 25 = 175, 7 × 10 = 70."},{"q":"Work out Set B: 30 × 100, 30 × 10, 30 × 1; 30 × 200, 30 × 20, 30 × 2; 15 × 100, 15 × 10, 15 × 1; 15 × 200, 15 × 20, 15 × 2.","a":"30 × 100 = 3000, 30 × 10 = 300, 30 × 1 = 30; 30 × 200 = 6000, 30 × 20 = 600, 30 × 2 = 60; 15 × 100 = 1500, 15 × 10 = 150, 15 × 1 = 15; 15 × 200 = 3000, 15 × 20 = 300, 15 × 2 = 30."},{"q":"Work out Set C: 44 × 10, 22 × 20, 16 × 100, 4 × 400. What do you notice?","a":"44 × 10 = 440; 22 × 20 = 440; 16 × 100 = 1600; 4 × 400 = 1600. The pairs give the same answer — 44 × 10 = 22 × 20 and 16 × 100 = 4 × 400 — because halving one number and doubling the other does not change the product."},{"q":"64 aeroplane flights carry 152 people each. How many people is that?","a":"64 × 152 = 9,728 people."},{"q":"960 people have to travel in snake boats that carry 64 people each. How many boats are needed?","a":"960 ÷ 64 = 15 boats."},{"q":"a) 237 × 28; b) 140 × 16; c) 389 × 57; d) 807 ÷ 24; e) 692 ÷ 33; f) 996 ÷ 45.","a":"a) 237 × 28 = 6,636; b) 140 × 16 = 2,240; c) 389 × 57 = 22,173; d) 807 ÷ 24 = 33 remainder 15; e) 692 ÷ 33 = 20 remainder 32; f) 996 ÷ 45 = 22 remainder 6."},{"q":"A farmer packs rice in sacks. How many sacks for 60 kg in 10 kg sacks? For 600 kg in 10 kg sacks? For 600 kg in 100 kg sacks?","a":"60 ÷ 10 = 6 sacks; 600 ÷ 10 = 60 sacks; 600 ÷ 100 = 6 sacks."},{"q":"Find 40 ÷ 10, 400 ÷ 10, 400 ÷ 100; 4 ÷ 2, 40 ÷ 20, 400 ÷ 200; 400 ÷ 2, 400 ÷ 20, 400 ÷ 200.","a":"40 ÷ 10 = 4; 400 ÷ 10 = 40; 400 ÷ 100 = 4. 4 ÷ 2 = 2; 40 ÷ 20 = 2; 400 ÷ 200 = 2. 400 ÷ 2 = 200; 400 ÷ 20 = 20; 400 ÷ 200 = 2."},{"q":"Manku has 870 bananas to pack in bunches of 10. How many bunches?","a":"870 ÷ 10 = 87 bunches."},{"q":"Rukhma Bi has ₹1000 to give equally to her 10 grandchildren. How much does each get?","a":"1000 ÷ 10 = ₹100 each."},{"q":"The Punjab Mail made its first journey on 12 October 1912. It had 6 coaches, and 3 of the coaches together carried 96 passengers. a) How many people were there in each of these 3 coaches? b) If the train now has 24 coaches with 72 people in each, how many people travel in it?","a":"a) 96 ÷ 3 = 32 people per coach. b) 24 × 72 = 1,728 people."},{"q":"Amala, her 35 classmates and 6 teachers go to Goa. The bus has 15 seats on the lower deck and 10 on the upper deck, and 2 people sit on each seat. a) Are there enough seats for everyone? b) Each child's ticket costs ₹359. What is the total cost of the children's tickets? c) Each teacher's ticket costs ₹899. What is the total cost of the teachers' tickets?","a":"a) There are 36 children + 6 teachers = 42 people. The bus has 15 + 10 = 25 seats × 2 = 50 places, and they need 42 ÷ 2 = 21 seats — yes, there are enough seats. b) 36 × ₹359 = ₹12,924. c) 6 × ₹899 = ₹5,394."},{"q":"A worker makes 125 bricks a day. a) How many bricks does she make in a month of 30 days? b) If she is paid ₹9 per brick, how much does she earn in that month?","a":"a) 125 × 30 = 3,750 bricks. b) 3,750 × ₹9 = ₹33,750."},{"q":"Eight people go to Chilika. The bus fare is ₹60 per person and the boat costs ₹1,200. What is the total cost, and how much is that per person?","a":"Bus: 8 × ₹60 = ₹480. Boat: ₹1,200. Total = 480 + 1,200 = ₹1,680. Per person: 1,680 ÷ 8 = ₹210."},{"q":"Find the hidden words in the word search.","a":"Do in your textbook — this needs the printed word-search grid."},{"q":"a) 35 × 76; b) 267 × 38; c) 498 × 9; d) 89 × 42; e) 55 × 23; f) 345 × 17; g) 66 × 22; h) 704 × 11; i) 319 × 26.","a":"a) 35 × 76 = 2,660; b) 267 × 38 = 10,146; c) 498 × 9 = 4,482; d) 89 × 42 = 3,738; e) 55 × 23 = 1,265; f) 345 × 17 = 5,865; g) 66 × 22 = 1,452; h) 704 × 11 = 7,744; i) 319 × 26 = 8,294."},{"q":"j) 459 ÷ 3; k) 774 ÷ 18; l) 864 ÷ 26; m) 304 ÷ 12; n) 670 ÷ 9; o) 584 ÷ 25; p) 900 ÷ 15; q) 658 ÷ 32; r) 974 ÷ 9.","a":"j) 459 ÷ 3 = 153; k) 774 ÷ 18 = 43; l) 864 ÷ 26 = 33 remainder 6; m) 304 ÷ 12 = 25 remainder 4; n) 670 ÷ 9 = 74 remainder 4; o) 584 ÷ 25 = 23 remainder 9; p) 900 ÷ 15 = 60; q) 658 ÷ 32 = 20 remainder 18; r) 974 ÷ 9 = 108 remainder 2."},{"q":"A ticket costs ₹750. How many notes or coins does each child need, and how much change do they get? Bujji has ₹200 notes, Munna has ₹50 notes, Balu has ₹20 notes, Chinnu has ₹5 coins, Sansu has ₹2 coins.","a":"Bujji: 750 ÷ 200 = 3 remainder 150, so 4 notes of ₹200 (₹800) and ₹50 change. Munna: 750 ÷ 50 = 15 notes of ₹50, exactly, no change. Balu: 750 ÷ 20 = 37 remainder 10, so 38 notes of ₹20 (₹760) and ₹10 change. Chinnu: 750 ÷ 5 = 150 coins of ₹5, exactly, no change. Sansu: 750 ÷ 2 = 375 coins of ₹2, exactly, no change."},{"q":"Who gets no change?","a":"Munna, Chinnu and Sansu get no change — ₹750 divides exactly by 50, 5 and 2."},{"q":"Chinnu has to count 150 coins of ₹5. Will that take a long time?","a":"Yes — counting 150 coins one by one takes a long time. It is quicker to make groups of 10 coins (₹50 each) and count the groups: 15 groups of 10 = 150 coins."},{"q":"Find 12 × 13, 11 × 14, 13 × 13 and 11 × 12. What pattern do you see?","a":"12 × 13 = 156; 11 × 14 = 154; 13 × 13 = 169; 11 × 12 = 132. The pattern: for (10 + a) × (10 + b), the answer is 100 + 10 × (a + b) + a × b. For example 12 × 13: 1, then 2 + 3 = 5, then 2 × 3 = 6 → 156."},{"q":"Use the pattern to make 5 more multiplications like these and find their answers.","a":"12 × 14 = 168 (1, 2 + 4 = 6, 2 × 4 = 8); 13 × 12 = 156 (1, 3 + 2 = 5, 3 × 2 = 6); 11 × 15 = 165 (1, 1 + 5 = 6, 1 × 5 = 5); 12 × 12 = 144 (1, 2 + 2 = 4, 2 × 2 = 4); 13 × 14 = 182 (1, 3 + 4 = 7, 3 × 4 = 12 — here the last part is 12, so carry 1: 100 + 70 + 12 = 182)."},{"q":"Match each vehicle with how many people it can carry: 75 cycles, 52 autos, 103 cars, 20 minibuses, 30 aeroplanes, 15 train sleeper coaches; numbers: 400, 75, 4560, 156, 864, 412.","a":"75 cycles × 1 person = 75. 52 autos × 3 people = 156. 103 cars × 4 people = 412. 20 minibuses × 20 people = 400. 30 aeroplanes × 152 people = 4560. The last pair (15 train sleeper coaches ↔ 864) does not divide evenly (864 ÷ 15 = 57 remainder 9), so check the numbers in your textbook before writing the answer for the train coaches."},{"q":"Find 45 × 10 and 45 × 100. What is the difference between the two answers?","a":"45 × 10 = 450; 45 × 100 = 4,500. The difference is 4,500 − 450 = 4,050."},{"q":"A bus carries 48 people. How many people do 25 such buses carry?","a":"25 × 48 = 1,200 people."},{"q":"945 books are packed in boxes of 15 books each. How many boxes are needed? Is there any remainder?","a":"945 ÷ 15 = 63 boxes, with no remainder (15 × 63 = 945)."},{"q":"Use splitting to find 7 × 16.","a":"7 × 16 = 7 × 10 + 7 × 6 = 70 + 42 = 112."},{"q":"A school hires 18 vans, each carrying 24 children. The school has 420 children going on a trip. Are 18 vans enough?","a":"18 × 24 = 432 places. Yes — 432 is more than 420, so there are 12 spare places."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">13 of 14 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="13 of 14 chapters in Maths"><i style="width:93%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="ticking-clocks-and-turning-calendar.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 12</span><span class="pager-title">Ticking Clocks and Turning Calendar</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="data-handling.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 14</span><span class="pager-title">Data Handling</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-4/index.html">Back to Class 4 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

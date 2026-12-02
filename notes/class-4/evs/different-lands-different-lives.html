@@ -1,0 +1,311 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Different Lands, Different Lives — Class 4 EVS notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Different Lands, Different Lives — Class 4 EVS — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-4/index.html">Class 4</a><span aria-hidden="true">/</span>
+    <span>EVS</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 4 &middot; EVS &middot; Our Wondrous World</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 9: Different Lands, Different Lives</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 34 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">After the holidays, children share their travels: Chandni visited a beach in Odisha, Ritika went to the desert of Rajasthan, Gurpreet visited his grandparents in Amritsar, Punjab, and Nayan visited the mountains of Sikkim. The chapter shows how the land shapes the way people live — their food, clothes, houses, festivals, plants and animals. - Plains (Punjab, Amritsar): large fields, rich and fertile soil, many people engaged in farming. Favourite food: makki di roti (roti made with corn flour) and sarson da saag (made from mustard leaves), with a big glass of lassi.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Four landforms in the chapter: plains (Punjab), desert (Rajasthan), coastal region (Odisha), mountains (Sikkim).</li>
+        <li>Plains: large fields, rich fertile soil, farming is the main work. Food: makki di roti, sarson da saag, lassi.</li>
+        <li>Desert: very little rainfall, so water is scarce. Plants (cactus, khejri, babool) survive on very little water; the cactus stores water in its stem.</li>
+        <li>Jaisalmer Fort: tall, thick walls of golden sandstone; one of the inhabited forts in the region. Satyajit Ray shot it in his movie &quot;Sonar Kella&quot;.</li>
+        <li>Coastal region: people depend on fishing; beaches have sand art and sea shells; the shankh (conch) is blown during pooja.</li>
+        <li>Puri: Shree Jagannath Temple (beautifully carved, huge gates) and the Rath Yatra festival — thousands of people pull huge, colourful chariots of Jagannath, Subh</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (34)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Write the places you visited during your vacation and something special about them. Ask two or three friends about the places they visited and fill in the table (friend, place, type of region, something special).</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — fill in the table with your own and your friends' visits. The book gives one example: Friend 1 — a mountain region — pine trees are special there. The chapter's four examples are: Chandni — beach in Odisha (coastal); Ritika — desert of Rajasthan; Gurpreet — grandparents' house in Amritsar, Punjab (plains); Nayan — mountains of Sikkim.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Which type of place do you find interesting? What similarities and differences do you find between the place you visited and those visited by your friends?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — write your own answer. Similarities: everywhere people eat, wear clothes, build houses and celebrate festivals. Differences: the land, climate, food, clothes, houses and festivals change with the landform — deserts are dry, coasts are near the sea, mountains are cold, plains are flat and fertile.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Look at the picture of the plains and write your observations: (1) What kind of land do you see? (2) What activities are people engaged in? (3) Which animals do you see? (4) Do you notice anything unique about the clothing of the people?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — describe the picture printed in the book. In general: (1) flat land with large green fields; (2) farming — sowing, harvesting, carrying crops; (3) cows, buffaloes and other farm animals; (4) people wear clothes suited to the plains — for example, kurta-pyjama and turbans in Punjab.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>What is the most popular food in your region? List the main ingredients used in its preparation.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — write your region's popular food and its ingredients. In the chapter, Punjab's favourite food is makki di roti (corn flour) and sarson da saag (mustard leaves), with a big glass of lassi (curd).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>What is the Golden Temple? What is langar sewa?</summary>
+<p class="nw-a"><b>Ans:</b> The Golden Temple (Sri Harmandir Sahib) in Amritsar is one of the most famous Gurudwaras. Its structure is gold-plated and has a serene sarovar (water tank) around it. The Golden Temple offers langar sewa — a community kitchen service that serves free meals to all. It is one of the world's largest community service operations, where people volunteer to cook, serve and wash the dishes.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Look at the picture of the desert and write your observations: (1) What kind of land do you see? (2) What types of plants do you see, and how are they different from the plants in your locality? (3) Is there something unique about the way people are dressed? (4) How do you think people travel in deserts? (5) What do you like the most in the picture?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — describe the picture printed in the book. In general: (1) dry, sandy land with sand dunes; (2) cactus, khejri and babool — they survive on very little water, unlike the green plants of most localities; (3) women wear colourful ghaghras with bandhini dupattas and bangles, men wear colourful turbans; (4) people travel on camels (the &quot;ship of the desert&quot;) and in vehicles; (5) write your own favourite part.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Why is water scarce in the desert?</summary>
+<p class="nw-a"><b>Ans:</b> A desert is a dry place with very little rainfall. Because it hardly rains, there is very little water in wells, ponds and rivers — so people store water in tankas and use it carefully.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Ask your family members about the folk songs and dances from your region, and note them down.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — ask your family. In the chapter, Rajasthan's folk music and dance use the khartal and sarangi, and women dance in ghaghras and bandhini dupattas.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>What is the Jaisalmer Fort?</summary>
+<p class="nw-a"><b>Ans:</b> The Jaisalmer Fort is a desert fort with tall, thick walls made of golden coloured sandstone. It is one of the inhabited forts in the region. Satyajit Ray shot this fort extensively in his movie &quot;Sonar Kella&quot;.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Look at the picture of the seashore and write your observations: (1) What activities are people doing? (2) What kinds of trees are found near the sea, and how are they different from those in deserts and plains? (3) What fun activities would you like to do on a beach? (4) What is special about the dresses people wear in coastal regions?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — describe the picture printed in the book. In general: (1) fishing, swimming, collecting shells, making sand art, boat rides; (2) coconut and palm trees grow near the sea — they are tall and bend with the sea wind, unlike the thorny plants of the desert or the crop plants of the plains; (3) write your own list (sand art, collecting shells, boat ride); (4) people wear light, comfortable clothes (for example, sarees like the Sambalpuri saree) suited to the hot, humid coastal c</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>What did Chandni do in Puri, according to her scrapbook?</summary>
+<p class="nw-a"><b>Ans:</b> 7:00 AM — saw fishermen riding boats in the vast sea. 8:00 AM — collected sea shells on the shore. 10:50 AM — went for a boat ride and saw turtles and many other creatures. 12:30 PM — mother bought a Sambalpuri saree. 4:00 PM — enjoyed sand art on the beach. 7:00 PM — watched an Odissi dance performance.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>What is the Shree Jagannath Temple? What is Rath Yatra?</summary>
+<p class="nw-a"><b>Ans:</b> The Shree Jagannath Temple in Puri is one of the most popular temples in India — beautifully carved, with huge gates. Puri is famous for Rath Yatra, a grand chariot festival where thousands of people joyfully pull huge, colourful chariots of the deities Jagannath, Subhadra and Balabhadra.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Write your observations on how life around a coastal region differs from life in a desert.</summary>
+<p class="nw-a"><b>Ans:</b> In a coastal region there is plenty of water (the sea), people depend on fishing, it rains more, and the climate is hot and humid. In a desert there is very little water, people depend on farming with little water and on camels for travel, and houses store water in tankas. Coastal food includes fish and dishes like dalma and pakhala; desert food includes dal-bati-churma and ker sangri.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Why is it important to keep our beaches clean?</summary>
+<p class="nw-a"><b>Ans:</b> Beaches are home to sea animals (turtles, crabs, starfish) and are used by people for fishing, playing and tourism. Dirty beaches harm sea life, spread disease, and spoil the beauty of the place. Clean beaches keep the sea and its creatures safe.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Can you identify these creatures: sea turtle, crab, dolphin, corals, seaweed, starfish?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — identify them from the pictures printed in the book.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>What are the adverse effects of a cyclone?</summary>
+<p class="nw-a"><b>Ans:</b> Strong winds and heavy rain damage houses, uproot trees, destroy crops, kill animals and people, and flood coastal areas. It affects the lives of people, animals and trees badly.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>How can communities be better prepared for such situations?</summary>
+<p class="nw-a"><b>Ans:</b> By early warnings (weather alerts), advance preparations (storing food and water, moving people to safe shelters), and effective management (rescue teams, help after the storm). The Government of Odisha has won national and international awards for doing this well.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Look at the picture of the mountains and write your observations: (1) What type of animals do you see? (2) How are the dresses of mountain people different from those in your region? (3) Describe the trees found in the mountains.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — describe the picture printed in the book. In general: (1) yaks and other mountain animals; (2) mountain people wear warm, woollen clothes (like the bakhu) because it is cold, unlike the light clothes of hot regions; (3) oak, pine, walnut and chestnut trees grow in the mountains.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>How does the cold climate in mountain regions affect the way people live and dress?</summary>
+<p class="nw-a"><b>Ans:</b> People wear warm, woollen clothes (bakhu, dumdyam, Gunyo cholo), eat warm food (thukpa), build houses with wood and slanting roofs, and use yaks for travel. The cold makes them stay indoors more in winter and dress in layers.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>What traditional clothes are worn in your region? How do they match the local climate?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — write about your region. Example: in hot regions people wear light cotton clothes; in cold regions they wear woollen clothes.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Why do you think certain trees, like pine and oak, grow better in the mountains?</summary>
+<p class="nw-a"><b>Ans:</b> Pine and oak are suited to the cold climate, rocky soil and high altitude of the mountains. Pine trees have needle-like leaves that do not lose much water and can bear snow; oak grows well in cool, hilly areas.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>How do animals like yak survive in the cold climate of Sikkim?</summary>
+<p class="nw-a"><b>Ans:</b> Yaks have thick, long fur that keeps them warm, and strong bodies that can walk on steep, rocky mountain paths. They are also used by people for mountain travel.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Why do you think traditional houses in Sikkim are built with wood and have slanting roofs?</summary>
+<p class="nw-a"><b>Ans:</b> Wood is available in the mountains and keeps the house warm. Slanting roofs let snow and rain slide off easily, so the roof does not collapse under the weight of snow.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>Does your house have any feature similar to the houses in the mountains?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — compare your house with a mountain house (for example, a slanting roof in a rainy area, or wooden doors and windows).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>Why are landslides common in mountains during the rainy season?</summary>
+<p class="nw-a"><b>Ans:</b> In the rainy season, heavy rain loosens the soil and rocks on the steep mountain slopes, so they slide down — that is a landslide.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>What can be done to keep people safe during landslides? What can communities do to help people who lose their homes or are affected by natural disasters?</summary>
+<p class="nw-a"><b>Ans:</b> People should avoid living or travelling near steep slopes in heavy rain, listen to warnings, and move to safe shelters. Communities can help by giving food, water, shelter, clothes and medicines, and by helping rebuild houses. (Also: planting trees on slopes helps hold the soil and reduce landslides.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>Draw the landform around you. Name the area, the type of landform, and its interesting features — people, professions, food, houses, plants and animals.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — draw and describe the landform where you live.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>Compare life in the mountains, plains, desert and coastal region (trees, animals, houses, clothes, food, festivals, art forms).</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — fill in the comparison table. Summary: - Trees: Plains — crop plants and fruit trees; Desert — cactus, khejri, babool; Coastal — coconut, palm; Mountains — oak, pine, walnut, chestnut. - Animals: Plains — cows and buffaloes; Desert — camel, lizard, wild cat, python, eagle; Coastal — sea turtle, crab, dolphin, fish; Mountains — yak.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>Design and draw a landform by combining your favourite features from mountains, plains, coasts and deserts. (a) What made you choose the different features? (b) How does each feature benefit people, animals or plants? (c) What difficulties might people face living in your landform?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — design your own landform and answer the three questions.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>Which animal is called the &quot;ship of the desert&quot; and why?</summary>
+<p class="nw-a"><b>Ans:</b> The camel is called the ship of the desert because it can travel long distances across the sand, carrying people and goods, just as a ship carries people across the sea. It can survive on very little water.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>Why do desert houses have tankas?</summary>
+<p class="nw-a"><b>Ans:</b> A desert gets very little rainfall, so water is scarce. A tanka is a water tank in the house where rainwater is collected and stored for use through the year.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>What is langar sewa?</summary>
+<p class="nw-a"><b>Ans:</b> Langar sewa is the community kitchen service at a Gurudwara (for example, the Golden Temple in Amritsar) that serves free meals to all, with people volunteering to cook, serve and wash the dishes.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>Why do houses in Sikkim have slanting roofs?</summary>
+<p class="nw-a"><b>Ans:</b> Slanting roofs let snow and rain slide off easily, so the roof does not collapse under the weight of snow.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q34</span>Name the four landforms in this chapter and one food from each.</summary>
+<p class="nw-a"><b>Ans:</b> Plains (Punjab) — makki di roti. Desert (Rajasthan) — dal-bati-churma. Coastal region (Odisha) — dalma. Mountains (Sikkim) — thukpa.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="4|EVS|Our Wondrous World|9" data-title="Different Lands, Different Lives">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Write the places you visited during your vacation and something special about them. Ask two or three friends about the places they visited and fill in the table (friend, place, type of region, something special).","a":"Do in your textbook — fill in the table with your own and your friends' visits. The book gives one example: Friend 1 — a mountain region — pine trees are special there. The chapter's four examples are: Chandni — beach in Odisha (coastal); Ritika — desert of Rajasthan; Gurpreet — grandparents' house in Amritsar, Punjab (plains); Nayan — mountains of Sikkim."},{"q":"Which type of place do you find interesting? What similarities and differences do you find between the place you visited and those visited by your friends?","a":"Do in your textbook — write your own answer. Similarities: everywhere people eat, wear clothes, build houses and celebrate festivals. Differences: the land, climate, food, clothes, houses and festivals change with the landform — deserts are dry, coasts are near the sea, mountains are cold, plains are flat and fertile."},{"q":"Look at the picture of the plains and write your observations: (1) What kind of land do you see? (2) What activities are people engaged in? (3) Which animals do you see? (4) Do you notice anything unique about the clothing of the people?","a":"Do in your textbook — describe the picture printed in the book. In general: (1) flat land with large green fields; (2) farming — sowing, harvesting, carrying crops; (3) cows, buffaloes and other farm animals; (4) people wear clothes suited to the plains — for example, kurta-pyjama and turbans in Punjab."},{"q":"What is the most popular food in your region? List the main ingredients used in its preparation.","a":"Do in your textbook — write your region's popular food and its ingredients. In the chapter, Punjab's favourite food is makki di roti (corn flour) and sarson da saag (mustard leaves), with a big glass of lassi (curd)."},{"q":"What is the Golden Temple? What is langar sewa?","a":"The Golden Temple (Sri Harmandir Sahib) in Amritsar is one of the most famous Gurudwaras. Its structure is gold-plated and has a serene sarovar (water tank) around it. The Golden Temple offers langar sewa — a community kitchen service that serves free meals to all. It is one of the world's largest community service operations, where people volunteer to cook, serve and wash the dishes."},{"q":"Look at the picture of the desert and write your observations: (1) What kind of land do you see? (2) What types of plants do you see, and how are they different from the plants in your locality? (3) Is there something unique about the way people are dressed? (4) How do you think people travel in deserts? (5) What do you like the most in the picture?","a":"Do in your textbook — describe the picture printed in the book. In general: (1) dry, sandy land with sand dunes; (2) cactus, khejri and babool — they survive on very little water, unlike the green plants of most localities; (3) women wear colourful ghaghras with bandhini dupattas and bangles, men wear colourful turbans; (4) people travel on camels (the \"ship of the desert\") and in vehicles; (5) write your own favourite part."},{"q":"Why is water scarce in the desert?","a":"A desert is a dry place with very little rainfall. Because it hardly rains, there is very little water in wells, ponds and rivers — so people store water in tankas and use it carefully."},{"q":"Ask your family members about the folk songs and dances from your region, and note them down.","a":"Do in your textbook — ask your family. In the chapter, Rajasthan's folk music and dance use the khartal and sarangi, and women dance in ghaghras and bandhini dupattas."},{"q":"What is the Jaisalmer Fort?","a":"The Jaisalmer Fort is a desert fort with tall, thick walls made of golden coloured sandstone. It is one of the inhabited forts in the region. Satyajit Ray shot this fort extensively in his movie \"Sonar Kella\"."},{"q":"Look at the picture of the seashore and write your observations: (1) What activities are people doing? (2) What kinds of trees are found near the sea, and how are they different from those in deserts and plains? (3) What fun activities would you like to do on a beach? (4) What is special about the dresses people wear in coastal regions?","a":"Do in your textbook — describe the picture printed in the book. In general: (1) fishing, swimming, collecting shells, making sand art, boat rides; (2) coconut and palm trees grow near the sea — they are tall and bend with the sea wind, unlike the thorny plants of the desert or the crop plants of the plains; (3) write your own list (sand art, collecting shells, boat ride); (4) people wear light, comfortable clothes (for example, sarees like the Sambalpuri saree) suited to the hot, humid coastal c"},{"q":"What did Chandni do in Puri, according to her scrapbook?","a":"7:00 AM — saw fishermen riding boats in the vast sea. 8:00 AM — collected sea shells on the shore. 10:50 AM — went for a boat ride and saw turtles and many other creatures. 12:30 PM — mother bought a Sambalpuri saree. 4:00 PM — enjoyed sand art on the beach. 7:00 PM — watched an Odissi dance performance."},{"q":"What is the Shree Jagannath Temple? What is Rath Yatra?","a":"The Shree Jagannath Temple in Puri is one of the most popular temples in India — beautifully carved, with huge gates. Puri is famous for Rath Yatra, a grand chariot festival where thousands of people joyfully pull huge, colourful chariots of the deities Jagannath, Subhadra and Balabhadra."},{"q":"Write your observations on how life around a coastal region differs from life in a desert.","a":"In a coastal region there is plenty of water (the sea), people depend on fishing, it rains more, and the climate is hot and humid. In a desert there is very little water, people depend on farming with little water and on camels for travel, and houses store water in tankas. Coastal food includes fish and dishes like dalma and pakhala; desert food includes dal-bati-churma and ker sangri."},{"q":"Why is it important to keep our beaches clean?","a":"Beaches are home to sea animals (turtles, crabs, starfish) and are used by people for fishing, playing and tourism. Dirty beaches harm sea life, spread disease, and spoil the beauty of the place. Clean beaches keep the sea and its creatures safe."},{"q":"Can you identify these creatures: sea turtle, crab, dolphin, corals, seaweed, starfish?","a":"Do in your textbook — identify them from the pictures printed in the book."},{"q":"What are the adverse effects of a cyclone?","a":"Strong winds and heavy rain damage houses, uproot trees, destroy crops, kill animals and people, and flood coastal areas. It affects the lives of people, animals and trees badly."},{"q":"How can communities be better prepared for such situations?","a":"By early warnings (weather alerts), advance preparations (storing food and water, moving people to safe shelters), and effective management (rescue teams, help after the storm). The Government of Odisha has won national and international awards for doing this well."},{"q":"Look at the picture of the mountains and write your observations: (1) What type of animals do you see? (2) How are the dresses of mountain people different from those in your region? (3) Describe the trees found in the mountains.","a":"Do in your textbook — describe the picture printed in the book. In general: (1) yaks and other mountain animals; (2) mountain people wear warm, woollen clothes (like the bakhu) because it is cold, unlike the light clothes of hot regions; (3) oak, pine, walnut and chestnut trees grow in the mountains."},{"q":"How does the cold climate in mountain regions affect the way people live and dress?","a":"People wear warm, woollen clothes (bakhu, dumdyam, Gunyo cholo), eat warm food (thukpa), build houses with wood and slanting roofs, and use yaks for travel. The cold makes them stay indoors more in winter and dress in layers."},{"q":"What traditional clothes are worn in your region? How do they match the local climate?","a":"Do in your textbook — write about your region. Example: in hot regions people wear light cotton clothes; in cold regions they wear woollen clothes."},{"q":"Why do you think certain trees, like pine and oak, grow better in the mountains?","a":"Pine and oak are suited to the cold climate, rocky soil and high altitude of the mountains. Pine trees have needle-like leaves that do not lose much water and can bear snow; oak grows well in cool, hilly areas."},{"q":"How do animals like yak survive in the cold climate of Sikkim?","a":"Yaks have thick, long fur that keeps them warm, and strong bodies that can walk on steep, rocky mountain paths. They are also used by people for mountain travel."},{"q":"Why do you think traditional houses in Sikkim are built with wood and have slanting roofs?","a":"Wood is available in the mountains and keeps the house warm. Slanting roofs let snow and rain slide off easily, so the roof does not collapse under the weight of snow."},{"q":"Does your house have any feature similar to the houses in the mountains?","a":"Do in your textbook — compare your house with a mountain house (for example, a slanting roof in a rainy area, or wooden doors and windows)."},{"q":"Why are landslides common in mountains during the rainy season?","a":"In the rainy season, heavy rain loosens the soil and rocks on the steep mountain slopes, so they slide down — that is a landslide."},{"q":"What can be done to keep people safe during landslides? What can communities do to help people who lose their homes or are affected by natural disasters?","a":"People should avoid living or travelling near steep slopes in heavy rain, listen to warnings, and move to safe shelters. Communities can help by giving food, water, shelter, clothes and medicines, and by helping rebuild houses. (Also: planting trees on slopes helps hold the soil and reduce landslides.)"},{"q":"Draw the landform around you. Name the area, the type of landform, and its interesting features — people, professions, food, houses, plants and animals.","a":"Do in your textbook — draw and describe the landform where you live."},{"q":"Compare life in the mountains, plains, desert and coastal region (trees, animals, houses, clothes, food, festivals, art forms).","a":"Do in your textbook — fill in the comparison table. Summary: - Trees: Plains — crop plants and fruit trees; Desert — cactus, khejri, babool; Coastal — coconut, palm; Mountains — oak, pine, walnut, chestnut. - Animals: Plains — cows and buffaloes; Desert — camel, lizard, wild cat, python, eagle; Coastal — sea turtle, crab, dolphin, fish; Mountains — yak."},{"q":"Design and draw a landform by combining your favourite features from mountains, plains, coasts and deserts. (a) What made you choose the different features? (b) How does each feature benefit people, animals or plants? (c) What difficulties might people face living in your landform?","a":"Do in your textbook — design your own landform and answer the three questions."},{"q":"Which animal is called the \"ship of the desert\" and why?","a":"The camel is called the ship of the desert because it can travel long distances across the sand, carrying people and goods, just as a ship carries people across the sea. It can survive on very little water."},{"q":"Why do desert houses have tankas?","a":"A desert gets very little rainfall, so water is scarce. A tanka is a water tank in the house where rainwater is collected and stored for use through the year."},{"q":"What is langar sewa?","a":"Langar sewa is the community kitchen service at a Gurudwara (for example, the Golden Temple in Amritsar) that serves free meals to all, with people volunteering to cook, serve and wash the dishes."},{"q":"Why do houses in Sikkim have slanting roofs?","a":"Slanting roofs let snow and rain slide off easily, so the roof does not collapse under the weight of snow."},{"q":"Name the four landforms in this chapter and one food from each.","a":"Plains (Punjab) — makki di roti. Desert (Rajasthan) — dal-bati-churma. Coastal region (Odisha) — dalma. Mountains (Sikkim) — thukpa."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">9 of 10 chapters &middot; EVS</span><span class="chapter-pos-bar" role="img" aria-label="9 of 10 chapters in EVS"><i style="width:90%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="how-things-are-made.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 8</span><span class="pager-title">How Things are Made</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="our-sky.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 10</span><span class="pager-title">Our Sky</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-4/index.html">Back to Class 4 &middot; EVS</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

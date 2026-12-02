@@ -1,0 +1,260 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="A Watering Rhyme • The Giving Tree • The Donkey — Class 4 English notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>A Watering Rhyme • The Giving Tree • The Donkey — Class 4 English — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-4/index.html">Class 4</a><span aria-hidden="true">/</span>
+    <span>English</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 4 &middot; English &middot; Marigold</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 7: A Watering Rhyme • The Giving Tree • The Donkey</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 17 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Early in the morning, or in the evening hour, are the times to water every kind of flower. Watering at noonday, when the sun is high, doesn't help the flowers — it only makes them die. Also, when you water, water at the roots; flowers keep their mouths where we should wear our boots. Soak the earth around them, and then through all the heat the flowers will have water for their thirsty &quot;feet&quot;! Once there was a tree and it loved a little boy. Every day the boy would visit the tree and enjoy its company — climbing up its trunk, swinging from its branches, eating its apples, and sleeping in its shade. The tree was happy. As the boy grew older he went away, and the tree was often alone.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Adverbs — describing how an action is done — add -ly to adjectives: loud → loudly; silent → silently; slow → slowly; happy → happily; neat → neatly.</li>
+        <li>Singular and plural — one apple, many apples; one banana, many bananas; one orange, many oranges; one trunk, many trunks; one branch, many branches; one leaf, m</li>
+        <li>Punctuation — capital letters, commas, full stops and question marks — (a) On Monday, I will go to school.</li>
+        <li>Words ending in -ing — morning, evening, watering. Add -ing to make new words: e.g.</li>
+        <li>Words that sound alike (homophones) — our/hour; their/there; flour/flower; where/wear; son/sun; threw/through.</li>
+        <li>Rhyming words — morning/evening; hour/flower; high/die; roots/boots; heat/feet.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (17)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>What is the best time to water the plants?</summary>
+<p class="nw-a"><b>Ans:</b> Early in the morning or in the evening hour is the best time to water plants.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>When should we not water the plants?</summary>
+<p class="nw-a"><b>Ans:</b> We should not water the plants at noonday, when the sun is high — it doesn't help the flowers, it only makes them die.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Which part of the plant should be watered?</summary>
+<p class="nw-a"><b>Ans:</b> The roots should be watered — &quot;Water at the roots.&quot; (Flowers keep their mouths where we wear our boots — down at the roots.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Do you have a garden at home?</summary>
+<p class="nw-a"><b>Ans:</b> (Personal answer.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Name some flowers which grow in your garden or near your house.</summary>
+<p class="nw-a"><b>Ans:</b> (Personal answer — e.g. rose, marigold, jasmine, lotus, hibiscus.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Give another word for 'thirsty feet'.</summary>
+<p class="nw-a"><b>Ans:</b> Roots — the &quot;thirsty feet&quot; of the flowers are their roots.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>How did the boy enjoy the company of the tree?</summary>
+<p class="nw-a"><b>Ans:</b> The boy climbed up the tree's trunk, swung from its branches, ate its apples and slept in its shade.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>How did the tree help the boy earn money?</summary>
+<p class="nw-a"><b>Ans:</b> The tree told the boy to pluck its apples and sell them in the market — then he would have money.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>What did the boy make with the branches of the tree?</summary>
+<p class="nw-a"><b>Ans:</b> The boy made a house with the branches of the tree.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>What did the boy make with the trunk of the tree?</summary>
+<p class="nw-a"><b>Ans:</b> The boy made a boat with the trunk of the tree.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>How was the stump of the tree useful?</summary>
+<p class="nw-a"><b>Ans:</b> The old stump was useful as a quiet place for the old man to sit and rest on.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Why is the play called 'The Giving Tree'?</summary>
+<p class="nw-a"><b>Ans:</b> Because the tree keeps giving to the boy all its life — its apples, its branches, its trunk — and is happy in giving, asking for nothing in return.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Why should we not water plants at noon?</summary>
+<p class="nw-a"><b>Ans:</b> Because at noon the sun is high and hot; watering then does not help the flowers — it only makes them die.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>What did the tree give the boy at each stage of his life?</summary>
+<p class="nw-a"><b>Ans:</b> As a boy: apples to eat and shade to sleep in. As a young man: apples to sell for money, branches for a house, and its trunk for a boat. As an old man: its stump to sit and rest on.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Why was the tree happy even after giving away everything?</summary>
+<p class="nw-a"><b>Ans:</b> Because the tree loved the boy and was happy in giving — giving made the tree happy, and the old stump could still give the old man a place to rest.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Write the plural forms of: leaf, branch, flower, mango, city.</summary>
+<p class="nw-a"><b>Ans:</b> leaf → leaves; branch → branches; flower → flowers; mango → mangoes; city → cities.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Write two sentences about how you care for a plant.</summary>
+<p class="nw-a"><b>Ans:</b> (Examples:) I water my plant early in the morning. I keep it in sunlight and do not pluck its flowers.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="4|English|Marigold|7" data-title="A Watering Rhyme • The Giving Tree • The Donkey">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"What is the best time to water the plants?","a":"Early in the morning or in the evening hour is the best time to water plants."},{"q":"When should we not water the plants?","a":"We should not water the plants at noonday, when the sun is high — it doesn't help the flowers, it only makes them die."},{"q":"Which part of the plant should be watered?","a":"The roots should be watered — \"Water at the roots.\" (Flowers keep their mouths where we wear our boots — down at the roots.)"},{"q":"Do you have a garden at home?","a":"(Personal answer.)"},{"q":"Name some flowers which grow in your garden or near your house.","a":"(Personal answer — e.g. rose, marigold, jasmine, lotus, hibiscus.)"},{"q":"Give another word for 'thirsty feet'.","a":"Roots — the \"thirsty feet\" of the flowers are their roots."},{"q":"How did the boy enjoy the company of the tree?","a":"The boy climbed up the tree's trunk, swung from its branches, ate its apples and slept in its shade."},{"q":"How did the tree help the boy earn money?","a":"The tree told the boy to pluck its apples and sell them in the market — then he would have money."},{"q":"What did the boy make with the branches of the tree?","a":"The boy made a house with the branches of the tree."},{"q":"What did the boy make with the trunk of the tree?","a":"The boy made a boat with the trunk of the tree."},{"q":"How was the stump of the tree useful?","a":"The old stump was useful as a quiet place for the old man to sit and rest on."},{"q":"Why is the play called 'The Giving Tree'?","a":"Because the tree keeps giving to the boy all its life — its apples, its branches, its trunk — and is happy in giving, asking for nothing in return."},{"q":"Why should we not water plants at noon?","a":"Because at noon the sun is high and hot; watering then does not help the flowers — it only makes them die."},{"q":"What did the tree give the boy at each stage of his life?","a":"As a boy: apples to eat and shade to sleep in. As a young man: apples to sell for money, branches for a house, and its trunk for a boat. As an old man: its stump to sit and rest on."},{"q":"Why was the tree happy even after giving away everything?","a":"Because the tree loved the boy and was happy in giving — giving made the tree happy, and the old stump could still give the old man a place to rest."},{"q":"Write the plural forms of: leaf, branch, flower, mango, city.","a":"leaf → leaves; branch → branches; flower → flowers; mango → mangoes; city → cities."},{"q":"Write two sentences about how you care for a plant.","a":"(Examples:) I water my plant early in the morning. I keep it in sunlight and do not pluck its flowers."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">14 of 21 chapters &middot; English</span><span class="chapter-pos-bar" role="img" aria-label="14 of 21 chapters in English"><i style="width:67%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="fit-body-fit-mind-fit-nation.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 7</span><span class="pager-title">Fit Body, Fit Mind, Fit Nation</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="the-lagori-champions.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 8</span><span class="pager-title">The Lagori Champions</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-4/index.html">Back to Class 4 &middot; English</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

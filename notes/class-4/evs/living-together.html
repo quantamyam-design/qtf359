@@ -1,0 +1,293 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Living Together — Class 4 EVS notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Living Together — Class 4 EVS — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-4/index.html">Class 4</a><span aria-hidden="true">/</span>
+    <span>EVS</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 4 &middot; EVS &middot; Our Wondrous World</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 1: Living Together</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 28 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">This chapter is about community — the people and places around us who depend on each other. Chandan lives in a village with a playground, a big banyan tree, shops, a health centre, a school, roads and the police. Everyone uses these public places, and people come together to clean and decorate them. The chapter follows the village's celebration of Van Mahotsav (the Tree Planting Festival, 1–7 July every year): children, parents and neighbours clean the park, repair benches and the street light, bring saplings, plant trees and share a community feast.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>A community is made of people and places that depend on each other: shops, roads, health centres, schools, the police, parks and playgrounds.</li>
+        <li>Public places are used by everyone — for playing, relaxing, meeting others and celebrating. We must keep them clean and safe.</li>
+        <li>Van Mahotsav is celebrated every year from 1 July to 7 July (in the rainy season). People plant trees to protect the environment and make the earth greener.</li>
+        <li>In the story, the villagers help in different ways: Sameer repairs the benches (wood and nails), Babita repairs the street light, Noor brings saplings from her</li>
+        <li>Community Bridge Across a River: in Kanker, Chhattisgarh, the Chinar river overflows in the rainy season, making it hard to reach schools and hospitals.</li>
+        <li>Sharing a meal: after planting, the villagers shared a community feast. Children handed out banana leaves and volunteers served food.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (28)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Look at the picture of Chandan's village. What do you see in the picture?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — describe the picture printed in the book (the playground, the big banyan tree, the houses, the shops, the road and the people).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Explore your locality. How are the people and places around you connected to each other? Complete the table.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — fill it in for your own locality. The book gives these examples: - Shopkeeper — sells goods like food items, clothes and products for daily needs; sells local products. - Road — connects people living in different areas; allows easy movement of goods and services. - Health Centre — provides treatment for illness. - Police — provides safety. - School — teaches children; helps them learn new things.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Why is it important to have places like parks, schools, hospitals and bus stops in your locality?</summary>
+<p class="nw-a"><b>Ans:</b> Parks give us a place to play, walk and breathe fresh air; schools give children education; hospitals give treatment when we are ill; bus stops let us travel easily. Without them, daily life would be very difficult.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>How would life be different if one or more of these places in your locality did not exist?</summary>
+<p class="nw-a"><b>Ans:</b> If there were no school, children would have to travel far to study; if there were no hospital, sick people would get no treatment nearby; if there were no park, children would have no safe place to play; if there were no bus stop, travel would be hard. Life would be much harder and less healthy.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>What can you do to keep these places clean and safe?</summary>
+<p class="nw-a"><b>Ans:</b> Do not litter — use dustbins; do not damage benches, walls or plants; plant trees; report broken lights or damaged things to elders; help in cleanliness drives.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>When is Van Mahotsav celebrated, and why do people plant trees during it?</summary>
+<p class="nw-a"><b>Ans:</b> Van Mahotsav is celebrated every year from 1 July to 7 July (during the rainy season). People plant trees to protect the environment and make the earth greener.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Make a colourful poster to invite people from the neighbourhood to take part in the Van Mahotsav.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — make the poster on chart paper with colours, writing the date (1–7 July), the place (the park near the school), and what will happen (cleaning the park and planting trees).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Identify the people who help in maintaining your locality. What are their occupations?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — for your own locality. Examples: sweeper (cleans streets), gardener (looks after the park), mason (mends walls), electrician (repairs street lights), doctor/nurse (health centre), police (safety), shopkeeper (sells daily needs).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>List different kinds of work required for developing and maintaining the park. Mention the material, tools and skills required. (One example is given: Mason — mending walls using bricks and cement — trowel.)</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — fill in the table. Examples: gardener — planting saplings — saplings, spade, watering can; carpenter — fixing benches — wood, nails, hammer, saw; electrician — repairing the street light — wires, bulb, screwdriver; painter — painting the park walls — paint, brush.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Find out from your family members or neighbours about their work. What questions would you ask them?</summary>
+<p class="nw-a"><b>Ans:</b> The book suggests: (a) What do you like the most about your work? (b) What types of tools or things do you use? (c) What challenges do you face? Ask these to a family member or neighbour and write their answers in your textbook.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>It is important for communities to come together in times of need. What do you think about this statement?</summary>
+<p class="nw-a"><b>Ans:</b> Yes, it is true. One person alone cannot build a bridge or clean a whole park, but when everyone works together, even a big problem can be solved quickly — the people of Kanker built a bridge in just two days because they worked as a team.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Do people in your locality come together and support each other? Can you remember one such occasion?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — write about an occasion from your own locality (for example, a cleanliness drive, a festival, or neighbours helping during heavy rain).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>How do you work together with your family or community while preparing for a festival or any other occasion?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — write your own answer. Example: everyone shares the work — some cook, some clean, some decorate, some serve food, and everyone eats together.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>What happens to the banana leaves after the feast, and why is it useful?</summary>
+<p class="nw-a"><b>Ans:</b> The leaves are disposed of in a pit. Buried leaves become manure, which improves the quality of the soil.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>What are some of the ways by which we can take care of nature and our neighbourhood?</summary>
+<p class="nw-a"><b>Ans:</b> Plant trees and water them; do not litter; keep parks and public places clean; save water; do not damage plants or public property; help in cleanliness drives.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>How does helping others and working together make our community better?</summary>
+<p class="nw-a"><b>Ans:</b> Work gets done faster and better; people trust and like each other more; problems like a broken park or a flooded road get solved; everyone feels happy and safe, and the neighbourhood stays clean and green.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Write the different roles people play in your school, and how they help. (Teacher — a teacher helps students learn new things. School bus driver — ?)</summary>
+<p class="nw-a"><b>Ans:</b> Teacher — helps students learn new things. School bus driver — drives the bus and brings children to school and back home safely. Other roles: head teacher/principal — runs the school; caretaker — keeps the school clean and safe; cook — cooks the mid-day meal; gardener — looks after the school garden; librarian — helps children find books.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>(a) Why is it important for everyone to work as a team in a school? (b) What is your role as a member of your school community?</summary>
+<p class="nw-a"><b>Ans:</b> (a) A school works well only when everyone does their job and helps each other — teachers teach, drivers bring children safely, caretakers keep the school clean, and students learn. (b) Do in your textbook — write your own role (for example: I study well, keep my classroom clean, help my classmates, and take care of school property).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>In a group of 4–5 students, choose one activity (tree plantation, cleanliness drive, or making artefacts from nature) and fill in the table (group name, activity, material used, what you learnt).</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — do the activity with your group and fill in the table.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Match the riddles with their solutions: (a) a place where people wait to catch a ride; (b) a place that keeps letters, with stamps and parcels; (c) a place full of colours and lights where people shop; (d) a place with swings and slides.</summary>
+<p class="nw-a"><b>Ans:</b> (a) Bus stop. (b) Post office (shown in the picture in the book). (c) Market. (d) Park / playground.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Choose a public place of your interest and create a similar riddle about it for your friends to solve.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — write your own riddle. Example: &quot;I keep many books on shelves high and low, you sit and read in silence — what am I?&quot; (Answer: library.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>In groups, think of a situation in your locality that needs to be improved, identify activities that can make a difference, and complete the table. (a) Do you think working together can make your activities more useful? Give reasons. (b) How will your involvement help the community?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — fill in the table for your locality. (a) Yes — many hands make the work faster and better, and more people means more ideas and more help. (b) My involvement helps because even one person's effort (planting a tree, picking up litter, helping a neighbour) makes the locality cleaner and better.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Ask your family about any one special skill or craft (for example basket making, wall painting, pottery) that is famous in your region.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — ask your family and write what you learn (the name of the craft, who makes it, and what material is used).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>What is Van Mahotsav? When is it celebrated?</summary>
+<p class="nw-a"><b>Ans:</b> Van Mahotsav is the Tree Planting Festival of India. It is celebrated every year from 1 July to 7 July, during the rainy season. People plant trees to protect the environment.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>Give two examples from the chapter of communities working together to solve a problem.</summary>
+<p class="nw-a"><b>Ans:</b> (1) The villagers of Chandan's village cleaned the park, repaired benches and the street light, and planted trees together for Van Mahotsav. (2) The people of Kanker, Chhattisgarh, built a bridge across the Chinar river in just two days in the rainy season of 2024.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>What is a Bhela Ghar? When is it built?</summary>
+<p class="nw-a"><b>Ans:</b> A Bhela Ghar is a hut made of bamboo and hay. It is built in Assam on Uruka (14 January), the first day of Magh Bihu, and the celebration ends with a big feast.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>Who are the Khetala?</summary>
+<p class="nw-a"><b>Ans:</b> In Sikkim, the Khetala are people who are specialists in agriculture and help each other at harvest time, so the crops are harvested easily and the community bond grows stronger.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>Why should we keep public places clean? Give two reasons.</summary>
+<p class="nw-a"><b>Ans:</b> (1) Everyone uses public places, so a clean park, school or road keeps everyone healthy and safe. (2) Clean and beautiful public places make people happy and proud of their neighbourhood, and they bring people together.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="4|EVS|Our Wondrous World|1" data-title="Living Together">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Look at the picture of Chandan's village. What do you see in the picture?","a":"Do in your textbook — describe the picture printed in the book (the playground, the big banyan tree, the houses, the shops, the road and the people)."},{"q":"Explore your locality. How are the people and places around you connected to each other? Complete the table.","a":"Do in your textbook — fill it in for your own locality. The book gives these examples: - Shopkeeper — sells goods like food items, clothes and products for daily needs; sells local products. - Road — connects people living in different areas; allows easy movement of goods and services. - Health Centre — provides treatment for illness. - Police — provides safety. - School — teaches children; helps them learn new things."},{"q":"Why is it important to have places like parks, schools, hospitals and bus stops in your locality?","a":"Parks give us a place to play, walk and breathe fresh air; schools give children education; hospitals give treatment when we are ill; bus stops let us travel easily. Without them, daily life would be very difficult."},{"q":"How would life be different if one or more of these places in your locality did not exist?","a":"If there were no school, children would have to travel far to study; if there were no hospital, sick people would get no treatment nearby; if there were no park, children would have no safe place to play; if there were no bus stop, travel would be hard. Life would be much harder and less healthy."},{"q":"What can you do to keep these places clean and safe?","a":"Do not litter — use dustbins; do not damage benches, walls or plants; plant trees; report broken lights or damaged things to elders; help in cleanliness drives."},{"q":"When is Van Mahotsav celebrated, and why do people plant trees during it?","a":"Van Mahotsav is celebrated every year from 1 July to 7 July (during the rainy season). People plant trees to protect the environment and make the earth greener."},{"q":"Make a colourful poster to invite people from the neighbourhood to take part in the Van Mahotsav.","a":"Do in your textbook — make the poster on chart paper with colours, writing the date (1–7 July), the place (the park near the school), and what will happen (cleaning the park and planting trees)."},{"q":"Identify the people who help in maintaining your locality. What are their occupations?","a":"Do in your textbook — for your own locality. Examples: sweeper (cleans streets), gardener (looks after the park), mason (mends walls), electrician (repairs street lights), doctor/nurse (health centre), police (safety), shopkeeper (sells daily needs)."},{"q":"List different kinds of work required for developing and maintaining the park. Mention the material, tools and skills required. (One example is given: Mason — mending walls using bricks and cement — trowel.)","a":"Do in your textbook — fill in the table. Examples: gardener — planting saplings — saplings, spade, watering can; carpenter — fixing benches — wood, nails, hammer, saw; electrician — repairing the street light — wires, bulb, screwdriver; painter — painting the park walls — paint, brush."},{"q":"Find out from your family members or neighbours about their work. What questions would you ask them?","a":"The book suggests: (a) What do you like the most about your work? (b) What types of tools or things do you use? (c) What challenges do you face? Ask these to a family member or neighbour and write their answers in your textbook."},{"q":"It is important for communities to come together in times of need. What do you think about this statement?","a":"Yes, it is true. One person alone cannot build a bridge or clean a whole park, but when everyone works together, even a big problem can be solved quickly — the people of Kanker built a bridge in just two days because they worked as a team."},{"q":"Do people in your locality come together and support each other? Can you remember one such occasion?","a":"Do in your textbook — write about an occasion from your own locality (for example, a cleanliness drive, a festival, or neighbours helping during heavy rain)."},{"q":"How do you work together with your family or community while preparing for a festival or any other occasion?","a":"Do in your textbook — write your own answer. Example: everyone shares the work — some cook, some clean, some decorate, some serve food, and everyone eats together."},{"q":"What happens to the banana leaves after the feast, and why is it useful?","a":"The leaves are disposed of in a pit. Buried leaves become manure, which improves the quality of the soil."},{"q":"What are some of the ways by which we can take care of nature and our neighbourhood?","a":"Plant trees and water them; do not litter; keep parks and public places clean; save water; do not damage plants or public property; help in cleanliness drives."},{"q":"How does helping others and working together make our community better?","a":"Work gets done faster and better; people trust and like each other more; problems like a broken park or a flooded road get solved; everyone feels happy and safe, and the neighbourhood stays clean and green."},{"q":"Write the different roles people play in your school, and how they help. (Teacher — a teacher helps students learn new things. School bus driver — ?)","a":"Teacher — helps students learn new things. School bus driver — drives the bus and brings children to school and back home safely. Other roles: head teacher/principal — runs the school; caretaker — keeps the school clean and safe; cook — cooks the mid-day meal; gardener — looks after the school garden; librarian — helps children find books."},{"q":"(a) Why is it important for everyone to work as a team in a school? (b) What is your role as a member of your school community?","a":"(a) A school works well only when everyone does their job and helps each other — teachers teach, drivers bring children safely, caretakers keep the school clean, and students learn. (b) Do in your textbook — write your own role (for example: I study well, keep my classroom clean, help my classmates, and take care of school property)."},{"q":"In a group of 4–5 students, choose one activity (tree plantation, cleanliness drive, or making artefacts from nature) and fill in the table (group name, activity, material used, what you learnt).","a":"Do in your textbook — do the activity with your group and fill in the table."},{"q":"Match the riddles with their solutions: (a) a place where people wait to catch a ride; (b) a place that keeps letters, with stamps and parcels; (c) a place full of colours and lights where people shop; (d) a place with swings and slides.","a":"(a) Bus stop. (b) Post office (shown in the picture in the book). (c) Market. (d) Park / playground."},{"q":"Choose a public place of your interest and create a similar riddle about it for your friends to solve.","a":"Do in your textbook — write your own riddle. Example: \"I keep many books on shelves high and low, you sit and read in silence — what am I?\" (Answer: library.)"},{"q":"In groups, think of a situation in your locality that needs to be improved, identify activities that can make a difference, and complete the table. (a) Do you think working together can make your activities more useful? Give reasons. (b) How will your involvement help the community?","a":"Do in your textbook — fill in the table for your locality. (a) Yes — many hands make the work faster and better, and more people means more ideas and more help. (b) My involvement helps because even one person's effort (planting a tree, picking up litter, helping a neighbour) makes the locality cleaner and better."},{"q":"Ask your family about any one special skill or craft (for example basket making, wall painting, pottery) that is famous in your region.","a":"Do in your textbook — ask your family and write what you learn (the name of the craft, who makes it, and what material is used)."},{"q":"What is Van Mahotsav? When is it celebrated?","a":"Van Mahotsav is the Tree Planting Festival of India. It is celebrated every year from 1 July to 7 July, during the rainy season. People plant trees to protect the environment."},{"q":"Give two examples from the chapter of communities working together to solve a problem.","a":"(1) The villagers of Chandan's village cleaned the park, repaired benches and the street light, and planted trees together for Van Mahotsav. (2) The people of Kanker, Chhattisgarh, built a bridge across the Chinar river in just two days in the rainy season of 2024."},{"q":"What is a Bhela Ghar? When is it built?","a":"A Bhela Ghar is a hut made of bamboo and hay. It is built in Assam on Uruka (14 January), the first day of Magh Bihu, and the celebration ends with a big feast."},{"q":"Who are the Khetala?","a":"In Sikkim, the Khetala are people who are specialists in agriculture and help each other at harvest time, so the crops are harvested easily and the community bond grows stronger."},{"q":"Why should we keep public places clean? Give two reasons.","a":"(1) Everyone uses public places, so a clean park, school or road keeps everyone healthy and safe. (2) Clean and beautiful public places make people happy and proud of their neighbourhood, and they bring people together."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">1 of 10 chapters &middot; EVS</span><span class="chapter-pos-bar" role="img" aria-label="1 of 10 chapters in EVS"><i style="width:10%"></i></span></p>
+        <div class="chapter-pager-links">
+          <span class="pager-card pager-card--off" style="--i:0" aria-disabled="true"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Start of EVS — this is the first chapter</span></span>
+          <a class="pager-card pager-card--next" style="--i:1" href="exploring-our-neighbourhood.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 2</span><span class="pager-title">Exploring Our Neighbourhood</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-4/index.html">Back to Class 4 &middot; EVS</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

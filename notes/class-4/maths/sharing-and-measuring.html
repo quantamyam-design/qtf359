@@ -1,0 +1,368 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Sharing and Measuring — Class 4 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Sharing and Measuring — Class 4 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-4/index.html">Class 4</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 4 &middot; Maths &middot; Maths Mela</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 5: Sharing and Measuring</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 53 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Ikra and Samina share one drawing sheet; Sumedha shares dhokla with guests who keep arriving; Idha plants flowers in equal parts of her garden; Karan makes dosas with toppings in fractions. The chapter teaches fractions as equal parts of a whole — half (1/2), quarter (1/4), third (1/3), fifth (1/5) and so on — how to compare fractions, and how to find a fraction of a collection (e.g. 1/4 of 8 diyas = 2 diyas). There is no separate end-of-chapter exercise in this book: the questions are the activities inside the chapter, and they are answered below.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>When an object is divided into two equal parts, each part is called a half (1/2). When divided into four equal parts, each part is a quarter (1/4).</li>
+        <li>1/2 = 2/4. One half of the paper is exactly the same as two quarters — so Samina choosing &quot;two quarters&quot; instead of &quot;one half&quot; gets her no extra paper at all!</li>
+        <li>Parts must be equal to be halves or quarters. A shape cut into two unequal parts is not cut into halves.</li>
+        <li>2 halves make a whole (1/2 + 1/2 = 1). 4 quarters make a whole, 5 fifths make a whole, 6 sixths make a whole.</li>
+        <li>When a whole is shared among more people, each person's share gets smaller: 1/2 &gt; 1/3 &gt; 1/4 &gt; 1/5 &gt; 1/6 &gt; 1/8 &gt; 1/9.</li>
+        <li>To compare unit fractions (fractions with numerator 1), the bigger the denominator, the smaller the fraction: 1/4 &gt; 1/5, 1/6 &gt; 1/9, 1/6 &gt; 1/8.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (53)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Let Us Discuss: Which part of the paper would you have chosen — one half or two quarters? Why?</summary>
+<p class="nw-a"><b>Ans:</b> It makes no difference — one half and two quarters are equal (1/2 = 2/4). Either choice gives you exactly half the paper.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Do you think Ikra shared the paper equally? Why? Try with a paper.</summary>
+<p class="nw-a"><b>Ans:</b> Yes. Ikra divided the paper into equal parts, and one half is the same amount as two quarters, so both sisters got the same amount.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>How do you know that the paper has been divided equally?</summary>
+<p class="nw-a"><b>Ans:</b> The two parts are exactly the same size and shape — if you fold one part over the other, they match perfectly.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Why do you think Samina chose two quarters of the paper?</summary>
+<p class="nw-a"><b>Ans:</b> Samina thought &quot;two quarters&quot; sounded bigger than &quot;one half&quot; because 2 is more than 1 — but two quarters together are exactly equal to one half.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Samina has divided some figures into two parts. Colour the figures that are divided into halves correctly. How did you get the answer?</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — colour only the figures where the two parts are exactly equal. A figure cut into two unequal parts is not divided into halves.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Divide the shapes into halves by drawing a line.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — draw a line that cuts each shape into two exactly equal parts.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Divide these shapes into 4 equal parts/quarters.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — divide each shape into four parts that are all the same size; each part is 1/4.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Think: How would we write the fraction for each part if we divided an object into 5 equal parts?</summary>
+<p class="nw-a"><b>Ans:</b> Each part would be 1/5 (one-fifth).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>In how many different ways can you fold/cut a rectangular paper in two equal parts? Try it with a rectangular paper.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook.) Many ways: fold it in half lengthwise, fold it in half breadthwise, or fold it corner to corner (diagonally) — every fold that makes two exactly equal parts works.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>Now try to draw and show five different ways in which we can fold/cut a rectangle into four equal parts (1/4 or quarter).</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook.) For example: (1) fold in half, then in half again lengthwise; (2) fold in half, then in half again breadthwise; (3) fold into four strips; (4) fold diagonally both ways; (5) fold in half lengthwise and then in half breadthwise.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>Match the following parts with their corresponding wholes.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — match each part, e.g. &quot;I am 1 of 2&quot; (a half) or &quot;I am 1 of 4&quot; (a quarter), to the whole it came from.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>(Story) Sumedha and Vinayak share the dhokla equally. Then Kumar arrives, then Paridhi, then Idha. What is Sumedha's share each time?</summary>
+<p class="nw-a"><b>Ans:</b> With 2 children (Sumedha and Vinayak), each gets 1/2. With 3 children (Kumar joins), each gets 1/3. With 4 children (Paridhi joins), each gets 1/4. With 5 children (Idha joins), each gets 1/5.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Idha says, &quot;Sumedha, I do not like dhokla. Please take my share.&quot; How much dhokla does Sumedha get now?</summary>
+<p class="nw-a"><b>Ans:</b> Sumedha gets her own share (1/5) plus Idha's share (1/5) = 2/5 of the dhokla.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Let Us Discuss 1. What is Sumedha observing about her share as each guest comes in?</summary>
+<p class="nw-a"><b>Ans:</b> Her share gets smaller and smaller with every new guest: 1/2, then 1/3, then 1/4, then 1/5.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Let Us Discuss 2. In which situation will Sumedha get to eat more dhokla: when shared among 9 people or 11 people?</summary>
+<p class="nw-a"><b>Ans:</b> When shared among 9 people — 1/9 is bigger than 1/11, because the dhokla is cut into fewer pieces.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Let Us Discuss 3. How many pieces of 1/6 would make a complete dhokla?</summary>
+<p class="nw-a"><b>Ans:</b> 6 pieces (6 × 1/6 = 1 whole).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Let Us Discuss 4. What would be Sumedha's share, if Idha and Vinayak both give their share of dhokla to her?</summary>
+<p class="nw-a"><b>Ans:</b> Five children share the dhokla, so each gets 1/5. Sumedha gets her own 1/5 + Idha's 1/5 + Vinayak's 1/5 = 3/5 of the dhokla.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Let Us Do 1. How much dhokla would each person get if it was shared equally among 6 people? Try also with 8 people. Who will get the bigger pieces of dhokla? Draw and explain.</summary>
+<p class="nw-a"><b>Ans:</b> Among 6 people, each gets 1/6. Among 8 people, each gets 1/8. The people sharing among 6 get bigger pieces, because 1/6 &gt; 1/8.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Let Us Do 2. Shade a portion of the dhokla to represent the fraction Sumedha would get when the dhokla is shared equally among the given number of people: 2 people, 3 people, 4 people, 5 people, 8 people, 9 people.</summary>
+<p class="nw-a"><b>Ans:</b> 2 people — Sumedha's share = 1/2 (half). 3 people — 1/3 (one-third). 4 people — 1/4. 5 people — 1/5. 8 people — 1/8. 9 people — 1/9. (Do in your textbook for the shading — shade one part out of the total number of equal parts.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Share your observations about the different pieces and the whole.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook with the fraction kit.) The pieces are parts of the same whole: two 1/2 pieces, three 1/3 pieces, four 1/4 pieces and so on all make one whole.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Take any two different pieces of the fraction kit and compare them. Discuss which one is smaller and why.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook.) The piece with the bigger denominator is smaller — for example, 1/5 is smaller than 1/4, because the whole is cut into more pieces.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Sumedha noticed that when a whole is equally divided in a larger number of parts, each part gets smaller. Do you agree with Sumedha?</summary>
+<p class="nw-a"><b>Ans:</b> Yes. The more parts you cut a whole into, the smaller each part becomes.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Sumedha says, &quot;When I join 5 pieces of 1/5, it makes a whole dhokla.&quot; Try to do it yourself with your fraction kit.</summary>
+<p class="nw-a"><b>Ans:</b> Yes, that is correct: 1/5 + 1/5 + 1/5 + 1/5 + 1/5 = 5/5 = 1 whole.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>Sumedha says that this part is one-third of the complete whole. Why is she saying so?</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — the part she points to is one of three equal parts of the whole, so it is 1/3.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>Let us try to fill in the blanks. Both the fractions are parts of the same whole. Use your fraction kit, if necessary. (1) ________ is greater than ________ (1/5, 1/4). (2) ________ &gt; ________ (1/9, 1/6). (3) 1/6 _____ 1/8. (4) ________ is smaller than ________ (____, ____).</summary>
+<p class="nw-a"><b>Ans:</b> (1) 1/4 is greater than 1/5. (2) 1/6 &gt; 1/9. (3) 1/6 &gt; 1/8. (4) (Example:) 1/5 is smaller than 1/4.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>Idha has seeds of 5 different flowering plants — Rose, Mogra, Lily, Marigold, and Jasmine — planted equally in her garden. Mogra in 1/5 part; Marigold in ________ part; Jasmine in ________ part; Rose in 1/5 and 1/5 part or a total of 2/5 part.</summary>
+<p class="nw-a"><b>Ans:</b> In the first garden, each flower gets 1/5 part: Marigold in 1/5 part, Jasmine in 1/5 part. Rose gets two parts because Idha has very few Lily seeds and plants Roses in two parts instead: Rose = 2/5 part.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>Look at the garden and answer: Mogra in ________ part. Marigold in ________ part. Rose in 1/5 + 1/5 + 1/5 part or a total of 3/5 part.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — read the fractions from the garden picture.) Rose = 3/5 part. Mogra and Marigold share the remaining 2/5 part.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>Look at the garden and answer: Marigold in ________ part. Rose in 1/5 + 1/5 + 1/5 + 1/5 or a total of 4/5 part.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — read the fractions from the garden picture.) Rose = 4/5 part, and Marigold gets the remaining 1/5 part.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>Rose in 5/5 part or the complete garden.</summary>
+<p class="nw-a"><b>Ans:</b> Rose = 5/5 = 1 whole garden — the whole garden is planted with Roses.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>Let Us Do — make a flower garden with seven flowering seeds (Mogra, Marigold, Jasmine, Rose, Lily, Hibiscus, Periwinkle): (a) Marigold in one-seventh (1/7) and Rose and Hibiscus in three-sevenths (3/7) part each. (b) Lily in three-sevenths (3/7), Marigold in two-sevenths (2/7) and Periwinkle in another two-sevenths (2/7). (c) Mogra in five-sevenths (5/7) part and Hibiscus in two-sevenths (2/7).</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — draw the garden divided into 7 equal parts and colour the parts as given.) Check: (a) 1/7 + 3/7 + 3/7 = 7/7 = 1 whole garden. (b) 3/7 + 2/7 + 2/7 = 7/7 = 1 whole. (c) 5/7 + 2/7 = 7/7 = 1 whole.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>Help Karan make these special dosas. Flavour of dosa — Classic potato 1/4, Spicy onion 1/4, Chilly paneer 1/4, Tangy tomato 1/4.</summary>
+<p class="nw-a"><b>Ans:</b> The dosa is divided into 4 equal parts, each topping covering 1/4 of the dosa: 1/4 + 1/4 + 1/4 + 1/4 = 1 whole dosa.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>Do It Yourself — write the fractions for each of the toppings in the following dosas.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — read the fractions from the dosa pictures: count how many equal parts the dosa is divided into, and how many parts each topping covers.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>Make a dosa with 2/3 topping of Spicy onion, 1/3 of Classic potato. Make a dosa with 3/8 of Classic potato, 1/8 of Chilly paneer and 4/8 of Tangy tomato mix.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook.) Check: 2/3 + 1/3 = 3/3 = 1 whole dosa. 3/8 + 1/8 + 4/8 = 8/8 = 1 whole dosa.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q34</span>Meena has 8 diyas. Colour 1/4 of her diyas red. To find 1/4, let us divide the number of diyas into 4 equal parts. How many diyas do you colour red?</summary>
+<p class="nw-a"><b>Ans:</b> 1/4 of 8 = 2 diyas. Colour 2 diyas red.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q35</span>Let Us Do 1. There are 12 cookies. What fraction of cookies will each get if the number of children are: (a) 3 children (b) 6 children (c) 2 children (d) 4 children?</summary>
+<p class="nw-a"><b>Ans:</b> (a) 3 children — each gets 1/3 of the cookies = 4 cookies. (b) 6 children — each gets 1/6 = 2 cookies. (c) 2 children — each gets 1/2 = 6 cookies. (d) 4 children — each gets 1/4 = 3 cookies.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q36</span>Simran calls her school friends for her birthday party. 1/3 of her friends receive a hairband as their return gift. Place hairbands on 1/3 of her friends.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — count Simran's friends in the picture, divide by 3, and place hairbands on that many friends.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q37</span>Draw flowers in 1/5 of the given number of pots.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — count the pots, divide by 5, and draw flowers in that many pots.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q38</span>Yesterday Mummy asked to divide a box of barfis into four equal parts. There are 16 barfis in the box. Draw a picture of 16 barfis and find 1/4 of the whole. How many barfis are in each part?</summary>
+<p class="nw-a"><b>Ans:</b> 1/4 of 16 = 4 barfis in each part.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q39</span>Rohan has a piece of ribbon to decorate his notebook. Mohan's ribbon is one-fourth as long as Rohan's ribbon. How long will Rohan's ribbon be? Draw it.</summary>
+<p class="nw-a"><b>Ans:</b> Rohan's ribbon is 4 times as long as Mohan's ribbon (because Mohan's ribbon is 1/4 of Rohan's). (Do in your textbook — draw Rohan's ribbon four times the length of Mohan's.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q40</span>Try Yourself — observe your surroundings and think of situations where we use fractions and write any two of them.</summary>
+<p class="nw-a"><b>Ans:</b> (Examples:) Half a litre of milk; a quarter of an hour (15 minutes); half a pizza shared with a friend; 1/2 kg of rice; a cake cut into 8 equal pieces.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q41</span>Take a rectangular piece of paper and fold it into three equal parts and then unfold it. Colour one of the three equal parts. Fold the paper back into three equal parts like before, and then fold it in half. Observe the coloured part. What is the fraction for the shaded part now? What does this mean? Fold the paper again and check how the coloured part changes.</summary>
+<p class="nw-a"><b>Ans:</b> After folding in half, the coloured part is 2/6 of the paper. Folding again: 1/3 = 2/6 = 3/9 = 4/12 = 5/15… These are all the same amount — they are equivalent fractions.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q42</span>Let Us Try — take another piece of paper and try the same starting with two equal parts, and halving every time. 1/2 = 2/4 = ______ = ______ = ______.</summary>
+<p class="nw-a"><b>Ans:</b> 1/2 = 2/4 = 4/8 = 8/16 = 16/32.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q43</span>Let Us Discuss — observe the fraction chart: (1) How many 1/4s are equal to 1/2? (2) Is 2/3 less than or greater than 1/2? (3) Ten pieces of 1/10 make a complete whole. Is this statement true? (4) Three pieces of 1/6 are equal to two pieces of 1/4. Is this true? (5) How many pieces of 1/8 make 1/4? (6) Find the pieces that you can put together to make another bigger piece.</summary>
+<p class="nw-a"><b>Ans:</b> (1) Two 1/4 pieces equal 1/2. (2) 2/3 is greater than 1/2. (3) True — 10 × 1/10 = 1 whole. (4) True — 3 × 1/6 = 3/6 = 1/2, and 2 × 1/4 = 2/4 = 1/2. (5) Two pieces of 1/8 make 1/4. (6) (Examples:) two 1/8 pieces make 1/4; two 1/4 pieces make 1/2; three 1/6 pieces make 1/2.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q44</span>Bablu is playing with square shapes. He wants to cut them in such a way that each piece is equal in size. Circle the squares which have been cut into equal parts. Write the fraction for the shaded part, whenever possible.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — circle only the squares whose pieces are all equal in size, and write the fraction of the shaded part, e.g. 1/2, 1/4.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q45</span>Check if the children's claim below about the shaded parts of each of the pictures is correct. Circle the ones which you think are correct, cross out the ones which are not correct. Ameena says 1/3; Perry says 1/6; Balu says 1/5; Kishore says 1/4; Kunj says 1/3; Gita says 1/4.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — a claim is correct only if the shape is divided into equal parts and the shaded part is the fraction claimed. If the parts are unequal, the fraction claim is wrong.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q46</span>Identify the fractions represented by the coloured parts in the given pictures.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — count the total equal parts and the coloured parts in each picture.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q47</span>Identify the fraction of the whole that the blue parts make in each of the pictures.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — count the total equal parts and the blue parts in each picture.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q48</span>Divide the following into equal parts and shade the appropriate parts in each: Shade 2/3; Shade 4/6; Shade 1/4; Shade 3/4. Can you also show 1/8?</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — divide each shape into the given number of equal parts and shade the given number of parts.) Note: 2/3 and 4/6 are the same amount (equivalent fractions).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q49</span>What is 1/2 of 10 pencils?</summary>
+<p class="nw-a"><b>Ans:</b> 5 pencils.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q50</span>Which is bigger: 1/3 or 1/5? Why?</summary>
+<p class="nw-a"><b>Ans:</b> 1/3 is bigger — the whole is cut into fewer parts, so each part is bigger.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q51</span>A pizza is cut into 8 equal slices. You eat 3 slices. What fraction of the pizza did you eat? What fraction is left?</summary>
+<p class="nw-a"><b>Ans:</b> You ate 3/8. 5/8 is left.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q52</span>Write two fractions that are equal to 1/2.</summary>
+<p class="nw-a"><b>Ans:</b> 2/4 and 4/8 (also 3/6, 5/10).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q53</span>A ribbon is 12 cm long. What is 1/4 of its length?</summary>
+<p class="nw-a"><b>Ans:</b> 12 ÷ 4 = 3 cm.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="4|Maths|Maths Mela|5" data-title="Sharing and Measuring">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Let Us Discuss: Which part of the paper would you have chosen — one half or two quarters? Why?","a":"It makes no difference — one half and two quarters are equal (1/2 = 2/4). Either choice gives you exactly half the paper."},{"q":"Do you think Ikra shared the paper equally? Why? Try with a paper.","a":"Yes. Ikra divided the paper into equal parts, and one half is the same amount as two quarters, so both sisters got the same amount."},{"q":"How do you know that the paper has been divided equally?","a":"The two parts are exactly the same size and shape — if you fold one part over the other, they match perfectly."},{"q":"Why do you think Samina chose two quarters of the paper?","a":"Samina thought \"two quarters\" sounded bigger than \"one half\" because 2 is more than 1 — but two quarters together are exactly equal to one half."},{"q":"Samina has divided some figures into two parts. Colour the figures that are divided into halves correctly. How did you get the answer?","a":"(Do in your textbook — colour only the figures where the two parts are exactly equal. A figure cut into two unequal parts is not divided into halves.)"},{"q":"Divide the shapes into halves by drawing a line.","a":"(Do in your textbook — draw a line that cuts each shape into two exactly equal parts.)"},{"q":"Divide these shapes into 4 equal parts/quarters.","a":"(Do in your textbook — divide each shape into four parts that are all the same size; each part is 1/4.)"},{"q":"Think: How would we write the fraction for each part if we divided an object into 5 equal parts?","a":"Each part would be 1/5 (one-fifth)."},{"q":"In how many different ways can you fold/cut a rectangular paper in two equal parts? Try it with a rectangular paper.","a":"(Do in your textbook.) Many ways: fold it in half lengthwise, fold it in half breadthwise, or fold it corner to corner (diagonally) — every fold that makes two exactly equal parts works."},{"q":"Now try to draw and show five different ways in which we can fold/cut a rectangle into four equal parts (1/4 or quarter).","a":"(Do in your textbook.) For example: (1) fold in half, then in half again lengthwise; (2) fold in half, then in half again breadthwise; (3) fold into four strips; (4) fold diagonally both ways; (5) fold in half lengthwise and then in half breadthwise."},{"q":"Match the following parts with their corresponding wholes.","a":"(Do in your textbook — match each part, e.g. \"I am 1 of 2\" (a half) or \"I am 1 of 4\" (a quarter), to the whole it came from.)"},{"q":"(Story) Sumedha and Vinayak share the dhokla equally. Then Kumar arrives, then Paridhi, then Idha. What is Sumedha's share each time?","a":"With 2 children (Sumedha and Vinayak), each gets 1/2. With 3 children (Kumar joins), each gets 1/3. With 4 children (Paridhi joins), each gets 1/4. With 5 children (Idha joins), each gets 1/5."},{"q":"Idha says, \"Sumedha, I do not like dhokla. Please take my share.\" How much dhokla does Sumedha get now?","a":"Sumedha gets her own share (1/5) plus Idha's share (1/5) = 2/5 of the dhokla."},{"q":"Let Us Discuss 1. What is Sumedha observing about her share as each guest comes in?","a":"Her share gets smaller and smaller with every new guest: 1/2, then 1/3, then 1/4, then 1/5."},{"q":"Let Us Discuss 2. In which situation will Sumedha get to eat more dhokla: when shared among 9 people or 11 people?","a":"When shared among 9 people — 1/9 is bigger than 1/11, because the dhokla is cut into fewer pieces."},{"q":"Let Us Discuss 3. How many pieces of 1/6 would make a complete dhokla?","a":"6 pieces (6 × 1/6 = 1 whole)."},{"q":"Let Us Discuss 4. What would be Sumedha's share, if Idha and Vinayak both give their share of dhokla to her?","a":"Five children share the dhokla, so each gets 1/5. Sumedha gets her own 1/5 + Idha's 1/5 + Vinayak's 1/5 = 3/5 of the dhokla."},{"q":"Let Us Do 1. How much dhokla would each person get if it was shared equally among 6 people? Try also with 8 people. Who will get the bigger pieces of dhokla? Draw and explain.","a":"Among 6 people, each gets 1/6. Among 8 people, each gets 1/8. The people sharing among 6 get bigger pieces, because 1/6 > 1/8."},{"q":"Let Us Do 2. Shade a portion of the dhokla to represent the fraction Sumedha would get when the dhokla is shared equally among the given number of people: 2 people, 3 people, 4 people, 5 people, 8 people, 9 people.","a":"2 people — Sumedha's share = 1/2 (half). 3 people — 1/3 (one-third). 4 people — 1/4. 5 people — 1/5. 8 people — 1/8. 9 people — 1/9. (Do in your textbook for the shading — shade one part out of the total number of equal parts.)"},{"q":"Share your observations about the different pieces and the whole.","a":"(Do in your textbook with the fraction kit.) The pieces are parts of the same whole: two 1/2 pieces, three 1/3 pieces, four 1/4 pieces and so on all make one whole."},{"q":"Take any two different pieces of the fraction kit and compare them. Discuss which one is smaller and why.","a":"(Do in your textbook.) The piece with the bigger denominator is smaller — for example, 1/5 is smaller than 1/4, because the whole is cut into more pieces."},{"q":"Sumedha noticed that when a whole is equally divided in a larger number of parts, each part gets smaller. Do you agree with Sumedha?","a":"Yes. The more parts you cut a whole into, the smaller each part becomes."},{"q":"Sumedha says, \"When I join 5 pieces of 1/5, it makes a whole dhokla.\" Try to do it yourself with your fraction kit.","a":"Yes, that is correct: 1/5 + 1/5 + 1/5 + 1/5 + 1/5 = 5/5 = 1 whole."},{"q":"Sumedha says that this part is one-third of the complete whole. Why is she saying so?","a":"(Do in your textbook — the part she points to is one of three equal parts of the whole, so it is 1/3.)"},{"q":"Let us try to fill in the blanks. Both the fractions are parts of the same whole. Use your fraction kit, if necessary. (1) ________ is greater than ________ (1/5, 1/4). (2) ________ > ________ (1/9, 1/6). (3) 1/6 _____ 1/8. (4) ________ is smaller than ________ (____, ____).","a":"(1) 1/4 is greater than 1/5. (2) 1/6 > 1/9. (3) 1/6 > 1/8. (4) (Example:) 1/5 is smaller than 1/4."},{"q":"Idha has seeds of 5 different flowering plants — Rose, Mogra, Lily, Marigold, and Jasmine — planted equally in her garden. Mogra in 1/5 part; Marigold in ________ part; Jasmine in ________ part; Rose in 1/5 and 1/5 part or a total of 2/5 part.","a":"In the first garden, each flower gets 1/5 part: Marigold in 1/5 part, Jasmine in 1/5 part. Rose gets two parts because Idha has very few Lily seeds and plants Roses in two parts instead: Rose = 2/5 part."},{"q":"Look at the garden and answer: Mogra in ________ part. Marigold in ________ part. Rose in 1/5 + 1/5 + 1/5 part or a total of 3/5 part.","a":"(Do in your textbook — read the fractions from the garden picture.) Rose = 3/5 part. Mogra and Marigold share the remaining 2/5 part."},{"q":"Look at the garden and answer: Marigold in ________ part. Rose in 1/5 + 1/5 + 1/5 + 1/5 or a total of 4/5 part.","a":"(Do in your textbook — read the fractions from the garden picture.) Rose = 4/5 part, and Marigold gets the remaining 1/5 part."},{"q":"Rose in 5/5 part or the complete garden.","a":"Rose = 5/5 = 1 whole garden — the whole garden is planted with Roses."},{"q":"Let Us Do — make a flower garden with seven flowering seeds (Mogra, Marigold, Jasmine, Rose, Lily, Hibiscus, Periwinkle): (a) Marigold in one-seventh (1/7) and Rose and Hibiscus in three-sevenths (3/7) part each. (b) Lily in three-sevenths (3/7), Marigold in two-sevenths (2/7) and Periwinkle in another two-sevenths (2/7). (c) Mogra in five-sevenths (5/7) part and Hibiscus in two-sevenths (2/7).","a":"(Do in your textbook — draw the garden divided into 7 equal parts and colour the parts as given.) Check: (a) 1/7 + 3/7 + 3/7 = 7/7 = 1 whole garden. (b) 3/7 + 2/7 + 2/7 = 7/7 = 1 whole. (c) 5/7 + 2/7 = 7/7 = 1 whole."},{"q":"Help Karan make these special dosas. Flavour of dosa — Classic potato 1/4, Spicy onion 1/4, Chilly paneer 1/4, Tangy tomato 1/4.","a":"The dosa is divided into 4 equal parts, each topping covering 1/4 of the dosa: 1/4 + 1/4 + 1/4 + 1/4 = 1 whole dosa."},{"q":"Do It Yourself — write the fractions for each of the toppings in the following dosas.","a":"(Do in your textbook — read the fractions from the dosa pictures: count how many equal parts the dosa is divided into, and how many parts each topping covers.)"},{"q":"Make a dosa with 2/3 topping of Spicy onion, 1/3 of Classic potato. Make a dosa with 3/8 of Classic potato, 1/8 of Chilly paneer and 4/8 of Tangy tomato mix.","a":"(Do in your textbook.) Check: 2/3 + 1/3 = 3/3 = 1 whole dosa. 3/8 + 1/8 + 4/8 = 8/8 = 1 whole dosa."},{"q":"Meena has 8 diyas. Colour 1/4 of her diyas red. To find 1/4, let us divide the number of diyas into 4 equal parts. How many diyas do you colour red?","a":"1/4 of 8 = 2 diyas. Colour 2 diyas red."},{"q":"Let Us Do 1. There are 12 cookies. What fraction of cookies will each get if the number of children are: (a) 3 children (b) 6 children (c) 2 children (d) 4 children?","a":"(a) 3 children — each gets 1/3 of the cookies = 4 cookies. (b) 6 children — each gets 1/6 = 2 cookies. (c) 2 children — each gets 1/2 = 6 cookies. (d) 4 children — each gets 1/4 = 3 cookies."},{"q":"Simran calls her school friends for her birthday party. 1/3 of her friends receive a hairband as their return gift. Place hairbands on 1/3 of her friends.","a":"(Do in your textbook — count Simran's friends in the picture, divide by 3, and place hairbands on that many friends.)"},{"q":"Draw flowers in 1/5 of the given number of pots.","a":"(Do in your textbook — count the pots, divide by 5, and draw flowers in that many pots.)"},{"q":"Yesterday Mummy asked to divide a box of barfis into four equal parts. There are 16 barfis in the box. Draw a picture of 16 barfis and find 1/4 of the whole. How many barfis are in each part?","a":"1/4 of 16 = 4 barfis in each part."},{"q":"Rohan has a piece of ribbon to decorate his notebook. Mohan's ribbon is one-fourth as long as Rohan's ribbon. How long will Rohan's ribbon be? Draw it.","a":"Rohan's ribbon is 4 times as long as Mohan's ribbon (because Mohan's ribbon is 1/4 of Rohan's). (Do in your textbook — draw Rohan's ribbon four times the length of Mohan's.)"},{"q":"Try Yourself — observe your surroundings and think of situations where we use fractions and write any two of them.","a":"(Examples:) Half a litre of milk; a quarter of an hour (15 minutes); half a pizza shared with a friend; 1/2 kg of rice; a cake cut into 8 equal pieces."},{"q":"Take a rectangular piece of paper and fold it into three equal parts and then unfold it. Colour one of the three equal parts. Fold the paper back into three equal parts like before, and then fold it in half. Observe the coloured part. What is the fraction for the shaded part now? What does this mean? Fold the paper again and check how the coloured part changes.","a":"After folding in half, the coloured part is 2/6 of the paper. Folding again: 1/3 = 2/6 = 3/9 = 4/12 = 5/15… These are all the same amount — they are equivalent fractions."},{"q":"Let Us Try — take another piece of paper and try the same starting with two equal parts, and halving every time. 1/2 = 2/4 = ______ = ______ = ______.","a":"1/2 = 2/4 = 4/8 = 8/16 = 16/32."},{"q":"Let Us Discuss — observe the fraction chart: (1) How many 1/4s are equal to 1/2? (2) Is 2/3 less than or greater than 1/2? (3) Ten pieces of 1/10 make a complete whole. Is this statement true? (4) Three pieces of 1/6 are equal to two pieces of 1/4. Is this true? (5) How many pieces of 1/8 make 1/4? (6) Find the pieces that you can put together to make another bigger piece.","a":"(1) Two 1/4 pieces equal 1/2. (2) 2/3 is greater than 1/2. (3) True — 10 × 1/10 = 1 whole. (4) True — 3 × 1/6 = 3/6 = 1/2, and 2 × 1/4 = 2/4 = 1/2. (5) Two pieces of 1/8 make 1/4. (6) (Examples:) two 1/8 pieces make 1/4; two 1/4 pieces make 1/2; three 1/6 pieces make 1/2."},{"q":"Bablu is playing with square shapes. He wants to cut them in such a way that each piece is equal in size. Circle the squares which have been cut into equal parts. Write the fraction for the shaded part, whenever possible.","a":"(Do in your textbook — circle only the squares whose pieces are all equal in size, and write the fraction of the shaded part, e.g. 1/2, 1/4.)"},{"q":"Check if the children's claim below about the shaded parts of each of the pictures is correct. Circle the ones which you think are correct, cross out the ones which are not correct. Ameena says 1/3; Perry says 1/6; Balu says 1/5; Kishore says 1/4; Kunj says 1/3; Gita says 1/4.","a":"(Do in your textbook — a claim is correct only if the shape is divided into equal parts and the shaded part is the fraction claimed. If the parts are unequal, the fraction claim is wrong.)"},{"q":"Identify the fractions represented by the coloured parts in the given pictures.","a":"(Do in your textbook — count the total equal parts and the coloured parts in each picture.)"},{"q":"Identify the fraction of the whole that the blue parts make in each of the pictures.","a":"(Do in your textbook — count the total equal parts and the blue parts in each picture.)"},{"q":"Divide the following into equal parts and shade the appropriate parts in each: Shade 2/3; Shade 4/6; Shade 1/4; Shade 3/4. Can you also show 1/8?","a":"(Do in your textbook — divide each shape into the given number of equal parts and shade the given number of parts.) Note: 2/3 and 4/6 are the same amount (equivalent fractions)."},{"q":"What is 1/2 of 10 pencils?","a":"5 pencils."},{"q":"Which is bigger: 1/3 or 1/5? Why?","a":"1/3 is bigger — the whole is cut into fewer parts, so each part is bigger."},{"q":"A pizza is cut into 8 equal slices. You eat 3 slices. What fraction of the pizza did you eat? What fraction is left?","a":"You ate 3/8. 5/8 is left."},{"q":"Write two fractions that are equal to 1/2.","a":"2/4 and 4/8 (also 3/6, 5/10)."},{"q":"A ribbon is 12 cm long. What is 1/4 of its length?","a":"12 ÷ 4 = 3 cm."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">5 of 14 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="5 of 14 chapters in Maths"><i style="width:36%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="thousands-around-us.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 4</span><span class="pager-title">Thousands Around Us</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="measuring-length.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 6</span><span class="pager-title">Measuring Length</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-4/index.html">Back to Class 4 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

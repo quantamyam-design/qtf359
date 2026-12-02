@@ -1,0 +1,419 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Shapes Around Us — Class 4 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Shapes Around Us — Class 4 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-4/index.html">Class 4</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 4 &middot; Maths &middot; Maths Mela</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 1: Shapes Around Us</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 70 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Diksha visits Delhi with her father — India Gate, Qutub Minar, Safdarjung Tomb, Akshardham, the National Museum, Jantar Mantar and Sansad Bhawan — and then tries to make a model of India Gate with wooden blocks. The chapter uses buildings, blocks, straws, cubes and circles to teach 3D shapes (solids), their faces, corners and edges, nets, angles (right, acute, obtuse) and circles (centre, radius, diameter). There is no separate end-of-chapter exercise in this book: the questions are the activities inside the chapter, and they are answered below.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Prism: two identical faces (for example, two triangles in a triangular prism, two squares in a cube) joined by rectangular faces.</li>
+        <li>Pyramid: one base (square, triangle, pentagon…) and triangular faces that all meet at one point (the apex). The face common to all pyramids is a triangle.</li>
+        <li>When two lines meet at a point, they make an angle.</li>
+        <li>Acute angle — smaller than a right angle. Right angle — exactly like the corner of a book or a window. Obtuse angle — bigger than a right angle.</li>
+        <li>A triangle is the most rigid shape: it does not change its shape when you push one side.</li>
+        <li>In any polygon, the number of angles = the number of sides (triangle: 3 sides, 3 angles; rectangle: 4 sides, 4 angles; pentagon: 5 sides, 5 angles).</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (70)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>What parts of the building have you shown in your model (for example, roof, pillars, base, etc.)?</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — depends on the building you model.) For India Gate, show the big arch, the flat roof on top, the pillars on the sides and the wide base.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Why did you select these parts?</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook.) These are the parts that make the building recognisable — without the arch, the model would not look like India Gate.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>What shapes will model these parts well?</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook.) The arch can be made with a curved shape or blocks arranged in an arch, the pillars with cuboids (long boxes), the base with a big cuboid and the roof with a flat cuboid slab.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>How is your model similar to the picture of the real building?</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook.) It has the same main parts in the same places — arch in the middle, pillars on the sides, base below.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>How is it different from the real building?</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook.) It is much smaller, made of wooden blocks instead of stone, and it has no fine carvings or details. Discussion: What would happen if you removed one piece of your model? Would the model still look like the original building? In what ways could you make the model even better? A. If you remove a pillar or the arch, the model would fall or stop looking like the building, because every part holds up the others.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Do you think it (the model) looks like the Qutub Minar?</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — depends on your model.) It looks like the Qutub Minar if it is tall and tapering, with rings/balconies at different heights.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>What shape would you use if you made a model of the Qutub Minar? Why?</summary>
+<p class="nw-a"><b>Ans:</b> A tall tapering shape — a stack of cylinders or cuboids that get smaller towards the top, because the Qutub Minar is a tall tower that narrows as it rises.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>How many such shapes will you use?</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook.) Five — one for each of the 5 storeys of the Qutub Minar.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>What is common to all of these bricks (clay bricks, stone blocks, wood, concrete blocks, hollow blocks)?</summary>
+<p class="nw-a"><b>Ans:</b> They are all cuboid-shaped blocks that can be stacked one on top of another to build walls.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>What shape of face is common to all the prisms?</summary>
+<p class="nw-a"><b>Ans:</b> A rectangle.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>What shape of face is common to all the pyramids?</summary>
+<p class="nw-a"><b>Ans:</b> A triangle.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>What other shapes do these prisms have? How many such faces each?</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — depends on the prism in the picture.) A triangular prism has 2 triangular faces; a square prism (cube) has 2 square faces; a pentagonal prism has 2 pentagonal faces; a hexagonal prism has 2 hexagonal faces.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>All the triangular faces (of a pyramid) meet at ________ point. Identify any other shape in each of the pyramids.</summary>
+<p class="nw-a"><b>Ans:</b> All the triangular faces meet at one point (the apex). The other shape is the base: a triangle in a triangular pyramid, a square in a square pyramid, a pentagon in a pentagonal pyramid.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Is a cube also a prism? What is the difference between a prism and a pyramid?</summary>
+<p class="nw-a"><b>Ans:</b> Yes, a cube is a prism — a square prism. A prism has two identical faces joined by rectangles, while a pyramid has one base and triangular faces that meet at a single point.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Fill in the table (faces, corners, edges) for: cube/square prism, cuboid/rectangular prism, triangular pyramid, square pyramid, triangular prism.</summary>
+<p class="nw-a nc-a-empty">Discuss this with your teacher. It is a personal-response question.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Identify any relationship between the number of faces (F), edges (E) and corners (V). Calculate F + V − E in each case. What do you notice?</summary>
+<p class="nw-a"><b>Ans:</b> In every case F + V − E = 2. For example, cube: 6 + 8 − 12 = 2; triangular prism: 5 + 6 − 9 = 2.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Sort 3D shapes by the number of flat faces (1, 2, 4, 5, 6, 8 flat faces).</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — the exact shapes are in the picture.) As a guide: 1 flat face — cone; 2 flat faces — cylinder; 4 flat faces — triangular pyramid; 5 flat faces — square pyramid and triangular prism; 6 flat faces — cube and cuboid; 8 flat faces — hexagonal prism.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Can you construct a 3D shape with 3 flat faces?</summary>
+<p class="nw-a"><b>Ans:</b> No — with the shapes in this chapter, no solid has exactly 3 flat faces. (A shape with 3 flat faces is not among the cube, cuboid, pyramids, prisms, cone, cylinder or sphere.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Sort 3D shapes by the number of straight edges (6, 8, 9, 12 straight edges).</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — the exact shapes are in the picture.) As a guide: 6 straight edges — triangular pyramid; 8 straight edges — square pyramid; 9 straight edges — triangular prism; 12 straight edges — cube and cuboid.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Take a die. The face numbered 6 is opposite to the face numbered 1. What is the face opposite to (a) the face numbered 2? (b) the face numbered 3? (c) the face numbered 4?</summary>
+<p class="nw-a"><b>Ans:</b> (a) 5 (b) 4 (c) 3. On a standard die, opposite faces add up to 7.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>(a) Which faces have common edges with the face numbered 1? (b) Which face has no common edge with the face numbered 1?</summary>
+<p class="nw-a"><b>Ans:</b> (a) The faces numbered 2, 3, 4 and 5 share an edge with face 1. (b) Face 6 has no common edge with face 1 — it is opposite to it.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Look at three different views of the same cube. (a) What colour is the face that is opposite to the red face? (b) What colour is the face that is opposite to the yellow face?</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — the answer depends on the coloured cube pictures, which cannot be recovered from text.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>Follow these instructions for the shapes along the border: colour all shapes with a rectangular face in red; draw a smiley on shapes with a triangular face; draw a star on shapes with a curved face; colour all shapes with no corner in blue; circle the shapes that have the same opposite faces.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — a colouring/drawing activity on the printed border pictures.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>Write the names of 3D shapes in the correct places: (1) all faces look the same / all faces do not look the same; (2) shapes with curved edges / shapes with straight edges; (3) shapes with rectangular faces / shapes with triangular faces / shapes with both rectangular and triangular faces.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — the shapes to sort are in the pictures.) As a guide: (1) All faces look the same — cube, sphere; not all the same — cuboid, cone, cylinder, pyramids, prisms. (2) Curved edges — sphere, cone, cylinder; straight edges — cube, cuboid, pyramids, prisms. (3) Rectangular faces only — cube, cuboid; triangular faces only — triangular pyramid; both rectangular and triangular faces — triangular prism, square pyramid.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>In which circle did you write triangular prism and rectangular pyramid?</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook.) Both go in the circle for &quot;shapes with both rectangular and triangular faces&quot;.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>Sort shapes into &quot;shapes with curved faces&quot; and &quot;shapes with flat faces&quot;.</summary>
+<p class="nw-a"><b>Ans:</b> Curved faces: sphere, cone, cylinder. Flat faces: cube, cuboid, prisms, pyramids. (Cone and cylinder have both a curved face and flat faces, so they belong to both groups — discuss this in class.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>Build with cubes / Cube Towers: How many cubes are there in each of these cube towers?</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — count the cubes in each tower picture, including hidden cubes that support the ones above.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>Match the pictures to the descriptions and name the shapes.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 5 faces, 5 corners, 8 edges; 1 square face and 4 triangular faces — square pyramid. (b) 1 flat face, 1 curved face, 1 edge — cone. (c) 1 curved face, no edges or corners — sphere. (d) 2 flat faces, 1 curved face, 2 edges, no corners — cylinder. (e) 5 faces, 6 corners, 9 edges, 2 triangular faces — triangular prism. (f) 6 faces, 12 edges, 8 corners — cube.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>Each one is different. How? Discuss.</summary>
+<p class="nw-a"><b>Ans:</b> Each solid has a different number of faces, corners and edges, and different kinds of faces (flat/curved, triangle/square/rectangle/circle), so no two are the same.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>Match the following nets to the appropriate solids.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — match each printed net to its solid by counting and shaping its faces.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>Which of these nets can be folded to make a solid of the kind given below?</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — a net folds into a solid only if its faces fit together with no overlaps or gaps.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>Nitesh cuts up a net on the folds. Here are its pieces. Which solid has the above pieces in its net?</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — join the pieces in your mind: the solid is the one whose faces match the pieces exactly.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>There are 7 angles in the house drawing. How many angles are there in the boat drawing?</summary>
+<p class="nw-a"><b>Ans:</b> The house drawing has 7 angles (as given in the book). (Do in your textbook — count the angles in the boat picture.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q34</span>Let Us Do: Mark the angles in the pictures (a)–(e).</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — mark every corner where two lines meet.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q35</span>Where do you see angles in the classroom? Give a few examples.</summary>
+<p class="nw-a"><b>Ans:</b> (Examples:) the corners of the blackboard, the desk, the door, the window, the corner where two walls meet, the open pages of a book.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q36</span>Right angles: identify the angles that you think are right angles and circle them in the dot grid. Check using your right-angle checker. Check for right angles in a book, window, and any other object. Write the names of objects where you find right angles.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook.) Examples of objects with right angles: book, window, door, blackboard, table-top, notebook.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q37</span>Let Us Do: Draw some right angles on the dot grid.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — draw angles like the corner of a square.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q38</span>Acute and obtuse angles: Name some objects from your classroom which have an acute angle. Name some objects which have an obtuse angle. Identify all angles in the following letters.</summary>
+<p class="nw-a"><b>Ans:</b> (Examples:) Acute angle — the tip of a pencil, the hands of a clock at 1 o'clock, the corner of a slice of pizza. Obtuse angle — the hands of a clock at 5 o'clock, an open book held wide, the slope of a roof. (Do in your textbook for the angles in the letters — e.g. the letter A has acute angles, E and F have right angles.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q39</span>Let Us Do: (1) Draw some acute angles and some obtuse angles on the top grid; draw a line to make an acute angle / an obtuse angle using each given line in the bottom grid. (2) In the figures, mark the acute angles in red, right angles in green, and obtuse angles in blue.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — drawing and colouring activity.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q40</span>Make a triangle with straws of different sizes and clay/plasticine. Does the shape of the triangle change if we gently push one of its sides? Yes/No</summary>
+<p class="nw-a"><b>Ans:</b> No. The triangle is the most rigid shape — it keeps its shape when pushed.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q41</span>What kinds of angles does a triangle have?</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — depends on the triangle you made.) A triangle can have acute angles, and it can also have one right angle or one obtuse angle, but it always has 3 angles.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q42</span>Make a rectangular shape with straws and clay. What kinds of angles do you see in the rectangle? Does the shape of the rectangle change if we gently push one of its sides? Yes/No</summary>
+<p class="nw-a"><b>Ans:</b> A rectangle has 4 right angles. Yes, its shape changes when pushed — it becomes a slanting shape (a parallelogram).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q43</span>What has happened to the angles of the new shape? Are they still right angles? What types of angles have been formed? Similarly, push one side of a square. Are they still right angles? What types of angles have been formed?</summary>
+<p class="nw-a"><b>Ans:</b> No, they are no longer right angles. The pushed rectangle/square gets 2 acute angles and 2 obtuse angles.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q44</span>How are the angles of triangles and rectangles similar or different?</summary>
+<p class="nw-a"><b>Ans:</b> Both are made of angles where sides meet. A triangle has 3 angles and a rectangle has 4 angles; a rectangle has all right angles, while a triangle's angles can be acute, right or obtuse.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q45</span>Use the dot grid to draw several three- and four-sided shapes. Circle the shapes that have one or more right angles. Discuss: What shapes did you make? How many shapes have you made with (a) 1 right angle (b) 2 right angles (c) 3 right angles (d) all right angles?</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — depends on the shapes you draw.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q46</span>Here are some 4-sided shapes. In what ways are rectangle and square different from these shapes?</summary>
+<p class="nw-a"><b>Ans:</b> A rectangle and a square have all 4 angles as right angles, while the other 4-sided shapes (like a slanting parallelogram or trapezium) do not. A square is a special rectangle: all its sides are equal as well as all its angles being right angles.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q47</span>Try to make a 5-sided shape with all sides equal (pentagon). Are these right angles? Does the shape of the pentagon change if you gently push one of its sides? Yes/No. How does this change the angles?</summary>
+<p class="nw-a"><b>Ans:</b> No, the angles of a regular pentagon are not right angles (each is 108°, an obtuse angle). Yes, the pentagon changes shape when pushed, and its angles change too.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q48</span>Can you make a circle using straws? Look at the picture. The lengths of the straws in this picture are ________. (Equal/Unequal) What will happen if we take straws of unequal lengths?</summary>
+<p class="nw-a"><b>Ans:</b> The straws are equal in length. If the straws are of unequal lengths, the shape will not be a proper circle — it will be lopsided.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q49</span>Let Us Make: Mark a point A. Draw many points that are at an equal distance from point A. Connect the dots freehand. What do you get? The point A is the centre and the line from the centre to the border of the circle is the radius.</summary>
+<p class="nw-a"><b>Ans:</b> You get a circle.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q50</span>Fold a circular paper in half in different ways and measure each crease with a thread. The length of all the creases are ________. (Equal/Unequal)</summary>
+<p class="nw-a"><b>Ans:</b> Equal.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q51</span>These creases are called diameters of the circle. Discuss where the centre is. Do you notice that all the diameters pass through the centre?</summary>
+<p class="nw-a"><b>Ans:</b> Yes — every diameter passes through the centre of the circle, and all diameters of the same circle are equal.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q52</span>Measure the length of the creases from the centre to the border of the circle. This is called the radius of the circle. Discuss if there is any relationship between the radius and the diameter of a circle.</summary>
+<p class="nw-a"><b>Ans:</b> The diameter is double the radius (radius = half the diameter).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q53</span>Let Us Do: Fold the circular paper in half. Fold this half again in half. The length of the diameter is ________ (half/double) of the length of radius.</summary>
+<p class="nw-a"><b>Ans:</b> The length of the diameter is double the length of the radius.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q54</span>Look at the wheels. All wheels look like ________. Name the wheel with the (1) longest radius (2) shortest radius (3) longest diameter (4) shortest diameter.</summary>
+<p class="nw-a"><b>Ans:</b> All wheels look like circles. (Do in your textbook — which wheel is A, B, C or D depends on the picture; the wheel with the longest radius also has the longest diameter, and the one with the shortest radius has the shortest diameter.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q55</span>Puzzling Shapes: (1) Identify the hidden shapes and write their names. (2) Draw 2 lines to divide the triangle into 1 square and 2 triangles. (3) Draw 2 lines to divide the square into 3 triangles. (4) Draw lines to show the cuts needed on the shapes in the left column to get the smaller shapes on the right.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — drawing activities on the printed pictures.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q56</span>Card Game: Sort the 2D-shape cards given at the end of the book into three groups according to their sides. Draw the sorted shapes and explain why you sorted them in this way.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook.) Sort by number of sides, for example: 3-sided shapes (triangles), 4-sided shapes (squares, rectangles) and shapes with more than 4 sides (pentagons, hexagons); circles have no sides and form a group of their own.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q57</span>Squiggly spiders: How many triangles are in her (triangular) web? Can she begin at point A and reach back to the same point without walking on any wall more than once? Trace and show Squiggly's path. Her brother Wiggly made a web using rectangles. How many rectangles can you see in his web? Can he begin at point A and leave from point B without walking on any wall more than once?</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — count the triangles/rectangles in the web pictures and trace the paths on them.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q58</span>Use 5 matchsticks to make 2 triangles. Then draw it.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook.) Make two triangles sharing one side — like a diamond (rhombus) split in two — using 5 sticks: 3 for the first triangle and 2 more for the second, sharing the middle stick.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q59</span>Move two of these matchsticks to form 4 triangles.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — move the sticks on the printed figure to make 4 small triangles.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q60</span>Remove 4 of these matchsticks to leave only 3 triangles.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — remove sticks from the printed figure so that only 3 triangles remain.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q61</span>Model challenge: Can you make a model of solid shapes which has (a) 12 straws and 8 clay balls? (b) 9 straws and 6 clay balls? (c) 15 straws and 10 clay balls? (d) 10 straws and 6 clay balls?</summary>
+<p class="nw-a"><b>Ans:</b> (a) Cube — 12 edges (straws) and 8 corners (clay balls). (b) Triangular prism — 9 edges and 6 corners. (c) Pentagonal prism — 15 edges and 10 corners. (d) Pentagonal pyramid — 10 edges and 6 corners.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q62</span>Classify these shapes based on the number of angles: 3 angles / 4 angles / 5 angles. What relation do you notice between the number of sides and the number of angles?</summary>
+<p class="nw-a"><b>Ans:</b> 3 angles — triangles; 4 angles — squares, rectangles and other 4-sided shapes; 5 angles — pentagons. The number of angles is equal to the number of sides.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q63</span>Draw a 2D shape that has less than 5 angles. Draw a 2D shape with more than 5 angles.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook.) Less than 5 angles — e.g. a triangle (3) or a rectangle (4). More than 5 angles — e.g. a hexagon (6 angles).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q64</span>Mark the right angles and write the number of right angles in each figure. Which of the above shapes have only right angles?</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — count the right angles in the printed figures.) The shapes with only right angles are the rectangle and the square.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q65</span>Observe the following shapes. Identify the shape that has: (i) 2 right angles, 1 acute, and 1 obtuse angle (ii) 1 right, 2 obtuse, and 1 acute angle (iii) 2 obtuse, and 2 acute angles (iv) 4 right angles.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — identify each shape from the printed figures.) As a guide: (iv) 4 right angles is a rectangle or square; (iii) 2 obtuse and 2 acute angles is a parallelogram (a pushed rectangle).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q66</span>How many faces, corners and edges does a cuboid have?</summary>
+<p class="nw-a"><b>Ans:</b> 6 faces, 8 corners and 12 edges — the same as a cube.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q67</span>What is the difference between a prism and a pyramid?</summary>
+<p class="nw-a"><b>Ans:</b> A prism has two identical faces joined by rectangles; a pyramid has one base and triangular faces meeting at a single point.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q68</span>A circle has a radius of 7 cm. What is its diameter?</summary>
+<p class="nw-a"><b>Ans:</b> Diameter = 2 × radius = 2 × 7 = 14 cm.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q69</span>Name the solid that has 5 faces, 5 corners and 8 edges, with 1 square face and 4 triangular faces.</summary>
+<p class="nw-a"><b>Ans:</b> A square pyramid.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q70</span>What kind of angle is smaller than a right angle, and what kind is bigger?</summary>
+<p class="nw-a"><b>Ans:</b> Smaller than a right angle: acute angle. Bigger than a right angle: obtuse angle.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="4|Maths|Maths Mela|1" data-title="Shapes Around Us">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"What parts of the building have you shown in your model (for example, roof, pillars, base, etc.)?","a":"(Do in your textbook — depends on the building you model.) For India Gate, show the big arch, the flat roof on top, the pillars on the sides and the wide base."},{"q":"Why did you select these parts?","a":"(Do in your textbook.) These are the parts that make the building recognisable — without the arch, the model would not look like India Gate."},{"q":"What shapes will model these parts well?","a":"(Do in your textbook.) The arch can be made with a curved shape or blocks arranged in an arch, the pillars with cuboids (long boxes), the base with a big cuboid and the roof with a flat cuboid slab."},{"q":"How is your model similar to the picture of the real building?","a":"(Do in your textbook.) It has the same main parts in the same places — arch in the middle, pillars on the sides, base below."},{"q":"How is it different from the real building?","a":"(Do in your textbook.) It is much smaller, made of wooden blocks instead of stone, and it has no fine carvings or details. Discussion: What would happen if you removed one piece of your model? Would the model still look like the original building? In what ways could you make the model even better? A. If you remove a pillar or the arch, the model would fall or stop looking like the building, because every part holds up the others."},{"q":"Do you think it (the model) looks like the Qutub Minar?","a":"(Do in your textbook — depends on your model.) It looks like the Qutub Minar if it is tall and tapering, with rings/balconies at different heights."},{"q":"What shape would you use if you made a model of the Qutub Minar? Why?","a":"A tall tapering shape — a stack of cylinders or cuboids that get smaller towards the top, because the Qutub Minar is a tall tower that narrows as it rises."},{"q":"How many such shapes will you use?","a":"(Do in your textbook.) Five — one for each of the 5 storeys of the Qutub Minar."},{"q":"What is common to all of these bricks (clay bricks, stone blocks, wood, concrete blocks, hollow blocks)?","a":"They are all cuboid-shaped blocks that can be stacked one on top of another to build walls."},{"q":"What shape of face is common to all the prisms?","a":"A rectangle."},{"q":"What shape of face is common to all the pyramids?","a":"A triangle."},{"q":"What other shapes do these prisms have? How many such faces each?","a":"(Do in your textbook — depends on the prism in the picture.) A triangular prism has 2 triangular faces; a square prism (cube) has 2 square faces; a pentagonal prism has 2 pentagonal faces; a hexagonal prism has 2 hexagonal faces."},{"q":"All the triangular faces (of a pyramid) meet at ________ point. Identify any other shape in each of the pyramids.","a":"All the triangular faces meet at one point (the apex). The other shape is the base: a triangle in a triangular pyramid, a square in a square pyramid, a pentagon in a pentagonal pyramid."},{"q":"Is a cube also a prism? What is the difference between a prism and a pyramid?","a":"Yes, a cube is a prism — a square prism. A prism has two identical faces joined by rectangles, while a pyramid has one base and triangular faces that meet at a single point."},{"q":"Fill in the table (faces, corners, edges) for: cube/square prism, cuboid/rectangular prism, triangular pyramid, square pyramid, triangular prism.","a":""},{"q":"Identify any relationship between the number of faces (F), edges (E) and corners (V). Calculate F + V − E in each case. What do you notice?","a":"In every case F + V − E = 2. For example, cube: 6 + 8 − 12 = 2; triangular prism: 5 + 6 − 9 = 2."},{"q":"Sort 3D shapes by the number of flat faces (1, 2, 4, 5, 6, 8 flat faces).","a":"(Do in your textbook — the exact shapes are in the picture.) As a guide: 1 flat face — cone; 2 flat faces — cylinder; 4 flat faces — triangular pyramid; 5 flat faces — square pyramid and triangular prism; 6 flat faces — cube and cuboid; 8 flat faces — hexagonal prism."},{"q":"Can you construct a 3D shape with 3 flat faces?","a":"No — with the shapes in this chapter, no solid has exactly 3 flat faces. (A shape with 3 flat faces is not among the cube, cuboid, pyramids, prisms, cone, cylinder or sphere.)"},{"q":"Sort 3D shapes by the number of straight edges (6, 8, 9, 12 straight edges).","a":"(Do in your textbook — the exact shapes are in the picture.) As a guide: 6 straight edges — triangular pyramid; 8 straight edges — square pyramid; 9 straight edges — triangular prism; 12 straight edges — cube and cuboid."},{"q":"Take a die. The face numbered 6 is opposite to the face numbered 1. What is the face opposite to (a) the face numbered 2? (b) the face numbered 3? (c) the face numbered 4?","a":"(a) 5 (b) 4 (c) 3. On a standard die, opposite faces add up to 7."},{"q":"(a) Which faces have common edges with the face numbered 1? (b) Which face has no common edge with the face numbered 1?","a":"(a) The faces numbered 2, 3, 4 and 5 share an edge with face 1. (b) Face 6 has no common edge with face 1 — it is opposite to it."},{"q":"Look at three different views of the same cube. (a) What colour is the face that is opposite to the red face? (b) What colour is the face that is opposite to the yellow face?","a":"(Do in your textbook — the answer depends on the coloured cube pictures, which cannot be recovered from text.)"},{"q":"Follow these instructions for the shapes along the border: colour all shapes with a rectangular face in red; draw a smiley on shapes with a triangular face; draw a star on shapes with a curved face; colour all shapes with no corner in blue; circle the shapes that have the same opposite faces.","a":"(Do in your textbook — a colouring/drawing activity on the printed border pictures.)"},{"q":"Write the names of 3D shapes in the correct places: (1) all faces look the same / all faces do not look the same; (2) shapes with curved edges / shapes with straight edges; (3) shapes with rectangular faces / shapes with triangular faces / shapes with both rectangular and triangular faces.","a":"(Do in your textbook — the shapes to sort are in the pictures.) As a guide: (1) All faces look the same — cube, sphere; not all the same — cuboid, cone, cylinder, pyramids, prisms. (2) Curved edges — sphere, cone, cylinder; straight edges — cube, cuboid, pyramids, prisms. (3) Rectangular faces only — cube, cuboid; triangular faces only — triangular pyramid; both rectangular and triangular faces — triangular prism, square pyramid."},{"q":"In which circle did you write triangular prism and rectangular pyramid?","a":"(Do in your textbook.) Both go in the circle for \"shapes with both rectangular and triangular faces\"."},{"q":"Sort shapes into \"shapes with curved faces\" and \"shapes with flat faces\".","a":"Curved faces: sphere, cone, cylinder. Flat faces: cube, cuboid, prisms, pyramids. (Cone and cylinder have both a curved face and flat faces, so they belong to both groups — discuss this in class.)"},{"q":"Build with cubes / Cube Towers: How many cubes are there in each of these cube towers?","a":"(Do in your textbook — count the cubes in each tower picture, including hidden cubes that support the ones above.)"},{"q":"Match the pictures to the descriptions and name the shapes.","a":"(a) 5 faces, 5 corners, 8 edges; 1 square face and 4 triangular faces — square pyramid. (b) 1 flat face, 1 curved face, 1 edge — cone. (c) 1 curved face, no edges or corners — sphere. (d) 2 flat faces, 1 curved face, 2 edges, no corners — cylinder. (e) 5 faces, 6 corners, 9 edges, 2 triangular faces — triangular prism. (f) 6 faces, 12 edges, 8 corners — cube."},{"q":"Each one is different. How? Discuss.","a":"Each solid has a different number of faces, corners and edges, and different kinds of faces (flat/curved, triangle/square/rectangle/circle), so no two are the same."},{"q":"Match the following nets to the appropriate solids.","a":"(Do in your textbook — match each printed net to its solid by counting and shaping its faces.)"},{"q":"Which of these nets can be folded to make a solid of the kind given below?","a":"(Do in your textbook — a net folds into a solid only if its faces fit together with no overlaps or gaps.)"},{"q":"Nitesh cuts up a net on the folds. Here are its pieces. Which solid has the above pieces in its net?","a":"(Do in your textbook — join the pieces in your mind: the solid is the one whose faces match the pieces exactly.)"},{"q":"There are 7 angles in the house drawing. How many angles are there in the boat drawing?","a":"The house drawing has 7 angles (as given in the book). (Do in your textbook — count the angles in the boat picture.)"},{"q":"Let Us Do: Mark the angles in the pictures (a)–(e).","a":"(Do in your textbook — mark every corner where two lines meet.)"},{"q":"Where do you see angles in the classroom? Give a few examples.","a":"(Examples:) the corners of the blackboard, the desk, the door, the window, the corner where two walls meet, the open pages of a book."},{"q":"Right angles: identify the angles that you think are right angles and circle them in the dot grid. Check using your right-angle checker. Check for right angles in a book, window, and any other object. Write the names of objects where you find right angles.","a":"(Do in your textbook.) Examples of objects with right angles: book, window, door, blackboard, table-top, notebook."},{"q":"Let Us Do: Draw some right angles on the dot grid.","a":"(Do in your textbook — draw angles like the corner of a square.)"},{"q":"Acute and obtuse angles: Name some objects from your classroom which have an acute angle. Name some objects which have an obtuse angle. Identify all angles in the following letters.","a":"(Examples:) Acute angle — the tip of a pencil, the hands of a clock at 1 o'clock, the corner of a slice of pizza. Obtuse angle — the hands of a clock at 5 o'clock, an open book held wide, the slope of a roof. (Do in your textbook for the angles in the letters — e.g. the letter A has acute angles, E and F have right angles.)"},{"q":"Let Us Do: (1) Draw some acute angles and some obtuse angles on the top grid; draw a line to make an acute angle / an obtuse angle using each given line in the bottom grid. (2) In the figures, mark the acute angles in red, right angles in green, and obtuse angles in blue.","a":"(Do in your textbook — drawing and colouring activity.)"},{"q":"Make a triangle with straws of different sizes and clay/plasticine. Does the shape of the triangle change if we gently push one of its sides? Yes/No","a":"No. The triangle is the most rigid shape — it keeps its shape when pushed."},{"q":"What kinds of angles does a triangle have?","a":"(Do in your textbook — depends on the triangle you made.) A triangle can have acute angles, and it can also have one right angle or one obtuse angle, but it always has 3 angles."},{"q":"Make a rectangular shape with straws and clay. What kinds of angles do you see in the rectangle? Does the shape of the rectangle change if we gently push one of its sides? Yes/No","a":"A rectangle has 4 right angles. Yes, its shape changes when pushed — it becomes a slanting shape (a parallelogram)."},{"q":"What has happened to the angles of the new shape? Are they still right angles? What types of angles have been formed? Similarly, push one side of a square. Are they still right angles? What types of angles have been formed?","a":"No, they are no longer right angles. The pushed rectangle/square gets 2 acute angles and 2 obtuse angles."},{"q":"How are the angles of triangles and rectangles similar or different?","a":"Both are made of angles where sides meet. A triangle has 3 angles and a rectangle has 4 angles; a rectangle has all right angles, while a triangle's angles can be acute, right or obtuse."},{"q":"Use the dot grid to draw several three- and four-sided shapes. Circle the shapes that have one or more right angles. Discuss: What shapes did you make? How many shapes have you made with (a) 1 right angle (b) 2 right angles (c) 3 right angles (d) all right angles?","a":"(Do in your textbook — depends on the shapes you draw.)"},{"q":"Here are some 4-sided shapes. In what ways are rectangle and square different from these shapes?","a":"A rectangle and a square have all 4 angles as right angles, while the other 4-sided shapes (like a slanting parallelogram or trapezium) do not. A square is a special rectangle: all its sides are equal as well as all its angles being right angles."},{"q":"Try to make a 5-sided shape with all sides equal (pentagon). Are these right angles? Does the shape of the pentagon change if you gently push one of its sides? Yes/No. How does this change the angles?","a":"No, the angles of a regular pentagon are not right angles (each is 108°, an obtuse angle). Yes, the pentagon changes shape when pushed, and its angles change too."},{"q":"Can you make a circle using straws? Look at the picture. The lengths of the straws in this picture are ________. (Equal/Unequal) What will happen if we take straws of unequal lengths?","a":"The straws are equal in length. If the straws are of unequal lengths, the shape will not be a proper circle — it will be lopsided."},{"q":"Let Us Make: Mark a point A. Draw many points that are at an equal distance from point A. Connect the dots freehand. What do you get? The point A is the centre and the line from the centre to the border of the circle is the radius.","a":"You get a circle."},{"q":"Fold a circular paper in half in different ways and measure each crease with a thread. The length of all the creases are ________. (Equal/Unequal)","a":"Equal."},{"q":"These creases are called diameters of the circle. Discuss where the centre is. Do you notice that all the diameters pass through the centre?","a":"Yes — every diameter passes through the centre of the circle, and all diameters of the same circle are equal."},{"q":"Measure the length of the creases from the centre to the border of the circle. This is called the radius of the circle. Discuss if there is any relationship between the radius and the diameter of a circle.","a":"The diameter is double the radius (radius = half the diameter)."},{"q":"Let Us Do: Fold the circular paper in half. Fold this half again in half. The length of the diameter is ________ (half/double) of the length of radius.","a":"The length of the diameter is double the length of the radius."},{"q":"Look at the wheels. All wheels look like ________. Name the wheel with the (1) longest radius (2) shortest radius (3) longest diameter (4) shortest diameter.","a":"All wheels look like circles. (Do in your textbook — which wheel is A, B, C or D depends on the picture; the wheel with the longest radius also has the longest diameter, and the one with the shortest radius has the shortest diameter.)"},{"q":"Puzzling Shapes: (1) Identify the hidden shapes and write their names. (2) Draw 2 lines to divide the triangle into 1 square and 2 triangles. (3) Draw 2 lines to divide the square into 3 triangles. (4) Draw lines to show the cuts needed on the shapes in the left column to get the smaller shapes on the right.","a":"(Do in your textbook — drawing activities on the printed pictures.)"},{"q":"Card Game: Sort the 2D-shape cards given at the end of the book into three groups according to their sides. Draw the sorted shapes and explain why you sorted them in this way.","a":"(Do in your textbook.) Sort by number of sides, for example: 3-sided shapes (triangles), 4-sided shapes (squares, rectangles) and shapes with more than 4 sides (pentagons, hexagons); circles have no sides and form a group of their own."},{"q":"Squiggly spiders: How many triangles are in her (triangular) web? Can she begin at point A and reach back to the same point without walking on any wall more than once? Trace and show Squiggly's path. Her brother Wiggly made a web using rectangles. How many rectangles can you see in his web? Can he begin at point A and leave from point B without walking on any wall more than once?","a":"(Do in your textbook — count the triangles/rectangles in the web pictures and trace the paths on them.)"},{"q":"Use 5 matchsticks to make 2 triangles. Then draw it.","a":"(Do in your textbook.) Make two triangles sharing one side — like a diamond (rhombus) split in two — using 5 sticks: 3 for the first triangle and 2 more for the second, sharing the middle stick."},{"q":"Move two of these matchsticks to form 4 triangles.","a":"(Do in your textbook — move the sticks on the printed figure to make 4 small triangles.)"},{"q":"Remove 4 of these matchsticks to leave only 3 triangles.","a":"(Do in your textbook — remove sticks from the printed figure so that only 3 triangles remain.)"},{"q":"Model challenge: Can you make a model of solid shapes which has (a) 12 straws and 8 clay balls? (b) 9 straws and 6 clay balls? (c) 15 straws and 10 clay balls? (d) 10 straws and 6 clay balls?","a":"(a) Cube — 12 edges (straws) and 8 corners (clay balls). (b) Triangular prism — 9 edges and 6 corners. (c) Pentagonal prism — 15 edges and 10 corners. (d) Pentagonal pyramid — 10 edges and 6 corners."},{"q":"Classify these shapes based on the number of angles: 3 angles / 4 angles / 5 angles. What relation do you notice between the number of sides and the number of angles?","a":"3 angles — triangles; 4 angles — squares, rectangles and other 4-sided shapes; 5 angles — pentagons. The number of angles is equal to the number of sides."},{"q":"Draw a 2D shape that has less than 5 angles. Draw a 2D shape with more than 5 angles.","a":"(Do in your textbook.) Less than 5 angles — e.g. a triangle (3) or a rectangle (4). More than 5 angles — e.g. a hexagon (6 angles)."},{"q":"Mark the right angles and write the number of right angles in each figure. Which of the above shapes have only right angles?","a":"(Do in your textbook — count the right angles in the printed figures.) The shapes with only right angles are the rectangle and the square."},{"q":"Observe the following shapes. Identify the shape that has: (i) 2 right angles, 1 acute, and 1 obtuse angle (ii) 1 right, 2 obtuse, and 1 acute angle (iii) 2 obtuse, and 2 acute angles (iv) 4 right angles.","a":"(Do in your textbook — identify each shape from the printed figures.) As a guide: (iv) 4 right angles is a rectangle or square; (iii) 2 obtuse and 2 acute angles is a parallelogram (a pushed rectangle)."},{"q":"How many faces, corners and edges does a cuboid have?","a":"6 faces, 8 corners and 12 edges — the same as a cube."},{"q":"What is the difference between a prism and a pyramid?","a":"A prism has two identical faces joined by rectangles; a pyramid has one base and triangular faces meeting at a single point."},{"q":"A circle has a radius of 7 cm. What is its diameter?","a":"Diameter = 2 × radius = 2 × 7 = 14 cm."},{"q":"Name the solid that has 5 faces, 5 corners and 8 edges, with 1 square face and 4 triangular faces.","a":"A square pyramid."},{"q":"What kind of angle is smaller than a right angle, and what kind is bigger?","a":"Smaller than a right angle: acute angle. Bigger than a right angle: obtuse angle."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">1 of 14 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="1 of 14 chapters in Maths"><i style="width:7%"></i></span></p>
+        <div class="chapter-pager-links">
+          <span class="pager-card pager-card--off" style="--i:0" aria-disabled="true"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Start of Maths — this is the first chapter</span></span>
+          <a class="pager-card pager-card--next" style="--i:1" href="hide-and-seek.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 2</span><span class="pager-title">Hide and Seek</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-4/index.html">Back to Class 4 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

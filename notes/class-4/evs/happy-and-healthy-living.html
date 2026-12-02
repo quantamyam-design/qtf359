@@ -1,0 +1,320 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Happy and Healthy Living — Class 4 EVS notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>Happy and Healthy Living — Class 4 EVS — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-4/index.html">Class 4</a><span aria-hidden="true">/</span>
+    <span>EVS</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 4 &middot; EVS &middot; Our Wondrous World</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 6: Happy and Healthy Living</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 37 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">We feel happy on many occasions — when we play games, when we eat our favourite food, and when we are with people we love. This chapter follows the journey of a grain (rice or wheat) from the farm to our plate: the seed is sown in the soil, water and sunlight help it grow, the farmer tends it, cattle and earthworms help, and then sellers, shopkeepers, cooks and family members bring the food to our plate. It is a long journey, and the hard work of many people, animals and elements of nature makes it possible — so every grain is precious and we should not waste food.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>The journey of a grain: the seed is sown in the soil → water, sunlight and air help it grow → the farmer tends the crop → earthworms make the soil rich and catt</li>
+        <li>Elements that assist a grain: soil, air, water, farmer, earthworm (and sunlight, cattle).</li>
+        <li>Roles in the journey: Soil — the seed grows in it and gets nutrients from it. Water — helps the seed sprout and the plant grow.</li>
+        <li>Gratitude: when we remember all the contributors with love and gratitude, we feel the importance of each grain and enjoy the taste.</li>
+        <li>Mindful eating — the steps: (a) Put the food in your mouth slowly. (b) Use your tongue and mouth to feel its surface. (c) Gently chew it with your teeth.</li>
+        <li>The tongue tastes the food and feels its surface; the teeth chew and crush the food into small pieces; inside the mouth the food is mixed with saliva and become</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (37)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>When do you feel happy?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — write your own answers. Examples: when I play games, when I eat my favourite food, when I am with my family and friends, when I learn something new.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Connect the food items with the ingredients used to make them.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — match each food item in the picture with its ingredients (for example: roti — wheat flour; idli — rice and urad dal; dal — pulses; vegetable curry — vegetables).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Put a tick on the elements that assist a grain in its journey. (Soil, Stone, Air, Wood, Water, Tiger / Farmer, Earthworm, Hills, Fire, Insect, Bat)</summary>
+<p class="nw-a"><b>Ans:</b> Tick: Soil, Air, Water, Farmer, Earthworm (and sunlight, which is not in the list). Do not tick: Stone, Wood, Tiger, Hills, Fire, Insect, Bat.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>What is the role of farmers in this process?</summary>
+<p class="nw-a"><b>Ans:</b> The farmer sows the seed, waters and looks after the crop, and harvests the grain when it is ready.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>List out the missing elements in the table above.</summary>
+<p class="nw-a"><b>Ans:</b> The table misses sunlight (and cattle), which are also important for the grain's journey. (Sunlight helps the plant grow; cattle help plough the field and give manure.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>From the time a seed is sown to the point when food reaches our plate, list the roles of the different elements involved: (a) Soil, (b) Water, (c) Farmer, (d) Cattle, (e) Shopkeeper, (f) Family members, (g) any other.</summary>
+<p class="nw-a"><b>Ans:</b> (a) Soil — the seed grows in it and gets nutrients from it. (b) Water — helps the seed sprout and the plant grow. (c) Farmer — sows, waters, looks after and harvests the crop. (d) Cattle — help plough the field and give manure. (e) Shopkeeper — sells the grain to families. (f) Family members — buy the grain, cook it and serve the food. (g) Earthworm — makes the soil soft and rich; Sunlight — gives light and warmth for the plant to grow; Cook — cooks the food.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Whom would you like to thank for the food you eat?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — write your own answer. Example: I thank the farmer who grew the grain, the Sun, soil and water, the shopkeeper who sold it, and my mother/family who cooked it.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Which festivals show gratitude to Mother Nature for the food we eat?</summary>
+<p class="nw-a"><b>Ans:</b> Makar Sankranti, Akshay Tritya, Raja Utsav, Onam and Lohri (and other festivals).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>What role does your tongue play while eating mindfully?</summary>
+<p class="nw-a"><b>Ans:</b> The tongue tastes the food and feels its surface (smooth, rough, soft, hard).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>What do your teeth do to the food?</summary>
+<p class="nw-a"><b>Ans:</b> The teeth chew and crush the food into small pieces so it can be swallowed and digested easily.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>What happens to the food inside your mouth during this process?</summary>
+<p class="nw-a"><b>Ans:</b> The food is chewed by the teeth, felt by the tongue, mixed with saliva, and its flavour and texture are felt using the tongue, nose and other senses — and then it is swallowed.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Which activities did you enjoy during your &quot;mindful eating&quot;?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — write what you enjoyed (for example: feeling the peanut's shape with my eyes closed, tasting it slowly, and noticing its flavour).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>For a week, keep a record of the food you eat for breakfast, lunch and dinner. After every meal, note whether you ate everything (&quot;Yes&quot; + happy smiley) or left some food (&quot;No&quot; + sad face). How do you feel?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — keep the record for a week and look at how much food you waste.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>What will you do if someone offers you food more than you need?</summary>
+<p class="nw-a"><b>Ans:</b> Take only as much as you need, and politely say &quot;No, thank you — this is enough for me&quot;. Taking extra food and wasting it disrespects the hard work of the farmer and others.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>What will you do if you do not like a food item on your plate?</summary>
+<p class="nw-a"><b>Ans:</b> Take only a small portion, try to eat it (tastes change as we grow), and do not waste it. If you really cannot eat it, tell your family politely so that less of it is served next time — but never throw food away carelessly.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Identify the activities people are engaged in (in the picture).</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — name the activities from the picture printed in the book (for example: playing football, cycling, skipping, running, playing cricket).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>Which physical activities do you do in your daily life? How do you feel on a day when you play a lot?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — write your own answer. Example: I play kabaddi and cycle every evening; on days when I play a lot I feel tired but happy and fresh after rest.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>Can you name the games depicted in the pictures?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — name the games from the pictures printed in the book.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>With your teacher's guidance, practise the easy yoga poses given in the book for a week, and record your observations.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — practise the poses and write what you observe (for example: I feel more flexible and calm).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>How do exercise and yoga keep us healthy?</summary>
+<p class="nw-a"><b>Ans:</b> Regular physical activities like playing, running, jumping, cycling and skipping keep us strong and energetic. Yoga improves our posture and keeps us happy and active. The textbook &quot;Khel Yoga&quot; on Physical Education and Well-being has many interesting exercises and games.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>Fill in the table: when did you sleep, when did you get up, how long did you sleep, and how did you feel during the day (a: felt fresh; b: lazy; c: sleepy)?</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — fill in the table for yesterday, the day before yesterday, and the day before that.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Why do you think our body needs rest? Do you think it is important to rest after a busy day of exercise and play? Why?</summary>
+<p class="nw-a"><b>Ans:</b> Yes, rest is very important. Our body needs rest because a good sleep takes away tiredness and makes us feel fresh. After a busy day of exercise and play, sleep repairs the body and gives it energy again. Without enough sleep, we feel tired, sleepy and irritable, and cannot focus on work or play.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>What happens if we do not sleep well?</summary>
+<p class="nw-a"><b>Ans:</b> We feel tired, sleepy and irritable, and it becomes difficult to focus on work or play.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>Look at the pictures of different situations. Put a tick for the situation where the child would feel comfortable and a cross for the situation where the child would feel uncomfortable.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — decide for each picture in the book whether the child looks comfortable (tick) or uncomfortable (cross).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>What is the difference between a safe touch and an unsafe touch?</summary>
+<p class="nw-a"><b>Ans:</b> A safe touch is like a comforting hug from your mother or another family member — it makes you feel happy and comfortable. An unsafe touch makes you feel uneasy, scared, confused or uncomfortable — whether it is from someone you know or a stranger.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>What would you do if someone's touch made you feel uncomfortable?</summary>
+<p class="nw-a"><b>Ans:</b> Say &quot;No&quot; firmly, move away, and tell a trusted adult (your teacher or your parents) at once.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>If you face an unsafe situation, who would you tell?</summary>
+<p class="nw-a"><b>Ans:</b> A trusted adult — your teacher or your parents (or another family member you trust).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>List two situations where you would firmly say &quot;No&quot;.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — write your own examples. Examples: (1) If a stranger offers me sweets or a gift and asks me to go with them. (2) If anyone touches me in a way that makes me feel uncomfortable or scared.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>If the following are missing, what would happen to a food grain? (Soil, Water, Sunlight / Cattle, Earthworm / Farmer, Shopkeeper, Cook)</summary>
+<p class="nw-a"><b>Ans:</b> Without soil, the seed has nowhere to grow. Without water, the seed cannot sprout and the plant will dry up. Without sunlight, the plant cannot grow and make food. Without cattle, ploughing is harder and there is no manure. Without earthworms, the soil stays hard and poor. Without the farmer, no one sows or looks after the crop. Without the shopkeeper, the grain cannot reach families. Without the cook, the grain cannot become food on our plate.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>Design your own favourite plate of balanced diet with the food items you like (breakfast plate, lunch plate, dinner plate). Remember we should not waste food.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — design your three plates. Example: Breakfast — idli, sambhar, fruit; Lunch — rice, dal, vegetable, curd; Dinner — roti, vegetable, milk. Include foods from all three food groups (energy-giving, body-building, protective) and take only as much as you can eat.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>How can you keep your body strong? Write down the exercises and games you would practise.</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — write your own list. Exercises: yoga, running, skipping, cycling. Games: kabaddi, cricket, football, kho-kho.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>Which habits would you practise daily? Make your plan. (Wake up early; yoga and exercises; eat a balanced diet on time; exercise and play; less use of TV and mobile; read a book; sleep peacefully.)</summary>
+<p class="nw-a"><b>Ans:</b> Do in your textbook — write your own daily plan. Example: wake up at 6 AM; do yoga for 15 minutes; eat breakfast, lunch and dinner on time with all food groups; play outside for 1 hour; watch TV/mobile for less than 1 hour; read a book before bed; sleep by 9 PM.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>Why should we not waste food?</summary>
+<p class="nw-a"><b>Ans:</b> Because every grain is precious — many people, animals and elements of nature (farmer, soil, water, sunlight, earthworm, shopkeeper, cook) work hard to bring food to our plate. Wasting food disrespects all their hard work.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q34</span>What is mindful eating?</summary>
+<p class="nw-a"><b>Ans:</b> Mindful eating is paying attention to what we eat and how we feel while eating — eating slowly, chewing well, and enjoying every bite fully. It helps us enjoy food better and make healthier choices.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q35</span>Name two festivals of India that show gratitude to Mother Nature for food.</summary>
+<p class="nw-a"><b>Ans:</b> Onam (Kerala) and Lohri (Punjab). (Also: Makar Sankranti, Akshay Tritya, Raja Utsav.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q36</span>What is the difference between a safe touch and an unsafe touch?</summary>
+<p class="nw-a"><b>Ans:</b> A safe touch makes you feel happy and comfortable (like a hug from your mother). An unsafe touch makes you feel uneasy, scared, confused or uncomfortable.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q37</span>What should you do if someone's touch makes you feel uncomfortable?</summary>
+<p class="nw-a"><b>Ans:</b> Say &quot;No&quot; firmly, move away, and tell a trusted adult — your teacher or your parents — at once.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="4|EVS|Our Wondrous World|6" data-title="Happy and Healthy Living">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"When do you feel happy?","a":"Do in your textbook — write your own answers. Examples: when I play games, when I eat my favourite food, when I am with my family and friends, when I learn something new."},{"q":"Connect the food items with the ingredients used to make them.","a":"Do in your textbook — match each food item in the picture with its ingredients (for example: roti — wheat flour; idli — rice and urad dal; dal — pulses; vegetable curry — vegetables)."},{"q":"Put a tick on the elements that assist a grain in its journey. (Soil, Stone, Air, Wood, Water, Tiger / Farmer, Earthworm, Hills, Fire, Insect, Bat)","a":"Tick: Soil, Air, Water, Farmer, Earthworm (and sunlight, which is not in the list). Do not tick: Stone, Wood, Tiger, Hills, Fire, Insect, Bat."},{"q":"What is the role of farmers in this process?","a":"The farmer sows the seed, waters and looks after the crop, and harvests the grain when it is ready."},{"q":"List out the missing elements in the table above.","a":"The table misses sunlight (and cattle), which are also important for the grain's journey. (Sunlight helps the plant grow; cattle help plough the field and give manure.)"},{"q":"From the time a seed is sown to the point when food reaches our plate, list the roles of the different elements involved: (a) Soil, (b) Water, (c) Farmer, (d) Cattle, (e) Shopkeeper, (f) Family members, (g) any other.","a":"(a) Soil — the seed grows in it and gets nutrients from it. (b) Water — helps the seed sprout and the plant grow. (c) Farmer — sows, waters, looks after and harvests the crop. (d) Cattle — help plough the field and give manure. (e) Shopkeeper — sells the grain to families. (f) Family members — buy the grain, cook it and serve the food. (g) Earthworm — makes the soil soft and rich; Sunlight — gives light and warmth for the plant to grow; Cook — cooks the food."},{"q":"Whom would you like to thank for the food you eat?","a":"Do in your textbook — write your own answer. Example: I thank the farmer who grew the grain, the Sun, soil and water, the shopkeeper who sold it, and my mother/family who cooked it."},{"q":"Which festivals show gratitude to Mother Nature for the food we eat?","a":"Makar Sankranti, Akshay Tritya, Raja Utsav, Onam and Lohri (and other festivals)."},{"q":"What role does your tongue play while eating mindfully?","a":"The tongue tastes the food and feels its surface (smooth, rough, soft, hard)."},{"q":"What do your teeth do to the food?","a":"The teeth chew and crush the food into small pieces so it can be swallowed and digested easily."},{"q":"What happens to the food inside your mouth during this process?","a":"The food is chewed by the teeth, felt by the tongue, mixed with saliva, and its flavour and texture are felt using the tongue, nose and other senses — and then it is swallowed."},{"q":"Which activities did you enjoy during your \"mindful eating\"?","a":"Do in your textbook — write what you enjoyed (for example: feeling the peanut's shape with my eyes closed, tasting it slowly, and noticing its flavour)."},{"q":"For a week, keep a record of the food you eat for breakfast, lunch and dinner. After every meal, note whether you ate everything (\"Yes\" + happy smiley) or left some food (\"No\" + sad face). How do you feel?","a":"Do in your textbook — keep the record for a week and look at how much food you waste."},{"q":"What will you do if someone offers you food more than you need?","a":"Take only as much as you need, and politely say \"No, thank you — this is enough for me\". Taking extra food and wasting it disrespects the hard work of the farmer and others."},{"q":"What will you do if you do not like a food item on your plate?","a":"Take only a small portion, try to eat it (tastes change as we grow), and do not waste it. If you really cannot eat it, tell your family politely so that less of it is served next time — but never throw food away carelessly."},{"q":"Identify the activities people are engaged in (in the picture).","a":"Do in your textbook — name the activities from the picture printed in the book (for example: playing football, cycling, skipping, running, playing cricket)."},{"q":"Which physical activities do you do in your daily life? How do you feel on a day when you play a lot?","a":"Do in your textbook — write your own answer. Example: I play kabaddi and cycle every evening; on days when I play a lot I feel tired but happy and fresh after rest."},{"q":"Can you name the games depicted in the pictures?","a":"Do in your textbook — name the games from the pictures printed in the book."},{"q":"With your teacher's guidance, practise the easy yoga poses given in the book for a week, and record your observations.","a":"Do in your textbook — practise the poses and write what you observe (for example: I feel more flexible and calm)."},{"q":"How do exercise and yoga keep us healthy?","a":"Regular physical activities like playing, running, jumping, cycling and skipping keep us strong and energetic. Yoga improves our posture and keeps us happy and active. The textbook \"Khel Yoga\" on Physical Education and Well-being has many interesting exercises and games."},{"q":"Fill in the table: when did you sleep, when did you get up, how long did you sleep, and how did you feel during the day (a: felt fresh; b: lazy; c: sleepy)?","a":"Do in your textbook — fill in the table for yesterday, the day before yesterday, and the day before that."},{"q":"Why do you think our body needs rest? Do you think it is important to rest after a busy day of exercise and play? Why?","a":"Yes, rest is very important. Our body needs rest because a good sleep takes away tiredness and makes us feel fresh. After a busy day of exercise and play, sleep repairs the body and gives it energy again. Without enough sleep, we feel tired, sleepy and irritable, and cannot focus on work or play."},{"q":"What happens if we do not sleep well?","a":"We feel tired, sleepy and irritable, and it becomes difficult to focus on work or play."},{"q":"Look at the pictures of different situations. Put a tick for the situation where the child would feel comfortable and a cross for the situation where the child would feel uncomfortable.","a":"Do in your textbook — decide for each picture in the book whether the child looks comfortable (tick) or uncomfortable (cross)."},{"q":"What is the difference between a safe touch and an unsafe touch?","a":"A safe touch is like a comforting hug from your mother or another family member — it makes you feel happy and comfortable. An unsafe touch makes you feel uneasy, scared, confused or uncomfortable — whether it is from someone you know or a stranger."},{"q":"What would you do if someone's touch made you feel uncomfortable?","a":"Say \"No\" firmly, move away, and tell a trusted adult (your teacher or your parents) at once."},{"q":"If you face an unsafe situation, who would you tell?","a":"A trusted adult — your teacher or your parents (or another family member you trust)."},{"q":"List two situations where you would firmly say \"No\".","a":"Do in your textbook — write your own examples. Examples: (1) If a stranger offers me sweets or a gift and asks me to go with them. (2) If anyone touches me in a way that makes me feel uncomfortable or scared."},{"q":"If the following are missing, what would happen to a food grain? (Soil, Water, Sunlight / Cattle, Earthworm / Farmer, Shopkeeper, Cook)","a":"Without soil, the seed has nowhere to grow. Without water, the seed cannot sprout and the plant will dry up. Without sunlight, the plant cannot grow and make food. Without cattle, ploughing is harder and there is no manure. Without earthworms, the soil stays hard and poor. Without the farmer, no one sows or looks after the crop. Without the shopkeeper, the grain cannot reach families. Without the cook, the grain cannot become food on our plate."},{"q":"Design your own favourite plate of balanced diet with the food items you like (breakfast plate, lunch plate, dinner plate). Remember we should not waste food.","a":"Do in your textbook — design your three plates. Example: Breakfast — idli, sambhar, fruit; Lunch — rice, dal, vegetable, curd; Dinner — roti, vegetable, milk. Include foods from all three food groups (energy-giving, body-building, protective) and take only as much as you can eat."},{"q":"How can you keep your body strong? Write down the exercises and games you would practise.","a":"Do in your textbook — write your own list. Exercises: yoga, running, skipping, cycling. Games: kabaddi, cricket, football, kho-kho."},{"q":"Which habits would you practise daily? Make your plan. (Wake up early; yoga and exercises; eat a balanced diet on time; exercise and play; less use of TV and mobile; read a book; sleep peacefully.)","a":"Do in your textbook — write your own daily plan. Example: wake up at 6 AM; do yoga for 15 minutes; eat breakfast, lunch and dinner on time with all food groups; play outside for 1 hour; watch TV/mobile for less than 1 hour; read a book before bed; sleep by 9 PM."},{"q":"Why should we not waste food?","a":"Because every grain is precious — many people, animals and elements of nature (farmer, soil, water, sunlight, earthworm, shopkeeper, cook) work hard to bring food to our plate. Wasting food disrespects all their hard work."},{"q":"What is mindful eating?","a":"Mindful eating is paying attention to what we eat and how we feel while eating — eating slowly, chewing well, and enjoying every bite fully. It helps us enjoy food better and make healthier choices."},{"q":"Name two festivals of India that show gratitude to Mother Nature for food.","a":"Onam (Kerala) and Lohri (Punjab). (Also: Makar Sankranti, Akshay Tritya, Raja Utsav.)"},{"q":"What is the difference between a safe touch and an unsafe touch?","a":"A safe touch makes you feel happy and comfortable (like a hug from your mother). An unsafe touch makes you feel uneasy, scared, confused or uncomfortable."},{"q":"What should you do if someone's touch makes you feel uncomfortable?","a":"Say \"No\" firmly, move away, and tell a trusted adult — your teacher or your parents — at once."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">6 of 10 chapters &middot; EVS</span><span class="chapter-pos-bar" role="img" aria-label="6 of 10 chapters in EVS"><i style="width:60%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="food-for-health.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 5</span><span class="pager-title">Food for Health</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="how-things-work.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 7</span><span class="pager-title">How Things Work</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-4/index.html">Back to Class 4 &middot; EVS</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>

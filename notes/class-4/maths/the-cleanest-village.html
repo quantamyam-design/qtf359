@@ -1,0 +1,335 @@
+<!doctype html>
+<!--
+  QTF359 v2 — chapter-notes template (PLAN.md §4)
+  Rendered ONLY by scripts/render-chapter.js — never hand-edit a generated page.
+  Placeholders (all replaced by the generator; a placeholder left unreplaced
+  means the chapter JSON was missing that field):
+    [PAGE_TITLE]      <title> + login-gate heading context, e.g. "Chemical Reactions and Equations — Class 10 Science — QTF359"
+    [REL]             relative path back to the site root from this chapter page
+                        (e.g. "../../../" for notes/class-10/science/...)
+    [CLS]             class number, e.g. 10
+    [SUBJ]            subject, e.g. Science
+    [BOOK]            book name, e.g. Science
+    [TITLE]           chapter title, e.g. Chemical Reactions and Equations
+    [CH]              chapter number, e.g. 1
+    [CHAPTER_SLUG]    slug of the title (lowercase, spaces to hyphens)
+    [SUBJECT_SLUG]    slug of the subject (lowercase, spaces to hyphens)
+    [DONE_KEY]        localStorage key for "Mark as done": cls|subj|book|ch
+    [FLAG_SECTION]    .nw-flag note box, or empty when flag is null
+    [SUMMARY]         escaped summary text (always present — all 300 chapters have sum)
+    [POINTS]          <li>…</li> items for points[] (numbered peach cards via .nw-points)
+    [BOOK_QA_COUNT]   number of non-PYQ questions
+    [BOOK_QA]         one question block per non-PYQ question,
+                        in file order; empty answer renders the teacher-discussion fallback
+    [CHAPTER_STATS]   "N key points · M book questions · K previous-year questions"
+                        (PYQ part omitted when a chapter has no PYQs) — run 16
+    [SELFTEST_JSON]   JSON array of the SAME non-PYQ questions, embedded for the
+                        self-test runner (base questions only — no PYQs)
+    [PYQ_SECTIONS]    grouped PYQ sections (1 MARK, 2 MARKS, 3 MARKS, 5 MARKS,
+                        ASSERTION-REASONING, in that order), or empty when no PYQs
+    [K3B_SECTION]     .nw-k3b tip box, or empty when tip is absent
+    [WORKED_SECTION]  .nw-worked "Lallu Problem" block, or empty when worked is absent
+    [CHAPTER_PAGER]   the whole chapter pager (Run 28, twenty-first-dev-mcp):
+                        a shadcn Pagination pattern adapted to the site —
+                        "N of M chapters · Subject" position line with a thin
+                        progress bar, Previous / Next cards carrying the
+                        sibling chapter number + title, a disabled end card
+                        at the first/last chapter of a subject ("Start of
+                        Subject" / "End of Subject"), and quiet back links
+                        to the class page and all notes. Built by
+                        render-chapter.js from options.prev / .next / .pos /
+                        .total; the position line is omitted when pos/total
+                        are unknown (single-chapter CLI mode).
+    [BACK_CLASS_URL]  link back to the class page, e.g. notes/class-10/index.html
+    [BACK_NOTES_URL]  link back to the notes hub, notes/index.html
+  Section order (§4): header → flag note → Summary → Notes/Key Points →
+  Book Questions → Your Questions (self-test) → PYQs → K³B tip → Lallu Problem → footer nav.
+  Login gate: same markup + demo ID qtf359-hritik as every v2 page (js/common.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="The Cleanest Village — Class 4 Maths notes on QTF359.">
+<link rel="icon" href="data:,">
+<title>The Cleanest Village — Class 4 Maths — QTF359</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to chapter notes</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-q" aria-hidden="true">Q</div>
+    <h2>Sign in to QTF359</h2>
+    <p class="login-sub">Free school tracks for Classes 4, 5, 6, 7 and 10, and the Navodaya English-to-Hindi word list, all behind one simple sign-in.</p>
+    <form id="loginForm" novalidate>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <label for="loginId">Your ID
+        <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="e.g. qtf359-hritik" required spellcheck="false">
+      </label>
+      <label for="loginPass">Password
+        <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Log in &amp; start learning</button>
+    </form>
+    <p class="login-or">— or —</p>
+    <button class="btn btn-outline" type="button" id="demoLogin">Demo login (fills both fields for you)</button>
+    <p class="login-hint">Demo sign-in: no real account and no personal details. Tap <b>Demo login</b> and it fills in the demo ID <code>qtf359-hritik</code> for you. Nothing you do here is saved to an account.</p>
+  </div>
+</div>
+
+<div class="status-strip" role="note">Classes 4 &middot; 5 &middot; 6 &middot; 7 &middot; 10 &middot; Navodaya Vocabulary</div>
+
+<header class="topbar"><div class="wrap">
+  <div class="topbar-in">
+    <a class="logo" href="../../../index.html" aria-label="QTF359 home"><span class="logo-mark" aria-hidden="true">Q</span>QTF<b>359</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../notes/index.html" aria-current="page">Notes</a><a href="../../../vocab/index.html">Vocabulary</a><a href="../../../navodaya/index.html">Navodaya Prep</a><a href="../../../mocks/index.html">Mock Test</a><a href="../../../mistakes/index.html">My Mistakes</a><a href="../../../faq/index.html">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Log out</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+    <button type="button" id="logoutLink">Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section aria-labelledby="chapterTitle" style="padding-top:28px">
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../../index.html">Home</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/index.html">Notes</a><span aria-hidden="true">/</span>
+    <a href="../../../notes/class-4/index.html">Class 4</a><span aria-hidden="true">/</span>
+    <span>Maths</span>
+  </nav>
+
+  <article class="nw-detail">
+    <div class="nw-banner hf-stage">Class 4 &middot; Maths &middot; Maths Mela</div>
+    <div class="nw-head hf-stage">
+      <h1 class="nw-hand hf-stage hf-kinetic" id="chapterTitle" style="margin:0">Chapter 7: The Cleanest Village</h1>
+      <div class="chapter-meta">
+        <label class="mark-done"><input type="checkbox" id="markDone"> Mark as done</label>
+        <span class="done-tag" id="doneTag" hidden>Done.</span>
+      </div>
+      <p class="chapter-stats">6 key points · 42 book questions</p>
+    </div>
+    <div class="chapter-body">
+      
+      <h2 class="nw-hand hf-stage hf-kinetic">Summary</h2>
+      <div class="nw-def hf-stage">Daisy and Lou, Grade 4 students in Shillong, Meghalaya, go on a school trip to Mawlynnong — Asia's Cleanest Village. Shopping for the trip, paying shopkeepers, and counting children and teachers on the trip teach addition and subtraction of 3- and 4-digit numbers with regrouping (10 ones = 1 ten, 10 tens = 1 hundred), estimating answers, and quick mental strategies. There is no separate end-of-chapter exercise in this book: the questions are the activities inside the chapter, and they are answered below.</div>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Key points</h2>
+      <ol class="nw-points hf-stage">
+        <li>Add and subtract by place: start from the ones, then tens, then hundreds, then thousands.</li>
+        <li>When adding, if ones add up to 10 or more, regroup 10 ones as 1 ten; if tens add up to 10 or more, regroup 10 tens as 1 hundred.</li>
+        <li>When subtracting, if there are not enough ones, regroup 1 ten as 10 ones; if there are not enough tens, regroup 1 hundred as 10 tens.</li>
+        <li>Balance = Paid − Cost. Example: cost ₹113, paid ₹150, balance ₹37.</li>
+        <li>Always estimate first — a rough answer tells you whether your exact answer is sensible.</li>
+        <li>Quick strategies: 410 − 12 = 410 − 10 − 2 = 398; 811 + 99 = 811 + 100 − 1 = 910; 945 − 19 = 945 − 20 + 1 = 926.</li>
+      </ol>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Book questions (42)</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">Read each question, think of the answer, then tap it to check.</p>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q1</span>Read the poster: Where is the school trip going, and when? How far is Mawlynnong from Shillong? How many families and people live there? What is the cost per child?</summary>
+<p class="nw-a"><b>Ans:</b> The trip is to Mawlynnong, Asia's Cleanest Village, on December 30, 2025. Mawlynnong is 79 km from Shillong. 77 families, 414 people live there. The cost is ₹500 per child. The bus leaves school at 7 am and returns at 4 pm.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q2</span>Find the costs: 2 kg of beans; 1 kg of custard apple and 1 kg of sapota; 1 kg of onion and 1 kg of potato; 1 kg of radish and 1 kg of yam; 2 kg of radish and 2 kg of papaya; 2 kg of onion and 2 kg of potato. What do you notice about these two costs?</summary>
+<p class="nw-a"><b>Ans:</b> 2 kg of beans = 2 × 95 = ₹190. 1 kg custard apple + 1 kg sapota = 45 + 70 = ₹115. 1 kg onion + 1 kg potato = 32 + 37 = ₹69. 1 kg radish + 1 kg yam = 23 + 45 = ₹68. 2 kg radish + 2 kg papaya = 46 + 130 = ₹176. 2 kg onion + 2 kg potato = 64 + 74 = ₹138. (Discuss in class what you notice — for example, 1 kg of radish + 1 kg of yam (₹68) costs almost the same as 1 kg of onion + 1 kg of potato (₹69).)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q3</span>Their mother buys things for ₹163. What might she have bought? There is more than one possibility.</summary>
+<p class="nw-a"><b>Ans:</b> (One possibility:) 1 kg of beans (₹95) + 1 kg of custard apple (₹45) + 1 kg of radish (₹23) = 95 + 45 + 23 = ₹163. (Other combinations are possible — find more with the price list.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q4</span>Udaya Didi's store: find the missing numbers (Cost, Paid, Balance).</summary>
+<p class="nw-a"><b>Ans:</b> Balance = Paid − Cost. Cost ₹113, Paid ₹150, Balance ₹37. Cost ₹185, Paid ₹200, Balance ₹15. Cost ₹200, Paid ₹200, Balance ₹0. Cost ₹435, Paid ₹500, Balance ₹65. Cost ₹149, Paid ₹500, Balance ₹351. Cost ₹580, Paid ₹700, Balance ₹120. (Do in your textbook for the remaining boxes — the numbers are in the printed table.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q5</span>Lou and Daisy buy 3 kg bananas to eat on the way with their friends. Which of the following options can they use to buy the bananas?</summary>
+<p class="nw-a"><b>Ans:</b> 3 kg of bananas at ₹55 per kg cost 3 × 55 = ₹165. (Do in your textbook — choose the option whose notes and coins add up to ₹165.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q6</span>Four naughty kids buy two oranges each. Each orange costs ₹21. Each one pays a different note: Krishna a ₹50 note, Sudama a ₹100 note, Mala a ₹200 note, Neela a ₹500 note. What is the balance that they each got?</summary>
+<p class="nw-a"><b>Ans:</b> Two oranges cost 2 × 21 = ₹42 each. Krishna paid ₹50, balance = 50 − 42 = ₹8. Sudama paid ₹100, balance = 100 − 42 = ₹58. Mala paid ₹200, balance = 200 − 42 = ₹158. Neela paid ₹500, balance = 500 − 42 = ₹458.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q7</span>Place the numbers 1–6 in the blanks in such a way that the sum on each side of the triangle is 9. No numbers should be repeated.</summary>
+<p class="nw-a"><b>Ans:</b> Put 1, 2 and 3 at the three corners. Then the sides are: 1 + 6 + 2 = 9; 2 + 4 + 3 = 9; 3 + 5 + 1 = 9.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q8</span>Use the same numbers 1–6 and make the sum 10 on each side of the triangle.</summary>
+<p class="nw-a"><b>Ans:</b> Put 1, 3 and 5 at the three corners. Then the sides are: 1 + 6 + 3 = 10; 3 + 2 + 5 = 10; 5 + 4 + 1 = 10.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q9</span>What other sums can you make with these 6 numbers? Can you make 12 on each side? Can you make 13? What strategy did you use to place the numbers?</summary>
+<p class="nw-a"><b>Ans:</b> 12 is possible: put 4, 5 and 6 at the corners; the sides are 4 + 3 + 5 = 12, 5 + 1 + 6 = 12, 6 + 2 + 4 = 12. 13 is not possible with the numbers 1–6: the three corners would have to add up to 18, but the biggest three numbers (4 + 5 + 6) add up to only 15. Strategy: the corner numbers are counted twice, so choose the corners first — small corners give a small side-sum, big corners give a big side-sum.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q10</span>24 teachers and 438 children are going from their school. 476 children from a neighbourhood school along with 28 teachers are also going. How many teachers are accompanying the children?</summary>
+<p class="nw-a"><b>Ans:</b> 24 + 28 = 52 teachers.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q11</span>How many children are going on the trip?</summary>
+<p class="nw-a"><b>Ans:</b> 438 + 476 = 914 children.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q12</span>Daisy and Lou ate one large piece of pusaw for ₹38. They liked it a lot and bought another small piece for ₹16. How much did they spend on pusaw?</summary>
+<p class="nw-a"><b>Ans:</b> 38 + 16 = ₹54.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q13</span>Daisy and Lou had collected ₹185 in their piggy bank. Their mother gave them ₹125 more for the trip. How much money did they take for the trip?</summary>
+<p class="nw-a"><b>Ans:</b> 185 + 125 = ₹310.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q14</span>Let Us Do 1. In Kalakshitij, a school of performing arts, students are learning to sing and play the tabla. Estimate and then find the total number of students: Boys — tabla 78, singers 532; Girls — tabla 95, singers 346. Find the totals. 15 more girls join the music school and they want to learn to play the tabla. How many girls play the tabla now?</summary>
+<p class="nw-a"><b>Ans:</b> Boys: 78 + 532 = 610 boys. Girls: 95 + 346 = 441 girls. Total tabla players: 78 + 95 = 173. Total singers: 532 + 346 = 878. After 15 more girls join the tabla, 95 + 15 = 110 girls play the tabla.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q15</span>Let Us Do 2. Add by aligning the numbers in columns in your notebook: (a) 32 + 47 (b) 654 + 95 (c) 286 + 123 (d) 476 + 324 (e) 700 + 289 (f) 534 + 483.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 79 (b) 749 (c) 409 (d) 800 (e) 989 (f) 1017.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q16</span>Let Us Do 3. Preeti's school has 423 children. Her school has 178 children less than her cousin's school. How many children study in Preeti's cousin's school?</summary>
+<p class="nw-a"><b>Ans:</b> 423 + 178 = 601 children.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q17</span>The buses stopped for a snack on the way. 83 children bought Pusaw. 46 children bought fruit plates. How many more children bought Pusaw?</summary>
+<p class="nw-a"><b>Ans:</b> 83 − 46 = 37 more children bought Pusaw.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q18</span>All 438 decide to visit the famous Living Roots Bridge in Mawlynnong village. First, 215 children go to see the Living Roots Bridge. How many children are waiting to visit the Living Roots Bridge?</summary>
+<p class="nw-a"><b>Ans:</b> 438 − 215 = 223 children are waiting.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q19</span>Lou and Daisy brought ₹310 in all. After spending on food and some gifts, they are left with ₹179. How much money have they spent till now?</summary>
+<p class="nw-a"><b>Ans:</b> 310 − 179 = ₹131 spent.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q20</span>Let Us Solve: Ram Chacha got 264 mangoes from his mango tree last year. This year he got 527 mangoes. How many more mangoes did he get this year?</summary>
+<p class="nw-a"><b>Ans:</b> 527 − 264 = 263 more mangoes.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q21</span>During the festival of dolls (Gombe Habba in Dussehra), Ranganna made 639 dolls. He was able to sell 531 dolls. How many dolls are left with him?</summary>
+<p class="nw-a"><b>Ans:</b> 639 − 531 = 108 dolls left.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q22</span>Subtract by aligning the numbers in columns in your notebook: (a) 83 − 29 (b) 345 − 123 (c) 763 − 437 (d) 803 − 350 (e) 900 − 328.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 54 (b) 222 (c) 326 (d) 453 (e) 572.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q23</span>(a) Rami read Panchatantra Tales during the summer vacation. Kesu read Akbar Birbal, Karadi Tales and Blue Umbrella. Who do you think read more? How many more pages?</summary>
+<p class="nw-a"><b>Ans:</b> Rami read 236 pages. Kesu read 96 + 30 + 90 = 216 pages. Rami read more, by 236 − 216 = 20 pages.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q24</span>(b) Sumi has read 23 pages of Adventures of Feluda. How many more pages are left to complete the book?</summary>
+<p class="nw-a"><b>Ans:</b> 128 − 23 = 105 pages left.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q25</span>(c) Jaggu decides to read all the books listed here during his vacation. He has finished reading Swami and Friends, Akbar Birbal and 50 pages of Feluda in 4 weeks. How many more pages does he have to read to finish reading all the books?</summary>
+<p class="nw-a"><b>Ans:</b> All the books together have 179 + 236 + 30 + 96 + 90 + 128 = 759 pages. Jaggu has read 179 + 96 + 50 = 325 pages. He still has to read 759 − 325 = 434 pages.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q26</span>A daily train between Delhi and Aligarh travels a distance of 131 km. (a) How many passengers are there on the train when it leaves Dadri? (b) Find the number of people who got off the train at Aligarh. (c) Were there more people on the train in New Delhi or in Aligarh? How much more/less? (d) How many people travelled altogether by the train?</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — the numbers of people boarding and getting off at each station are in the printed picture. Work it out station by station: passengers after a station = passengers before + boarded − alighted.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q27</span>(a) 452 + 89 (b) 641 − 273.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 541 (b) 368.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q28</span>(c) Find quick ways of solving: 326 + 25; 675 + 5; 410 − 12; 204 − 10; 811 + 99; 945 − 19.</summary>
+<p class="nw-a"><b>Ans:</b> 326 + 25 = 351. 675 + 5 = 680. 410 − 12 = 398 (410 − 10 = 400, then 2 less = 398). 204 − 10 = 194. 811 + 99 = 910 (811 + 100 − 1). 945 − 19 = 926 (945 − 20 + 1).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q29</span>(d) Solve by aligning the numbers in columns: 1. 38 + 943; 2. 465 + 305; 3. 435 + 462; 4. 764 − 657; 5. 518 − 209; 6. 879 − 53.</summary>
+<p class="nw-a"><b>Ans:</b> 1. 981 2. 770 3. 897 4. 107 5. 309 6. 826.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q30</span>(e) Find two numbers such that their sum is 856. Find another two numbers such that their difference is 563. Make your own word problems with these numbers.</summary>
+<p class="nw-a"><b>Ans:</b> (Examples:) 856 = 400 + 456 (also 500 + 356). 563 = 800 − 237 (also 900 − 337). (Do in your textbook — make your own word problems, e.g. &quot;Ravi has 400 marbles and his friend gives him 456 more. How many marbles does Ravi have now?&quot;)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q31</span>Find the number pair whose sum is the greatest.</summary>
+<p class="nw-a"><b>Ans:</b> 300 + 321 = 621 (300 and 321 are next to each other vertically).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q32</span>Find the number pair whose sum is the smallest.</summary>
+<p class="nw-a"><b>Ans:</b> 68 + 54 = 122 (68 and 54 are next to each other vertically).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q33</span>Find the number pair whose difference is the greatest.</summary>
+<p class="nw-a"><b>Ans:</b> 321 − 48 = 273 (321 and 48 are next to each other vertically).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q34</span>Find the number pair whose difference is the smallest.</summary>
+<p class="nw-a"><b>Ans:</b> 111 − 100 = 11 (111 and 100 are next to each other vertically).</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q35</span>Fill the missing digits below to make each of the following sums correct.</summary>
+<p class="nw-a"><b>Ans:</b> (Do in your textbook — the missing-digit addition and subtraction sums are printed in the book; work out each missing digit by adding/subtracting column by column, starting from the ones.)</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q36</span>Add: (a) 23 + 489 (b) 105 + 295 (c) 630 + 56 (d) 35 + 99 (e) 409 + 387 (f) 67 + 76 (g) 580 + 207 (h) 333 + 666 (i) 826 + 268.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 512 (b) 400 (c) 686 (d) 134 (e) 796 (f) 143 (g) 787 (h) 999 (i) 1094.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q37</span>Subtract: (a) 300 − 45 (b) 962 − 268 (c) 706 − 209 (d) 842 − 387 (e) 674 − 76 (f) 754 − 409 (g) 403 − 245 (h) 600 − 384 (i) 546 − 538.</summary>
+<p class="nw-a"><b>Ans:</b> (a) 255 (b) 694 (c) 497 (d) 455 (e) 598 (f) 345 (g) 158 (h) 216 (i) 8.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q38</span>A shopkeeper sells 245 kg of rice on Monday and 378 kg on Tuesday. How much rice did he sell in the two days?</summary>
+<p class="nw-a"><b>Ans:</b> 245 + 378 = 623 kg.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q39</span>There are 512 students in a school. 268 are girls. How many are boys?</summary>
+<p class="nw-a"><b>Ans:</b> 512 − 268 = 244 boys.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q40</span>Estimate, then calculate: 698 + 207.</summary>
+<p class="nw-a"><b>Ans:</b> Estimate: about 700 + 200 = 900. Exact: 905.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q41</span>What number should be added to 347 to get 600?</summary>
+<p class="nw-a"><b>Ans:</b> 600 − 347 = 253.</p>
+</details>
+<details class="nw-qa nc-qa-item"><summary> <span class="nw-qnum">Q42</span>Rina had ₹800. She spent ₹465 on books. How much money is left with her?</summary>
+<p class="nw-a"><b>Ans:</b> 800 − 465 = ₹335.</p>
+</details>
+
+      <h2 class="nw-hand hf-stage hf-kinetic">Your questions: try first, then check</h2>
+      <p class="hf-stage" style="color:var(--muted);font-size:15px">The same questions, shuffled, 10 at a time. Try each one before you tap “Show answer”. If you get one wrong, save it as a mistake to revise later.</p>
+      <div class="selftest hf-stage" id="selfTest" data-done-key="4|Maths|Maths Mela|7" data-title="The Cleanest Village">
+        <p class="st-progress" id="stProgress"></p>
+        <div id="stBody"></div>
+        <div class="st-actions">
+          <button class="btn btn-primary" type="button" id="stNext">Show next 10</button>
+        </div>
+      </div>
+      <script type="application/json" id="selfTestData">[{"q":"Read the poster: Where is the school trip going, and when? How far is Mawlynnong from Shillong? How many families and people live there? What is the cost per child?","a":"The trip is to Mawlynnong, Asia's Cleanest Village, on December 30, 2025. Mawlynnong is 79 km from Shillong. 77 families, 414 people live there. The cost is ₹500 per child. The bus leaves school at 7 am and returns at 4 pm."},{"q":"Find the costs: 2 kg of beans; 1 kg of custard apple and 1 kg of sapota; 1 kg of onion and 1 kg of potato; 1 kg of radish and 1 kg of yam; 2 kg of radish and 2 kg of papaya; 2 kg of onion and 2 kg of potato. What do you notice about these two costs?","a":"2 kg of beans = 2 × 95 = ₹190. 1 kg custard apple + 1 kg sapota = 45 + 70 = ₹115. 1 kg onion + 1 kg potato = 32 + 37 = ₹69. 1 kg radish + 1 kg yam = 23 + 45 = ₹68. 2 kg radish + 2 kg papaya = 46 + 130 = ₹176. 2 kg onion + 2 kg potato = 64 + 74 = ₹138. (Discuss in class what you notice — for example, 1 kg of radish + 1 kg of yam (₹68) costs almost the same as 1 kg of onion + 1 kg of potato (₹69).)"},{"q":"Their mother buys things for ₹163. What might she have bought? There is more than one possibility.","a":"(One possibility:) 1 kg of beans (₹95) + 1 kg of custard apple (₹45) + 1 kg of radish (₹23) = 95 + 45 + 23 = ₹163. (Other combinations are possible — find more with the price list.)"},{"q":"Udaya Didi's store: find the missing numbers (Cost, Paid, Balance).","a":"Balance = Paid − Cost. Cost ₹113, Paid ₹150, Balance ₹37. Cost ₹185, Paid ₹200, Balance ₹15. Cost ₹200, Paid ₹200, Balance ₹0. Cost ₹435, Paid ₹500, Balance ₹65. Cost ₹149, Paid ₹500, Balance ₹351. Cost ₹580, Paid ₹700, Balance ₹120. (Do in your textbook for the remaining boxes — the numbers are in the printed table.)"},{"q":"Lou and Daisy buy 3 kg bananas to eat on the way with their friends. Which of the following options can they use to buy the bananas?","a":"3 kg of bananas at ₹55 per kg cost 3 × 55 = ₹165. (Do in your textbook — choose the option whose notes and coins add up to ₹165.)"},{"q":"Four naughty kids buy two oranges each. Each orange costs ₹21. Each one pays a different note: Krishna a ₹50 note, Sudama a ₹100 note, Mala a ₹200 note, Neela a ₹500 note. What is the balance that they each got?","a":"Two oranges cost 2 × 21 = ₹42 each. Krishna paid ₹50, balance = 50 − 42 = ₹8. Sudama paid ₹100, balance = 100 − 42 = ₹58. Mala paid ₹200, balance = 200 − 42 = ₹158. Neela paid ₹500, balance = 500 − 42 = ₹458."},{"q":"Place the numbers 1–6 in the blanks in such a way that the sum on each side of the triangle is 9. No numbers should be repeated.","a":"Put 1, 2 and 3 at the three corners. Then the sides are: 1 + 6 + 2 = 9; 2 + 4 + 3 = 9; 3 + 5 + 1 = 9."},{"q":"Use the same numbers 1–6 and make the sum 10 on each side of the triangle.","a":"Put 1, 3 and 5 at the three corners. Then the sides are: 1 + 6 + 3 = 10; 3 + 2 + 5 = 10; 5 + 4 + 1 = 10."},{"q":"What other sums can you make with these 6 numbers? Can you make 12 on each side? Can you make 13? What strategy did you use to place the numbers?","a":"12 is possible: put 4, 5 and 6 at the corners; the sides are 4 + 3 + 5 = 12, 5 + 1 + 6 = 12, 6 + 2 + 4 = 12. 13 is not possible with the numbers 1–6: the three corners would have to add up to 18, but the biggest three numbers (4 + 5 + 6) add up to only 15. Strategy: the corner numbers are counted twice, so choose the corners first — small corners give a small side-sum, big corners give a big side-sum."},{"q":"24 teachers and 438 children are going from their school. 476 children from a neighbourhood school along with 28 teachers are also going. How many teachers are accompanying the children?","a":"24 + 28 = 52 teachers."},{"q":"How many children are going on the trip?","a":"438 + 476 = 914 children."},{"q":"Daisy and Lou ate one large piece of pusaw for ₹38. They liked it a lot and bought another small piece for ₹16. How much did they spend on pusaw?","a":"38 + 16 = ₹54."},{"q":"Daisy and Lou had collected ₹185 in their piggy bank. Their mother gave them ₹125 more for the trip. How much money did they take for the trip?","a":"185 + 125 = ₹310."},{"q":"Let Us Do 1. In Kalakshitij, a school of performing arts, students are learning to sing and play the tabla. Estimate and then find the total number of students: Boys — tabla 78, singers 532; Girls — tabla 95, singers 346. Find the totals. 15 more girls join the music school and they want to learn to play the tabla. How many girls play the tabla now?","a":"Boys: 78 + 532 = 610 boys. Girls: 95 + 346 = 441 girls. Total tabla players: 78 + 95 = 173. Total singers: 532 + 346 = 878. After 15 more girls join the tabla, 95 + 15 = 110 girls play the tabla."},{"q":"Let Us Do 2. Add by aligning the numbers in columns in your notebook: (a) 32 + 47 (b) 654 + 95 (c) 286 + 123 (d) 476 + 324 (e) 700 + 289 (f) 534 + 483.","a":"(a) 79 (b) 749 (c) 409 (d) 800 (e) 989 (f) 1017."},{"q":"Let Us Do 3. Preeti's school has 423 children. Her school has 178 children less than her cousin's school. How many children study in Preeti's cousin's school?","a":"423 + 178 = 601 children."},{"q":"The buses stopped for a snack on the way. 83 children bought Pusaw. 46 children bought fruit plates. How many more children bought Pusaw?","a":"83 − 46 = 37 more children bought Pusaw."},{"q":"All 438 decide to visit the famous Living Roots Bridge in Mawlynnong village. First, 215 children go to see the Living Roots Bridge. How many children are waiting to visit the Living Roots Bridge?","a":"438 − 215 = 223 children are waiting."},{"q":"Lou and Daisy brought ₹310 in all. After spending on food and some gifts, they are left with ₹179. How much money have they spent till now?","a":"310 − 179 = ₹131 spent."},{"q":"Let Us Solve: Ram Chacha got 264 mangoes from his mango tree last year. This year he got 527 mangoes. How many more mangoes did he get this year?","a":"527 − 264 = 263 more mangoes."},{"q":"During the festival of dolls (Gombe Habba in Dussehra), Ranganna made 639 dolls. He was able to sell 531 dolls. How many dolls are left with him?","a":"639 − 531 = 108 dolls left."},{"q":"Subtract by aligning the numbers in columns in your notebook: (a) 83 − 29 (b) 345 − 123 (c) 763 − 437 (d) 803 − 350 (e) 900 − 328.","a":"(a) 54 (b) 222 (c) 326 (d) 453 (e) 572."},{"q":"(a) Rami read Panchatantra Tales during the summer vacation. Kesu read Akbar Birbal, Karadi Tales and Blue Umbrella. Who do you think read more? How many more pages?","a":"Rami read 236 pages. Kesu read 96 + 30 + 90 = 216 pages. Rami read more, by 236 − 216 = 20 pages."},{"q":"(b) Sumi has read 23 pages of Adventures of Feluda. How many more pages are left to complete the book?","a":"128 − 23 = 105 pages left."},{"q":"(c) Jaggu decides to read all the books listed here during his vacation. He has finished reading Swami and Friends, Akbar Birbal and 50 pages of Feluda in 4 weeks. How many more pages does he have to read to finish reading all the books?","a":"All the books together have 179 + 236 + 30 + 96 + 90 + 128 = 759 pages. Jaggu has read 179 + 96 + 50 = 325 pages. He still has to read 759 − 325 = 434 pages."},{"q":"A daily train between Delhi and Aligarh travels a distance of 131 km. (a) How many passengers are there on the train when it leaves Dadri? (b) Find the number of people who got off the train at Aligarh. (c) Were there more people on the train in New Delhi or in Aligarh? How much more/less? (d) How many people travelled altogether by the train?","a":"(Do in your textbook — the numbers of people boarding and getting off at each station are in the printed picture. Work it out station by station: passengers after a station = passengers before + boarded − alighted.)"},{"q":"(a) 452 + 89 (b) 641 − 273.","a":"(a) 541 (b) 368."},{"q":"(c) Find quick ways of solving: 326 + 25; 675 + 5; 410 − 12; 204 − 10; 811 + 99; 945 − 19.","a":"326 + 25 = 351. 675 + 5 = 680. 410 − 12 = 398 (410 − 10 = 400, then 2 less = 398). 204 − 10 = 194. 811 + 99 = 910 (811 + 100 − 1). 945 − 19 = 926 (945 − 20 + 1)."},{"q":"(d) Solve by aligning the numbers in columns: 1. 38 + 943; 2. 465 + 305; 3. 435 + 462; 4. 764 − 657; 5. 518 − 209; 6. 879 − 53.","a":"1. 981 2. 770 3. 897 4. 107 5. 309 6. 826."},{"q":"(e) Find two numbers such that their sum is 856. Find another two numbers such that their difference is 563. Make your own word problems with these numbers.","a":"(Examples:) 856 = 400 + 456 (also 500 + 356). 563 = 800 − 237 (also 900 − 337). (Do in your textbook — make your own word problems, e.g. \"Ravi has 400 marbles and his friend gives him 456 more. How many marbles does Ravi have now?\")"},{"q":"Find the number pair whose sum is the greatest.","a":"300 + 321 = 621 (300 and 321 are next to each other vertically)."},{"q":"Find the number pair whose sum is the smallest.","a":"68 + 54 = 122 (68 and 54 are next to each other vertically)."},{"q":"Find the number pair whose difference is the greatest.","a":"321 − 48 = 273 (321 and 48 are next to each other vertically)."},{"q":"Find the number pair whose difference is the smallest.","a":"111 − 100 = 11 (111 and 100 are next to each other vertically)."},{"q":"Fill the missing digits below to make each of the following sums correct.","a":"(Do in your textbook — the missing-digit addition and subtraction sums are printed in the book; work out each missing digit by adding/subtracting column by column, starting from the ones.)"},{"q":"Add: (a) 23 + 489 (b) 105 + 295 (c) 630 + 56 (d) 35 + 99 (e) 409 + 387 (f) 67 + 76 (g) 580 + 207 (h) 333 + 666 (i) 826 + 268.","a":"(a) 512 (b) 400 (c) 686 (d) 134 (e) 796 (f) 143 (g) 787 (h) 999 (i) 1094."},{"q":"Subtract: (a) 300 − 45 (b) 962 − 268 (c) 706 − 209 (d) 842 − 387 (e) 674 − 76 (f) 754 − 409 (g) 403 − 245 (h) 600 − 384 (i) 546 − 538.","a":"(a) 255 (b) 694 (c) 497 (d) 455 (e) 598 (f) 345 (g) 158 (h) 216 (i) 8."},{"q":"A shopkeeper sells 245 kg of rice on Monday and 378 kg on Tuesday. How much rice did he sell in the two days?","a":"245 + 378 = 623 kg."},{"q":"There are 512 students in a school. 268 are girls. How many are boys?","a":"512 − 268 = 244 boys."},{"q":"Estimate, then calculate: 698 + 207.","a":"Estimate: about 700 + 200 = 900. Exact: 905."},{"q":"What number should be added to 347 to get 600?","a":"600 − 347 = 253."},{"q":"Rina had ₹800. She spent ₹465 on books. How much money is left with her?","a":"800 − 465 = ₹335."}]</script>
+
+
+
+
+
+      <!-- Mobile fix 5 — the same "Mark as done" control, repeated at the
+           bottom of the chapter so it is reachable after finishing the
+           read. Same label, one shared state with the top control: this
+           checkbox has no id of its own — js/chapter.js syncs every
+           .mark-done input on the page. -->
+      <div class="chapter-done-bottom">
+        <label class="mark-done"><input type="checkbox" class="mark-done-box"> Mark as done</label>
+      </div>
+
+      <nav class="chapter-pager hf-stage" aria-label="Chapter pages">
+        <p class="chapter-pos"><span class="chapter-pos-text">7 of 14 chapters &middot; Maths</span><span class="chapter-pos-bar" role="img" aria-label="7 of 14 chapters in Maths"><i style="width:50%"></i></span></p>
+        <div class="chapter-pager-links">
+          <a class="pager-card" style="--i:0" href="measuring-length.html"><span class="pager-dir">&larr; Previous</span><span class="pager-ch">Chapter 6</span><span class="pager-title">Measuring Length</span></a>
+          <a class="pager-card pager-card--next" style="--i:1" href="weigh-it-pour-it.html"><span class="pager-dir">Next &rarr;</span><span class="pager-ch">Chapter 8</span><span class="pager-title">Weigh It, Pour It</span></a>
+        </div>
+        <p class="chapter-back"><a href="../../../notes/class-4/index.html">Back to Class 4 &middot; Maths</a><span aria-hidden="true">&middot;</span><a href="../../../notes/index.html">Back to all notes</a></p>
+      </nav>
+    </div>
+  </article>
+
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footer-in">
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../notes/index.html">Notes</a>
+    <a href="../../../vocab/index.html">Vocabulary</a>
+    <a href="../../../navodaya/index.html">Navodaya Prep</a>
+    <a href="../../../mocks/index.html">Mock Test</a>
+    <a href="../../../mistakes/index.html">My Mistakes</a>
+    <a href="../../../faq/index.html">FAQ</a>
+  </nav>
+  <p class="footer-note"><b>QTF359</b>: free school learning for Classes 4 to 10 and Navodaya prep, in Hindi and English. Built by a student, for students. Your progress is saved on this device only.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../../js/common.js"></script>
+<script src="../../../js/chapter.js"></script>
+</body>
+</html>
