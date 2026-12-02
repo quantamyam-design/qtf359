@@ -189,7 +189,7 @@
     var t = $("mockTimer");
     t.textContent = fmtTime(mockLeft) + " left";
     t.classList.toggle("low", mockLeft <= 120);
-    $("mockBarFill").style.width = (mockLeft / MOCK_TIME * 100) + "%";
+    $("mockBarFill").style.transform = "scaleX(" + (mockLeft / MOCK_TIME) + ")";
   }
   function renderMockQ() {
     var q = mockSet[mockIdx];

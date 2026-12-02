@@ -564,7 +564,7 @@
     list.innerHTML = tlist.map(function (t) {
       var dn = doneInTrack(p, t.id), tot = totalLessonsOfTrack(t.id);
       var pct = tot ? Math.round(dn / tot * 100) : 0;
-      return '<div class="enrolled-item"><div style="flex:1;min-width:0"><span class="e-title">' + esc(t.title) + '</span><div class="progress-mini" style="margin-top:7px" role="progressbar" aria-label="Progress in ' + esc(t.title) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div></div><span class="e-pct num">' + dn + '/' + tot + ', ' + pct + '%</span></div>';
+      return '<div class="enrolled-item"><div style="flex:1;min-width:0"><span class="e-title">' + esc(t.title) + '</span><div class="progress-mini" style="margin-top:7px" role="progressbar" aria-label="Progress in ' + esc(t.title) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="transform:scaleX(' + (pct/100) + ')"></i></div></div><span class="e-pct num">' + dn + '/' + tot + ', ' + pct + '%</span></div>';
     }).join("");
   }
 
@@ -617,7 +617,7 @@
       return '<article class="course hf-stage" style="--i:' + ti + '"><div class="track-badge" aria-hidden="true">' + esc(t.badge) + '</div><div class="course-main"><div class="course-title-row"><h3>' + esc(t.title) + '</h3></div><p>' + esc(t.desc) + '</p>'
         + '<ol class="track-steps"><li><b>Learn</b> <span>a short lesson</span></li><li><b>Practise</b> <span>practice questions</span></li><li><b>Quiz</b> <span>the track quiz</span></li></ol>'
         + '<div class="meta"><span>' + tot + ' lessons</span><span>' + esc(t.sub) + '</span><span class="ok">\u2713 Practice questions</span><span class="ok">\u2713 Track quiz</span>' + (p.quizPassed[t.id] ? '<span class="ok">\u2713 Quiz passed</span>' : '') + '</div>'
-        + (en ? '<div class="progress-mini" role="progressbar" aria-label="Progress in ' + esc(t.title) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div><div class="progress-note num">' + dn + ' of ' + tot + ' lessons done, ' + pct + '%</div>' : '')
+        + (en ? '<div class="progress-mini" role="progressbar" aria-label="Progress in ' + esc(t.title) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="transform:scaleX(' + (pct/100) + ')"></i></div><div class="progress-note num">' + dn + ' of ' + tot + ' lessons done, ' + pct + '%</div>' : '')
         + '<a class="track-notes-link" href="' + notes + '">NCERT notes for this class</a>'
         + '</div><div class="course-side"><button type="button" class="btn ' + (en ? "btn-outline" : "btn-primary") + '" data-tenrol="' + t.id + '">' + (en ? "Enrolled, view lessons" : "Start track") + '</button><button type="button" class="btn btn-outline" data-tview="' + t.id + '">View lessons</button></div></article>';
     }).join("");

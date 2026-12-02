@@ -1,3 +1,5 @@
+/* Hallmark v2.0.0 · built: the project · redesign: polish · genre: editorial · shape: long document · theme: Nirwan classroom (kept) */
+/* Hallmark waived: 19 em-dash is the house voice (settled #23) · 63 middle-dot meta + "Next →" pager arrows are the house meta/pager voice · 67 tracked-caps labels are the approved label voice · 7b --surface #FFFFFF is the paper token, declared absolute · 24b spacing is the locked classroom system · 29 glass is the approved demo surface · 58 word count (long document, per-section counts apply) · 3 side stripes mark Q/A functionally · 70 local progress, visible effect · 62 hidden-at-rest elements are gated on html.hf-js (added by js/common.js) · List B #6: 34 toast 100vw → 100%, 39a focus border-width → outline, 10a progress bars width → transform, 404 rebuilt on tokens */
 /* ==========================================================================
    QTF359 v2 — shared stylesheet
    Ported from the v1 single-file design (~/workspace/your_files/qtf359/qtf359.html
@@ -104,7 +106,7 @@ button,select,summary,input{font:inherit;color:inherit}
 a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 img,svg{max-width:100%}
 img{height:auto}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:var(--soft);padding:1px 4px;border-radius:4px;color:var(--ink)}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:var(--soft);padding:1px var(--space-1);border-radius:4px;color:var(--ink)}
 ::selection{background:var(--soft);color:var(--ink)}
 :focus{outline:none}
 :focus-visible{outline:2px solid var(--accent-deep);outline-offset:2px;border-radius:4px}
@@ -225,7 +227,7 @@ section{padding:var(--space-12) 0}
 .home>section{padding:var(--space-16) 0}
 .home>section#dashboard,.home>section#leaderboard{padding:56px 0}
 .home>section.tagline-reveal,.home>section.type-moment{padding:88px 0}
-.home>section:last-child{padding:64px 0 96px}
+.home>section:last-child{padding:var(--space-16) 0 96px}
 .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-5);flex-wrap:wrap;margin-bottom:var(--space-6)}
 .section-head h2{font-size:clamp(26px,3vw,32px);font-weight:600;letter-spacing:-.045em}
 .section-head h1{font-size:clamp(26px,3vw,32px);font-weight:600;letter-spacing:-.045em}
@@ -250,7 +252,7 @@ section{padding:var(--space-12) 0}
 .meta .ok, .meta .ok svg {color:var(--success)}
 .course-side{display:flex;flex-direction:column;gap:var(--space-2);min-width:168px;flex-shrink:0}
 .progress-mini{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:var(--space-3);max-width:420px}
-.progress-mini i{display:block;height:100%;background:var(--success);border-radius:999px;transition:width .5s var(--ease)}
+.progress-mini i{display:block;height:100%;width:100%;background:var(--success);border-radius:999px;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
 .result-count{color:var(--muted);font-size:14px;margin:var(--space-4) 0 0}
 /* Run 27 (shadcn-mcp): .empty is .ui-empty now — defined in the
    design-system section at the end of this file. */
@@ -396,7 +398,7 @@ a.ruled-row:hover h3{text-decoration:underline;text-underline-offset:3px}
 .enrolled-item .e-title{font-weight:600;color:var(--ink);display:flex;gap:var(--space-2);align-items:center;font-size:15px}
 .enrolled-item .e-title svg{width:17px;height:17px;color:var(--accent-deep)}
 .enrolled-item .e-pct{font-weight:600;color:var(--muted);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.enrolled-empty{color:var(--muted);margin:12px 0 2px;font-size:15px}
+.enrolled-empty{color:var(--muted);margin:var(--space-3) 0 2px;font-size:15px}
 
 /* ============ Leaderboard ============ */
 .board{border-top:2px solid var(--ink)}
@@ -422,7 +424,7 @@ a.ruled-row:hover h3{text-decoration:underline;text-underline-offset:3px}
 .faq-wrap{max-width:820px}
 .faq-wrap .acc{background:var(--surface)}
 .faq-wrap .acc summary{font-size:16px}
-.faq-answer{padding:2px 16px 20px;color:var(--muted);font-size:15px;line-height:1.65}
+.faq-answer{padding:2px var(--space-4) var(--space-5);color:var(--muted);font-size:15px;line-height:1.65}
 .acc{border:0;border-bottom:1px solid var(--line);border-radius:0;margin-bottom:0;overflow:hidden;background:var(--surface)}
 .acc summary{cursor:pointer;padding:var(--space-4);font-weight:600;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);min-height:48px;transition:background-color .14s var(--ease)}
 .acc summary:hover{background:var(--soft)}
@@ -441,7 +443,7 @@ a.ruled-row:hover h3{text-decoration:underline;text-underline-offset:3px}
    off from the nav. Same links, same words. */
 footer{border-top:2px solid var(--ink);padding:var(--space-8) 0 var(--space-12);color:var(--muted);font-size:14px}
 .footer-in{display:flex;flex-direction:column;gap:var(--space-5)}
-.footer-nav{display:flex;flex-wrap:wrap;gap:2px 24px}
+.footer-nav{display:flex;flex-wrap:wrap;gap:2px var(--space-6)}
 .footer-nav a{color:var(--ink);font-weight:600;text-decoration:none;min-height:44px;min-width:44px;justify-content:center;display:inline-flex;align-items:center;padding:0 var(--space-3);position:relative}
 .footer-nav a::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:2px;background:var(--accent-deep);transform:scaleX(0);transform-origin:left;transition:transform .14s var(--ease)}
 .footer-nav a:hover{color:var(--accent-deep)}
@@ -452,7 +454,7 @@ footer b{color:var(--ink)}
 .toast svg{width:17px;height:17px;color:var(--board-kicker);flex-shrink:0}
 /* Mobile fix 9 — toast dismiss: a 44x44 close button; tapping anywhere on
    the toast also dismisses it (wired in js/common.js). */
-.toast-close{flex:none;min-width:44px;min-height:44px;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;border-radius:50%;color:var(--board-text);font-size:22px;line-height:1;cursor:pointer;margin:-10px -12px -10px 0;padding:0}
+.toast-close{flex:none;min-width:44px;min-height:44px;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;border-radius:50%;color:var(--board-text);font-size:22px;line-height:1;cursor:pointer;margin:-10px calc(var(--space-3)*-1) -10px 0;padding:0}
 .toast-close:hover{background:var(--board-hover)}
 .toast.show{transform:translateX(-50%) translateY(0);pointer-events:auto}
 
@@ -600,7 +602,7 @@ a.pager-card:active{transform:scale(.99)}
 .chapter-body h2.nw-hand{margin-top:var(--space-10);padding-top:var(--space-6);border-top:1px solid var(--line)}
 .chapter-body h2.nw-hand:first-of-type{margin-top:0;padding-top:0;border-top:0}
 .nw-def{font-size:17.5px;line-height:1.8}
-.nw-qnum{font-family:var(--serif);font-weight:600;font-size:15px;line-height:1.4;color:var(--accent-deep);background:var(--peach-soft);border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:1px 8px;flex-shrink:0}
+.nw-qnum{font-family:var(--serif);font-weight:600;font-size:15px;line-height:1.4;color:var(--accent-deep);background:var(--peach-soft);border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:1px var(--space-2);flex-shrink:0}
 .nw-qa summary::after{content:"+";margin-left:auto;font-family:var(--serif);font-weight:600;font-size:20px;line-height:1;color:var(--accent-deep);flex-shrink:0}
 .nw-qa[open ] summary::after{content:"–"}
 .nw-qa[open ]{border-color:var(--accent-deep);box-shadow:var(--shadow-1)}
@@ -699,7 +701,7 @@ a.pager-card:active{transform:scale(.99)}
   /* Run 19 — home rhythm varies on phones too (see .home>section). */
   .home>section, .home>section#dashboard, .home>section#leaderboard {padding:var(--space-12) 0}
   .home>section.tagline-reveal,.home>section.type-moment{padding:var(--space-16) 0}
-  .home>section:last-child{padding:48px 0 72px}
+  .home>section:last-child{padding:var(--space-12) 0 72px}
   /* Chapter page on phones */
   .nw-hand{font-size:clamp(28px,7vw,34px)}
   h2.nw-hand{font-size:26px}
@@ -790,7 +792,7 @@ a.pager-card:active{transform:scale(.99)}
 .mock-timer{font-weight:600;font-size:17px;color:var(--accent-deep);background:var(--soft);border:1px solid var(--line);border-radius:var(--radius-sm);padding:var(--space-2) var(--space-3);min-height:44px;display:inline-flex;align-items:center}
 .mock-timer.low{background:var(--destructive-bg);color:var(--destructive);border-color:var(--destructive-border)}
 .mock-bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:var(--space-4)}
-.mock-bar span{display:block;height:100%;width:100%;background:var(--accent);transition:width 1s linear}
+.mock-bar span{display:block;height:100%;width:100%;background:var(--accent);transform:scaleX(1);transform-origin:left;transition:transform 1s linear}
 .mock-dots{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-5)}
 .mock-dot{min-width:44px;min-height:44px;border:1.5px solid var(--line-strong);background:var(--surface);border-radius:var(--radius-md);font-weight:600;font-size:15px;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:2px}
 .mock-dot.done{background:var(--success-bg);border-color:var(--success);color:var(--success)}
@@ -941,7 +943,7 @@ a.pager-card:active{transform:scale(.99)}
    tall tap targets. border-box, so the 44px min-height is the whole box
    (padding included) and the -10px vertical margin keeps the paragraph's
    line-height unchanged. */
-.tap-link{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;padding:12px 2px;margin:-10px 0}
+.tap-link{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;padding:var(--space-3) 2px;margin:-10px 0}
 @media(max-width:760px){
   
   .heading-3, .section-head h2.heading-3 {font-size:30px;line-height:1.2}
@@ -1019,7 +1021,7 @@ a.pager-card:active{transform:scale(.99)}
    active pill); secondary is the paper chip; outline is the bordered
    chip; destructive and success carry status with a word as well as
    a colour, so nothing is colour-alone. ---- */
-.ui-badge{display:inline-flex;align-items:center;gap:var(--space-2);border:1px solid transparent;border-radius:var(--radius-sm);padding:2px 12px;font-size:12.5px;font-weight:600;line-height:1.5;white-space:nowrap;vertical-align:middle}
+.ui-badge{display:inline-flex;align-items:center;gap:var(--space-2);border:1px solid transparent;border-radius:var(--radius-sm);padding:2px var(--space-3);font-size:12.5px;font-weight:600;line-height:1.5;white-space:nowrap;vertical-align:middle}
 
 .ui-badge-secondary{background:var(--secondary);color:var(--secondary-foreground);border-color:var(--border-strong)}
 
@@ -1029,8 +1031,8 @@ a.pager-card:active{transform:scale(.99)}
    markup edits. The Q&A tag becomes an outline badge; the "Done."
    tag and the notes-list done tag become success badges (the word
    "Done." already says the state; the badge only frames it). */
-.nw-qa summary .nw-tag{display:inline-flex;align-items:center;border:1px solid var(--border-strong);background:transparent;color:var(--accent-foreground);font-size:12px;font-weight:600;padding:2px 8px;border-radius:var(--radius-sm);margin-left:var(--space-2);vertical-align:middle;white-space:nowrap}
-.done-tag,.nc-done-tag{display:inline-flex;align-items:center;border:1px solid var(--success-border);background:var(--success-bg);color:var(--success);font-size:12.5px;font-weight:600;padding:2px 12px;border-radius:var(--radius-sm);line-height:1.5;white-space:nowrap}
+.nw-qa summary .nw-tag{display:inline-flex;align-items:center;border:1px solid var(--border-strong);background:transparent;color:var(--accent-foreground);font-size:12px;font-weight:600;padding:2px var(--space-2);border-radius:var(--radius-sm);margin-left:var(--space-2);vertical-align:middle;white-space:nowrap}
+.done-tag,.nc-done-tag{display:inline-flex;align-items:center;border:1px solid var(--success-border);background:var(--success-bg);color:var(--success);font-size:12.5px;font-weight:600;padding:2px var(--space-3);border-radius:var(--radius-sm);line-height:1.5;white-space:nowrap}
 
 /* ---- Separator: the ruled hairline as a component, instead of
    ad-hoc border-top divs. Horizontal by default, vertical with
@@ -1062,14 +1064,14 @@ a.pager-card:active{transform:scale(.99)}
    so the error ring now appears on all seven login gates. ---- */
 .ui-field{display:block;font-weight:600;font-size:14px;margin:0 0 var(--space-4);color:var(--foreground)}
 .ui-field input,.ui-field select,.ui-field textarea{width:100%;box-sizing:border-box;margin-top:var(--space-2);padding:var(--space-3) var(--space-4);min-height:48px;border:1.5px solid var(--input);border-radius:var(--radius-md);background:var(--background);font-size:16px;color:var(--foreground)}
-.ui-field input:focus,.ui-field select:focus,.ui-field textarea:focus{border-width:2px;border-color:var(--primary);box-shadow:0 0 0 3px var(--muted-bg);outline:none}
+.ui-field input:focus,.ui-field select:focus,.ui-field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--muted-bg);outline:2px solid var(--primary);outline-offset:1px}
 .ui-field input[aria-invalid="true"],.ui-field select[aria-invalid="true"]{border-color:var(--destructive);box-shadow:0 0 0 3px var(--destructive-bg)}
 
 
 /* The login gate's labels are fields; same layout, same tokens. */
 .login-card label{display:block;font-weight:600;font-size:14px;margin:0 0 var(--space-4)}
 .login-card input{width:100%;box-sizing:border-box;margin-top:var(--space-2);padding:var(--space-3) var(--space-4);min-height:48px;border:1.5px solid var(--input);border-radius:var(--radius-md);background:var(--background);font-size:16px}
-.login-card input:focus{border-width:2px;border-color:var(--primary);box-shadow:0 0 0 3px var(--muted-bg);outline:none}
+.login-card input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--muted-bg);outline:2px solid var(--primary);outline-offset:1px}
 .login-card input[aria-invalid="true"]{border-color:var(--destructive);box-shadow:0 0 0 3px var(--destructive-bg)}
 
 /* ---- Empty state: title, description, actions — the same shape on
@@ -1148,7 +1150,7 @@ html.hf-js .chapter-pager.in .pager-card{opacity:1;transform:none}
 .finder-box{max-width:720px}
 .finder-label{display:block;font-size:14px;font-weight:700;color:var(--muted);margin-bottom:var(--space-2)}
 .finder-input{width:100%;box-sizing:border-box;min-height:52px;padding:var(--space-3) var(--space-4);border:1.5px solid var(--input);border-radius:var(--radius-md);background:var(--surface);font-family:var(--sans);font-size:16px;color:var(--foreground)}
-.finder-input:focus{border-width:2px;border-color:var(--primary);box-shadow:0 0 0 3px var(--muted-bg);outline:none}
+.finder-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--muted-bg);outline:2px solid var(--primary);outline-offset:1px}
 .finder-input::placeholder{color:var(--muted)}
 .finder-chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-3) 0 0}
 .finder-chip{min-height:44px;padding:var(--space-3) var(--space-4);border:1.5px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink);font-family:var(--sans);font-size:15px;font-weight:600;cursor:pointer;transition:background-color .14s var(--ease),border-color .14s var(--ease),color .14s var(--ease)}
@@ -1165,7 +1167,7 @@ html.hf-js .chapter-pager.in .pager-card{opacity:1;transform:none}
 .finder-results [role="option"].active .finder-row,.finder-recent-list [role="option"].active .finder-row{background:var(--soft)}
 .finder-title{display:block;font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.3}
 .finder-meta{display:block;color:var(--muted);font-size:14px;line-height:1.6;margin-top:2px}
-.finder-recent h3{font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--muted);margin:12px 0 2px}
+.finder-recent h3{font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--muted);margin:var(--space-3) 0 2px}
 @media (max-width:480px){
   .finder{padding-top:var(--space-6)}
   .finder h2{font-size:23px}
@@ -1180,8 +1182,10 @@ html.hf-js .chapter-pager.in .pager-card{opacity:1;transform:none}
      cut off. Give the pill a real width on phones so two lines fit the
      message; the 2-line clamp and ~72px height cap stay. border-box is
      needed because the toast has no global reset: without it the padding
-     pushed the pill ~4px past the viewport edge (harness wide flag). */
-  .toast{width:calc(100vw - 32px);max-width:560px;box-sizing:border-box}
+     pushed the pill ~4px past the viewport edge (harness wide flag).
+     List B #6 (Hallmark): 100vw → 100% — same width for a fixed element,
+     and the vw literal is gone. */
+  .toast{width:calc(100% - 32px);max-width:560px;box-sizing:border-box}
 }
 
 /* ============ Mobile fix 7 — bottom tab bar ============
@@ -1192,8 +1196,8 @@ html.hf-js .chapter-pager.in .pager-card{opacity:1;transform:none}
    the login gate; body.locked hides it with everything else. */
 .bottom-nav{display:none}
 @media(max-width:760px){
-  .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--line-strong);padding:4px 0 calc(8px + env(safe-area-inset-bottom,0px));justify-content:space-around}
-  .bottom-nav a{flex:1 1 0;min-width:64px;min-height:48px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;border-radius:var(--radius-md);text-decoration:none;color:var(--muted);font-size:11.5px;font-weight:700;line-height:1.2}
+  .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--line-strong);padding:var(--space-1) 0 calc(var(--space-2) + env(safe-area-inset-bottom,0px));justify-content:space-around}
+  .bottom-nav a{flex:1 1 0;min-width:64px;min-height:48px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:var(--space-1) 2px;border-radius:var(--radius-md);text-decoration:none;color:var(--muted);font-size:11.5px;font-weight:700;line-height:1.2}
   .bottom-nav a svg{width:20px;height:20px;flex:none}
   .bottom-nav a[aria-current="page"]{background:var(--navy);color:var(--board-text)}
   /* Mobile fix 1 (late block) — the base .study-loop .loop-list rule
