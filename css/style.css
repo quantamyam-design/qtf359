@@ -833,7 +833,8 @@ a.pager-card:active{transform:scale(.99)}
 .nv-dg:hover{background:var(--soft)}
 .nv-dg h3{font-family:var(--serif);font-size:18px;margin:0 0 var(--space-1)}
 .nv-dg p{margin:0;font-size:14px;color:var(--muted)}
-.nv-diagram svg{width:100%;max-width:100%;height:auto;display:block;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface)}
+.nv-diagram{overflow-x:auto}
+.nv-diagram svg{width:100%;max-width:100%;min-width:760px;height:auto;display:block;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface)}
 .nv-diagram .nv-points{margin:var(--space-3) 0;padding-left:var(--space-5);line-height:1.65}
 .nv-diagram .nv-points li{margin-bottom:var(--space-2)}
 .nv-practice .q{margin:var(--space-4) 0}
@@ -975,13 +976,11 @@ a.pager-card:active{transform:scale(.99)}
 .loop-station{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}
 .loop-station-focal{fill:var(--peach);stroke:var(--accent)}
 .loop-hub{fill:var(--ink);stroke:var(--ink);stroke-width:1.5}
-.loop-mask{fill:var(--surface)}
 .loop-name{font-family:var(--sans);font-weight:700;font-size:17px;fill:var(--ink)}
 .loop-name-focal{fill:var(--accent-deep)}
 .loop-sub{font-family:var(--sans);font-weight:600;font-size:12px;fill:var(--muted)}
 .loop-hub-name{font-family:var(--serif);font-weight:600;font-size:20px;fill:var(--board-text)}
 .loop-hub-sub{font-family:var(--sans);font-weight:600;font-size:13px;fill:var(--board-meta)}
-.loop-spoke-label{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.06em;fill:var(--muted)}
 .loop-note{color:var(--muted);font-size:14.5px;margin:var(--space-4) 0 0;max-width:62ch}
 
 /* ============ Run 27 (shadcn-mcp) — design system ============
