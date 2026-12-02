@@ -1215,3 +1215,10 @@ html.hf-js .chapter-pager.in .pager-card{opacity:1;transform:none}
 /* better-typography #3: wrap headings balanced, prose pretty */
 .heading-3, .title-1{text-wrap:balance}
 .body-3, .body-5, .body-7, .lesson-body{text-wrap:pretty}
+
+/* List B #7 (emil-design-eng) — touch devices have no hover: a tap must not
+   fire the nav/footer underline reveal. Desktop hover and the aria-current
+   page underline are untouched. */
+@media (hover:none){
+  .nav a:hover::after,.nav button:hover::after,.footer-nav a:hover::after{transform:scaleX(0)}
+}
