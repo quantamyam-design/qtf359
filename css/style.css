@@ -123,7 +123,7 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;
 section[id]{scroll-margin-top:96px}
 
 /* ============ Buttons ============ */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);border:1px solid transparent;border-radius:9999px;padding:var(--space-3) var(--space-5);min-height:44px;font-weight:600;font-size:15px;line-height:1.3;cursor:pointer;text-decoration:none;transition:background-color .14s var(--ease),border-color .14s var(--ease),color .14s var(--ease),transform .14s var(--ease),box-shadow .14s var(--ease)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);border:1px solid transparent;border-radius:var(--radius-md);padding:var(--space-3) var(--space-5);min-height:44px;font-weight:600;font-size:15px;line-height:1.3;cursor:pointer;text-decoration:none;transition:background-color .14s var(--ease),border-color .14s var(--ease),color .14s var(--ease),transform .14s var(--ease),box-shadow .14s var(--ease)}
 .btn:active{transform:translateY(0) scale(.98)}
 .btn svg{width:var(--icon);height:var(--icon);flex-shrink:0}
 .btn-primary{background:var(--accent);color:var(--primary-foreground)}
@@ -423,7 +423,7 @@ a.ruled-row:hover h3{text-decoration:underline;text-underline-offset:3px}
 .faq-wrap .acc{background:var(--surface)}
 .faq-wrap .acc summary{font-size:16px}
 .faq-answer{padding:2px 16px 20px;color:var(--muted);font-size:15px;line-height:1.65}
-.acc{border:1px solid var(--line);border-radius:var(--radius-md);margin-bottom:var(--space-3);overflow:hidden;background:var(--surface)}
+.acc{border:0;border-bottom:1px solid var(--line);border-radius:0;margin-bottom:0;overflow:hidden;background:var(--surface)}
 .acc summary{cursor:pointer;padding:var(--space-4);font-weight:600;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);min-height:48px;transition:background-color .14s var(--ease)}
 .acc summary:hover{background:var(--soft)}
 .acc summary::-webkit-details-marker{display:none}
@@ -1063,14 +1063,14 @@ a.pager-card:active{transform:scale(.99)}
    so the error ring now appears on all seven login gates. ---- */
 .ui-field{display:block;font-weight:600;font-size:14px;margin:0 0 var(--space-4);color:var(--foreground)}
 .ui-field input,.ui-field select,.ui-field textarea{width:100%;box-sizing:border-box;margin-top:var(--space-2);padding:var(--space-3) var(--space-4);min-height:48px;border:1.5px solid var(--input);border-radius:var(--radius-md);background:var(--background);font-size:16px;color:var(--foreground)}
-.ui-field input:focus,.ui-field select:focus,.ui-field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--muted-bg);outline:none}
+.ui-field input:focus,.ui-field select:focus,.ui-field textarea:focus{border-width:2px;border-color:var(--primary);box-shadow:0 0 0 3px var(--muted-bg);outline:none}
 .ui-field input[aria-invalid="true"],.ui-field select[aria-invalid="true"]{border-color:var(--destructive);box-shadow:0 0 0 3px var(--destructive-bg)}
 
 
 /* The login gate's labels are fields; same layout, same tokens. */
 .login-card label{display:block;font-weight:600;font-size:14px;margin:0 0 var(--space-4)}
 .login-card input{width:100%;box-sizing:border-box;margin-top:var(--space-2);padding:var(--space-3) var(--space-4);min-height:48px;border:1.5px solid var(--input);border-radius:var(--radius-md);background:var(--background);font-size:16px}
-.login-card input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--muted-bg);outline:none}
+.login-card input:focus{border-width:2px;border-color:var(--primary);box-shadow:0 0 0 3px var(--muted-bg);outline:none}
 .login-card input[aria-invalid="true"]{border-color:var(--destructive);box-shadow:0 0 0 3px var(--destructive-bg)}
 
 /* ---- Empty state: title, description, actions — the same shape on
@@ -1149,7 +1149,7 @@ html.hf-js .chapter-pager.in .pager-card{opacity:1;transform:none}
 .finder-box{max-width:720px}
 .finder-label{display:block;font-size:14px;font-weight:700;color:var(--muted);margin-bottom:var(--space-2)}
 .finder-input{width:100%;box-sizing:border-box;min-height:52px;padding:var(--space-3) var(--space-4);border:1.5px solid var(--input);border-radius:var(--radius-md);background:var(--surface);font-family:var(--sans);font-size:16px;color:var(--foreground)}
-.finder-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--muted-bg);outline:none}
+.finder-input:focus{border-width:2px;border-color:var(--primary);box-shadow:0 0 0 3px var(--muted-bg);outline:none}
 .finder-input::placeholder{color:var(--muted)}
 .finder-chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-3) 0 0}
 .finder-chip{min-height:44px;padding:var(--space-3) var(--space-4);border:1.5px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink);font-family:var(--sans);font-size:15px;font-weight:600;cursor:pointer;transition:background-color .14s var(--ease),border-color .14s var(--ease),color .14s var(--ease)}
