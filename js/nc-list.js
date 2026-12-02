@@ -61,7 +61,7 @@
     NCERT_DATA.forEach(function (r) { if (ncDone[ncKey(r)]) doneCount++; });
     var totalCls = NCERT_DATA.length;
     $("ncCount").textContent = list.length + " chapters, Class " + CLS + " — " + doneCount + " of " + totalCls + " ticked done";
-    $("ncPage").textContent = "Page " + (ncState.page + 1) + " of " + pages;
+    $("ncPage").textContent = "Page " + (ncState.page + 1) + " of " + pages + (pages > 1 && ncState.page === 0 ? " · First page" : pages > 1 && ncState.page >= pages - 1 ? " · Last page" : "");
     $("ncPrev").disabled = ncState.page === 0;
     $("ncNext").disabled = ncState.page >= pages - 1;
     if (!slice.length) { $("ncList").innerHTML = '<p class="empty">No chapters match. Try a different subject or search word.</p>'; return; }
